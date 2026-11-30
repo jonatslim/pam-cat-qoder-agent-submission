@@ -1,0 +1,139 @@
+{
+ "role": "pam-3-executor",
+ "mode": "entry",
+ "tick_label": "1000B",
+ "label": "exec-1000B-NEM",
+ "session_id": "pam-exec-2026-11-27-1000B-NEM",
+ "et_session_date": "2026-11-27",
+ "symbol": "US.NEM",
+ "account_id": "5830214",
+ "market": 100,
+ "fast_path": {
+  "enabled": true,
+  "command": "scripts/exec_fast.py --symbol US.NEM --label 1000B-NEM --position-qty 0 --resting-orders 0 --ref-price 105.2 --max-qty 1574",
+  "verdict": "PLACE",
+  "drift": 0.02,
+  "collar_atr20": 0.5384,
+  "approved_valid_until": "2026-11-27T15:17:57.788353+00:00",
+  "f1_quote_time_utc": "2026-11-27T15:11:24Z (quote_order_book server_send_to_client_time_ms 1795792284216)",
+  "f1_book": {"positions": "empty (flat book at dispatch, confirmed by readback)", "nem_non_terminal_orders": 0, "best_bid": 105.2, "max_sell_short_qty": "1574"}
+ },
+ "gate_prescreen": {
+  "source": "/data/out/cloud/state/runs/2026-11-27/1000B-handoff.json",
+  "captured_at": "2026-11-27T15:09:57.788353+00:00",
+  "valid_until": "2026-11-27T15:17:57.788353+00:00",
+  "direction": "short",
+  "quantity": "225",
+  "planned_entry": "105.18",
+  "reference_price": "105.25",
+  "estimated_fill": "105.25",
+  "stop": "105.58",
+  "target": "104.2",
+  "setup_class": "UR",
+  "book": "strict",
+  "lp_verified": true,
+  "lp_level": 104.9,
+  "lp_source": "H1",
+  "lp_distance_atr": 0.0,
+  "snapshot_sha256": "6a89701aed1b292c522c557334a0986246dd3f930e919a844529683941602f6d",
+  "advisory_only": true
+ },
+ "order": {
+  "order_id": "3315172",
+  "order_type": 3,
+  "order_side": 2,
+  "qty_sent": "225",
+  "order_trade_time_type": 1,
+  "price_sent": null,
+  "text": "PAM 1000B-NEM fast-NEM market entry short x225",
+  "ret_code": 0,
+  "create_time_us": "1795792293000000",
+  "create_time_utc": "2026-11-27T15:11:33Z",
+  "approval_to_order_seconds": "<= 9 s from the fast PLACE stdout; bounded below by the F1 quote at 15:11:24Z and above by broker create_time 15:11:33Z, so the whole verdict-to-create interval is at most 9 s",
+  "entry_basis": {
+   "mode": "market",
+   "planned_entry": "105.18",
+   "reference_price": "105.25",
+   "estimated_fill": "105.25"
+  }
+ },
+ "fill": {
+  "filled_qty": 200,
+  "direction": "short",
+  "avg_fill_price": "105.352",
+  "position_readback": "pstn_id 727316, symbol NEM, qty -200, qty_avbl -200, cost_price 105.352, cur_price 105.16, mv -21032",
+  "unfilled_remainder_qty": 25,
+  "remainder_cancelled": true,
+  "cancel_verify": "3315172 status 5 (cancelled) at update_time 1795792315000000, re-read twice; post-cancel position still -200 (no further fill during cancellation)",
+  "price_vs_reference": "fill 105.352 vs reference 105.25 = +0.102 favourable for a sell (short); vs planned entry 105.18 = +0.172",
+  "size_note": "sent the approved 225 exactly; venue filled 200 of 225 on the market order and left 25 open, cancelled per rule 3. Protection is sized on the 200 that actually filled, not on the dispatch quantity."
+ },
+ "executor_entry": {
+  "path": "fast (F1-F3); full rule-15 cycle run as the F4 recheck below",
+  "decision_log_fields": {
+   "ts_et": "2026-11-27 10:11",
+   "book": "strict",
+   "side": "short",
+   "size": "200",
+   "order_id": "3315172",
+   "fill_price": "105.352"
+  }
+ },
+ "recheck": {
+  "captured_at": "2026-11-27T15:12:34.887366+00:00",
+  "plan_sha256": "63125eb4b5f2c8e4dcd9eb80f69ea790c2dd41beb682d419566eeac16e53bedd",
+  "broker_calls": 6,
+  "held_passed": "US.C (sibling executor short 159)",
+  "snapshot_path": "cloud/state/runs/2026-11-27/nem-a2-snapshot.json",
+  "snapshot_sha256": "ba7fd74edd4acd6ca956d9ec58abef5ae062ea35af5ac9f769ef2f3552d43bd5",
+  "decide_command_exit": 2,
+  "decide_verdict": {"action": "no_entry", "pass": false, "rule_ref": "R6", "reason": "", "dispatchable": false, "summary": {"candidates": 1, "compliance_pass": 0, "refusal_code": null, "evidence_not_persisted": 0, "expired_at_check": 0}},
+  "flag": "recheck_disagreement: R6 (symbol already open / entry cap spent). This is the expected post-fill artifact of rerunning the entry rule on a book this very order opened, not a defect in the setup or the approval. Per the fast-path rule it is a FLAG only: nothing was cancelled, reduced or closed because of it and the entry was not retried.",
+  "book_rerun_on_same_snapshot": {
+   "pass": true,
+   "nav": "99487.982",
+   "opening_nav": "99450.605",
+   "daily_halted": false,
+   "daily_halt_latched": false,
+   "portfolio_halted": false,
+   "portfolio_peak_nav": "100055.702",
+   "portfolio_drawdown_fraction": "0.005674039446547484120395257434",
+   "flatten_required": false,
+   "liquidity_alert": false,
+   "open_positions": 1,
+   "pending_orders": 0,
+   "close_order_slots": 200,
+   "observation_persisted": true,
+   "valid_until": "2026-11-27T15:20:34.887366+00:00"
+  },
+  "blackout": {
+   "verdict_carried_blackout_block": false,
+   "mounted_table_check": "grep of /data/workspace/event_blackout.csv for 2026-11-27 returns only 2026-11-27T13:00,macro,1,nysc_early_close_session_short; no star>=3 row within +/-15 min of the 10:11 ET entry, so no §0.3 rule 1 window was open at placement"
+  }
+ },
+ "protection": {
+  "open_qty": -200,
+  "stop_trigger": "105.58",
+  "target_price": "104.2",
+  "target_order_id": null,
+  "target_order_note": "no target leg filed (Florence 2026-11-20: the watcher is the only exit for stop and target); levels are the planned ones, not re-anchored on the fill",
+  "sibling_cancelled": true,
+  "stop_mechanism": "watch_session",
+  "watch_start_line": "WATCH STARTED <QCA_SESSION_ID> first message HTTP 200",
+  "canonical_record": "cloud/state/protection/US_NEM.json (direction short, qty 200, entry_fill 105.352, stop_trigger 105.58, target_price 104.2, session pam-exec-2026-11-27-1000B-NEM, date 2026-11-27)",
+  "handed_off_at_et": "2026-11-27 10:14",
+  "book_after": "sim_trade_position_list: NEM qty -200 @ 105.352; sim_trade_history_order_list page1: 3315172 status 5, has_more false within the queried window",
+  "verified": true
+ },
+ "evidence": {
+  "payloads": "/tmp/exec/1000B-NEM/01..06 (verbatim broker answers; 04_quote_market_snapshot.json was rewritten once to drop a stray key I introduced while saving, value-for-value from the returned answer)",
+  "guard": "/data/out/2026-11-27/exec-1000B-NEM.guard.json (no EXEC_BUDGET_EXHAUSTED; decide exited 2)",
+  "pushes": [
+   "PUSHED e9393e08b5dd128c4a8f0822ab2265e78cbe863a cloud/state/protection/US_NEM.json",
+   "NO_LOCAL_CHANGES 85c3bc09b100a4c13dfd23cd63d6048f4cd5ff68 (risk observation + nem-a2-snapshot.json already on remote)",
+   "NO_LOCAL_CHANGES f78d2d3c70b9aa9a2d850a3d205e72bc400d3f0b (post-entry book observation, deduped by content hash)"
+  ],
+  "fetch_shas": ["77748552d4fcbaca92d3f0113aa6200fbd3fce22", "85c3bc09b100a4c13dfd23cd63d6048f4cd5ff68"]
+ },
+ "friction": {"note": "no verified fees from the API (verified_fees null); market-order price paid measured only as fill 105.352 against reference 105.25", "estimated": "+0.102/share favourable on the short entry vs reference"}
+}

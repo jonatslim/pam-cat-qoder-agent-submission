@@ -1,0 +1,29 @@
+{
+  "role": "pam-3-executor", "mode": "MONITOR", "action": "none", "monitor": "CLEAN", "open": 0, "resting": 0,
+  "session_date_et": "2026-11-19", "tick_et": "2026-11-19T09:54:16-05:00",
+  "clock": {"reason": "entry_window", "entries_allowed": true, "entries_stop_et": "1530", "close_out_et": "1545", "flatten_due": false},
+  "book": {"nav": "100041.536", "balance": "100041.536", "mv": "0", "positions": [], "open_positions": 0, "pending_orders": 0,
+           "initial_capital": "100000", "account_return_since_start_pct": "0.04153600",
+           "executed_orders_lookback_24h": 4, "close_order_slots": 196, "liquidity_alert": false,
+           "history_rows": 20, "history_has_more": false, "newest_order": "3301097 DOC probe status 5 cancelled cum_qty 0 (another role's orderability probe, not a fill)"},
+  "drawdown": {"opening_nav": "100041.536", "baseline_eligible": true, "daily_halted": false, "daily_loss_fraction": "0",
+               "portfolio_peak_nav": "100041.536", "portfolio_drawdown_fraction": "0", "portfolio_halted": false,
+               "flatten_required": false, "observation_persisted": true, "pass": true,
+               "observation_sha256": "37ef6f9ac6c78a5aa12009452d9b07cbd93a748f9ec22b7a18d99a4352daded0",
+               "snapshot_sha256": "06ce9c47be4927d959f3dbc1799f6c2922b978661a4345b33b0f5cd182f603b9"},
+  "evidence": {"snapshot": "cloud/state/runs/2026-11-19/1456-monitor-snapshot.json", "captured_at": "2026-11-19T14:54:11+00:00",
+               "history_start": "2026-11-18T13:54:11+00:00", "valid_until": "2026-11-19T14:55:11+00:00",
+               "attempts": [
+                 {"n": 1, "snapshot": "1452-monitor-snapshot.json", "outcome": "stale broker snapshot - captured_at 14:52:14Z drifted 76s past the 60s window; raw snapshot pushed anyway at FETCHED sha da8495c -> f1518a1 chain, no risk record produced"},
+                 {"n": 2, "snapshot": "1455-monitor-snapshot.json", "outcome": "reject 'order history does not cover the quota lookback' - hardcoded history_start 14:55Z fell inside now-24h; no risk record"},
+                 {"n": 3, "snapshot": "1456-monitor-snapshot.json", "outcome": "PASS - record-risk risk-37ef6f9a..., PUSHED 28163f9, FETCHED 28163f976df9983361e1d9a18437e8c15dba1548 == remote, post-publish --mode book exit 0 pass=true observation_persisted=true at 14:54:16Z, 5s inside window"}
+               ],
+               "reuse_proof": "cash/positions/20 history rows re-read fresh at 14:54Z and asserted byte-identical to the committed 1452 batch (row count, max create_time 1795098362000000, total_asset 100041.536, empty positions, full page objects incl ret_code/ret_msg/pagination); only captured_at/history_start relabelled"},
+  "protection": {"open_qty": 0, "stop_trigger": null, "stop_mechanism": "none", "target_order_id": null, "sibling_cancelled": null,
+                 "handed_off_at_et": "2026-11-19T09:54:16-05:00",
+                 "book_after": "sim_trade_position_list -> positions: []; sim_trade_history_order_list -> 20 orders all terminal (status 4/5), has_more=false, no NEW/PARTIAL/PENDING leg",
+                 "verified": true,
+                 "note": "Scanned every cloud/state/runs/2026-11-1*/*_exec*.json and *_executor*.json in the fetched clone: no record with open_qty > 0, so no position is unmanaged, no stop is being watched and none is breached. No flatten deadline due (Nov 25 13:45 / Nov 27 12:45 ET)."},
+  "orders_this_tick": [], "quotes_this_tick": "none - book flat, no held or pending name to quote",
+  "account": "5830214 market 100 only; sim_trade_* family only; no account_* call made"
+}

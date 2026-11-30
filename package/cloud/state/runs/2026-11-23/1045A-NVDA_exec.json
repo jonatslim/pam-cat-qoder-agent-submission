@@ -1,0 +1,139 @@
+{
+  "role": "pam-3-executor",
+  "mode": "entry",
+  "path": "fast",
+  "session_id": "pam-exec-2026-11-23-1045A-NVDA",
+  "tick": "1045A",
+  "et_session_date": "2026-11-23",
+  "account": "5830214",
+  "market": 100,
+  "symbol": "US.NVDA",
+  "authorization": {
+    "gate_prescreen": {
+      "verdict": "PASS approved_order US.NVDA x36 at 168.79",
+      "valid_until": "2026-11-23T15:57:21.111402+00:00",
+      "tickers": ["US.NVDA"],
+      "rejected": {"US.INTC": "entry_drift_beyond_collar"},
+      "note": "advisory pre-screen only, not authority"
+    },
+    "executor_fast": {
+      "verdict": "PLACE",
+      "approved_valid_until": "2026-11-23T15:57:21.111402+00:00",
+      "drift": 1.0846,
+      "collar_atr20": 2.814,
+      "pre_order_book_read": {
+        "nvda_signed_qty_before": 0,
+        "nvda_resting_orders_before": 0,
+        "best_bid_short_ref": 168.36,
+        "max_sell_short_qty": 983,
+        "order_book_server_time_ms": 1795449233184
+      }
+    }
+  },
+  "sizing": {
+    "direction": "short",
+    "quantity": 36,
+    "atr20": "5.6279",
+    "setup_class": "UR",
+    "signal_bar_time_key_ms": 1795448700000,
+    "book": "strict",
+    "lp_verified": true,
+    "legs": {
+      "entry": {
+        "mode": "market",
+        "planned_entry": "169.4446",
+        "entry_place": "169.44",
+        "reference_price": "169.4446",
+        "estimated_fill": "168.79",
+        "order_type": 3,
+        "price": null,
+        "resting": false
+      },
+      "target": {"price": "166.54", "raw": "166.5308", "resting": false, "order_id": null},
+      "stop": {"trigger": "170.76", "raw": "170.7692", "place": "never", "on_breach": "MARKET close"}
+    }
+  },
+  "order": {
+    "order_id": "3308975",
+    "sent": {"order_type": 3, "order_side": 2, "order_trade_time_type": 1, "qty": "36", "price": null},
+    "create_time_us": "1795449250000000",
+    "create_time_utc": "2026-11-23T15:54:10Z",
+    "status": 4,
+    "cum_qty": "36",
+    "avg_fill_price": "168.67",
+    "slippage_vs_reference_price": -0.7746,
+    "slippage_vs_estimated_fill": -0.12,
+    "approval_to_order_seconds": 17
+  },
+  "position_after_fill": {
+    "symbol": "NVDA", "qty": "-36", "qty_avbl": "-36", "cost_price": "168.67",
+    "cur_price": "168.36", "mv": "-6060.96", "unrealized": 11.16
+  },
+  "nav_after_fill": {
+    "total_asset": "99453.52", "balance": "95817.592", "mv": "-6059.88",
+    "opening_nav": "99486.762", "daily_loss_fraction": "0.000334", "portfolio_peak_nav": "100055.702",
+    "portfolio_drawdown_fraction": "0.006018"
+  },
+  "post_entry_chain": {
+    "captured_at": "2026-11-23T15:55:37.523286+00:00",
+    "snapshot": "cloud/state/runs/2026-11-23/nvda-a2-snapshot.json",
+    "snapshot_sha256": "cce37de4a168db12ba40e73debb29276e2ba8d0b6691298f057f95aa8c19abf9",
+    "observation_sha256": "43da7c595e12a5147cb7d3ce0311d50caf06209736f8ee7204a3ca1a3bab1f72",
+    "pushed": "33276229872f2fa66331626776f6d05646ab7032",
+    "refetched": "33276229872f2fa66331626776f6d05646ab7032",
+    "book_on_refetched_bytes": {
+      "exit": 0, "pass": true, "reject_reasons": [], "open_symbols": ["US.NVDA"],
+      "pending_orders": 0, "close_order_slots": 195, "observation_persisted": true,
+      "flatten_required": false, "daily_halted": false, "portfolio_halted": false,
+      "valid_until": "2026-11-23T16:03:37.523286+00:00"
+    }
+  },
+  "recheck": {
+    "fast_verdict": "PLACE",
+    "verdict": "disagreement",
+    "decide_exit": 2,
+    "attempt_used": 2,
+    "rule_ref": "R6 + evidence_unavailable",
+    "compliance_reject_reasons": [
+      "symbol_already_open_or_pending_reconcile_first",
+      "incomplete_or_invalid_evidence: crossed bid/ask"
+    ],
+    "diagnostic_reasons": [
+      "risk_observation_not_persisted",
+      "symbol_already_open_or_pending_reconcile_first",
+      "incomplete_or_invalid_evidence: crossed bid/ask"
+    ],
+    "clock": {"entries_allowed": true, "reason": "entry_window", "flatten_due": false, "hold_overnight": true, "close_out_et": "1545"},
+    "blackout": {"status": "open", "entries_blocked": false, "events": [], "min_stars": 3, "window_minutes": 15},
+    "reading": "R6 is the already-open guard: the position the recheck sees is the fill the recheck is checking, so it cannot pass by construction (matches the known fast-path-after-fill pattern). crossed bid/ask is an exchange-fragmentation artifact of the two-exchange book kept verbatim in 05_quote_order_book.json (NASDAQ bid 168.39 vs ARCA ask 168.38), not a re-priced or re-sized trade. risk_observation_not_persisted is contradicted by the same verdict's own drawdown block (observation_persisted true, sha 43da7c59) and by the PUSHED+refetched 33276229 pair.",
+    "action_taken": "none - flagged only; place stands, no cancel, no reduce, no close, no retry",
+    "independent_book_verdict_on_refetched_bytes": "pass=true"
+  },
+  "protection": {
+    "open_qty": 36,
+    "stop_trigger": "170.76",
+    "target_price": "166.54",
+    "stop_mechanism": "watch_session",
+    "watch_start_line": "WATCH STARTED <QCA_SESSION_ID> first message HTTP 200",
+    "target_order_id": null,
+    "sibling_cancelled": null,
+    "canonical_record": "cloud/state/protection/US_NVDA.json",
+    "handed_off_at_et": "2026-11-23T10:56 ET",
+    "book_after": "NVDA -36 (pstn_id 725966), GOOG 0, GOOGL 0; NVDA orders all terminal",
+    "verified": true
+  },
+  "decision_log_fragment": "cloud/state/runs/2026-11-23/1045A-NVDA-executor.csv",
+  "evidence": {
+    "guard": "/data/out/2026-11-23/exec-1045A-NVDA.guard.json",
+    "tmp_dir": "/tmp/exec/1045A-NVDA",
+    "payload_files": [
+      "01_sim_trade_cash_info.json", "02_sim_trade_position_list.json",
+      "03_sim_trade_history_order_list.json", "04_quote_market_snapshot.json",
+      "05_quote_order_book.json", "06_sim_trade_max_buy_sell_NVDA.json"
+    ],
+    "handoff": "/data/out/cloud/state/runs/2026-11-23/1045A-handoff.json",
+    "gate_plan": "/data/out/cloud/state/runs/2026-11-23/1045A-plan.json",
+    "recheck_plan": "/data/out/cloud/state/runs/2026-11-23/exec-1045A-NVDA-plan.json",
+    "recheck_verdict": "/data/out/cloud/state/runs/2026-11-23/exec-1045A-NVDA.json"
+  }
+}

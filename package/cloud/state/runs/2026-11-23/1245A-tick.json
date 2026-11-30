@@ -1,0 +1,69 @@
+{
+  "role": "pam-2-lead",
+  "half": "A",
+  "label": "1245A",
+  "session_date": "2026-11-23",
+  "tick_label_source": "wait_bar_close.py --half A printed LABEL 1245A (the bar that just closed ends at 12:45 ET)",
+  "execution_mode": "inline (Florence 2026-11-20): scan and gate run by the lead in this session; no pam-scan and no pam-gate children; pam-3-executor is the only child",
+  "clock": "compliance.py --mode clock exit 0: entries_allowed=true reason=entry_window, blackout status=open entries_blocked=false events=[], close_out_et 1545, entries_stop_et 1600, flatten_due false",
+  "signal_bar": "2026-11-23 12:45:00 ET",
+  "universe": "frozen slice scan_slice_2026-11-23.csv; HALF=A block = 60 names from scan_slice.py --print-names",
+  "coverage": "scan shard: coverage 'screened 60 / not screened 418 of 478 orderable names', bars_pull per_symbol_calls 60 payloads_ingested 60 answer_files_harvested 60, errors_and_notes []",
+  "quote_throttle": "quote_cur_kline calls hit ret_code -11 'too many requests' and were re-pulled in a retry turn, with further backoffs for US.BRK.B. This is the shared kline quota across 8 parallel leads. It did NOT cost coverage: the scan shard reports 60 of 60 payloads ingested with an empty errors_and_notes, and I record the backoff as a cost, not as missing bars.",
+  "scan": {
+    "candidate_count": 11,
+    "totals": {"gross_notional_usd": 107875.19, "gross_risk_realized_usd": 391.48, "nav_usd": 99935},
+    "files": ["cloud/state/runs/2026-11-23/1245A-scan.json", "cloud/state/runs/2026-11-23/1245A-candidates.json"]
+  },
+  "htf_confluence": {
+    "pulls": "one turn holding only the HTF calls for the candidate names in the candidates file: daily ktype 2 num 250 autype 1 end 2026-11-23 with NO start; H1 ktype 9 num 370 autype 1 with start = end minus 90 days",
+    "lp_verify_out": "cloud/state/runs/2026-11-23/1245A-candidates-lp.json",
+    "result": "1 strict / 10 loose of 11",
+    "strict_candidate": "US.GOOG short, lp_verified true",
+    "deferred_not_gated": "US.NVDA, US.AAPL, US.TSLA, US.LRCX, US.PANW, US.JPM, US.KLAC, US.COHR, US.BAC, US.MPWR - all book loose, why 'loose'; with books_allowed=strict they were NOT gated and NO history was pulled for them"
+  },
+  "serial_chain_AB": "pam_relay.py tick --half B --chain AB fired as the very first action the instant lp_verify.py returned, before heartbeat/gate/shard. Its stdout, recorded from the call: SENT <QCA_SESSION_ID> HTTP 200 age_m=18 - B was released and was never retried. No relay receipt file was written to disk; this string is the only record of it.",
+  "gate": {
+    "phase_plan": "cloud/state/runs/2026-11-23/1245A-plan.json captured_at 2026-11-23T17:49:44.636735+00:00 held_symbols [\"US.TSLA\"] calls 6",
+    "held_note": "the plan's held_symbols carries US.TSLA as lead A's held name at captured_at; my fresh position read in the same gate turn returned every position qty 0, so the book was already flat when decide ran",
+    "broker_turn": "one turn with exactly the 6 printed calls: sim_trade_cash_info, sim_trade_position_list, sim_trade_history_order_list (has_more false), quote_market_snapshot([US.GOOG,US.TSLA]), quote_order_book(US.GOOG,num=1), sim_trade_max_buy_sell(order_type=3, symbol=US.GOOG)",
+    "payload_persistence": "each answer hand-saved verbatim to /tmp/gate/NN_<tool>[_TICKER].json, max_buy_sell named after the ticker; nothing touched, edited or re-timed",
+    "cash": "sim_trade_cash_info balance 99577.03 total_asset 99577.03 hold 0 mv 0 long_mv 0 short_mv 0 max_power_long 199154.06",
+    "positions": "6 position rows (GOOGL, TSLA, XOM, NVDA, GOOG, V), every one qty 0 and qty_avbl 0 - book FLAT by my own read",
+    "history": "14 order rows, all status 4 (terminal), pagination has_more false next_key 0 - nothing resting",
+    "quotes": "quote_market_snapshot US.GOOG last 280.41 bid 280.36 x240 ask 280.44 x20 update_time 1795456353758 sec_status NORMAL suspension false lot_size 1; US.TSLA last 387.26 bid 387.20 x56 ask 387.34 x300. quote_order_book(US.GOOG,1) NASDAQ bid 280.42 x1 / ask 280.46 x80 (1795456355934), ARCA bid 280.41 x40 / ask 280.46 x4",
+    "capacity": "sim_trade_max_buy_sell US.GOOG order_type 3: max_sell_short_qty 591, max_cash_buy_qty_round_lot 295, max_margin_buy_qty_round_lot 591, max_buy_back_qty 0",
+    "phase_decide_files": ["cloud/state/runs/2026-11-23/1245A.json", "cloud/state/runs/2026-11-23/1245A-gate.csv", "cloud/state/runs/2026-11-23/1245A-handoff.json", "cloud/state/runs/2026-11-23/goog-a3-snapshot.json"],
+    "verdict": "PASS approved_order US.GOOG x35 at 280.42, valid_until 2026-11-23T17:57:44.636735+00:00; the gate places nothing",
+    "summary": {"candidates": 1, "compliance_pass": 1, "dispatchable": 1, "displaced": 0, "evidence_not_persisted": 0, "expired_at_check": 0, "orders_placed_by_gate": 0},
+    "approved_order": {"direction": "short", "order_type": 3, "price": null, "quantity": "35", "planned_entry": "280.955", "reference_price": "280.42", "estimated_fill": "280.42", "order_trade_time_type": 1, "symbol": "US.GOOG"},
+    "sizing_levels": "gate CSV row: entry 280.955, stop 281.47, target 279.43, RR 2.961, size 35; risk_intended and risk_realized are BLANK on this PASS row, so no risk figure of mine is on that line",
+    "basket": "budget 94577.03, nav 99577.03, per_ticker_cap 9957.703, spent 9814.7, tickers [GOOG], displaced []",
+    "compliance_evidence": "pass true, open_positions 0, pending_orders 0, close_order_slots 186, executed_orders_lookback 14, snapshot_sha256 1f8627c038644b703be3e5a867a2ad2f3bd9711ae1d299332b6f08704061b5c8, attempt_used 3 of the 3 allowed",
+    "drawdown": "daily_halted false, portfolio halt false, flatten_required false, entry_allowed true, observation_persisted true, observation_sha256 a8274f6265138691c3efbcd47f19c734d4011bebf18cf63b8affd93a0ed7ab85, opening_nav 99486.762, daily_net_pnl 90.268",
+    "gate_flags": "book strict; class 'unclassified'; the candidate carries diagnostic pass=false reason risk_observation_not_persisted even though the compliance object reports pass=true with observation_persisted=true - recording the contradiction as-is, not smoothing it"
+  },
+  "executor": {
+    "dispatch": "one pam-3-executor for the single cleared symbol (thread sthr_00wdwgmkaheyobvgui2r), given the hand-off path plus executor_commands.per_symbol for US.GOOG verbatim, and told explicitly to use its FAST PATH: place the gate's approved entry after a short pre-order check, then run the full independent compliance re-check AFTER the order",
+    "fill": "order 3309365, US.GOOG short, market, order_trade_time_type 1, qty 35, avg_fill_price 280.80",
+    "quantity": "sizing.size 35 vs broker cum_qty 35 - unchanged",
+    "verification": "verified true: GOOG qty -35 (pstn_id 726083), all other names 0, history complete, no non-terminal order",
+    "post_entry_recheck": "F(symbol_already_open_or_pending_reconcile_first)|sizing P|basket P|book P(strict)|dispatch F, rule_ref R6, exit 2, sized 53 / notional 14878.69 / risk_realized 39.22 vs the gate's 35 - i.e. it re-sized a book that already held my fill. Flagged per fast path, not unwound; the gate's PASS is what authorised the entry and I did not reinterpret it",
+    "protection": "legs.stop place never (no native stop); cloud/state/protection/US_GOOG.json short 35 entry_fill 280.80 stop_trigger 281.47 target_price 279.43 target_order_id null stop_mechanism watch_session; watcher <QCA_SESSION_ID>",
+    "live_risk": "last GOOG print 281.32 against stop_trigger 281.47, about 0.05 percent away - the watch session owns that exit",
+    "executor_pushes": "6206756 protection, cc8c302 recheck observation 5cd0089d97a3289f079adc2af422f64ed210165155c12af4ecacc9c19932a34a + goog-a4-snapshot.json (66280d7ca67f263a5e56f7b99dcc2dcd41dfd6af0ee739767571585d8348d30c), 6033a6e executor shard 1245A-GOOG_exec.json + 1245_exec_GOOG.csv"
+  },
+  "book_after_tick": "NOT FLAT - US.GOOG short 35 @ 280.80, stop_trigger 281.47, target 279.43, watched by <QCA_SESSION_ID>",
+  "reconcile": "not dispatched - the executor returned a clean verified: true readback; the watch session owns stops, and recon-start is never a child of this session",
+  "report": "pam-4-report not dispatched for this tick (Florence 2026-11-20: scan/gate/executor/report split, report is its own leg). The tick's evidence lives in the scan, candidates, lp, plan, gate, handoff and executor shards; the next report stage folds them into DECISION_LOG.csv idempotently",
+  "heartbeat": "NOT written for this tick. tick_heartbeat.py belongs to the empty-tick short path; this tick produced a strict candidate, a PASS and a fill, so it followed the full path and there is no heartbeat_1245A.csv",
+  "defects_and_costs": [
+    "shared quote throttle cost retry turns and backoffs during the kline pull, though the scan still reported 60/60 payloads ingested with an empty errors_and_notes",
+    "the gate used 3 of 3 allowed attempts, so the approval sat close to its 480 s valid_until; the executor still placed inside the window",
+    "the gate candidate is class 'unclassified' and its diagnostic reports risk_observation_not_persisted while the compliance object reports pass=true and observation_persisted=true",
+    "the gate CSV PASS row left risk_intended and risk_realized blank, so realised risk for this trade is not evidenced by the gate line",
+    "the relay chain output has no on-disk receipt; only this shard records it"
+  ],
+  "platform_tool_name_conflict": "the runtime prompt's first rule says to call broker tools by bare names and that moomoo-mcp__ / mcp__ prefixed names do not exist; this lead session's own tool list registers the moomoo-mcp__ prefixed names, and the executor reports the opposite for its session (only bare names callable). I ran every call through the names actually registered here against acc_id 5830214 / market 100 and never used an account_* tool; I am recording the disagreement instead of declaring one side right.",
+  "model_discipline": "Efficient throughout, including the executor"
+}

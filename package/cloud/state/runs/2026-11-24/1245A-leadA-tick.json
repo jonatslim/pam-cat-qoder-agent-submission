@@ -1,0 +1,128 @@
+{
+  "kind": "lead_tick",
+  "role": "pam-2-lead, HALF=A of serial chain AB",
+  "tick_label": "1245A",
+  "et_session_date": "2026-11-24",
+  "signal_bar_et": "2026-11-24 12:45:00 ET",
+  "signal_bar_time_key_ms": 1795542300000,
+  "written_at_utc": "2026-11-24T17:58:30+00:00",
+  "transport": {
+    "pam_state_script_sha256": "161b56be5fee6fdf359d88fba99675380f970a43a26fc31a21893f93b4437c05",
+    "fetched_sha_at_tick_start": "486b9dbf4de963e02f1a041bc9ae1dd336347eab",
+    "risk_observation_pushed_sha": "5dea83e17609e496389278cd449697dfe5d58b73",
+    "refetch_after_push_sha": "5dea83e17609e496389278cd449697dfe5d58b73"
+  },
+  "params_read": {
+    "books_allowed": "strict",
+    "scan_slice_size": 120,
+    "scan_kline_num": 370,
+    "scan_bars_keep": 60,
+    "gate_max_candidates": 5,
+    "lp_pool_size": 12,
+    "pipeline_slots": 5,
+    "slot_pct_nav": 25,
+    "entry_order_type": "market",
+    "compliance_max_age_seconds": 480,
+    "hold_overnight": 1,
+    "sim_account_id": "5830214",
+    "market": 100
+  },
+  "slice": {
+    "file": "cloud/state/runs/2026-11-24/scan_slice_2026-11-24.csv",
+    "status": "frozen slice used as-is, no pam-scan child",
+    "size": 120,
+    "half": "A",
+    "names_in_my_block": 60,
+    "block_source": "scripts/scan_slice.py --print-names --half A (60 names, rank order, NVDA first)"
+  },
+  "data_calls": {
+    "m15_klines": {
+      "calls": 60,
+      "ktype": 7,
+      "num": 370,
+      "autype": 1,
+      "first_pass_ok": 30,
+      "ret_code_minus_11_names": 30,
+      "repair_rounds": [
+        {"names": 10, "backoff_seconds": 45},
+        {"names": 10, "backoff_seconds": 40},
+        {"names": 10, "backoff_seconds": 40}
+      ],
+      "final_missing_bars": 0
+    },
+    "snapshot_calls": 1,
+    "book_reads": "sim_trade_position_list + sim_trade_history_order_list at step 3 (acc 5830214, market 100)"
+  },
+  "scan": {
+    "shard": "cloud/state/runs/2026-11-24/1245A-scan.json",
+    "candidates_shard": "cloud/state/runs/2026-11-24/1245A-candidates.json",
+    "coverage": "screened 60 / not screened 418 of 478 orderable names",
+    "names_scanned": 60,
+    "candidate_count": 3,
+    "candidates": ["US.CRWD", "US.COST", "US.KO"],
+    "reject_breakdown": "current_bar_is_not_an_EXE_sign=19; no_setup_pattern_completed=38",
+    "totals_gross_notional_usd": "73810.42"
+  },
+  "lp_verify": {
+    "shard": "cloud/state/runs/2026-11-24/1245A-candidates-lp.json",
+    "htf_calls": "per candidate one daily (ktype 2, num 250, autype 1) and one H1 (ktype 9, num 370, autype 1) via quote_cur_kline, no start/end",
+    "candidates_in": 3,
+    "strict": 0,
+    "verdicts": {"COST": "loose", "CRWD": "loose", "KO": "loose"},
+    "deferred_not_gated": ["US.CRWD", "US.COST", "US.KO"],
+    "strict_only": true,
+    "notes": ["mcp_87d7689a4303d226025dc13f.txt holds no kline rows"],
+    "conclusion": "books_allowed=strict, so all three loose candidates are deferred and never gated (N113); 0 candidates reached the gate"
+  },
+  "gate": "NOT run - the lp candidate file holds 0 strict candidates for this half; gate_batch plan/decide skipped by rule, not by judgement",
+  "executor": "none dispatched (no dispatch_ready)",
+  "reconcile": "not dispatched - no order placed or amended this tick; book unchanged (NVDA long 11, TSLA long 7, CRWD short 9 carried per hold_overnight=1); the pam-watch sessions own the stops",
+  "report": "not dispatched - no halt, no flatten flag, no unconfirmed readback and no persistence failure; heartbeat row is folded into DECISION_LOG.csv by the next report stage / EOD pam_ledger.py --fold",
+  "relay": {
+    "duty": "wake lead B the instant lp_verify returned, one call, never retried",
+    "calls": 1,
+    "retried": false,
+    "fired_at_utc": "2026-11-24T17:50:37Z (immediately after lp_verify, before heartbeat/gate/shard/push)",
+    "command": "python3 /data/workspace/pam_relay.py tick --half B --chain AB --tick-file /data/workspace/tick_prompt.txt",
+    "result_verbatim": "RELAY PREWARMED <QCA_SESSION_ID> HTTP 200 age_m=43; replacement <QCA_SESSION_ID> setup message HTTP 200",
+    "provenance": "quoted from that turn's stdout; pam_relay writes no log file, /tmp holds none"
+  },
+  "book_evidence": {
+    "snapshot": "cloud/state/runs/2026-11-24/1245A-book-snapshot.json",
+    "snapshot_sha256": "01ad63a96a29dc6f7b06402dd15a95a96758c4b58835623a11101e0d652231a5",
+    "captured_at": "2026-11-24T17:55:37.588588+00:00",
+    "history_start": "2026-11-23T17:55:37.588588+00:00",
+    "history_pages": 1,
+    "history_rows": 12,
+    "history_statuses": "all terminal (status 4 filled, 5 cancelled), pagination has_more=false",
+    "open_positions": {"US.NVDA": 11, "US.TSLA": 7, "US.CRWD": -9},
+    "pending_orders": 0,
+    "nav": "99461.516",
+    "balance": "93929.837",
+    "daily_net_pnl": "-101.338",
+    "daily_loss_fraction": "0.001017829400511158508975646680",
+    "portfolio_drawdown_fraction": "0.005938552107704966179738562026",
+    "portfolio_peak_nav": "100055.702",
+    "opening_nav": "99562.854",
+    "close_order_slots": 200,
+    "valid_until": "2026-11-24T18:03:37.588588+00:00",
+    "risk_record": "cloud/state/risk/risk-dcb30eb5f8e76e0b6128cae517e79c558b34a60b3f2ea9d4291d8e5e8a11ea6f.json",
+    "first_run": "exit 2, pass=false, reject_reasons=[risk_observation_not_persisted] (observation not yet in the committed journal)",
+    "published": "PUSHED 5dea83e1 with both explicit paths (cloud/state/risk and the exact snapshot file)",
+    "refetch": "FETCHED 5dea83e1 = remote 5dea83e1; journal record and raw snapshot present in the clone (474 files in cloud/state/risk)",
+    "rerun_same_snapshot_from_clone": "pass=true, reject_reasons=[], drawdown.observation_persisted=true, entry_allowed=true, daily_halted=false, portfolio_halted=false, flatten_required=false",
+    "attempts": 1,
+    "batch_note": "an earlier batch stamped captured_at 2026-11-24T17:51:14.816897+00:00 was DISCARDED, not reused: after context compaction its 50-row history page-1 payload was no longer held verbatim, and raw broker data is never re-typed from memory, so a complete fresh batch (cash, positions, history) was collected at 17:55:37 and used for the snapshot above"
+  },
+  "heartbeat": {
+    "file": "cloud/state/runs/2026-11-24/1245A_heartbeat.csv",
+    "ts": "2026-11-24T17:57:17Z",
+    "entry_window": "OPEN",
+    "slice_size": 120,
+    "names_scanned": 60,
+    "reason_if_rejected": "no_candidates",
+    "row_text_caveat": "the script writes fixed boilerplate in the reason column (\"scan signals 0 of 60 names\", \"flat book\"); that is a template, not this tick's evidence. This tick: 3 scan signals, 0 strict after lp_verify, and the book was NOT flat (3 carried positions, 0 resting orders)."
+  },
+  "flatness": "NOT flat - 3 open positions and 0 resting orders per the fresh snapshot read",
+  "halt_state": "none: daily_halted=false, portfolio_halted=false, flatten_required=false, blackout status=open, clock entries_allowed=true"
+}

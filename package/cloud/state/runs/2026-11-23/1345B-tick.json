@@ -1,0 +1,114 @@
+{
+  "producer": "pam-2-lead (inline tick, half B)",
+  "session_date_et": "2026-11-23",
+  "tick_label": "1345B",
+  "half": "B",
+  "signal_bar_time_key_ms": 1795459500000,
+  "signal_bar_et": "2026-11-23 13:45:00 ET",
+  "ts_utc": "2026-11-23T18:59:40Z",
+  "status": "ENTRY_PLACED_AND_VERIFIED",
+  "fetched_sha": "febf381cfd81e04c331018eeefb9b9c4b99ce146",
+  "clock": {
+    "script": "scripts/compliance.py --mode clock",
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "blackout_status": "open",
+    "blackout_events": [],
+    "close_out_et": "1545",
+    "entries_stop_et": "1600",
+    "flatten_due": false,
+    "hold_overnight": true,
+    "checked_at_et": "2026-11-23T13:49:02-05:00",
+    "note": "hold_overnight=1: no 1530 cutoff and no 1545 flatten this session; entries to 1600 ET, regular session only, order_trade_time_type 1"
+  },
+  "label_source": "scripts/wait_bar_close.py --half B printed LABEL 1345B (no hand-derived label)",
+  "universe": {
+    "slice_file": "cloud/state/runs/2026-11-23/scan_slice_2026-11-23.csv",
+    "scan_slice_size": 120,
+    "half_B_names": 60,
+    "names_source": "scripts/scan_slice.py --half B --print-names",
+    "slice_unchanged_since": "335cb7cdcf6ac7d04e1ad8aed0075e1797e5d416"
+  },
+  "coverage": {
+    "scanned": 60,
+    "missing_bars": 0,
+    "signals": 3,
+    "rejected_names": 57,
+    "throttle_note": "first step-3 turn returned ret_code -11 rate limit exceeded on 30 of 60 quote_cur_kline calls; after a 55 s wait those 30 names were re-issued and all returned ret_code 0, so the scan ran complete with missing=0 and no --payload rerun and no pam-scan fallback was needed",
+    "payload_rerun": false,
+    "scan_fallback_dispatched": false
+  },
+  "scan_result": {
+    "MRNA": {"setup_class": "FS-reversal", "side": "short", "entry": 211.5513, "zone": [210.7925, 211.5513], "stop": 212.31, "target": 209.37, "qty": 118, "risk": 89.68, "pass": true},
+    "HWM": {"setup_class": "FS-reversal", "side": "short", "entry": 217.84, "zone": [217.54, 217.84], "stop": 218.14, "target": 217.07, "qty": 114, "risk": 34.20, "pass": true},
+    "COP": {"setup_class": "FS-continuation", "side": "short", "entry": 133.37, "zone": [133.19, 133.37], "stop": 133.55, "target": 132.85, "qty": 187, "risk": 33.66, "pass": true}
+  },
+  "lp_verify": {
+    "strict": 1,
+    "loose": 2,
+    "books_allowed": "strict",
+    "gated": ["US.MRNA"],
+    "deferred_not_gated": ["US.HWM", "US.COP"],
+    "MRNA": {"verdict": "strict", "side": "short", "lp_level": 210.0, "distance_atr": 0.3496, "daily_frame": "ok", "h1_frame": "ok"},
+    "HWM": {"verdict": "loose", "reason": "daily bars=0 below the 60-bar floor: not tested; H1 bars=0 below the 60-bar floor: not tested"},
+    "COP": {"verdict": "loose", "reason": "daily bars=0 below the 60-bar floor: not tested; H1 bars=0 below the 60-bar floor: not tested"},
+    "data_gaps": [
+      "US.HWM daily and H1 quote_history_kline both returned ret_code -12 ret_msg 'history quota exceeded' error {code: history_quota_exceeded, message: 'no quota for a new historical target'}; retried once per frame in a separate turn, identical answer. The pull used ktype 2 num 250 autype 1 end 2026-11-23 with NO start (daily) and ktype 9 num 370 start 2026-08-25 (H1), i.e. the prescribed shapes.",
+      "US.COP daily and H1 same -12 history_quota_exceeded on both attempts.",
+      "US.MRNA daily and H1 both succeeded in the same turn, so the quota is per-new-target, not global; the two -12 names are untestable for HTF LP this session until the quota window rolls (quota_day_reset_sgt=1700).",
+      "lp_verify was rerun once after confirming the answer files exist, per the bars=0 rule; the 0-bar verdicts for HWM/COP are the quota failure, not an inline-vs-file artifact."
+    ]
+  },
+  "gate": {
+    "phase_plan": "scripts/gate_batch.py --phase plan (held US.CRWD,US.TSLA), captured_at 2026-11-23T18:52:54.568457+00:00, 6 broker calls, plan_sha256 50a6f4565a36f9cdd176676d00230cb2b7e9dbd70c1876410552342af0a1ee19",
+    "phase_decide": "scripts/gate_batch.py --phase decide with payloads hand-saved verbatim to /tmp/gate/01..06 (all six answers arrived INLINE, none persisted to /tmp/tool-outputs; max_buy_sell and order_book files named after MRNA)",
+    "action": "dispatch",
+    "dispatch_ready": true,
+    "summary": {"candidates": 1, "compliance_pass": 1, "dispatchable": 1, "displaced": 0, "evidence_not_persisted": 0, "expired_at_check": 0, "orders_placed_by_gate": 0, "refusal_code": null},
+    "approved_order": "US.MRNA x61 at 210.90 (short), valid_until 2026-11-23T19:00:54.568457+00:00",
+    "risk_evidence": "gate decide self-published the observation and the raw snapshot: cloud/state/risk/risk-f1b7e3fafbd00e8a6c42b6b27dd3a42b3219dc2af9aece04815cc45546b9479a.json + cloud/state/runs/2026-11-23/mrna-a1-snapshot.json, commit 5fb2ecd, present on the remote tree",
+    "hand_off": "cloud/state/runs/2026-11-23/1345B-handoff.json"
+  },
+  "executor": {
+    "dispatched": "one pam-3-executor, US.MRNA only, same turn, fast path (place the gate's approved entry right after a short pre-order check; full independent compliance re-check AFTER the order, disagreement flagged not acted on)",
+    "verified": true,
+    "order_id": "3309439",
+    "order": "MARKET sell x61 US.MRNA, order_trade_time_type 1, no price sent (entry_order_type=market, N125 path)",
+    "fill": "61 @ 211.083, status 4 terminal, cum_qty 61; position MRNA -61 @ 211.083 confirmed by two readbacks (13:56:06 ET and 18:57:03Z evidence)",
+    "drift": "fast verdict PLACE, drift 0.5013 vs collar_atr20 1.2012 (atr20 2.4025); fill vs gate reference 210.90 = +0.183 (0.152 ATR); vs the executor's own pre-order bid 211.05 = +0.033",
+    "approval_to_order_seconds": 8,
+    "post_entry_broker_nav": 99527.075,
+    "recheck": "full decide cycle on fresh 18:57:03Z evidence: action no_entry, single reject R6 / symbol_already_open_or_pending_reconcile_first; the known post-fill artifact (the recheck counts the position this tick's own approval legitimately opened; fresh sizing 56 at new bid 211.15). Recorded as recheck_disagreement, flag only - no cancel, reduce, close or retry. Everything else on the recheck agreed: observation_persisted=true, published=true, blackout open, entries_blocked=false, clock entries_allowed=true, flatten_due=false, hold_overnight=true.",
+    "protection": "cloud/state/protection/US_MRNA.json (short 61, stop_trigger 212.31 verbatim from legs.stop.trigger, target_price 209.37, no resting target order), pushed at 8cfb3ec; watcher started <QCA_SESSION_ID> (WATCH STARTED, HTTP 200), stop_mechanism=watch_session",
+    "shards": ["cloud/state/runs/2026-11-23/1345B-MRNA_executor.json", "cloud/state/runs/2026-11-23/1345B-MRNA_executor.csv", "cloud/state/runs/2026-11-23/mrna-a2-snapshot.json"],
+    "pushed": "8cfb3ec (protection) -> a8c6b05 (mrna-a2 snapshot + risk observation) -> bec0296 (executor shard + decision row)"
+  },
+  "book": {
+    "read": "sim_trade_position_list + sim_trade_history_order_list (every page) for acc_id 5830214 market 100, read this tick",
+    "cash": "balance 95724.33, total_asset 99532.402, max_power_long 194156.05 at captured_at 18:52:54Z",
+    "open_before_entry": {"CRWD": "qty -9 cost 205.54", "TSLA": "qty 7 cost 388.46", "XOM_LOW_NVDA_GOOG_V_GOOGL": "qty 0"},
+    "resting_orders_before_entry": "none (both history pages, every row status 4 or 5)",
+    "open_after_entry": {"MRNA": "qty -61 @211.083", "CRWD": "qty -9", "TSLA": "qty 7"},
+    "half_B_open_or_resting_names_after_entry": 1,
+    "slots_used_of_5": 1
+  },
+  "disagreement_for_report": [
+    "N113 / classify-rule note: US.HWM and US.COP were dropped from the gate by lp_verify under books_allowed=strict, but their 'loose' label is a DATA GAP (ret_code -12 history_quota_exceeded on both HTF frames), not a finding that no HTF liquidity pool exists. An absent LP downgrades the label, it does not veto the trade; the strict-only selector did veto them. Record for pam-4-report; not overridden here.",
+    "executor recheck answered R6 symbol_already_open on a position its own approved entry created. Flagged, not acted on, per the fast-path instruction.",
+    "The executor reports this session registers broker tools only under the mcp__moomoo-mcp__ prefix; the procedure's bare-name rule does not match the registered tool list in these child sessions either. All calls returned ret_code 0 against 5830214/100 only, which is what matters for the evidence trail."
+  ],
+  "report": "not dispatched: no halt, no flatten flag, no unconfirmed readback, no persistence failure; executor verified=true. The scan/candidates/lp/plan/gate CSV/heartbeat-free tick shard and the executor shard are the evidence; the EOD report folds every shard with pam_ledger.py --fold (N52).",
+  "reconcile": "not dispatched, executor verified, watcher owns stops",
+  "tools": "no order tools in this session; this lead places nothing",
+  "push": {
+    "stages_pushed_at": "PUSHED 12e08a036e7c704a2d5bbf964e6749db24bd5f88",
+    "files": [
+      "cloud/state/runs/2026-11-23/1345B-scan.json",
+      "cloud/state/runs/2026-11-23/1345B-candidates.json",
+      "cloud/state/runs/2026-11-23/1345B-candidates-lp.json",
+      "cloud/state/runs/2026-11-23/1345B-plan.json",
+      "cloud/state/runs/2026-11-23/1345B-handoff.json",
+      "cloud/state/runs/2026-11-23/1345B-gate.csv"
+    ]
+  }
+}

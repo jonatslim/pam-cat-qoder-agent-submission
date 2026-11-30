@@ -1,0 +1,650 @@
+[
+ {
+  "page": "M0",
+  "id": "M0",
+  "title": "Index",
+  "body": "S2's hub map on one page: six families, A plan 8, B cloud team 13, C risk 11, D evidence 10, E build 8, F scars 10, every chip A1-F10 linked to its card. The same map returns as the appendix index of the deck.",
+  "files": ["dashboard_live/design_cards.json", "dashboard_live/index.html"],
+  "bucket": "all",
+  "links": ["A1", "B1", "C1", "D1", "E1", "F1"]
+ },
+ {
+  "page": "M1",
+  "id": "M1",
+  "title": "Plan and strategy (A1-A4)",
+  "body": "The brief, the option test that ended options, PAM's three course setups and the strict book that gates them. Every qualifying setup was taken; 29 of 31 PAM trades were strict.",
+  "files": ["CONTEST_PLAN.md", "submission/JUDGING_MAP.md", "STRATEGY.md", "scripts/lp_verify.py"],
+  "bucket": "Strategy & risk 30%",
+  "links": ["A1", "A2", "A3", "A4"]
+ },
+ {
+  "page": "M1",
+  "id": "A1",
+  "title": "Contest brief",
+  "body": "$100,000 paper, US only, 200 executed orders per quota day (reset 17:00 SGT, our reading of the organiser calendar), 40% per-name cap read as the tightest of $35,000, 40% of initial or NAV, 100 positions, no reset card. Score: return 25, Qoder usage 30, strategy and risk 30, reuse and docs 15.",
+  "files": ["CONTEST_PLAN.md s0", "submission/JUDGING_MAP.md"],
+  "bucket": "all",
+  "links": ["A3", "B6", "C1"]
+ },
+ {
+  "page": "M1",
+  "id": "A2",
+  "title": "Options attempt dropped",
+  "body": "17 Nov SPXW 7460C 0DTE pipeline test: bought 1 @ 6.10, sold @ 5.50, -$60, broker-verified. From 18 Nov: no further option trades; two-leg fills were too hard to manage.",
+  "files": ["docs/TRADE_FILLS.csv rows 1-2", "CONTEST_PLAN.md line 221"],
+  "bucket": "Strategy & risk 30%",
+  "links": ["A3"]
+ },
+ {
+  "page": "M1",
+  "id": "A3",
+  "title": "PAM strategy",
+  "body": "Three course setups on the S&P 500: UR1/DR1 (swing after a move of at least 4 ATR20, rejection close), FS-reversal and FS-continuation. M15 signals, H1 levels; 503 names pinned, 478 orderable. Every qualifying setup taken; $100 risk each.",
+  "files": ["STRATEGY.md s1-15", "README.md"],
+  "bucket": "Strategy & risk 30%",
+  "links": ["A4", "B5", "D9"]
+ },
+ {
+  "page": "M1",
+  "id": "A4",
+  "title": "Strict book (LP levels)",
+  "body": "lp_verify reads 250 daily and 370 H1 bars and calls a setup strict when an unbreached 3-bar pivot level sits within 1 ATR20. Pool 12 names. Live funnel: 60 scanned, 10 signals, 1 strict. 29 of 31 PAM trades were strict.",
+  "files": ["scripts/lp_verify.py", "cloud/state/inputs/pam_params.csv books_allowed=strict"],
+  "bucket": "Strategy & risk 30%",
+  "links": ["A3", "B6", "F1", "F5"]
+ },
+ {
+  "page": "M2",
+  "id": "M2",
+  "title": "Second lane and evidence plan (A5-A8)",
+  "body": "CAT reads primary sources, six rival ideas were falsified first, the no-look-ahead backtest wrote the forecast down, and the retire rules were fixed before the contest. Status: PAM not falsified, not supported; CAT undecided.",
+  "files": ["cat/README.md", "CAT_LANE.md", "cat/docs/GRAVEYARD.md", "evaluation/backtest_2026-11-21/", "docs/INVALIDATION.md"],
+  "bucket": "Strategy & risk 30%, Return 25%",
+  "links": ["A5", "A6", "A7", "A8"]
+ },
+ {
+  "page": "M2",
+  "id": "A5",
+  "title": "CAT strategy",
+  "body": "Primary-source surprises are absorbed over days. Screen gap >= 3%, volume ratio >= 1.5 (from 5% and 2 on 24 Nov); long on a positive surprise, short on a negative one; $250 risk, 1.5 ATR14 stop, 2R target, 3-session time stop. 3 trades, gross -$253.85.",
+  "files": ["cat/README.md", "CAT_LANE.md"],
+  "bucket": "Strategy & risk 30%, Qoder + Cloud Agents 30%",
+  "links": ["A6", "B12", "C10", "D8", "F10"]
+ },
+ {
+  "page": "M2",
+  "id": "A6",
+  "title": "Graveyard",
+  "body": "Six candidates, rules and a placebo fixed before each run: ORB PF 0.82 against its 0.97 placebo; exit variants 0.82-0.83; reversed ORB 0.97-1.05; short-term reversal 1.03 uncapped, 0.97 capped; overnight drift -0.7 bp. None tradable.",
+  "files": ["cat/docs/GRAVEYARD.md"],
+  "bucket": "Strategy & risk 30%",
+  "links": ["A5"]
+ },
+ {
+  "page": "M2",
+  "id": "A7",
+  "title": "Backtest",
+  "body": "third-party SIP bars Jan-Nov 2026, higher-timeframe bars built only from data up to the signal bar. Strict PF 0.81, 4,425 trades, win 48.4%, R/R 0.84, E[R] -0.115, negative every month; six timeframe pairs 0.69-0.82. A first 30-day run at PF 1.23 leaked and was discarded.",
+  "files": ["evaluation/backtest_2026-11-21/", "CONTEST_PLAN.md s2.7"],
+  "bucket": "Return 25%, Strategy & risk 30%",
+  "links": ["A8", "D5", "F7"]
+ },
+ {
+  "page": "M2",
+  "id": "A8",
+  "title": "Invalidation rules",
+  "body": "PAM: retire a family at PF < 1.0 with n >= 50; under 50 is inconclusive, never a pass. CAT: retire after 20 closed approved trades if PF < 1.0 or approved average R <= the rejected shadow; pause at 4 losses or a -1% lane day. Now: PAM not falsified, not supported; CAT undecided.",
+  "files": ["docs/INVALIDATION.md", "cat/docs/INVALIDATION.md"],
+  "bucket": "Strategy & risk 30%",
+  "links": ["A5", "A7", "D5"]
+ },
+ {
+  "page": "M3",
+  "id": "M3",
+  "title": "Clock and sessions (B1-B4)",
+  "body": "ET cron fires the day; a relay message wakes a warm lead session instead of a fresh sandbox; a pre-open health pass freezes the day's 120-name slice before the open.",
+  "files": ["cloud/schedules/", "cloud/sessions/pam_relay.py", "cloud/templates/pam-0-health.json", "scripts/freeze_slice.py"],
+  "bucket": "Qoder + Cloud Agents 30%",
+  "links": ["B1", "B2", "B3", "B4"]
+ },
+ {
+  "page": "M3",
+  "id": "B1",
+  "title": "Schedules",
+  "body": "pam-0-health-preopen 09:15, pam-1-relay-prime 09:17, pam-2-relay-tick */15 9-15, pam-3-relay-backup :02/:17/:32/:47, pam-4-report-eod 16:30, pam-5-flatten-final 12:45 on 27 Nov, cat-tick hourly 10-15 (23 Nov), 10-12 (24 Nov). No PATCH API: create new, pause old. All paused 28 Nov.",
+  "files": ["cloud/schedules/*.json", "cloud/schedules/paused_after_contest_2026-11-28.json"],
+  "bucket": "Qoder + Cloud Agents 30%",
+  "links": ["B2", "B10", "B11"]
+ },
+ {
+  "page": "M3",
+  "id": "B2",
+  "title": "Relay",
+  "body": "pam-1-relay runs one shell command, pam_relay.py tick: SENT, PREWARMED, ROTATED, SKIPPED_BUSY, SKIPPED_CLOSED, FAILED. The backup re-sends only if the main run did not answer. Hardened after a 15:45 no-output skip: commands live in the template, messages are one word.",
+  "files": ["cloud/sessions/pam_relay.py", "cloud/templates/pam-1-relay.json"],
+  "bucket": "Qoder + Cloud Agents 30%",
+  "links": ["B1", "B3", "F5"]
+ },
+ {
+  "page": "M3",
+  "id": "B3",
+  "title": "Warm lead sessions",
+  "body": "A fresh sandbox per fire repeats clone and setup; a session keeps host and disk across messages. Pre-warm a replacement at 25 min, rotate at 45 min (3 h until 22 Nov, when 7 of 10 sessions compacted mid-tick); stuck after 25 min busy, judged from real session events.",
+  "files": ["cloud/sessions/pam_relay.py --preheat-s / --max-age-s"],
+  "bucket": "Qoder + Cloud Agents 30%",
+  "links": ["B2", "B5", "F5"]
+ },
+ {
+  "page": "M3",
+  "id": "B4",
+  "title": "Health + frozen slice",
+  "body": "pam-0-health checks the quote token, account, active orders and git transport. freeze_slice ranks by turnover and fills from the orderable list; validate_universe: 478/478 pass price >= $1 and cap >= $500M. Final slice 120 names.",
+  "files": ["cloud/templates/pam-0-health.json", "scripts/freeze_slice.py", "scripts/validate_universe.py"],
+  "bucket": "Qoder + Cloud Agents 30%, Strategy & risk 30%",
+  "links": ["B5", "C1"]
+ },
+ {
+  "page": "M4",
+  "id": "M4",
+  "title": "Decide and trade (B5-B8)",
+  "body": "Lead A scans half the slice and wakes B; A's lp_verify starts B, so the two quote bursts do not collide. The gate plans, reads the broker, then decides. One executor per trade, one watcher per position.",
+  "files": ["cloud/templates/pam-2-lead.json", "scripts/gate_batch.py", "cloud/templates/pam-3-executor.json", "scripts/exec_fast.py"],
+  "bucket": "Qoder + Cloud Agents 30%, Strategy & risk 30%",
+  "links": ["B5", "B6", "B7", "B8"]
+ },
+ {
+  "page": "M4",
+  "id": "B5",
+  "title": "Leads A and B",
+  "body": "wait_bar_close prints the bar label and waits, 60 s cap. scan_slice --half A|B scans 60 names each in batched kline turns; A starts B right after its lp_verify (--chain AB) so their quote bursts do not collide. Zero signals is a normal, complete tick with a heartbeat row.",
+  "files": ["cloud/templates/pam-2-lead.json", "scripts/scan_slice.py", "scripts/wait_bar_close.py"],
+  "bucket": "Qoder + Cloud Agents 30%",
+  "links": ["B4", "B6", "F6", "F9"]
+ },
+ {
+  "page": "M4",
+  "id": "B6",
+  "title": "Gate",
+  "body": "gate_batch: plan, broker answers saved verbatim, decide. compliance.py checks R1-R8, clock, blackout, override, quota, kill switches and evidence age; capacity displaces rather than vetoes; at most 5 candidates, one per symbol; prints the order ticket.",
+  "files": ["scripts/gate_batch.py", "scripts/compliance.py", "scripts/capacity.py"],
+  "bucket": "Strategy & risk 30%, Qoder + Cloud Agents 30%",
+  "links": ["B5", "B7", "C2", "C3", "C4"]
+ },
+ {
+  "page": "M4",
+  "id": "B7",
+  "title": "Executor",
+  "body": "One executor per ticker. exec_fast decides PLACE or REFUSE on 3-4 fresh numbers (approval unexpired, no override, regular hours, not held, no resting order, stop side, drift collar, capacity); market order; read-back; protection record; watch-start; a full re-check that only flags. Budget 240 s.",
+  "files": ["cloud/templates/pam-3-executor.json", "scripts/exec_fast.py", "scripts/protection.py"],
+  "bucket": "Qoder + Cloud Agents 30%, Strategy & risk 30%",
+  "links": ["B6", "B8", "C9", "F3"]
+ },
+ {
+  "page": "M4",
+  "id": "B8",
+  "title": "Per-trade watcher",
+  "body": "pam-watch <SYM> per position: price check, sleep 60; position read every fifth cycle or near a trigger; market-close at stop, target, deadline or halt; watch=DONE on a proven-flat read. watch_guard woke dead watchers during the contest; restart of one already ended on an earlier date was added 28 Nov. The only exit: no resting stop exists.",
+  "files": ["cloud/sessions/pam_relay.py watch-start / watch_guard"],
+  "bucket": "Qoder + Cloud Agents 30%, Strategy & risk 30%",
+  "links": ["B7", "B9", "C9", "F4"]
+ },
+ {
+  "page": "M5",
+  "id": "M5",
+  "title": "Bookkeeping and the second team (B9-B13)",
+  "body": "Reconcile runs in its own session; the 16:30 report is the sole writer of the decision log; git is the data bus; the CAT team is a reader/reviewer fan-out into PAM's gate.",
+  "files": ["scripts/pam_ledger.py", "cloud/templates/pam-4-report.json", "cat/templates/", "scripts/pam_state.sh"],
+  "bucket": "Qoder + Cloud Agents 30%, Reuse & docs 15%",
+  "links": ["B9", "B10", "B11", "B12", "B13"]
+ },
+ {
+  "page": "M5",
+  "id": "B9",
+  "title": "Reconcile session",
+  "body": "pam-recon runs in its own session (recon-start). As a child thread it kept the lead busy (relay SKIPPED_BUSY) and raced the DELL watcher. Rule since 20 Nov: a symbol with a live watcher belongs to that watcher.",
+  "files": ["cloud/sessions/pam_relay.py recon-start"],
+  "bucket": "Qoder + Cloud Agents 30%",
+  "links": ["B7", "B8", "F4"]
+ },
+ {
+  "page": "M5",
+  "id": "B10",
+  "title": "Report",
+  "body": "pam-4-report 16:30: EOD NAV is the last snapshot at or before 16:05; folds run shards into DECISION_LOG.csv (sole writer); daily eval; push. A fold crash on offset-less timestamps hid 27 Nov rows; repaired 28 Nov, append-only.",
+  "files": ["cloud/templates/pam-4-report.json", "scripts/pam_ledger.py", "scripts/eod_daily_eval.py"],
+  "bucket": "Qoder + Cloud Agents 30%, Reuse & docs 15%",
+  "links": ["B13", "D1", "B1"]
+ },
+ {
+  "page": "M5",
+  "id": "B11",
+  "title": "Fallbacks",
+  "body": "pam-scan if the frozen slice is missing; pam-gate unused after the inline gate; pam-monitor (every minute) and pam-flatten paused; pam-lead-tick is the old direct tick. Dashed on every diagram.",
+  "files": ["cloud/templates/pam-scan.json", "cloud/templates/pam-gate.json", "cloud/schedules/"],
+  "bucket": "Qoder + Cloud Agents 30%",
+  "links": ["B1", "B5"]
+ },
+ {
+  "page": "M5",
+  "id": "B12",
+  "title": "CAT agent team",
+  "body": "cat-0-lead: clone, clock, blackout, pause file, then screen; up to 20 parallel cat-1-reader briefs; parallel cat-2-reviewer verdicts, approve and reject logged; verify; capcheck; PAM gate; cat-3-executor, a clone of PAM's executor. A tick took 6-24 min.",
+  "files": ["cat/templates/*.json", "cat/docs/RUNBOOK.md"],
+  "bucket": "Qoder + Cloud Agents 30%",
+  "links": ["A5", "B6", "C10", "F10"]
+ },
+ {
+  "page": "M5",
+  "id": "B13",
+  "title": "Git as the data bus",
+  "body": "Clone, write only cloud/state/, push, as one shell script with explicit git add. 1,176 of 1,825 commits are cloud runs; 2,297 run shards. Mounted pam_state.sh and relay are sealed: an edit means re-upload, repoint and check_mount_drift --reseal; a stale copy broke reused clones on 20 Nov.",
+  "files": ["README.md Cloud", "scripts/pam_state.sh", "scripts/check_mount_drift.py"],
+  "bucket": "Qoder + Cloud Agents 30%, Reuse & docs 15%",
+  "links": ["B10", "D2", "F5"]
+ },
+ {
+  "page": "M6",
+  "id": "M6",
+  "title": "Sizing, approval, switches (C1-C5)",
+  "body": "Size from risk over stop distance; an entry needs fresh, persisted evidence; two kill switches halt the day and latch a drawdown; the blackout and drift collars refuse bad timing. Kill switches are implemented and unit-tested, never tripped.",
+  "files": ["scripts/sizing.py", "scripts/compliance.py", "scripts/test_risk_controls.py", "cloud/state/inputs/event_blackout.csv"],
+  "bucket": "Strategy & risk 30%",
+  "links": ["C1", "C2", "C3", "C4", "C5"]
+ },
+ {
+  "page": "M6",
+  "id": "C1",
+  "title": "Sizing R1-R8",
+  "body": "size = floor(risk / abs(entry - stop)); PAM $100, CAT $250 (a derived params file, one row changed); $35,000 per name; open notional <= NAV - $5,000; 5 slots of 25% of NAV per lead; fixed sizing basis $99,935. Peak: $34,918 in one name, about $87k open.",
+  "files": ["CONTEST_PLAN.md s2.1", "scripts/sizing.py", "cloud/state/inputs/pam_params.csv"],
+  "bucket": "Strategy & risk 30%",
+  "links": ["B6", "C6", "F7"]
+ },
+ {
+  "page": "M6",
+  "id": "C2",
+  "title": "Fresh-evidence approval",
+  "body": "An entry needs a compliance pass, an immutable hash-named risk observation pushed to git, and an approval valid 480 s (widened from 60 s: retyping answers took 115-164 s); 30 s from approval to order. Missing or corrupt means refuse the entry, never block an exit.",
+  "files": ["scripts/compliance.py", "scripts/risk_state.py"],
+  "bucket": "Strategy & risk 30%",
+  "links": ["B6", "C3", "F8"]
+ },
+ {
+  "page": "M6",
+  "id": "C3",
+  "title": "Kill switches",
+  "body": "2% of session-opening NAV halts the day; 5% below peak latches a halt. Implemented, unit-tested, read every tick, never tripped: lowest NAV -0.71%, -0.74% from peak. No limit was breached and the contest was too short for a live trip.",
+  "files": ["cloud/state/inputs/pam_params.csv daily_loss_fraction, portfolio_drawdown_fraction", "scripts/test_risk_controls.py"],
+  "bucket": "Strategy & risk 30%",
+  "links": ["C1", "C2", "C7"]
+ },
+ {
+  "page": "M6",
+  "id": "C4",
+  "title": "Event blackout",
+  "body": "A 13:45-14:15 ET macro window and whole earnings-gap sessions refuse entries. 24 Nov refused Agilent, HPE, DLTR, all CAT approvals. No PAM trade was open through its own earnings print.",
+  "files": ["scripts/compliance.py", "cloud/state/inputs/event_blackout.csv"],
+  "bucket": "Strategy & risk 30%",
+  "links": ["B6", "A5", "F10"]
+ },
+ {
+  "page": "M6",
+  "id": "C5",
+  "title": "Drift collars",
+  "body": "Refuse an entry drifted more than 0.5 ATR20 from its zone (from 20 Nov); refuse when price has already covered 50% of entry-to-stop (28 Nov, after INTC, META, AMD, CEG, LIN; deployed, unexercised).",
+  "files": ["cloud/state/inputs/pam_params.csv entry_max_drift_atr, entry_max_adverse_stop_fraction"],
+  "bucket": "Strategy & risk 30%",
+  "links": ["C2", "F7", "F2"]
+ },
+ {
+  "page": "M7",
+  "id": "M7",
+  "title": "Quotas, control, audit (C6-C11)",
+  "body": "The organiser's 200-order quota, a human override committed on the git bus, an order audit that halts on an orphan, a single-closer guard, CAT's lane caps and the honest residual: agents still hold raw order tools.",
+  "files": ["scripts/p178_override.sh", "scripts/order_audit.py", "scripts/close_guard.py", "cat/scripts/cat_lane.py"],
+  "bucket": "Strategy & risk 30%",
+  "links": ["C6", "C7", "C8", "C9", "C10", "C11"]
+ },
+ {
+  "page": "M7",
+  "id": "C6",
+  "title": "Order quota",
+  "body": "200 executed orders per quota day, reset 17:00 SGT, from the organiser calendar and not confirmed in words. Peak 27 on 23 Nov.",
+  "files": ["cloud/state/inputs/pam_params.csv quota_day_reset_sgt", "docs/RISK_LIMITS_USED_VS_ALLOWED.md"],
+  "bucket": "Strategy & risk 30%",
+  "links": ["C1", "B1"]
+ },
+ {
+  "page": "M7",
+  "id": "C7",
+  "title": "Human override",
+  "body": "p178_override.sh status | halt | flatten | manual | pause-ticks | resume commits override.json to origin/main, the bus every run reads; it can only make the system more conservative. Never used; drills not run live.",
+  "files": ["scripts/p178_override.sh", "scripts/override_state.py", "docs/taking_control.md"],
+  "bucket": "Strategy & risk 30%",
+  "links": ["C3", "C8"]
+ },
+ {
+  "page": "M7",
+  "id": "C8",
+  "title": "Order audit",
+  "body": "order_audit.py matches every broker order to an approval in git and sets halt on an orphan. Test orders are labelled and kept out of the strategy counts.",
+  "files": ["scripts/order_audit.py"],
+  "bucket": "Strategy & risk 30%",
+  "links": ["B7", "C9"]
+ },
+ {
+  "page": "M7",
+  "id": "C9",
+  "title": "Close guard",
+  "body": "Refuses a close on a flat book, an oversize or wrong-side close, a close while another is working or filled within 120 s, or a close on a watcher-owned position. 12 tests including the DELL replay; wired into every executor close mode 28 Nov; unexercised. The broker has no reduce-only flag.",
+  "files": ["scripts/close_guard.py", "scripts/test_close_guard.py"],
+  "bucket": "Strategy & risk 30%",
+  "links": ["B8", "B9", "F4"]
+ },
+ {
+  "page": "M7",
+  "id": "C10",
+  "title": "CAT lane caps",
+  "body": "capcheck: at most 50% of NAV, at most 5 names, held names skipped. The reviewer fails closed: no cited source, thesis or invalidation, a catalyst older than 24 h, an ambiguous direction or a tool error means no trade.",
+  "files": ["cat/scripts/cat_lane.py"],
+  "bucket": "Strategy & risk 30%",
+  "links": ["A5", "B12", "F10"]
+ },
+ {
+  "page": "M7",
+  "id": "C11",
+  "title": "Honest residual",
+  "body": "Agents hold the raw order tools; the guards are code the executor runs plus prompt rules, not a broker-side lock. Disclosed as residual N96; never called unbypassable.",
+  "files": ["docs/RISK_LIMITS_USED_VS_ALLOWED.md intro"],
+  "bucket": "Strategy & risk 30%",
+  "links": ["B7", "C2"]
+ },
+ {
+  "page": "M8",
+  "id": "M8",
+  "title": "Logs and results (D1-D5)",
+  "body": "The decision log keeps every reject; run shards carry the per-fire files; across 8.5 trading days and 34 trades, 75 broker fills feed the reconciliation and the backtest-vs-live comparison. NAV $100,000.00 to $99,298.73 = -$701.27.",
+  "files": ["cloud/state/logs/DECISION_LOG.csv", "cloud/state/runs/", "scripts/fills_log.py", "scripts/reconcile_results.py"],
+  "bucket": "Reuse & docs 15%, Return 25%",
+  "links": ["D1", "D2", "D3", "D4", "D5"]
+ },
+ {
+  "page": "M8",
+  "id": "D1",
+  "title": "Decision log",
+  "body": "441 rows, one per evaluation, rejects included; schema fixed by the pam-log skill. Examples: WMT 18 Nov target +0.52R; META 19 Nov refused strict_equity_allowlist_required; HPE 24 Nov event_blackout.",
+  "files": ["cloud/state/logs/DECISION_LOG.csv", "docs/DECISION_LOG_SAMPLE.md"],
+  "bucket": "Reuse & docs 15%, Strategy & risk 30%",
+  "links": ["B10", "D2", "D4"]
+ },
+ {
+  "page": "M8",
+  "id": "D2",
+  "title": "Run shards",
+  "body": "2,297 files: tick heartbeats, gate plans, executor shards, protection records, watcher exits. Fills land here first; the log folds them at EOD.",
+  "files": ["cloud/state/runs/"],
+  "bucket": "Reuse & docs 15%",
+  "links": ["B13", "D1", "D3"]
+ },
+ {
+  "page": "M8",
+  "id": "D3",
+  "title": "Fills log",
+  "body": "75 fills: PAM 60, CAT 6, TEST 9. NEM and PSX entry legs are missing from the retained broker history and carried at log values (-40.60, +3.78).",
+  "files": ["scripts/fills_log.py", "docs/TRADE_FILLS.csv"],
+  "bucket": "Return 25%, Reuse & docs 15%",
+  "links": ["D4", "A3", "A5"]
+ },
+ {
+  "page": "M8",
+  "id": "D4",
+  "title": "Results reconciliation",
+  "body": "-$701.27 = PAM -$299.64 + CAT -$253.85 + test orders -$63.74 + fee residual -$84.05 (no broker fee record; measured $1.031 x 75 = $77.3; gap from missing legs). 25 symbols re-derived FIFO to the cent. Lines rounded; residual from unrounded values.",
+  "files": ["scripts/reconcile_results.py", "docs/RESULTS_RECONCILIATION.md"],
+  "bucket": "Return 25%",
+  "links": ["D3", "D5", "A7"]
+ },
+ {
+  "page": "M8",
+  "id": "D5",
+  "title": "Backtest vs live",
+  "body": "PAM n=31: E[R] -0.117 (day-cluster 95% interval -0.507 .. +0.220), PF 0.69, win 35.5%, payoff 1.25, Sharpe -0.146. Difference not significant; equivalence at +-0.25R borderline. 81 trades for a 0.25R test, about 612 to tell 0.115R from zero. Seeded, offline.",
+  "files": ["scripts/backtest_vs_live_accuracy.py", "docs/BACKTEST_VS_LIVE.md"],
+  "bucket": "Return 25%",
+  "links": ["A7", "A8", "D4"]
+ },
+ {
+  "page": "M9",
+  "id": "M9",
+  "title": "Seeing and reviewing (D6-D10)",
+  "body": "This dashboard, the daily eval, CAT's forward evidence, the after-tick review loop and the judge documents. The review loop and the audits between ticks were run by another AI agent.",
+  "files": ["dashboard_live/collect.py", "scripts/p178_daily_eval.sh", "cat/scripts/cat_evidence.py", "docs/TICK_REVIEW.md"],
+  "bucket": "Qoder + Cloud Agents 30%, Reuse & docs 15%",
+  "links": ["D6", "D7", "D8", "D9", "D10"]
+ },
+ {
+  "page": "M9",
+  "id": "D6",
+  "title": "dashboard_live",
+  "body": "Local stdlib server on port 8178 reading its own clone of origin/main. Operations, Readiness and Design tabs; PAM/CAT filter; history dropdown of 198 snapshots rebuilt as of their own git head. Fees split per trade. This tab renders from design_cards.json.",
+  "files": ["dashboard_live/collect.py", "dashboard_live/index.html", "dashboard_live/server.py"],
+  "bucket": "Qoder + Cloud Agents 30%, Reuse & docs 15%",
+  "links": ["D1", "D3", "D9"]
+ },
+ {
+  "page": "M9",
+  "id": "D7",
+  "title": "Daily eval",
+  "body": "EOD strict vs loose compare, shadow replay of entry variants (19 Nov: limit fills lost, market won on one day, not a conclusion), and a D4 status check per family.",
+  "files": ["scripts/p178_daily_eval.sh", "scripts/book_compare.py", "scripts/shadow_replay.py", "scripts/d4_check.py"],
+  "bucket": "Strategy & risk 30%",
+  "links": ["D4", "D8"]
+ },
+ {
+  "page": "M9",
+  "id": "D8",
+  "title": "CAT evidence",
+  "body": "89 verdicts, 12 approved across 6 name-days, 77 rejected; replayed on daily bars: approved average R -0.59 against shadow -0.64, far below the 20 trades the retire rule needs. Exits tagged; time_flatten is not a thesis win or loss.",
+  "files": ["cat/scripts/cat_evidence.py", "cat/scripts/cat_exits.py", "cat/docs/EVIDENCE.md"],
+  "bucket": "Strategy & risk 30%",
+  "links": ["A5", "A8", "F10"]
+ },
+ {
+  "page": "M9",
+  "id": "D9",
+  "title": "Tick review loop",
+  "body": "After every tick, another AI agent read the relay, leads, lp_verify, pushes and API errors; allowed fixes were reversible only (interrupt a stuck lead, re-prime, relay flags), never sizing, entries, stops or gate. Logged in the tick review log.",
+  "files": ["docs/TICK_REVIEW.md", "docs/tick_review_log.md", "cat/docs/TICK_LOG.md"],
+  "bucket": "Qoder + Cloud Agents 30%",
+  "links": ["D6", "B2", "B10"]
+ },
+ {
+  "page": "M9",
+  "id": "D10",
+  "title": "Judge docs",
+  "body": "LESSONS, RISK_LIMITS_USED_VS_ALLOWED, INVALIDATION, DEMO_WALKTHROUGH with 5 screenshots, DECISION_LOG_SAMPLE, BACKTEST_VS_LIVE, JUDGING_MAP.",
+  "files": ["docs/*.md", "submission/assets/demo/"],
+  "bucket": "Reuse & docs 15%",
+  "links": ["D6", "E5", "A8"]
+ },
+ {
+  "page": "M10",
+  "id": "M10",
+  "title": "Build and reuse (E1-E8)",
+  "body": "Built by Qoder CLI agents in worktrees; templates, skills and tests are code; the runnable package replays the result offline; the deck is Qoder-generated and every claim maps to a file.",
+  "files": ["skills/", "cloud/templates/build_templates.py", "packaging/replay.sh", "dist/PAM_runnable_package_2026-11-29.zip"],
+  "bucket": "Reuse & docs 15%, Qoder + Cloud Agents 30%",
+  "links": ["E1", "E2", "E3", "E4", "E5", "E6", "E7", "E8"]
+ },
+ {
+  "page": "M10",
+  "id": "E1",
+  "title": "Qoder CLI agents",
+  "body": "qoder -p agents on Qoder Model Efficient in clean worktrees, each pushing to origin/main; a waiter script restarts an agent that ends its turn on a statement of intent.",
+  "files": ["README.md", "NOTES.md"],
+  "bucket": "Qoder + Cloud Agents 30%",
+  "links": ["E2", "E6", "B13"]
+ },
+ {
+  "page": "M10",
+  "id": "E2",
+  "title": "Templates as code",
+  "body": "build_templates.py (7 PAM), build_cat_templates.py (4 CAT), build_schedules.py; --patch --only <name> never posts the model; ids are placeholders in the package.",
+  "files": ["cloud/templates/build_templates.py", "cat/scripts/build_cat_templates.py"],
+  "bucket": "Reuse & docs 15%, Qoder + Cloud Agents 30%",
+  "links": ["B1", "E3"]
+ },
+ {
+  "page": "M10",
+  "id": "E3",
+  "title": "Skills",
+  "body": "pam-exe-classify, pam-lp-levels, pam-risk, pam-log, cat-catalyst-lane, a template for any second lane: screen, reader, red-team reviewer, shared gate.",
+  "files": ["skills/", "cat/skills/"],
+  "bucket": "Qoder + Cloud Agents 30%, Reuse & docs 15%",
+  "links": ["B6", "B12"]
+ },
+ {
+  "page": "M10",
+  "id": "E4",
+  "title": "Tests",
+  "body": "637 unit tests, all green 28 Nov; 51 risk-control tests and 149 ledger checks ship in the package.",
+  "files": ["scripts/test_*.py", "submission/JUDGING_MAP.md"],
+  "bucket": "Reuse & docs 15%",
+  "links": ["C8", "C9", "D9"]
+ },
+ {
+  "page": "M10",
+  "id": "E5",
+  "title": "Runnable package",
+  "body": "python3 stdlib, offline, no credentials: bash replay.sh re-derives -$701.27 and the 75 fills; a fresh extraction ran 21 PASS / 0 FAIL; account number redacted in the .md files; SHA256SUMS.",
+  "files": ["packaging/replay.sh", "dist/PAM_runnable_package_2026-11-29.zip"],
+  "bucket": "Reuse & docs 15%",
+  "links": ["D3", "D4", "D10"]
+ },
+ {
+  "page": "M10",
+  "id": "E6",
+  "title": "Qoder-generated deck",
+  "body": "Generated by Qoder CLI from the evidence spec; every claim mapped to a file (DECK_V5_EVIDENCE.md).",
+  "files": ["submission/qoder_build_deck_v5.py", "submission/DECK_V5_EVIDENCE.md"],
+  "bucket": "Qoder + Cloud Agents 30%, Reuse & docs 15%",
+  "links": ["D10", "E5"]
+ },
+ {
+  "page": "M10",
+  "id": "E7",
+  "title": "Work ledger",
+  "body": "PENDING.md and NOTES.md: numbered items, dated decisions, closed-not-proven-live labels.",
+  "files": ["PENDING.md", "NOTES.md"],
+  "bucket": "Reuse & docs 15%",
+  "links": ["D9", "A8"]
+ },
+ {
+  "page": "M10",
+  "id": "E8",
+  "title": "Telegram bridge",
+  "body": "A notification bridge built 19 Nov; not on the trading path; its live role is not verified.",
+  "files": ["telegram-bridge/"],
+  "bucket": "Qoder + Cloud Agents 30% (minor)",
+  "links": ["B1"]
+ },
+ {
+  "page": "M11",
+  "id": "M11",
+  "title": "Scars (F1-F10)",
+  "body": "Ten failures that shaped the design, each with the rule it forced. Two remain open: the lead tail skips ticks, and the CAT contradiction between the gap screen and PAM's blackout.",
+  "files": ["docs/LESSONS.md", "docs/TRADE_FILLS.csv", "cloud/sessions/pam_relay.py", "cat/docs/IMPROVEMENTS.md"],
+  "bucket": "Strategy & risk 30%, Qoder + Cloud Agents 30%",
+  "links": ["F1", "F2", "F3", "F4", "F5", "F6", "F7", "F8", "F9", "F10"]
+ },
+ {
+  "page": "M11",
+  "id": "F1",
+  "title": "19 Nov: 95 decisions, 0 orders",
+  "body": "95 decisions, 0 orders: compliance needed a strict setup and lp_verify produced none; about 4 min per gate candidate, ticks hit 30 min. Fix: the strict book, gate_batch, an empty-tick short path.",
+  "files": ["cloud/state/logs/DECISION_LOG.csv 95 rows dated 19 Nov", "NOTES.md 2026-11-20"],
+  "bucket": "Strategy & risk 30%",
+  "links": ["A4", "B6"]
+ },
+ {
+  "page": "M11",
+  "id": "F2",
+  "title": "Limit entries adverse",
+  "body": "29 fills averaged RR 0.985 against 2.81 for the 26 never filled. Fix: market entry plus the 0.5 ATR20 collar.",
+  "files": ["docs/LESSONS.md", "cloud/state/inputs/pam_params.csv entry_order_type=market"],
+  "bucket": "Strategy & risk 30%",
+  "links": ["C5", "B7"]
+ },
+ {
+  "page": "M11",
+  "id": "F3",
+  "title": "Executor loop",
+  "body": "13:05, 17 min; retyped JSON lost brackets; decide said only evidence_unavailable. Fix: one-command plan, 240 s guard, PAYLOAD_INVALID, fast path.",
+  "files": ["cloud/state/inputs/pam_params.csv executor_budget_seconds", "docs/LESSONS.md"],
+  "bucket": "Qoder + Cloud Agents 30%",
+  "links": ["B7", "D9"]
+ },
+ {
+  "page": "M11",
+  "id": "F4",
+  "title": "DELL double close",
+  "body": "11:26:09 and 11:26:45 ET; short 18 DELL for 36 s; -$4.99. Fix: own reconcile session and watcher ownership the same day; close_guard on 28 Nov.",
+  "files": ["docs/TRADE_FILLS.csv", "STRATEGY.md 16.1"],
+  "bucket": "Strategy & risk 30%",
+  "links": ["B8", "B9", "C9"]
+ },
+ {
+  "page": "M11",
+  "id": "F5",
+  "title": "Relay and session defects",
+  "body": "Frozen timestamp started a second lead; /resume was a 404 (the endpoint is /unpause); a stale mount; compaction wiped answers; a lead computed bar 10:45 instead of 11:00. Fixes: real events, wait_bar_close, 45-min rotation, mount seal.",
+  "files": ["docs/tick_review_log.md", "cloud/sessions/pam_relay.py"],
+  "bucket": "Qoder + Cloud Agents 30%",
+  "links": ["B2", "B3", "B13"]
+ },
+ {
+  "page": "M11",
+  "id": "F6",
+  "title": "Scale-out rolled back",
+  "body": "8 leads on 478 names: ret_code -11, about 21-28 calls per window. Fix: back to the A/B chain on 120 names; the auto-tuner was removed.",
+  "files": ["NOTES.md 2026-11-23", "scripts/tune_pace.py unused"],
+  "bucket": "Qoder + Cloud Agents 30%",
+  "links": ["B5", "B3"]
+ },
+ {
+  "page": "M11",
+  "id": "F7",
+  "title": "Market-entry slippage",
+  "body": "INTC -$195.93 and META -$147.75 against a $100 plan; risk at fill median 0.41x of plan. Fix: adverse-to-stop refusal on 28 Nov.",
+  "files": ["STRATEGY.md 16.1"],
+  "bucket": "Strategy & risk 30%, Return 25%",
+  "links": ["C5", "C1", "D5"]
+ },
+ {
+  "page": "M11",
+  "id": "F8",
+  "title": "25 Nov opening-NAV race",
+  "body": "Two leads each saved an opening-NAV baseline; every PAM entry failed closed all day; carried CAT positions had no watcher until 13:10. Fix: race tolerance 0.001 and a watch_guard date check, 28 Nov, unexercised.",
+  "files": ["scripts/risk_state.py opening_nav_race_tolerance", "cloud/sessions/pam_relay.py watch_guard"],
+  "bucket": "Strategy & risk 30%",
+  "links": ["C2", "B8"]
+ },
+ {
+  "page": "M11",
+  "id": "F9",
+  "title": "Lead tail skips ticks",
+  "body": "A lead busy 10-18 min made the relay answer SKIPPED_BUSY; about half the bars lost on busy days. Not fixed: letting A cover B's half was a design change, not shipped.",
+  "files": ["docs/DEMO_WALKTHROUGH.md"],
+  "bucket": "Qoder + Cloud Agents 30%",
+  "links": ["B5", "B2"]
+ },
+ {
+  "page": "M11",
+  "id": "F10",
+  "title": "CAT strict, then contradictory",
+  "body": "0 of 29 approved in the first CAT ticks, so relaxed 24 Nov; PAM's blackout then refused all three approvals; amendment 2 stopped CAT entries after 24 Nov 12:00. The contradiction stays open in cat/docs/IMPROVEMENTS.md.",
+  "files": ["cat/docs/INVALIDATION.md", "cat/docs/IMPROVEMENTS.md"],
+  "bucket": "Strategy & risk 30%",
+  "links": ["C4", "C10", "A5"]
+ }
+]

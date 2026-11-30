@@ -1,0 +1,29 @@
+{
+ "produced_by": "pam-2-lead",
+ "schema": 1,
+ "tick_label": "1230B",
+ "half": "B",
+ "session_date_et": "2026-11-27",
+ "written_at_utc": "2026-11-27T17:48:30Z",
+ "signal_bar_time_key_ms": 1795800600000,
+ "signal_bar_et": "2026-11-27 12:30:00",
+ "clock": {"entries_allowed_at_scan": true, "reason_at_scan": "entry_window", "at_heartbeat": "12:46:37 ET, entries_allowed=false reason outside_entry_window, close_out_et=1245 half day", "blackout_at_signal_bar": false},
+ "scan": {"names_block": 60, "scanned": 60, "missing": 0, "signals": 5, "rejected_names": 55, "throttle_repairs": "one -11 round (33 of 60 names failed first pass), repaired 15-name round + 17-name round + 32 s backoff final 2 (SHW, COF) -> 60/60", "signals_detail": [
+   {"symbol": "US.C", "setup": "FS-reversal short", "entry": "116.0375", "stop": "116.205", "target": "115.635", "qty": 215, "risk": "37.62"},
+   {"symbol": "US.MDT", "setup": "FS-continuation short", "entry": "95.6075", "stop": "95.715", "target": "95.385", "qty": 261, "risk": "30.02"},
+   {"symbol": "US.ADBE", "setup": "FS-continuation long", "entry": "235.31", "stop": "234.86", "target": "236.28", "qty": 106, "risk": "47.70"},
+   {"symbol": "US.FCX", "setup": "FS-continuation long", "entry": "50.4825", "stop": "50.395", "target": "50.65", "qty": 494, "risk": "46.93"},
+   {"symbol": "US.COP", "setup": "FS-reversal short", "entry": "137.195", "stop": "137.32", "target": "136.88", "qty": 182, "risk": "23.66"}
+ ]},
+ "lp_verify": {"strict": 0, "loose": 5, "strict_only": true, "tested_frames": "daily+H1 pulled for all 5 candidates, all ret_code 0, no -12 quota gaps - every loose verdict is a real judgement, not a data gap", "deferred_not_gated": ["US.C", "US.MDT", "US.ADBE", "US.FCX", "US.COP"], "reason": "no live unbreached HTF swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it", "note": "deferrals are the books_allowed=strict parameter selector, not gate vetoes; per N113 the label downgrade is recorded for pam-4-report, not overridden by the lead; strict-0 is a hard stop (lp-verify-zero-strict-cuts-the-tick), so the gate was not run"},
+ "gate": "not dispatched - lp_verify 0 strict under books_allowed=strict; decide would have had an empty candidate list",
+ "book_read": {"held": ["US.NFLX short -179 (cost 60.466, cur 60.605, mv -10848.295) - 1000A entry, stop owned by the pam-watch session"], "resting_orders": "none - all 13 history rows terminal (status 4/5, has_more=false, pending_orders=0)", "flat": false},
+ "book_attestation": {"mode": "lead inline rule-15 collect->publish->refetch->check (per gate-plan-empty-candidates; book not flat)", "captured_at": "2026-11-27T17:43:58+00:00", "snapshot": "cloud/state/runs/2026-11-27/1230B-book-snapshot.json", "snapshot_sha256": "094911b94e2cfd1f807b789dc51b8842875ae3f495217e965fd91526bc68e986", "observation_sha256": "04fec83bee605ce795e0769744abb19410869ab39f009932509f74dbeaf16f0a", "first_check": "exit 2 reject risk_observation_not_persisted (observation, not a halt)", "published": "PUSHED 6050dfe47e9ff9cde3c13550f200ee71ac33cd0a", "refetch": "FETCHED 6050dfe = remote", "rerun_on_clone_journal": "pass=true, observation_persisted=true, reject_reasons=[], valid_until 2026-11-27T17:51:58+00:00"},
+ "executor": "not dispatched - nothing approved",
+ "reconcile": "not dispatched - no order placed or amended this tick, no halt, no flatten flag (drawdown.flatten_required false), no unconfirmed readback, no persistence failure; clock flatten_due=true at 12:46 is the scheduled half-day close_out and the pam-watch sessions own it, not this tick",
+ "report": "not dispatched, tick complete inline; heartbeat row + this shard are the evidence, EOD fold appends them (N52)",
+ "heartbeat_note": "tick_heartbeat template line reads 'NO CANDIDATES ... flat book, nothing placed'; the true state for 1230B is: scan fired 5 signals, lp_verify downgraded all 5 to loose, book NOT flat (US.NFLX short -179 open), nothing was placed this tick, entry window CLOSED (12:46 ET past the 12:45 half-day stop)",
+ "nav_at_book": {"total_asset": "99312.837", "balance": "92803.86", "short_mv": "-10848.295", "daily_net_pnl": "-137.768", "daily_loss_fraction": "0.0013853 (limit 0.02)", "portfolio_drawdown_fraction": "0.0074245 (limit 0.05, peak 100055.702)"},
+ "halt_flags": {"daily": false, "portfolio": false, "flatten": false},
+ "params_source": "cloud/state/inputs/pam_params.csv at FETCHED 6050dfe"
+}

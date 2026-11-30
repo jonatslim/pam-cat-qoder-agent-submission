@@ -1,0 +1,179 @@
+{
+  "role": "pam-2-gate",
+  "session_date_et": "2026-11-19",
+  "tick_label": "0945 (nominal ET 09:45:11; actual fire 10:26-10:45 ET, first scannable bar 1795099500000)",
+  "verdict": "NO ENTRY - all 8 preliminary candidates rejected at triage, zero Phase-2 evidence cycles run",
+  "approved": [],
+  "rejected": [
+    {
+      "ticker": "MSFT",
+      "rule_ref": "stale_or_breached_signal + strict_equity_allowlist_required",
+      "live": "516.26 vs stop 518.41 (-2.15, stop broken)"
+    },
+    {
+      "ticker": "NVDA",
+      "rule_ref": "stale_or_breached_signal + strict_equity_allowlist_required",
+      "live": "151.73 vs stop 152.54 (-0.81, stop broken)"
+    },
+    {
+      "ticker": "AVGO",
+      "rule_ref": "stale_or_breached_signal + strict_equity_allowlist_required",
+      "live": "353.275 vs stop 361.64 (-8.37, stop broken)"
+    },
+    {
+      "ticker": "MU",
+      "rule_ref": "stale_or_breached_signal + strict_equity_allowlist_required",
+      "live": "712.02 vs stop 731.24 (-19.22, stop broken)"
+    },
+    {
+      "ticker": "BRK.B",
+      "rule_ref": "strict_equity_allowlist_required",
+      "live": "567.78, structure intact, spread-aware sizing PASSES (size 18, net_target_reward 69.21)"
+    },
+    {
+      "ticker": "JNJ",
+      "rule_ref": "lp_breached + strict_equity_allowlist_required",
+      "live": "266.3201; own H1 read shows 274.305 above the claimed LP 273.96; sizing passes at size 28 (net 69.27)"
+    },
+    {
+      "ticker": "MA",
+      "rule_ref": "strict_equity_allowlist_required",
+      "live": "633.585; LP 644.275 breached by H1 644.705 and daily 649.57; sizing size 13 net_target_reward only 38.56 (RR 0.465)"
+    },
+    {
+      "ticker": "ABBV",
+      "rule_ref": "strict_equity_allowlist_required",
+      "live": "282.385; signal bar high 286.0488 does not intersect LP 286.819 (3.67 ATR20 from close); sized limit below market would have market-filled at ~282.31 above the priced entry; sizing size 20 net 64.20"
+    }
+  ],
+  "binding_rule": {
+    "compliance_py": "scripts/compliance.py line 267 - entry mode requires candidate.book == 'strict' AND symbol in allowlist, else reject_reason strict_equity_allowlist_required",
+    "pam-lp-levels": "an LP is an H1/daily unbreached swing, anchored outside the 6 bars that produced the signal; at/near means the bar range intersects the level or the close is within 1 ATR20; a setup with no independently verified LP is logged loose, never strict; do not invent, infer or round a level to make a trade look like a confluence",
+    "application": "all eight scanner levels are M15 extremes inside or adjacent to the signal window (pivot_offset 1-3) and every signal close is 3.67-5.49 ATR20 from its level with no range intersection - computed by script, not estimated. Independent H1/daily reads on the four shorts found the levels already breached (JNJ 274.305 > 273.96; MA 644.705 / daily 649.57 > 644.275) or far (BRK.B 576.17 untested by 3.04; ABBV 286.819 untested by 0.77). No name qualifies as strict, so a Phase-2 order_book/capacity/entry cycle could only have ended in strict_equity_allowlist_required. Labeling any candidate strict would have been fabricated evidence."
+  },
+  "economics_not_binding": "scripts/sizing.py rerun with the LIVE inside spread taken at 10:41 ET (fee+spread-aware, nav 100041.536): BRK.B size 18 gross 88.74 net_target_reward 69.21 slip 4.14; JNJ size 28 gross 93.80 net 69.27 slip 2.52; MA size 13 gross 94.06 net 38.56 slip 2.21; ABBV size 20 gross 89.98 net 64.20 slip 4.00 - all pass fee-only and spread-aware net-reward tests. The rejection is evidentiary (strict LP confluence), not economic. Note spread-aware sizes differ from the scan's fee-only sizes for BRK.B (18 vs 19) and ABBV (20 vs 21).",
+  "live_quotes_triage": {
+    "source": "quote_market_snapshot US.MSFT US.NVDA US.AVGO US.MU US.BRK.B US.JNJ US.MA US.ABBV, update_time 1795102878845-1795102881848 ms (15:41:19-21Z)",
+    "all": "equity_valid true, option_valid false, trust_valid false, sec_status NORMAL, suspension false, total_market_val >> 1e9",
+    "last": {
+      "MSFT": "516.26",
+      "NVDA": "151.73",
+      "AVGO": "353.275",
+      "MU": "712.02",
+      "BRK.B": "567.78",
+      "JNJ": "266.3201",
+      "MA": "633.585",
+      "ABBV": "282.385"
+    },
+    "bid_ask": {
+      "BRK.B": [
+        567.58,
+        567.81
+      ],
+      "JNJ": [
+        266.32,
+        266.41
+      ],
+      "MA": [
+        633.44,
+        633.61
+      ],
+      "ABBV": [
+        282.31,
+        282.51
+      ]
+    }
+  },
+  "book_state": {
+    "nav": "100041.536",
+    "cash": "100041.536",
+    "positions": 0,
+    "pending_orders": 0,
+    "executed_orders_rolling_24h": 4,
+    "close_order_slots": 196,
+    "daily_halted": false,
+    "portfolio_halted": false,
+    "flatten_required": false,
+    "opening_nav": "100041.536",
+    "peak_nav": "100041.536",
+    "drawdown": "0%"
+  },
+  "risk_routine": {
+    "attempt_1": {
+      "captured_at": "2026-11-19T15:41:20+00:00",
+      "snapshot": "/data/out/cloud/state/runs/2026-11-19/20261119-154120-m2-gate-book-snapshot.json",
+      "snapshot_sha256": "bca38c22fb9fbee6393cf1e48eb327fac44c06b334bdd2bb39a54caf6744bf64",
+      "book_record_exit": 2,
+      "result": "stale_or_invalid_evidence: stale or future broker snapshot - check ran 74s after captured_at, exceeding compliance_max_age_seconds=60; no observation written, nothing published. Reported as a failed attempt rather than papered over."
+    },
+    "attempt_2": {
+      "captured_at": "2026-11-19T15:43:09+00:00",
+      "snapshot": "/data/out/cloud/state/runs/2026-11-19/20261119-154309-m2-gate-book-snapshot.json",
+      "snapshot_sha256": "0c8b9497c8457c506f758b93747c13007b23601b48f09688b9732ace3e26fcd2",
+      "book_record": {
+        "exit": 2,
+        "pass": false,
+        "reason": "risk_observation_not_persisted (expected pre-publish)",
+        "risk_record_path": "/data/out/cloud/state/risk/risk-b5ca6b444eecc72856f79ddb575072d0b2903d6b4d02f7ce02a8c2537ce872ea.json",
+        "observation_sha256": "b5ca6b444eecc72856f79ddb575072d0b2903d6b4d02f7ce02a8c2537ce872ea",
+        "valid_until": "2026-11-19T15:44:09+00:00"
+      },
+      "publish": "sh /data/workspace/pam_state.sh 2026-11-19 154309-gate-book 'risk observation' cloud/state/risk cloud/state/runs/2026-11-19/20261119-154309-m2-gate-book-snapshot.json -> PUSHED a9843542b2b49fdfbd92cfc7f5db94e27cc9188a",
+      "refetch": "sh /data/workspace/pam_state.sh --fetch-only -> FETCHED a984354 remote=a984354 (equal, complete journal incl. this observation and its raw snapshot)",
+      "book_recheck_same_snapshot_from_clone": {
+        "exit": 0,
+        "pass": true,
+        "observation_persisted": true,
+        "daily_halted": false,
+        "portfolio_halted": false,
+        "flatten_required": false,
+        "entry_allowed_in_book_mode": true,
+        "checked_at_et": "10:43:43",
+        "valid_until": "2026-11-19T15:44:09+00:00"
+      },
+      "entry_mode": "NOT RUN - see binding_rule. Running it would have required candidate.book=strict, which the evidence does not support."
+    }
+  },
+  "transport_notes": [
+    "Opening --fetch-only failed with 'refusing to merge unrelated histories' (shallow depth-5 window no longer contained local HEAD fe153fa after ~10 commits landed in 35 min). No manual reset or re-clone was performed; the sanctioned pam_state.sh push path reset the clone to origin/main and the subsequent --fetch-only succeeded (FETCHED == remote a984354). Self-healed, reported for the record.",
+    "A bare 'git ls-remote' hung on credentials and was abandoned - only pam_state.sh handles auth (rule 8)."
+  ],
+  "errors": [
+    {
+      "what": "scan artifact reports a credential leak by another role",
+      "detail": "cloud/state/runs/2026-11-19/scan-0945.json errors[0] records that pam-1-scan echoed a GitHub PAT value into its transcript earlier this tick. Value not reproduced here. Recommend rotation. No market data or classification impact.",
+      "source": "pam-1-scan, not this agent"
+    },
+    {
+      "what": "attempt-1 broker batch expired before the check (74s > 60s)",
+      "detail": "resolved by a fresh complete batch (attempt 2) which passed inside the window; nothing was approved or published from attempt 1."
+    },
+    {
+      "what": "tick label stale",
+      "detail": "dispatch said tick ET 09:45:11 / 02:45:11 UTC; wall clock at fire was 10:26 ET and the verdict lands ~10:45 ET. Entries still open (entries_stop_et 1530) so no time-based rejection was needed, but the 09:45 signal bars were 56+ minutes old, which is exactly why all four longs had already run through their stops."
+    }
+  ],
+  "systemic_finding_for_lead": "The current build cannot produce a strict-eligible UR/DR entry. scan.py measures expansion as (level - signal-bar extreme) and requires >= 4 ATR20, while pam-lp-levels requires the close to be within 1 ATR20 of an H1/daily unbreached LP. Those two gates are mutually exclusive by construction: any candidate that passes \u00a75 is 4+ ATR from the only level the scanner knows. Until lp_levels.py supplies real long-lookback levels, gate will keep returning NO ENTRY on every UR/DR fire - the 2026-11-18 18:39 GOOG/LLY rows hit the same wall (logged loose, no order). Either (a) ship the level finder, or (b) have the lead explicitly decide whether entries may be taken on loose evidence with a documented rationale; that is a policy call above this role.",
+  "clock_at_end": {
+    "utc": "2026-11-19T15:47:47+00:00",
+    "et": "10:47 ET",
+    "entries_stop_et": "1530",
+    "entries_still_open": true,
+    "flatten_due": false
+  },
+  "out_files": [
+    "cloud/state/runs/2026-11-19/1043_gate.csv",
+    "cloud/state/runs/2026-11-19/1043_gate.json",
+    "cloud/state/runs/2026-11-19/20261119-154120-m2-gate-book-snapshot.json",
+    "cloud/state/runs/2026-11-19/20261119-154309-m2-gate-book-snapshot.json",
+    "cloud/state/risk/risk-b5ca6b444eecc72856f79ddb575072d0b2903d6b4d02f7ce02a8c2537ce872ea.json"
+  ],
+  "constraints_observed": [
+    "sim_trade_* family only on acc 5830214 market 100; no account_* tool was called",
+    "no order, cancel or modify call was made - gate does not trade",
+    "no credential printed or written",
+    "writes only under cloud/state/",
+    "no journal record edited, deleted or rebootstrapped; the two prior observations and the bootstrap are untouched",
+    "--now never supplied to compliance.py"
+  ]
+}

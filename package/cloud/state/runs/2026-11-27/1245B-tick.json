@@ -1,0 +1,82 @@
+{
+  "role": "pam-2-lead",
+  "half": "B",
+  "session_date_et": "2026-11-27",
+  "tick_label": "1245B",
+  "signal_bar_epoch": 1795801500,
+  "signal_bar_et": "2026-11-27T12:45:00-05:00",
+  "tick_started_et": "2026-11-27T12:46:38-05:00",
+  "fetched_sha": "254680698e5bf1b21e6d05923cdcf46813d4ea10",
+  "remote_sha": "254680698e5bf1b21e6d05923cdcf46813d4ea10",
+  "fetch_status": "FETCHED == remote, mode=ff, kept=0",
+  "clock": {
+    "source": "python3 scripts/compliance.py --mode clock (from fetched clone, no --now)",
+    "entries_allowed": false,
+    "reason": "outside_entry_window",
+    "now_et": "2026-11-27T12:46:38.338760-05:00",
+    "entries_stop_et": "1245",
+    "close_out_et": "1245",
+    "flatten_due": true,
+    "blackout_status": "open",
+    "blackout_events": [],
+    "session_date_et": "2026-11-27"
+  },
+  "stages": {
+    "scan": "NOT RUN - procedure step 1: clock reports entries_allowed=false, so no klines and no scan for this bar. 60 half-B names were not evaluated on the 1245 bar.",
+    "lp_verify": "NOT RUN - no candidate file.",
+    "gate": "NOT RUN - no candidates, entry window closed.",
+    "executor": "NOT RUN - nothing approved, entries forbidden after the 12:45 half-day cutoff.",
+    "report": "not dispatched, empty tick, heartbeat row folded by the next report stage",
+    "reconcile": "not dispatched - flat book (see book_evidence), nothing placed or amended this tick, no halt, no persistence failure; watch sessions had already closed every position of the session before this tick fired"
+  },
+  "book_evidence": {
+    "accounts": "acc_id 5830214, market 100 only (sim_trade_* family; no account_* call made)",
+    "position_list_ret": "ret_code 0",
+    "positions": [
+      {"symbol": "NFLX", "qty": "0", "mv": "0", "today_turnover": "-36.971"},
+      {"symbol": "LIN", "qty": "0", "mv": "0", "today_turnover": "-9.568"},
+      {"symbol": "NEM", "qty": "0", "mv": "0", "today_turnover": "-40.6"},
+      {"symbol": "KO", "qty": "0", "mv": "0", "today_turnover": "69.67"},
+      {"symbol": "JPM", "qty": "0", "mv": "0", "today_turnover": "-38.885"},
+      {"symbol": "STX", "qty": "0", "mv": "0", "today_turnover": "-29.59"},
+      {"symbol": "COST", "qty": "0", "mv": "0", "today_turnover": "-48.95"}
+    ],
+    "flat": true,
+    "flat_basis": "every position row qty=0 and mv=0; history page 1 (50 rows, newest 2026-11-27 back to 2026-11-20) returned only terminal statuses 4 (filled) and 5 (cancelled), so no resting order exists on any half-A or half-B name",
+    "terminal_orders_today": [
+      "3315533 NFLX sell 179 status=4 - PAM watch-NFLX flatten deadline, create 1795801531us",
+      "3315412 COST buy 22 status=4 - PAM watch-COST stop",
+      "3315369 LIN buy 46 status=4 - PAM watch-LIN stop",
+      "3315365 NEM buy 200 status=4 - PAM watch-NEM stop",
+      "3315362 LIN sell 46 status=4 - PAM 1115B-LIN market entry short",
+      "3315352 COST sell 22 status=4 - PAM 1115A-COST market entry short",
+      "3315283 KO sell 255 status=4 - PAM watch-KO target",
+      "3315224 JPM buy 77 status=4 - PAM watch-JPM stop",
+      "3315209 STX buy 11 status=4 - PAM watch-STX stop",
+      "3315181 JPM sell 77 status=4 - PAM 1000A-JPM entry short",
+      "3315180 STX sell 11 status=4 - PAM 1000A-STX entry short",
+      "3315178 NFLX sell 179 status=4 - PAM 1000A-NFLX entry short",
+      "3315177 KO buy 255 status=4 - PAM 1000A-KO entry long",
+      "3315172 NEM sell 225 status=5 cum_qty=0 - PAM 1000B-NEM entry short, cancelled, never filled"
+    ],
+    "history_pagination": "pagination.has_more=true next_key=3306775; remaining pages reach back before the current session (oldest row on page 1 is 2026-11-20) and every row returned was terminal; flatness is proved from qty=0/mv=0 plus terminal top-of-book, not from a full multi-page walk",
+    "flatten_due_handling": "flatten_due=true is the calendar 12:45 half-day close-out, not a drawdown trip. It required no action: the book was already flat when this tick fired, and no residual quantity exists to close."
+  },
+  "params_read": {
+    "books_allowed": "strict",
+    "entry_order_type": "market",
+    "scan_slice_size": 120,
+    "half_block_names": 60,
+    "pipeline_slots": 5,
+    "slot_pct_nav": 25,
+    "gate_max_candidates": 5,
+    "lp_pool_size": 12,
+    "compliance_max_age_seconds": 480,
+    "hold_overnight": 1,
+    "market_closes_early_et": "1300 (2026-11-27 half day; entries_stop and close_out 1245)",
+    "contest_last_session": "2026-11-27"
+  },
+  "heartbeat_correction": "The template text in 1245B_heartbeat.csv (\"scan signals 0 of ? names ... empty candidate file\") is boilerplate. No scan ran on this bar and no candidate file was produced, so names_scanned is null and reject reason is entry_window CLOSED (clock), not a zero-signal tape. Do not read this row as a clean-tape evaluation.",
+  "session_note": "Today is the last contest session (contest_last_session=2026-11-27) and a half day; the 12:45 ET entry cutoff has passed, so no further tick today can place an entry. Book ends the session flat. Book and NAV state for the EOD report come from the watch/executor shards plus the risk journal, not from this tick.",
+  "persistence": "pending pam_state.sh push of 1245B_heartbeat.csv and this tick shard"
+}

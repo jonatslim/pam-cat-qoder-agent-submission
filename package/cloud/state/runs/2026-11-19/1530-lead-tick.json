@@ -1,0 +1,72 @@
+{
+  "role": "pam-lead",
+  "tick_label": "1530",
+  "signal_bar_epoch": 1795120200,
+  "signal_bar_et": "2026-11-19T15:30:00-05:00",
+  "session_date_et": "2026-11-19",
+  "started_utc": "2026-11-19T20:30:12Z",
+  "source": "mounted transport /data/workspace/pam_state.sh",
+  "fetch": {
+    "cmd": "sh /data/workspace/pam_state.sh --fetch-only",
+    "fetched_sha": "716521a1f0158a7bb22c6b58c189344516dbc84a",
+    "remote_sha": "716521a1f0158a7bb22c6b58c189344516dbc84a",
+    "sha_match": true,
+    "files": "closed_dates.csv event_blackout.csv fileprobe.csv pam_params.csv"
+  },
+  "compliance_clock": {
+    "cmd": "python3 scripts/compliance.py --mode clock",
+    "cwd": "/data/clone",
+    "exit": 2,
+    "output": {
+      "blackout": {
+        "checked_at_et": "2026-11-19T15:30:15.171675-05:00",
+        "entries_blocked": false,
+        "error": null,
+        "events": [],
+        "min_stars": 3,
+        "status": "open",
+        "window_minutes": 15
+      },
+      "close_out_et": "1545",
+      "entries_allowed": false,
+      "entries_stop_et": "1530",
+      "flatten_due": false,
+      "now_et": "2026-11-19T15:30:15.171675-05:00",
+      "reason": "outside_entry_window",
+      "session_date_et": "2026-11-19"
+    },
+    "verdict": "NO NEW ENTRY - entry window closed at 1530 ET; session date 2026-11-19 is a valid contest session (2026-11-17..2026-11-27) and is not in closed_dates; blackout status open with no events"
+  },
+  "already_evaluated_check": {
+    "looked_for": "cloud/state/runs/2026-11-19/1530-scan.json and 1530_heartbeat.csv",
+    "found": false,
+    "note": "1530 had not been evaluated before this fire"
+  },
+  "path_taken": "inline-tick step 1 closed-window branch: clock blocked entries, so no klines, no scan, no lp_verify, no gate_batch, no candidate evaluation",
+  "book_flatness": {
+    "evidence": "lead's own sim_trade reads (rule 11; no account_* call was made)",
+    "acc_id": "5830214",
+    "market": 100,
+    "sim_trade_position_list": "ret_code 0, positions [] (empty)",
+    "sim_trade_history_order_list": "ret_code 0, 21 orders returned, pagination.has_more=false (single page read, no next_key), every row terminal: status 4 (filled) or status 5 (canceled)",
+    "live_orders": 0,
+    "new_activity_this_tick": "none - newest order rows are the 1445 META stop fill / target cancel and the 1430 WMT pair, all from earlier ticks; no order placed or amended by this tick",
+    "flat": true
+  },
+  "dispatches": {
+    "pam-1-scan": "not dispatched - inline tick (scan is a script, and the clock blocked entries so no scan ran)",
+    "pam-2-gate": "not dispatched - no candidate file exists; nothing to gate",
+    "pam-3-executor": "not dispatched - no entry approval; entries are forbidden this tick",
+    "reconcile": "not dispatched, book flat, nothing placed or amended, no halt, no flatten flag, no unconfirmed readback, no persistence failure; the one-minute pam-monitor owns every stop and holds the 1545 close-out duty (N12/W-speed)",
+    "report": "not dispatched, empty tick, heartbeat row folded by the next report stage"
+  },
+  "evidence": {
+    "heartbeat_shard": "cloud/state/runs/2026-11-19/1530_heartbeat.csv",
+    "params_read_from": "cloud/state/inputs/pam_params.csv (clone sha 716521a1)",
+    "scan_slice_size": 15,
+    "names_scanned": 0,
+    "no_risk_snapshot": "none collected - this tick made no entry, management or report claim, so no compliance --mode book/entry evidence was required"
+  },
+  "disagreements_recorded": "none: no stage produced a verdict to disagree with",
+  "halt_or_failure": "none; compliance --mode clock exit 2 is the expected closed-window answer, not a halt"
+}

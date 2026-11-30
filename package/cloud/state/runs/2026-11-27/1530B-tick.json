@@ -1,0 +1,98 @@
+{
+ "role": "pam-2-lead",
+ "half": "B",
+ "date_et": "2026-11-27",
+ "label": "1530B",
+ "tick_utc": "2026-11-27T20:32:09Z",
+ "fetched_sha": "b52bcf281a337790c3dcbb489b3ed97c73cc79ec",
+ "fetch_mode": "ff kept=0 remote==fetched",
+ "compliance_clock": {
+  "checked_at_et": "2026-11-27T15:30:45.267698-05:00",
+  "entries_allowed": false,
+  "reason": "outside_entry_window",
+  "entries_stop_et": "1245",
+  "close_out_et": "1245",
+  "flatten_due": true,
+  "blackout_status": "open",
+  "blackout_entries_blocked": false,
+  "session_date_et": "2026-11-27",
+  "contest_last_session": "2026-11-27",
+  "market_closes_early_et": "1300"
+ },
+ "label_source": "scripts/wait_bar_close.py --half B printed 'NOWAIT the latest bar closed more than 30 s ago' then 'LABEL 1530B'",
+ "signal_bar": 1795811400,
+ "signal_bar_utc": "2026-11-27T20:30:00Z",
+ "action": "no-scan closed-window tick: clock returned entries_allowed=false (outside_entry_window; 12:45 ET half-day entry cutoff, early regular close 13:00 ET, last contest session), so klines, scan_slice, lp_verify, gate_batch and executor were skipped per step 1. Nothing placed, amended or cancelled this tick.",
+ "already_evaluated_check": "no 1530B-scan.json / 1530B_* existed in the fetched clone; 1515B was the last evaluated bar (heartbeat + tick shard on remote at b52bcf2)",
+ "block": {
+  "half": "B",
+  "names_in_block": 60,
+  "slice_rows": 120,
+  "print_names_command": "python3 scripts/scan_slice.py --slice-file cloud/state/runs/2026-11-27/scan_slice_2026-11-27.csv --half B --print-names (run at setup 15:16 ET; not re-run this tick because no scan ran)",
+  "first_names": "US.GE, US.PWR, US.TJX, US.ANET, US.C",
+  "last_names": "US.MPC, US.SHW, US.COF"
+ },
+ "book_read": {
+  "captured_at": "2026-11-27T20:31:14Z",
+  "acc_id": "5830214",
+  "market": 100,
+  "cash": {
+   "ret_code": 0,
+   "balance": "99298.732",
+   "hold": "0",
+   "long_mv": "0",
+   "short_mv": "0",
+   "mv": "0",
+   "total_asset": "99298.732",
+   "max_power_long": "198597.464"
+  },
+  "positions": {
+   "ret_code": 0,
+   "legs": 7,
+   "symbols": [
+    "COST",
+    "NFLX",
+    "LIN",
+    "NEM",
+    "KO",
+    "JPM",
+    "STX"
+   ],
+   "all_qty_zero": true,
+   "all_mv_zero": true,
+   "max_abs_unrealized": "-48.95 (COST)"
+  },
+  "order_history": {
+   "ret_code": 0,
+   "pages": 2,
+   "legs": 99,
+   "has_more": "false on page 2",
+   "statuses_seen": [
+    4,
+    5
+   ],
+   "non_terminal": 0,
+   "newest_create_time": "1795801531000000 (order 3315533 NFLX watch flatten, 2026-11-27 12:25:31 ET)",
+   "note": "no leg created after the 1245 close-out; the 1247 flatten and the watch sessions closed every position"
+  },
+  "flat": true,
+  "flatness_evidence": "own step-3 read this tick, not a monitor shard"
+ },
+ "flatten_due": "clock flatten_due=true is the 12:45 half-day calendar cutoff, NOT a halt: the fresh read shows mv=0, hold=0, qty=0 on every leg and 0 non-terminal orders, so there is nothing to flatten. No halt, no flatten flag from any stage.",
+ "snapshot": "no immutable risk snapshot produced this tick: rule 15's collect/publish/refetch/check routine binds gate, executor, monitor and report, and none of those stages ran on a closed-window tick with zero candidates; the day's last raw snapshots remain 1230B-book-snapshot.json and flatten-1247-snapshot.json on remote. Flatness this tick is evidenced by the fresh cash/positions/history read recorded above with its counts and NAV.",
+ "tooling": "MCP ROUTING FAULT RESOLVED: bare broker names (sim_trade_position_list) return \"Tool does not exist in this session's tool set\"; the registered names in THIS session are the mcp__moomoo-mcp__* forms, and they work (ret_code 0 for cash, positions and both history pages). The 1500B and 1515B shards each recorded a lead MCP fault with no broker read; this tick read the book successfully. Recorded as a correction, not a halt.",
+ "stages": {
+  "pam-0-health": "not dispatched",
+  "scan": "skipped (clock blocks entries)",
+  "lp_verify": "skipped",
+  "gate": "not dispatched (no candidates)",
+  "executor": "not dispatched (no approved candidate; entries blocked)",
+  "reconcile": "not dispatched, no order was sent this tick and the fresh read shows qty=0/mv=0 with 0 non-terminal legs",
+  "report": "not dispatched, empty tick, heartbeat row folded by the next report stage / EOD pam_ledger --fold"
+ },
+ "persistence": "PUSHED cc941e0edc12445ac3c614ab980f5ea021bf549a (short cc941e0) from fetched base b52bcf2; both files staged: 1530B_heartbeat.csv (2 lines) and 1530B-tick.json; pam_state.sh printed STATUS PUSHED with that SHA",
+ "halts": {
+  "daily": "not triggered by this read (NAV 99298.732 vs frozen session-opening baseline; 2% limit is evaluated by the scripts against the journal, not by me)",
+  "portfolio": "no stage reported a trip"
+ }
+}

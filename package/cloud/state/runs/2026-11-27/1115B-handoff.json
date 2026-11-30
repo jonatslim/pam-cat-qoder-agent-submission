@@ -1,0 +1,48 @@
+{
+ "captured_at": "2026-11-27T16:30:43.630715+00:00",
+ "dispatch_ready": true,
+ "executor_commands": {
+  "per_symbol": {
+   "US.LIN": {
+    "decide": "cd /data/clone && python3 scripts/gate_batch.py --phase decide --plan /data/out/cloud/state/runs/2026-11-27/exec-1115B-LIN-plan.json --payload '/tmp/exec/1115B-LIN/*.json' --stage /data/out --clone /data/clone --day 2026-11-27 --label exec-1115B-LIN --exec-guard /data/out/2026-11-27/exec-1115B-LIN.guard.json --queue cloud/state/runs/2026-11-27/displaced_queue.csv",
+    "fast": "cd /data/clone && python3 scripts/exec_fast.py --handoff /data/out/cloud/state/runs/2026-11-27/1115B-handoff.json --plan /data/out/cloud/state/runs/2026-11-27/1115B-plan.json --symbol US.LIN --label 1115B-LIN --position-qty <signed qty you hold in US.LIN now, 0 if none> --resting-orders <count of non-terminal orders for US.LIN> --ref-price <live ask for a long / bid for a short> --max-qty <max_cash_buy_qty_round_lot for a long / max_sell_short_qty for a short>",
+    "guard": "/data/out/2026-11-27/exec-1115B-LIN.guard.json",
+    "plan": "cd /data/clone && python3 scripts/gate_batch.py --phase plan --candidates /data/out/cloud/state/runs/2026-11-27/1115B-plan.json --only US.LIN --held <OTHER open/resting symbols from your book read, or drop --held when flat> --exec-guard /data/out/2026-11-27/exec-1115B-LIN.guard.json --out /data/out/cloud/state/runs/2026-11-27/exec-1115B-LIN-plan.json",
+    "tmp_dir": "/tmp/exec/1115B-LIN"
+   }
+  },
+  "rules": "You own ONE symbol; use only its commands and its /tmp/exec/<tag> directory (other executors run at the same time in this sandbox). Never write a candidate file. Exit 4 = place nothing, end. Exit 3 = rewrite only the named files verbatim. Do the protection record + watch-start BEFORE any post-entry write-up.",
+  "run_verbatim": true
+ },
+ "not_dispatched": [],
+ "note": "the executor repeats the whole rule-15 cycle on its own evidence; a gate PASS is not reusable (skills/pam-risk:126)",
+ "orders": [
+  {
+   "account_id": "5830214",
+   "book": "strict",
+   "direction": "short",
+   "entry": "530.185",
+   "estimated_fill": "530.44",
+   "lp_distance_atr": 0.0,
+   "lp_level": 530.35,
+   "lp_source": "H1",
+   "lp_verified": true,
+   "market": 100,
+   "order_trade_time_type": 1,
+   "order_type": 3,
+   "planned_entry": "530.185",
+   "price": null,
+   "quantity": "46",
+   "reference_price": "530.44",
+   "setup_class": "FS-reversal",
+   "snapshot_path": "/data/clone/cloud/state/runs/2026-11-27/lin-a2-snapshot.json",
+   "snapshot_sha256": "6d7759338fe7cd34132f72604e0a7fd3f216ef7861e3cace25fe4328d97cbeef",
+   "stop": "530.7",
+   "symbol": "US.LIN",
+   "target": "529.15",
+   "valid_until": "2026-11-27T16:38:43.630715+00:00"
+  }
+ ],
+ "produced_by": "gate_batch",
+ "tick_label": "1115B"
+}

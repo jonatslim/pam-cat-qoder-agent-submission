@@ -1,0 +1,68 @@
+{
+ "role": "pam-3-executor",
+ "mode": "MONITOR",
+ "acc_id": "5830214",
+ "market": 100,
+ "et_now": "2026-11-19T10:19:30.496442-05:00",
+ "monitor": "CLEAN",
+ "open_positions": 0,
+ "resting_orders": 0,
+ "pending_orders": 0,
+ "book": {
+  "nav": "100041.536",
+  "history_rows": 20,
+  "history_has_more": false,
+  "close_order_slots": 196,
+  "executed_orders_lookback": 6,
+  "latest_order_create_et": "2026-11-19T09:26:02-05:00",
+  "liquidity_alert": false,
+  "positions_raw": "{\"ret_code\":0,\"ret_msg\":\"success\",\"data\":{\"positions\":[]}}"
+ },
+ "drawdown": {
+  "opening_nav": "100041.536",
+  "daily_loss_fraction": "0",
+  "daily_halted": false,
+  "portfolio_peak_nav": "100041.536",
+  "portfolio_drawdown_fraction": "0",
+  "portfolio_halted": false,
+  "flatten_required": false,
+  "observation_persisted": true
+ },
+ "clock": {
+  "session_date_et": "2026-11-19",
+  "reason": "entry_window",
+  "entries_stop_et": "1530",
+  "close_out_et": "1545",
+  "flatten_due": false,
+  "no_date_specific_deadline": true
+ },
+ "evidence": {
+  "snapshot": "cloud/state/runs/2026-11-19/151909-m4-book-snapshot.json",
+  "risk_record": "cloud/state/risk/risk-c506d29b1ce6c14f1b48c8fca25f8d771630cfae8a64d7b392aad00cb44898ee.json",
+  "post_publish_check": "exit 0, pass=true, observation_persisted=true at 15:19:14Z before valid_until 2026-11-19T15:20:09+00:00; clone journal (never staging); FETCHED 27ac2cf2ae1b95b96f3ea018c3bb60defa51d5ed = remote; attempt 1 of 3",
+  "clone_sha_at_fetch": "dd49ba487bf2f2201729f10a80459546b27b4aaa -> pushed 27ac2cf",
+  "rebuild_proof": "order rows reused from committed 151632-m4 snapshot only after asserts on 20 rows, id sequence 3301097..3296204, max(create_time)=1795098362000000, all statuses terminal (4/5), identical cash total_asset and empty positions vs this tick's fresh reads; captured_at and history_start recomputed in-script"
+ },
+ "protection": {
+  "open_qty": 0,
+  "stop_trigger": null,
+  "stop_mechanism": "none",
+  "target_order_id": null,
+  "sibling_cancelled": null,
+  "handed_off_at_et": null,
+  "book_after": "{\"ret_code\":0,\"ret_msg\":\"success\",\"data\":{\"positions\":[]}}",
+  "verified": true,
+  "note": "no open position; searched *_exec.json and *_executor.json - newest protection records (151710, 151156, 1504, 1443) all open_qty 0 / stop_mechanism none, consistent with the flat book readback"
+ },
+ "actions": {
+  "orders_placed": 0,
+  "orders_cancelled": 0,
+  "closes": 0,
+  "targets": 0,
+  "entries": 0
+ },
+ "alerts": [
+  "Foreign (non-PAM) order 3301097 DOC BUY 1 limit 3.87 text 'N8 phase2 orderability probe DOC stock_type=STOCK; cancel after readback', created 2026-11-19T09:26:02 ET, status 5 terminal, cum_qty 0. Still no position and no resting leg; reported again, not acted on."
+ ],
+ "next_deadlines": "normal entries stop 15:30 ET, flatten 15:45 ET; no date-specific early deadline today"
+}

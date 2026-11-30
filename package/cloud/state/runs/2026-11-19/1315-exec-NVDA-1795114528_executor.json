@@ -1,0 +1,64 @@
+{
+  "role": "pam-3-executor",
+  "tick": "M15-1315",
+  "stage": "ENTRY #1 of 2 (serial)",
+  "symbol": "US.NVDA",
+  "direction": "short",
+  "setup_class": "FS-continuation",
+  "signal_bar": 1795112100000,
+  "book": "loose",
+  "lp_verified": false,
+  "verdict": "approval_lapsed_at_executor",
+  "rule_ref": "approval_lapsed_at_executor",
+  "reason": "compliance --mode entry returned incomplete_or_invalid_evidence: stale or future broker snapshot at 18:57:08Z with valid_until 18:56:28Z; 60s evidence window consumed by ~100s harness turn latency between batch return and chain execution; 3 complete cycles spent; setup not wrong, the clock ran out",
+  "gate_prescreen": {
+    "verdict": "PASS (advisory only, not authority)",
+    "price": "148.94",
+    "quantity": 143,
+    "legs": {"entry": "148.94 sell-limit resting", "target": "147.15 buy-limit resting", "stop_trigger": "149.59", "stop_place": "never"},
+    "valid_until": "2026-11-19T18:38:48Z",
+    "snapshot": "cloud/state/runs/2026-11-19/1315-gate-NVDA-attempt1-183748-snapshot.json",
+    "snapshot_sha256": "4daf2e7804364546f86ee7a522a922f3d092038d8ef6f17bae9b22b5c871ab8b"
+  },
+  "executor_entry": {
+    "cycles": [
+      {"n": 1, "captured_at": "2026-11-19T18:51:16+00:00", "quote_update_time_ms": 1795114286828, "outcome": "lapsed pre-chain (turn latency ~100s to first response read; harness did not persist MCP outputs to /tmp/tool-outputs for this session, pivoting to embedded-raw assembly)"},
+      {"n": 2, "captured_at": "2026-11-19T18:54:01+00:00", "quote_update_time_ms": 1795114441198, "outcome": "abandoned pre-chain by executor decision to reserve attempt 3 with the assembled single-shot runner"},
+      {"n": 3, "captured_at": "2026-11-19T18:55:28+00:00", "valid_until": "2026-11-19T18:56:28+00:00", "book_check_ran_at": "2026-11-19T18:57:08+00:00", "entry_check_ran_at": "2026-11-19T18:57:08+00:00", "approval_to_order_seconds": "n/a - no order placed", "entry_rc": 2, "entry_pass": false, "reason_if_rejected": "incomplete_or_invalid_evidence: stale or future broker snapshot", "risk_record_path": null, "published": false}
+    ],
+    "sizing_on_cycle3_batch": {
+      "size": 141,
+      "vs_gate": "script wins: 141 != gate 143 (live spread widened 0.01 -> 0.02)",
+      "spread": 0.02,
+      "last": 148.4,
+      "nav": "100041.536",
+      "capacity_short": 1119,
+      "risk_at_placed": 91.65,
+      "legs": {
+        "entry": {"price": "148.94", "side": "sell", "type": 1, "resting": true, "quantity": "141"},
+        "target": {"price": "147.15", "side": "buy", "type": 1, "resting": true},
+        "stop": {"trigger": "149.59", "place": "never", "on_breach": "MARKET order_type 3 for fresh_residual_open_qty_from_position_list"}
+      }
+    },
+    "snapshot": "cloud/state/runs/2026-11-19/1315-exec-NVDA-1795114528-snapshot.json",
+    "snapshot_sha256": "556bb640abd3a44ffc6363d9a35174c425ef6dcb58847635b597c28cca19535d",
+    "market_state_at_evidence": "last 148.40, bid 148.39, ask 148.41; entry 148.94 ABOVE market (resting, non-marketable); stop trigger 149.59 1.19 above last - bullet was NOT traded through, alive at evidence time",
+    "blackout_block_present": true,
+    "clock": {"entries_allowed": true, "entries_stop_et": "1530", "close_out_et": "1545", "reason": "entry_window", "blackout": "open (no >=3-star row on 2026-11-19)"}
+  },
+  "book_state": {
+    "acc_id": "5830214",
+    "market": 100,
+    "positions": "flat (data.positions=[])",
+    "history": "1 page, has_more=false, 20 rows, all terminal (status 4/5), zero resting legs",
+    "nav": "100041.536",
+    "opening_nav": "100041.536",
+    "daily_halt_latched": false,
+    "close_order_slots": "not re-verified this tick (stale-evidence refusal returned before quota block); last journal observation risk-6f6e3fe7... captured 2026-11-19T18:42:09+00:00 CLEAN flat",
+    "new_risk_observation": "NONE - --record-risk refused all 3 cycles as stale; latest committed observation remains the 18:42:09Z monitor record"
+  },
+  "orders_placed": [],
+  "protection": null,
+  "handoff_note": "For pam-2-gate / lead: NVDA 1315 bullet pricing was sound (net_reward_risk ~2.5 at 141, risk_at_placed 91.65, sizing pass=true, reject_reasons=[]). Every executor cycle died ONLY on wall-clock evidence staleness: measured batch->chain latency 100s vs 60s window. Infrastructure fix needed before next ENTRY dispatch: single-turn evidence cycle is unreachable at current between-turn latency; the 44s gate precedent implies lead should dispatch executor cycles as one uninterrupted managed child turn, or window/latency must be re-measured.",
+  "verified": true
+}

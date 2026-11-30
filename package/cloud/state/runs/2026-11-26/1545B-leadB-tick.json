@@ -1,0 +1,63 @@
+{
+  "role": "pam-2-lead",
+  "half": "B",
+  "date_et": "2026-11-26",
+  "label": "1545B",
+  "ts_utc": "2026-11-26T20:46:12Z",
+  "transport": {
+    "fetched": "8ca63c26bfd7de7891450b52795d5262db739cc1",
+    "remote": "8ca63c26bfd7de7891450b52795d5262db739cc1",
+    "mode": "tip",
+    "kept": 0,
+    "match": true,
+    "script_sha256": "161b56be5fee6fdf359d88fba99675380f970a43a26fc31a21893f93b4437c05",
+    "note": "re-used session, pam_state.sh --fetch-only (fetch, not fresh clone); FETCHED SHA == remote SHA == my own 1530B push, checked BEFORE any write. ls cloud/state/runs/2026-11-26 | grep 1545 returned nothing - no 1545B-scan.json, no 1545B shard - so this bar is fresh, not a duplicate fire."
+  },
+  "clock": {
+    "entries_allowed": false,
+    "reason": "closed_or_unknown_session",
+    "session_date_et": "2026-11-26",
+    "now_et": "2026-11-26T15:45:50.230517-05:00",
+    "flatten_due": true,
+    "blackout": {"status": "open", "entries_blocked": false, "events": [], "min_stars": 3, "window_minutes": 15},
+    "verbatim": "entries_allowed=false, flatten_due=true, reason=closed_or_unknown_session, session_date_et=2026-11-26, now_et=2026-11-26T15:45:50.230517-05:00, blackout{status=open, entries_blocked=false, events=[], min_stars=3, window_minutes=15}, error=null",
+    "closed_dates_row": "2026-11-26,market_closed,,,Thanksgiving; no US session; SGT cron mask 2-6 already skips Fri 22:30 Sat 04:45",
+    "reading": "verified full closure (grep count of that row in the fetched clone = 1), not an unknown date; also past entry_window_end_et 1530 and past close_out_et 1545. No entry is possible on any of these grounds."
+  },
+  "tick_path": "step 1 closed-date branch: clock forbids entries -> tick_heartbeat.py row with --entry-window CLOSED + this shard, push, end. No M15 klines, no scan, no lp_verify, no gate, no executor. NOT a clean-tape claim: the tape was never looked at this tick.",
+  "label_source": "python3 scripts/wait_bar_close.py --half B printed 'NOWAIT the latest bar closed more than 30 s ago' then 'LABEL 1545B'; no sleep, no hand-derived label, no waiting for a later bar.",
+  "signal_bar_convention": "1795726800 = 2026-11-26T20:45:00Z = 15:45 ET = the LABEL time itself (signal_bar = epoch of label, time_key = bar END). Series vs committed B rows: 1500B 1795723200 -> 1515B 1795724100 -> 1530B 1795725000 -> 1545B 1795726800, exactly +900 s each, on-boundary, no gap, no repeat.",
+  "book": {
+    "acc_id": "5830214",
+    "market": 100,
+    "status": "FLAT - evidenced by this tick's own reads",
+    "captured_at_utc": "2026-11-26T20:45:53Z",
+    "captured_at_us": 1795725953598000,
+    "position_list": "ret_code 0, ret_msg success, data.positions = [] (no time bounds). Primary flatness evidence.",
+    "history_read_1_two_day": "time_begin 1795553153598000 / time_end 1795725953598000 us, page_size 50: ret_code 0, 4 orders (3313044 NVDA, 3313032 TSLA, 3313026 CRWD, 3311378 DASH), has_more=false. NOTE it dropped 3311366 (DASH entry, create_time 1795552294000000, which is 141 s older than my start bound) - the bound was honoured, and this is the same row set the 1530B read returned with its 2-day window.",
+    "history_read_2_wide": "time_begin 1794988800000000 (2026-11-19) / same end, page_size 50: ret_code 0, a FULL 50-row page, has_more=true, next_key=3305495, newest 3313044, oldest on the page 3305495 (2026-11-20 11:17 ET). All 50 statuses are 4 (filled) or 5 (expired) - NO status 1/2/3 (no resting, pending or partially-filled leg) anywhere in the returned range.",
+    "history_read_3_cursor": "passing page_flag=3305495 returned the BYTE-IDENTICAL 50 rows with the same self-referential next_key=3305495, exactly the stall already recorded for the 1130A fire. One attempt only, not retried: the pre-2026-11-20 tail is unreachable this fire, so the flat claim does NOT rest on full history coverage - it rests on positions=[] plus zero non-terminal statuses in every row the API would return.",
+    "no_new_activity": "newest create_time 1795632327000000 = 2026-11-25 ~13:45 ET; the 2026-11-25 tail (DASH/TTWO/LOW/NVDA/PSX/MRNA/CRWD/V/XOM/GOOG/GOOGL/TSLA/SNPS/INTC/WMT/META/AAPL rows) is byte-identical to the 1530B/1515B reads. Nothing has traded, consistent with a market_closed day.",
+    "flatten_due_handling": "clock flatten_due=true is this flag's default outside a live window under hold_overnight=1. Nothing to flatten: positions [], no status 1/2/3 order, and the venue is closed on 2026-11-26 so no close could execute. Not treated as a flatten command or a halt; this session placed, amended or cancelled nothing.",
+    "no_fabrication": "every figure above is verbatim from this tick's three tool answers; the 1530B unit defect (ms passed where us are required) did not recur - bounds were built as epoch_ms*1000 and the newest returned create_time falls inside each window."
+  },
+  "stages": {
+    "scan": "skipped by rule 12 / step 1 (entries_allowed=false, market_closed date)",
+    "gate": "not dispatched - no candidate file, entry window CLOSED",
+    "executor": "not dispatched - nothing approved, no order sent",
+    "report": "not dispatched, empty tick, heartbeat row folded by the next report stage (pam_ledger.py --fold is idempotent, N52)",
+    "reconcile": "not dispatched - no order sent, no halt/flatten execution flag, no persistence failure, flat book verified above",
+    "watch": "pam-monitor stays paused; flat book, so no watcher holds an open position."
+  },
+  "heartbeat_correction": "the committed 1545B_heartbeat.csv reason cell carries tick_heartbeat.py's boilerplate tail 'the minute monitor owns stops'. Wrong for this project and this tick: pam-monitor is paused and per-trade pam-watch sessions own stops, and this book is flat so nothing owns a stop. Corrected here rather than by editing the immutable heartbeat row.",
+  "tooling": "broker tools registered in THIS session are the bare names (sim_trade_position_list, sim_trade_history_order_list); all three reads used acc_id 5830214 / market 100 and returned ret_code 0. No account_*/crypto_* call was made.",
+  "half_note": "HALF B block = 60 names of the 120-row frozen slice (ranks 61-120, verified by scan_slice.py --half B --print-names this session). Not pulled this tick because the session is closed.",
+  "params_note": "unchanged from the 1530B read at the fetched tip: books_allowed=strict, pipeline_slots=5 @ slot_pct_nav=25, gate_max_candidates=5, lp_pool_size=12, scan_slice_size=120, scan_kline_num=370, entry_order_type=market, entry_max_drift_atr=0.5, exec_fast_path=1, executor_budget_seconds=240, compliance_max_age_seconds=480, hold_overnight=1, cash_floor=5000, per_ticker_notional_cap=35000, sim_account_id=5830214 / market 100.",
+  "risk_journal": "no rule-15 collect/publish/refetch/check cycle this tick: no approval decision was made (closed window), so there is no entry evidence to attest. No risk observation produced, nothing pushed under cloud/state/risk.",
+  "session_summary": "2026-11-26 is a closed day for this pipeline: 0915B through 1545B are all closed-day heartbeat ticks, no candidate was ever scanned or gated, no order was placed, the book entered and left the day flat. Last live session is 2026-11-27.",
+  "next_session": "2026-11-27 half_day and contest_last_session: entries stop 1245 ET, close_out 1245 ET per closed_dates row 2026-11-27,half_day,1245,1245; first live tick runs the full chain.",
+  "writes": [
+    "cloud/state/runs/2026-11-26/1545B_heartbeat.csv",
+    "cloud/state/runs/2026-11-26/1545B-leadB-tick.json"
+  ]
+}

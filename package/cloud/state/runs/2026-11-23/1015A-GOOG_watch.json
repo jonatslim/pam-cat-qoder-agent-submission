@@ -1,0 +1,60 @@
+{
+ "session_id": "pam-watch-2026-11-23-GOOG",
+ "role": "pam-watch",
+ "symbol": "US.GOOG",
+ "date_et": "2026-11-23",
+ "action": "stop",
+ "exit_reason": "stop",
+ "direction": "short",
+ "entry_fill": "279.75",
+ "close_order_id": "3308860",
+ "close_fill_price": "280.69",
+ "close_qty": 22,
+ "slippage_vs_entry": "+0.94 (market close; short entered 279.75, closed 280.69)",
+ "realized_turnover": "-20.68",
+ "friction_estimate": "broker-provided realized -20.68 incl. fill spread; no verified fee breakdown returned (verified_fees=null)",
+ "trigger": "279.87",
+ "breach_price": "280.22 (quote 10:24:1x ET), 280.36 (position cur_price), 280.69 fill",
+ "target_price": "277.11",
+ "protection": {
+  "open_qty": 0,
+  "stop_trigger": "279.87",
+  "stop_mechanism": "watch_session",
+  "target_order_id": null,
+  "sibling_cancelled": null,
+  "handed_off_at_et": null,
+  "book_after": "positions GOOG qty 0 (pstn_type 0), GOOGL qty 0; cash mv 0, total_asset 99442.28; pending_orders 0",
+  "verified": true
+ },
+ "evidence": {
+  "pre_close_snapshot": "cloud/state/runs/2026-11-23/watch-GOOG-preclose-snapshot.json",
+  "pre_close_snapshot_sha256": "c454710e92e309efdf414382838dc47d3e706a4d97e82942425a892bc66e5217",
+  "pre_close_observation": "risk-125f17f0897deda0b7667e1614bec380699219b4e7c7b33d862f25ee94b36517.json",
+  "post_exit_snapshot": "cloud/state/runs/2026-11-23/watch-GOOG-postexit-snapshot.json",
+  "post_exit_snapshot_sha256": "80d0a7db2f036f1d2e0a90c02ccad9886cd5b5d9a05d69dac097a561ab67cdf1",
+  "post_exit_observation": "risk-b041333713eb5fcefe0027c57c6c186604a638336b90ff517b3ab68d67af85cb.json",
+  "close_order_slots_before": 198,
+  "close_order_slots_after": 196,
+  "clock_at_exit": "2026-11-23T10:27 ET, entries_allowed=true, flatten_due=false, blackout status=open entries_blocked=false",
+  "daily_halted": false,
+  "portfolio_halted": false,
+  "flatten_required": false
+ },
+ "sequence": [
+  "cycle1 full read 10:23 ET: short 22 GOOG @279.75, last 279.55, inside 0.3% band of trigger 279.87",
+  "cycle2 10:24:1x ET: last 280.22 >= stop_trigger 279.87 -> STOP BREACHED",
+  "history check: no GOOG close pending; entry fill 3308833 at 10:22:25 (>5 min) -> no other session closing it",
+  "fresh chain: cash+positions+ALL history pages -> book --record-risk (pass, slots 198, only risk_observation_not_persisted) -> publish -> refetch bfa1b4a -> recheck pass=true observation_persisted=true",
+  "market close 3308860 BUY 22 US.GOOG order_type 3 tts 1 -> filled 280.69 status 4; position 0",
+  "protection.py close --reason stop --session-id pam-watch-2026-11-23-GOOG -> CLOSED",
+  "post-exit snapshot from paired flat cash+position reads -> book --record-risk (nav 99442.28, open_positions 0, pending 0, slots 196)"
+ ],
+ "notes": "GOOGL short -22 was closed by its own watcher session pam-watch-2026-11-23-GOOGL (order 3308861) in the same window; untouched by this session. Book now flat.",
+ "closure": {
+  "final_position_read": "GOOG qty 0 (mv 0), GOOGL qty 0 (mv 0)",
+  "final_history": "both pages complete (has_more false), every row status 4 or 5, no live order",
+  "fallback_monitor_schedule": "<QCA_SCHEDULE_ID> paused, status=paused (book flat, nothing to protect)",
+  "watch_done": "stop",
+  "closed_at_et": "2026-11-23T10:29"
+ }
+}

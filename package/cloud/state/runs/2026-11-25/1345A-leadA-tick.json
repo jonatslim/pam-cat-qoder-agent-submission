@@ -1,0 +1,65 @@
+{
+  "produced_by": "pam-2-lead (parallel lead A, chain AB)",
+  "role": "tick",
+  "tick_label": "1345A",
+  "et_session_date": "2026-11-25",
+  "timeframe": "M15",
+  "fire_time_et": "2026-11-25T13:45:16-05:00",
+  "fetched": "02ade5d88fb88221e32861f542d80debea80b2c9 (FETCHED == remote, mode=deepened)",
+  "label_source": "scripts/wait_bar_close.py --half A printed 'NOWAIT the latest bar closed more than 30 s ago' then 'LABEL 1345A'; label from the script, no hand-derived time or sleep",
+  "compliance_clock": {
+    "entries_allowed": false,
+    "reason": "outside_entry_window",
+    "now_et": "2026-11-25T13:45:16-05:00",
+    "entries_stop_et": "1300",
+    "close_out_et": "1345",
+    "flatten_due": true,
+    "blackout": {
+      "status": "blocked",
+      "entries_blocked": true,
+      "min_stars": 3,
+      "window_minutes": 15,
+      "events": [
+        {
+          "kind": "beige_book_day_flattens_1345",
+          "ts_et": "2026-11-25T14:00",
+          "window_start_et": "2026-11-25T13:45:00-05:00",
+          "window_end_et": "2026-11-25T14:15:00-05:00",
+          "star": 3,
+          "ticker_or_macro": "macro"
+        }
+      ]
+    },
+    "session_date_et": "2026-11-25",
+    "note": "scheduled early-flatten close-out session: entries_stop 1300 ET, close_out 1345 ET now DUE, plus a macro beige-book blackout blocking entries through 14:15 ET. flatten_due=true here is the planned 25 Nov close-out, NOT a drawdown risk trip (see rule15_batch)."
+  },
+  "already_evaluated": "no 1345A scan/heartbeat/shard existed in the fetched clone before this tick (today's newest prior artifacts were 1341-TSLA-watch-exit and w1339/w1340/w1341 watch flatten/exit snapshots)",
+  "path_taken": "inline-tick step 1 CLOSED-window branch extended by flatten_due + blackout: entries_blocked on two grounds (window closed at 1300 ET AND macro blackout 13:45-14:15 ET), and flatten_due=true (close-out due). NO scan, NO candidates, NO lp_verify, NO gate, NO entry executor. This tick's only duty is the scheduled close-out, which the per-position watch sessions own.",
+  "scan": "not run (entries blocked account-wide; blackout + closed window)",
+  "lp_verify": "not run (nothing to verify)",
+  "gate": "not dispatched (no candidate file; entries blocked)",
+  "executor": "not dispatched for an entry (no gate pass, entries blocked). The deadline flatten is the watch sessions' action, already completed before this tick (see flatten_evidence).",
+  "flatten_evidence": {
+    "book_at_tick": "FLAT - sim_trade_position_list shows all three carried pstn rows at qty=0 mv=0 (cost 0), no residual quantity",
+    "deadline_flattens_executed_by_watch_sessions": [
+      {"symbol": "US.CRWD", "order_id": "3313026", "qty": 9, "side": 1, "action": "buy-to-cover short x9", "avg_fill_price": "204.795", "status": 4, "create_time_s": 1795631911, "et": "13:38", "text": "PAM watch-CRWD deadline flatten market close x9 (close_out 1345)"},
+      {"symbol": "US.TSLA", "order_id": "3313032", "qty": 7, "side": 2, "action": "sell long x7", "avg_fill_price": "377.761", "status": 4, "create_time_s": 1795632046, "et": "13:40", "text": "PAM watch-TSLA deadline flatten market close x7 (close_out 1345)"},
+      {"symbol": "US.NVDA", "order_id": "3313044", "qty": 11, "side": 2, "action": "sell long x11", "avg_fill_price": "147.837", "status": 4, "create_time_s": 1795632327, "et": "13:45", "text": "PAM watch-NVDA deadline flatten x11 (close_out 1345 25Nov)"}
+    ],
+    "realized_this_close": "NVDA -185.658, CRWD +6.705, TSLA -74.893 (position_list profit fields after qty->0)",
+    "live_orders": "none - every one of the newest 20 history rows is status 4 FILLED or 5 CANCELLED; the three newest (3313044/3313032/3313026) are the FILLED deadline flattens; no resting/competing order outstanding",
+    "orders_today": "three executed order closes today, all the watch deadline flattens above (the 1330A and 1315A ticks each correctly reported zero orders executed before ~13:38 ET)"
+  },
+  "relay_chain_AB": "python3 /data/workspace/pam_relay.py tick --half B --chain AB --tick-file /data/workspace/tick_prompt.txt -> 'RELAY SKIPPED_BUSY <QCA_SESSION_ID> status=running age_m=0'. Ran exactly ONCE, after the clock CLOSED/flatten branch resolved and before heartbeat/shard/push, never retried. Lead B was NOT woken for bar 1345 (its session was still running), so half B loses this bar - no consequence for trading, entries are blocked account-wide (closed window + macro blackout) and the book is already flat.",
+  "reconcile": "DISPATCHED - python3 /data/workspace/pam_relay.py recon-start --reason '...flatten_due=true ... watch deadline flattens CRWD 3313026 / TSLA 3313032 / NVDA 3313044 FILLED, book reads qty=0 ... request independent audit the book is genuinely flat with no residual or resting order' -> 'RECON STARTED <QCA_SESSION_ID> first message HTTP 200'. Fired because the clock (a stage) reported a flatten flag AND executed closes are present this session; the audit runs in its OWN session and returns immediately (never a child of this session, per the relay-skip lesson). This overrides the heartbeat's fixed 'reconcile not dispatched' tail clause.",
+  "rule15_batch": "skipped on purpose for an ENTRY approval: no new entry is authorised (closed window + macro blackout entries_blocked), so no collect->publish->refetch->check entry batch. Halt state read from the persisted journal instead (read-only, no writes): across all 553 cloud/state/risk/*.json records the tally found daily_halt_latched=False x541 and NEVER true, no portfolio_halt_latched=True and no flatten_required=True anywhere in the schema, confirming flatten_due=true this tick is the scheduled 25 Nov close_out_et 1345 event and not a drawdown trip. The post-flatten NAV/book evidence collection and publication belongs to the reconcile audit just dispatched and to the watch sessions' own exit snapshots, not to this read-only tick.",
+  "report": "not dispatched; reconcile IS dispatched for the flatten audit, and 1345A_heartbeat.csv plus this shard are the tick evidence folded into DECISION_LOG.csv by the next pam-4-report / EOD run with the idempotent pam_ledger.py --fold",
+  "orders_placed_this_tick": "none - this session holds no order tools; the three deadline-flatten closes were placed by their per-position watch sessions, not by this tick",
+  "errors_and_notes": [
+    "HEARTBEAT BOILERPLATE CARRIED FORWARD: scripts/tick_heartbeat.py still ends 1345A_heartbeat.csv with the fixed clause 'gate, executor and reconcile not dispatched (empty candidate file, flat book, nothing placed; the minute monitor owns stops)'. Two parts are FALSE for this tick: (a) reconcile WAS dispatched (see the reconcile field - flatten flag + closes), and (b) there was no 'empty candidate file' - no scan ran at all, the book became flat via the watchers' deadline flattens, not via a zero-signal scan. This shard is the correction; a correction row cannot be appended to a pushed runs shard without a journal_reset.",
+    "scheduled close-out completed cleanly: at 13:45 ET the 25 Nov early-flatten deadline is met - all three carried positions closed at market by their watch sessions, all FILLED inside the regular session (order_trade_time_type 1), book flat. entries_stop was 1300 ET, so no new entry was ever eligible after 13:00 regardless.",
+    "tool spelling in THIS session: broker tools registered as mcp__moomoo-mcp__sim_trade_position_list / sim_trade_history_order_list; both returned ret_code 0. No account_* or crypto_* tool called.",
+    "NVDA close at 13:45:27 ET essentially coincided with this tick; the reconcile audit is the independent confirmation that no residual NVDA quantity or competing order lingers after that final close.",
+    "next fire is past close_out_et 1345 and inside the beige-book blackout (through 14:15 ET): entries remain blocked and the book is flat, so remaining 1345+ ticks are reduction/management-only (nothing to manage once flat)."
+  ]
+}

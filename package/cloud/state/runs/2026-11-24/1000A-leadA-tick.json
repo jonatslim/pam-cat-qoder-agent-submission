@@ -1,0 +1,58 @@
+{
+ "kind": "pam-2-lead tick shard",
+ "tick_label": "1000A",
+ "half": "A",
+ "et_session_date": "2026-11-24",
+ "ts_utc": "2026-11-24T15:17:15Z",
+ "serial_chain": "AB (lead A runs first; lead B released by the relay below)",
+ "transport": {"note": "re-used session, fetch-only at tick start; gate refetched FETCHED d13fb40a76bf46b5ceeb037d86b676e8a92f7e77 remote=d13fb40a76bf46b5ceeb037d86b676e8a92f7e77 after self-publishing the three risk observations"},
+ "label_source": "wait_bar_close.py --half A -> WAIT 11.2 s for the 1000 bar + 30 s (now 10:00:18 ET), LABEL 1000A; D3 wait from the script, no hand-computed sleep",
+ "compliance_clock": {"command": "python3 scripts/compliance.py --mode clock", "exit": 0, "entries_allowed": true, "reason": "entry_window", "blackout_at_signal_bar": false, "hold_overnight": true, "flatten_due": false},
+ "scan": {
+  "shard": "cloud/state/runs/2026-11-24/1000A-scan.json",
+  "candidates_file": "cloud/state/runs/2026-11-24/1000A-candidates.json",
+  "lp_file": "cloud/state/runs/2026-11-24/1000A-candidates-lp.json",
+  "signal_bar_time_key_ms": 1795532400000,
+  "signal_bar_et": "2026-11-24 10:00:00 ET",
+  "slice_size": 120, "half_block_names": 60, "names_scanned": 60, "screened": 60, "missing": 0,
+  "not_screened_of_orderable": "418 of 478",
+  "signals": 23, "rejected_names": 37,
+  "throttle_repair": "first 60-name M15 pull (ktype 7, num 370, autype 1) took 30 x ret_code -11 'rate limit exceeded' (shared login, lead B pulling at the same time); repaired in four backoff rounds of 8/8/7/7 names with sleep 32-33 s between turns. No name left unscanned; scanned=60 missing=0, so this is a full tape, not a short scan, and the pam-scan fallback was not needed.",
+  "gate_pool": "23 signals; 20 into the lp pool by rank, 3 deferred by the printed cap line (US.ANET US.PG US.SMCI) and never gated"
+ },
+ "lp_verify": {"command": "scripts/lp_verify.py --candidates 1000A-candidates.json --params pam_params.csv --out 1000A-candidates-lp.json", "result": "3 strict / 17 loose of 20; strict-only: 3 go to the gate, 17 dropped or deferred", "strict": {"US.AMD": "low swing 418.76, dist 0.0 ATR", "US.COST": "low swing 1083.15, dist 0.0 ATR", "US.HPE": "low swing 40.48, dist 0.9389 ATR"}, "htf_source": "quote_cur_kline daily ktype 2 num 250 autype 1 + H1 ktype 9 num 370 autype 1, no start/end; all 40 calls ret_code 0; lp_verify run in a separate turn from the history calls and never reported bars=0"},
+ "chain_relay": {"command": "python3 /data/workspace/pam_relay.py tick --half B --chain AB --tick-file /data/workspace/tick_prompt.txt", "result": "RELAY SENT <QCA_SESSION_ID> HTTP 200 age_m=20", "fired": "immediately after lp_verify returned, before the heartbeat, gate, tick shard and any push; exactly once, not retried"},
+ "gate": {
+  "plan": "scripts/gate_batch.py --phase plan --candidates 1000A-candidates-lp.json --half A --held US.TSLA,US.NVDA,US.CRWD -> 3 candidates, 10 broker calls, captured_at 2026-11-24T15:12:01.379957+00:00, plan_sha256 af5804565d28eea233a1745e8ae8a91308564cf906b3803fccfa07678db08bb4",
+  "payloads": "all 10 broker answers issued in one turn and saved verbatim as /tmp/gate/01..10_*.json (max_buy_sell files named by ticker); every file json-valid; decide ran in the same shell sequence inside the 480 s window (valid_until 2026-11-24T15:20:01.379957+00:00)",
+  "shard": "cloud/state/runs/2026-11-24/1000A.json", "csv": "cloud/state/runs/2026-11-24/1000A-gate.csv",
+  "dispatch_ready": false, "summary": {"candidates": 3, "compliance_pass": 0, "dispatchable": 0, "displaced": 0, "evidence_not_persisted": 0, "expired_at_check": 0, "orders_placed_by_gate": 0, "refusal_code": null},
+  "verdicts": [
+   {"symbol": "US.AMD", "rule_ref": "R1 + entry_drift_beyond_collar", "reject_reasons": ["stop_on_wrong_side_of_entry", "entry_drift_beyond_collar", "stop_inside_tick", "fee_aware_sizing_or_book_limit"], "sizing_pass": false, "gate_size": 35, "notional": 14358.75, "atr20": 9.6851, "lp_verified": true, "note": "signal entry 416.4057 / stop 412.7314 vs live last 410.24 - price is already through the stop, so the long DR is on the wrong side of its own stop and the drift is ~0.64 x ATR20 against a 0.5 collar"},
+   {"symbol": "US.COST", "rule_ref": "entry_drift_beyond_collar", "reject_reasons": ["entry_drift_beyond_collar"], "sizing_pass": true, "gate_size": 7, "notional": 7632.8, "atr20": 5.7483, "lp_verified": true, "note": "signal entry 1081.9475 vs live last 1090.03: drift 8.08 = 1.40 x ATR20 against a 0.5 collar; everything else passed, so a re-fire on a later bar is a fresh candidate, not an appeal"},
+   {"symbol": "US.HPE", "rule_ref": "blackout", "reject_reasons": ["event_blackout"], "sizing_pass": true, "gate_size": 225, "notional": 9247.5, "atr20": 1.2888, "lp_verified": true, "note": "per-ticker event window earnings_post_close ts 2026-11-23T16:30, window 2026-11-23T00:00 -> 2026-11-24T16:00 ET, star 4, entries_blocked=true; source is the W10 aggregator (Earnings Whispers/MarketBeat/Investing.com via WebSearch 2026-11-20), explicitly NOT IR-verified and the HPE date is unconfirmed by a primary source. Recorded, not argued: compliance is the authority and the entry was refused."}
+  ],
+  "risk_evidence": "compliance mode=entry on published bytes; observation_persisted=true for all three; gate self-published: PUSHED d13fb40a76bf46b5ceeb037d86b676e8a92f7e77 (3 observations + amd-a1/cost-a1/hpe-a1 snapshots) then FETCHED d13fb40 = remote"
+ },
+ "book": {
+  "evidence": "own step-3 read plus the gate's fresh read, both this tick",
+  "positions": ["NVDA long 11 @164.715 cur 154.03 -6.49%", "CRWD short 9 @205.54 cur 210.00 -2.17%", "TSLA long 7 @388.46 cur 383.54 -1.27%"],
+  "resting_orders": 0, "history_window": "2026-11-23T14:12Z..2026-11-24T15:12Z, has_more=false, every row status 4 or 5 (LOW PSX MRNA CRWD TSLA GOOG GOOGL V XOM NVDA)",
+  "nav": {"total_asset": "99509.913", "balance": "93996.653", "opening_nav": "99562.854", "daily_net_pnl": "-52.941", "daily_loss_fraction": 0.00053, "daily_loss_limit": 0.02, "daily_halted": false, "flatten_required": false, "entry_allowed": true},
+  "flat": false
+ },
+ "stages": {
+  "pam-scan": "not dispatched - inline scan succeeded with missing=0",
+  "pam-gate": "not dispatched - the three gate_batch calls ran inline",
+  "pam-3-executor": "not dispatched - dispatch_ready=false, nothing approved, no order sent",
+  "reconcile": "not dispatched - nothing was placed or amended this tick and no stage reported a halt, flatten flag, unconfirmed readback or persistence failure",
+  "pam-4-report": "not dispatched - no halt/flatten/persistence failure; the three reject rows are in 1000A-gate.csv and the EOD fold (pam_ledger.py --fold) covers them",
+  "heartbeat": "not written - this is not the empty-tick path (23 signals, 3 strict candidates gated, non-flat book); the gate CSV rows are this tick's evaluation evidence"
+ },
+ "caveats": [
+  "the scan printed 'gate cap gate_max_candidates=20' while pam_params.csv says gate_max_candidates=5 and lp_pool_size=20; lp_verify passed 3 names to the gate, so the cap never bound this tick - recorded verbatim, no action taken",
+  "NVDA appears both as a held position (long 11 from the 10:00 ET cat1500 fill) and as a loose signal this bar; it was never in the strict pool and was never gated",
+  "existing stops on NVDA/CRWD/TSLA remain owned by their pam-watch sessions, not by this tick",
+  "half A only: the other 60 names of the frozen slice belong to lead B and were not touched"
+ ]
+}

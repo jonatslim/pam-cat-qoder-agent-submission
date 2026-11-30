@@ -1,0 +1,101 @@
+{
+  "shard_label": "TEST-ORDER",
+  "date_et": "2026-11-20",
+  "session_id": "2026-11-20",
+  "authorisation": "Florence 2026-11-20 single executor-stage plumbing test; clock outside_entry_window refusal excepted for exactly this one order (US.KO BUY 1 LIMIT 48.00 tts=1) and nothing else",
+  "step1_clock_verbatim": {
+    "blackout": {"checked_at_et": "2026-11-20T05:34:22.374170-05:00", "entries_blocked": false, "error": null, "events": [], "min_stars": 3, "status": "open", "window_minutes": 15},
+    "close_out_et": "1545",
+    "entries_allowed": false,
+    "entries_stop_et": "1600",
+    "flatten_due": false,
+    "hold_overnight": true,
+    "now_et": "2026-11-20T05:34:22.374170-05:00",
+    "reason": "outside_entry_window",
+    "session_date_et": "2026-11-20",
+    "exit_code": 2,
+    "abort_conditions_check": "no daily halt, no portfolio halt, blackout entries_blocked=false status=open events=[], flatten_due=false -> test permitted to proceed"
+  },
+  "step2_evidence": {
+    "batch1": {
+      "captured_at": "2026-11-20T10:34:28+00:00",
+      "note": "raw schema keys wrong first (account_id missing), then stale-by-clock; superseded by batch2",
+      "snapshot_file": "cloud/state/runs/2026-11-20/TEST-ORDER-snapshot.json",
+      "record_verbatim": {
+        "pass": false,
+        "reject_reasons": ["daily_opening_nav_missing", "risk_observation_not_persisted"],
+        "risk_record_path": "/data/out/cloud/state/risk/risk-b19592040d0b550edc70dcd3b030358c90b5bb6141459ea74aecfadd5ee94210.json",
+        "snapshot_sha256": "72eae4441f50f84e148babf4856a998bd9c529a62b235965fcd7a21cec53a880",
+        "close_order_slots": 200,
+        "nav": "100041.536",
+        "open_positions": 0,
+        "pending_orders": 0,
+        "valid_until": "2026-11-20T10:39:44+00:00",
+        "drawdown": {"daily_halted": false, "portfolio_halted": false, "flatten_required": false, "observation_persisted": false, "portfolio_peak_nav": "100041.536", "opening_nav": null}
+      },
+      "publish": "PUSHED 32ea933f28856ee3b6c31234fed034f915feccca",
+      "refetch": "FETCHED 32ea933f28856ee3b6c31234fed034f915feccca remote=32ea933f28856ee3b6c31234fed034f915feccca",
+      "recheck_verbatim": {"pass": false, "reject_reasons": ["incomplete_or_invalid_evidence: stale or future broker snapshot"], "exit": 2, "note": "recheck at 2026-11-20T10:39:46Z vs valid_until 10:39:44Z -> stale by 2s; transport/publish itself succeeded"}
+    },
+    "batch2": {
+      "captured_at": "2026-11-20T10:40:15+00:00",
+      "snapshot_file": "cloud/state/runs/2026-11-20/TEST-ORDER-2-snapshot.json",
+      "risk_record_path": "/data/out/cloud/state/risk/risk-b66961162d577acf1c3a780b9e97be0384cbce6986db54d93591f4bdd2da6b15.json",
+      "record_reject_reasons": ["daily_opening_nav_missing", "risk_observation_not_persisted"],
+      "record_close_order_slots": 200,
+      "record_nav": "100041.536",
+      "record_valid_until": "2026-11-20T10:41:15+00:00",
+      "publish": "PUSHED a8acf8a8d22d0ae3884b42c59dffe2bf0a370184",
+      "refetch": "FETCHED a8acf8a8d22d0ae3884b42c59dffe2bf0a370184 remote=a8acf8a8d22d0ae3884b42c59dffe2bf0a370184",
+      "recheck_verbatim": {
+        "pass": false,
+        "reject_reasons": ["incomplete_or_invalid_evidence: stale or future broker snapshot"],
+        "recheck_time_et": "2026-11-20T05:41:15.051541-05:00",
+        "note": "recheck landed exactly at the valid_until boundary -> stale; both observations are pushed to the remote journal and FETCHED sha equals remote sha"
+      }
+    },
+    "baseline_step2_read": {
+      "cash": {"ret_code": 0, "ret_msg": "success", "data": {"balance": "100041.536", "hold": "0", "long_mv": "0", "max_power_long": "200083.072", "mv": "0", "realized_profit": null, "short_mv": "0", "total_asset": "100041.536", "unrealized_profit": null}},
+      "positions": {"ret_code": 0, "ret_msg": "success", "data": {"positions": []}},
+      "history": "21 rows, one page, has_more=false, all status 4 or 5 (terminal), newest order_id 3303883; matches lead baseline",
+      "daily_opening_nav": "missing (baseline not yet frozen today; 05:41 ET is before the 09:00 ET baseline window) -> book pass=false with daily_opening_nav_missing is expected pre-open behaviour, NOT a halt"
+    }
+  },
+  "step3_place_verbatim": {
+    "tool": "sim_trade_input_order",
+    "sent": {"acc_id": "5830214", "market": 100, "symbol": "US.KO", "order_type": 1, "order_side": 1, "qty": "1", "price": "48.00", "order_trade_time_type": 1, "text": "TEST-ORDER Florence plumbing 2026-11-20: KO BUY 1 @48.00 = 49.3pct of bid 97.30, no fill expected; cancel after readback"},
+    "response": {"ret_code": 0, "ret_msg": "success", "data": {"order_id": "3304747"}},
+    "ts_utc_approx": "2026-11-20T10:43Z",
+    "note_time_in_force": "sim_trade_input_order exposes no time_in_force parameter; broker recorded time_in_force 0 (day) on comparable rows",
+    "rationale": "48.00 = 49.33% of bid 97.30 (lead snapshot update_time 1795170761366), at or below the 50pct ceiling, valid $0.01 tick, tts=1 so it cannot rest into a session where it could be threatened"
+  },
+  "step4_readback": {
+    "tool": "sim_trade_history_order_list (acc 5830214, market 100, page_size 50); no active-orders read tool exists in the sim_trade_* family on this login",
+    "readback1": "21 rows, has_more=false, newest order_id 3303883, row 3304747 ABSENT, positions []",
+    "readback2": "identical: 21 rows, has_more=false, 3304747 ABSENT",
+    "confirm": "FAILED - order id 3304747 never appeared in any history page; its resting status/price/qty/cum_qty could not be verified"
+  },
+  "step5_cancel_verbatim": {
+    "tool": "sim_trade_cancel_order",
+    "sent": {"acc_id": "5830214", "market": 100, "order_id": "3304747"},
+    "response": {"ret_code": -5, "ret_msg": "backend business error", "error": {"code": "backend_biz_error", "message": "backend business error"}}
+  },
+  "step6_post_cancel_readback": {
+    "history": "21 rows, one page, has_more=false, all terminal (4/5), newest 3303883, no 3304747 row",
+    "positions": {"ret_code": 0, "ret_msg": "success", "data": {"positions": []}},
+    "cash": {"ret_code": 0, "ret_msg": "success", "data": {"balance": "100041.536", "hold": "0", "long_mv": "0", "max_power_long": "200083.072", "mv": "0", "realized_profit": null, "short_mv": "0", "total_asset": "100041.536", "unrealized_profit": null}},
+    "delta_vs_step2_baseline": "none: total_asset/balance/mv/hold/max_power_long identical, positions [] identical, order rows identical"
+  },
+  "verdict": {
+    "place_call": "pass - ret_code 0 success with order_id 3304747",
+    "readback_of_resting_order": "FAIL - order never listed in sim_trade_history_order_list across three reads; no other read tool exists for sim orders",
+    "cancel": "FAIL - ret_code -5 backend business error (verbatim); consistent with the venue holding nothing cancelable OR a ghost/purged order",
+    "no_fill_no_position": "pass - positions [] before and after, cum_qty never observed greater than 0, no fill row present",
+    "cash_unchanged": "pass - total_asset 100041.536 before and after, no cash movement",
+    "journal_evidence_cycle": "pass with caveat - two observations recorded and PUSHED (32ea933, a8acf8a), refetch SHA equals remote SHA; post-refetch SAME-snapshot recheck returned stale in both cycles because the ~70s publish+refetch+recheck chain lands at/after valid_until (captured_at+60s); batch2 recheck 10:41:15.051 vs valid_until 10:41:15 = boundary loss by ~50 ms; daily_opening_nav_missing is expected pre-09:00-ET and unrelated",
+    "overall": "MIXED / FAIL-FOR-VERIFICATION: the order did not stick in any visible broker state and could not be confirmed or cancelled through the readback; final book is flat with zero cash delta, so no unmanaged exposure remains",
+    "no_stop_or_target_leg_placed": true,
+    "statement": "No stop or target leg was placed. No protection record was written (no position exists). No other symbol, side or quantity was touched. Exactly one sim_trade_input_order call was made this run."
+  },
+  "uncertainty": "state of order 3304747 unknown at ~2026-11-20T10:45Z: place said success, history says it was never born, cancel said -5. If it exists in a hidden pending state with tts=1 intraday-only, the session boundary should expire it; the next regular monitor/reconcile fire must re-read history and attempt cancel of 3304747 once more only if it surfaces."
+}

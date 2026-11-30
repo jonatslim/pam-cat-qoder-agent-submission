@@ -1,0 +1,52 @@
+{
+  "shard": "tick",
+  "tick_label": "0700",
+  "session_date_et": "2026-11-20",
+  "signal_bar_epoch": 1795176000,
+  "signal_bar_et": "2026-11-20T07:00:00-05:00",
+  "produced_at_utc": "2026-11-20T12:09:48Z",
+  "source": "mounted transport, FETCHED eaa1aedeaa0b603e7f12b7574f141a3770bace7f remote=eaa1aed... mode=tip (re-fetch, not a fresh clone; Mac-side commits moved origin/main past my last push 55121d4, TEST-ORDER evidence confirmed intact on the tree)",
+  "clock": {
+    "command": "python3 scripts/compliance.py --mode clock from the fetched clone",
+    "exit_code": 2,
+    "now_et": "2026-11-20T07:09:32.631170-05:00",
+    "entries_allowed": false,
+    "reason": "outside_entry_window",
+    "blackout_status": "open",
+    "blackout_entries_blocked": false,
+    "blackout_events": [],
+    "entries_stop_et": "1600",
+    "close_out_et": "1545",
+    "hold_overnight": true,
+    "flatten_due": false
+  },
+  "decision": "NO NEW ENTRY, no evaluation: clock entries_allowed=false outside_entry_window (07:09 ET; window opens 0930). Closed-window path: heartbeat row with --entry-window CLOSED, no klines, no scan, no gate, no executor.",
+  "d3": "bar 0700 was 9.5 min old at the clock read, so no wait was needed; 0700-scan.json / 0700_heartbeat.csv did not exist before this tick.",
+  "coverage_gap": "Bars 0545, 0600, 0615, 0630 and 0645 ET have NO heartbeat row: no tick fire landed between 05:30:49 and 07:09:32 ET (wall time went to the Florence-authorised TEST-ORDER and cancel-retry). The procedure labels only the just-closed bar and does not back-fill, so the gap is recorded here for the report stage rather than papered over with invented rows. Last row before this one: 0530.",
+  "stages": {
+    "scan": "not run (window closed)",
+    "gate": "not dispatched (no candidates)",
+    "executor": "not dispatched (no approved order; clock forbids entry)",
+    "reconcile": "not dispatched - book flat, nothing placed or amended in THIS tick (the earlier TEST-ORDER was a separately authorised non-tick action, cancelled-once per Florence and verified flat)",
+    "report": "not dispatched, closed-window tick; heartbeat folded by the next report/EOD pam_ledger --fold (N52)"
+  },
+  "book_evidence": {
+    "acc_id": "5830214",
+    "market": 100,
+    "family": "sim_trade_* only; no account_* call",
+    "sim_trade_position_list": {"positions": [], "flat": true},
+    "sim_trade_history_order_list": {"rows": 21, "has_more": false, "statuses_seen": [4, 5], "all_terminal": true, "newest_order_id": "3303883", "test_order_3304747": "still absent, unchanged since the cancel-retry"},
+    "sim_trade_cash_info": {"total_asset": "100041.536", "balance": "100041.536", "mv": "0", "hold": "0", "max_power_long": "200083.072"},
+    "verdict": "FLAT by the lead's own read; zero delta versus the 0530 tick."
+  },
+  "risk_journal": "no new observation this tick: no candidate, no order, no exit. No halt, no flatten flag, no persistence failure.",
+  "evidence_shards": [
+    "cloud/state/runs/2026-11-20/0700_heartbeat.csv",
+    "cloud/state/runs/2026-11-20/0700-tick.json"
+  ],
+  "unpushed_local_evidence": "cloud/state/runs/2026-11-20/TEST-ORDER-cancel-retry.json exists under /data/out but was deliberately NOT pushed, per Florence's rule 4 on the cancel-retry. Flagging it so the remote record shows the gap is intentional, not a lost push.",
+  "notes": [
+    "tick_heartbeat.py: --names-scanned left at its default \"?\" (0 is refused by the script's guard); no scan was permitted this tick.",
+    "string fields kept short on purpose: two shard writes truncated mid-file earlier today (executor 8119 B, lead note)."
+  ]
+}

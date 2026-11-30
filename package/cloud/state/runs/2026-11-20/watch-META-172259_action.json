@@ -1,0 +1,83 @@
+{
+ "role": "pam-3-executor",
+ "mode": "WATCH",
+ "symbol": "US.META",
+ "tick_label": "watch-META",
+ "et_time": "2026-11-20T12:22:30-05:00",
+ "session_id": "<QCA_SESSION_ID>",
+ "action": "stop_exit",
+ "exit_reason": "stop",
+ "evidence_line": "watch-session monitor fire: quote day low printed 571.55 <= recorded stop_trigger 571.60 at 17:19:53Z, then last 571.47/571.25 through the level. Mechanism = this pam-watch session reading the quote and submitting a MARKET close; no close-side limit was ever filed, so this is a genuine stop and not an N84 flatten. Pre-flight: fresh complete history (36 rows, has_more=false) showed NO pending META close and no META fill within 5 minutes, so no competing closer (the DELL double-fill class of 2026-11-20 is ruled out). Sibling target 3305495 cancelled first and confirmed terminal (status 5, cum_qty 0) before the close was sent.",
+ "position_before": {
+  "qty": 50,
+  "direction": "long",
+  "cost": "574.385"
+ },
+ "stop_trigger": "571.60",
+ "trigger_print": "571.55 (day low)",
+ "target_order_id": "3305495",
+ "target_cancel": {
+  "order_id": "3305495",
+  "status": 5,
+  "cum_qty": "0",
+  "confirmed": true
+ },
+ "close_order": {
+  "order_id": "3305800",
+  "order_type": 3,
+  "side": "SELL",
+  "qty": 50,
+  "status": 4,
+  "avg_fill_price": "571.43",
+  "gross_result": "-147.75 (vs 574.385 x 50)"
+ },
+ "protection": {
+  "open_qty": 0,
+  "stop_trigger": "571.60",
+  "stop_mechanism": "watch_session",
+  "target_order_id": "3305495",
+  "sibling_cancelled": true,
+  "handed_off_at_et": "2026-11-20T12:22:36-05:00",
+  "book_after": "sim_trade_position_list: V qty 0, GOOGL qty 0, DELL qty 0, META qty 0 - flat",
+  "verified": true
+ },
+ "risk_evidence": {
+  "breach_observation": {
+   "label": "watch-META-172152",
+   "captured_at": "2026-11-20T17:21:52+00:00",
+   "valid_until": "2026-11-20T17:29:52+00:00",
+   "pass": true,
+   "observation_persisted": true,
+   "close_order_slots": 190,
+   "pushed_sha": "bf3879680fe6d8904204955955db5e3ba8fe4be8",
+   "approval_to_order_seconds": null
+  },
+  "post_exit_observation_label": "watch-META-172259"
+ },
+ "override_directive": {
+  "mode": "none",
+  "close_all_positions": false,
+  "managed_stop_closes_still_run": true,
+  "suppress_unmanaged_position_close": false
+ },
+ "clock": {
+  "flatten_due": false,
+  "close_out_et": "1545",
+  "hold_overnight": true
+ },
+ "nav": {
+  "opening_baseline": 100041.536,
+  "pre_breach": 99707.078,
+  "post_exit": 99691.078,
+  "daily_halted": false,
+  "portfolio_halted": false,
+  "flatten_required": false
+ },
+ "friction_estimate": "broker realized shown -147.75; checker friction estimate kept separate, no verified fee data",
+ "protection_record": {
+  "path": "cloud/state/protection/US_META.json",
+  "status": "closed",
+  "closed_reason": "stop",
+  "closed_by_session": "<QCA_SESSION_ID>"
+ }
+}

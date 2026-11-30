@@ -1,0 +1,136 @@
+{
+  "account_id": "5830214",
+  "account_scope": "Moomoo x Qoder AI Paper Trading Agent Challenge, sim_trade_* family only, market 100; 5809095 and all HK/SG/JP/KR/Futures wallets untouched",
+  "role": "pam-3-executor",
+  "mode": "flatten",
+  "tick_label": "1545-flatten-20261119",
+  "et_time": "2026-11-19T15:48:44-05:00",
+
+  "dispatch": "Flatten. CONTEST_CONTROL_V2. No candidate supplied (flatten carries no entry).",
+  "gate_prescreen": null,
+  "executor_entry_approval": null,
+
+  "clock": {
+    "command": "python3 scripts/compliance.py --mode clock (from fetched clone /data/clone, HEAD e96418687fce000cd16d09f9ad4c5a1920b74b6e == remote)",
+    "exit": 0,
+    "session_date_et": "2026-11-19",
+    "now_et": "2026-11-19T15:45:18.228730-05:00",
+    "entries_allowed": false,
+    "entries_stop_et": "1530",
+    "close_out_et": "1545",
+    "flatten_due": true,
+    "reason": "outside_entry_window",
+    "date_specific_deadline_note": "closed_dates.csv date-specific flattens are Nov 25 13:45 and Nov 27 12:45 ET; today 2026-11-19 takes the global 15:45 ET close_out, which is the deadline this fire enforces. The one-minute monitor owns any earlier deadline."
+  },
+  "blackout": {
+    "status": "open",
+    "entries_blocked": false,
+    "events": [],
+    "min_stars": 3,
+    "window_minutes": 15,
+    "checked_at_et": "2026-11-19T15:48:44.590991-05:00",
+    "note": "Verdict carries a blackout block, so the clone's compliance.py includes the aa664a3-era check. Exits/flatten are exempt by construction; a window could not have held this book open."
+  },
+
+  "open": 0,
+  "resting": 0,
+  "book_reads": {
+    "sim_trade_cash_info": {"ret_code": 0, "ret_msg": "success", "data": {"balance": "100041.536", "hold": "0", "long_mv": "0", "max_power_long": "200083.072", "mv": "0", "realized_profit": null, "short_mv": "0", "total_asset": "100041.536", "unrealized_profit": null}},
+    "sim_trade_position_list": {"ret_code": 0, "ret_msg": "success", "data": {"positions": []}},
+    "sim_trade_history_order_list": {"pages": 1, "has_more": false, "rows": 20, "status_4_filled": 6, "status_5_cancelled": 14, "status_pending_or_live": 0, "filled_order_ids": ["3299828", "3299822", "3299774", "3299772", "3296313", "3296204"], "newest_row_order_id": "3301097"},
+    "reading": "Every history row is terminal (4 or 5). No PENDING_NEW / NEW / PARTIAL_FILLED / PENDING_TRIGGER order exists, so there was no resting entry or target leg to cancel, and positions is empty, so there was no residual to close."
+  },
+  "void_reads_discarded": {
+    "detail": "Two earlier history reads in this fire were malformed and are NOT evidence: one used time_begin == time_end == 1793491200000000 (degenerate window) and one used time_begin 1794700800000000 > time_end 1793491200000000 (inverted range); both returned an empty order list. Both were replaced by the correctly-ordered query above (begin 1793491200000000 = 2026-11-01Z, before contest inception and > 24 h ago; end 1795121200000000) which returned 20 rows with has_more=false.",
+    "rule": "Never turn a failed or malformed query into an empty list, and never let an empty list stand as proof of a flat book."
+  },
+
+  "flatten_actions": {
+    "orders_placed": 0,
+    "orders_cancelled": 0,
+    "positions_closed": 0,
+    "residual_unclosed_qty": 0,
+    "residual_unclosed_symbols": [],
+    "close_order_slots_required": 0,
+    "reason": "The book was already flat and fully terminal at the deadline, so cancel-confirm-reread found nothing to act on. No MARKET close was submitted because there was no open quantity to size, and no order was filed on intent rather than a readback.",
+    "no_new_entries": "Compliance answered entries_allowed=false / reason=outside_entry_window and this is a flatten dispatch: zero entries and zero target legs placed, which is also the halt rule (no targets or entries)."
+  },
+
+  "book_state": {
+    "post_publish_check": "python3 scripts/compliance.py --mode book --snapshot <b2> on the refetched clone (no --record-risk)",
+    "exit": 0,
+    "pass": true,
+    "reject_reasons": [],
+    "nav": "100041.536",
+    "open_positions": 0,
+    "open_symbols": [],
+    "pending_orders": 0,
+    "liquidity_alert": false,
+    "broker_remaining_liquidity": null,
+    "initial_capital": "100000",
+    "account_net_change_since_start": "41.536",
+    "account_return_since_start_pct": "0.04153600",
+    "executed_orders_lookback": 0,
+    "close_order_slots": 200,
+    "quota_basis": "unique filled order IDs updated in conservative rolling lookback; partial cancellations count once"
+  },
+  "drawdown": {
+    "opening_nav": "100041.536",
+    "baseline_eligible": true,
+    "daily_loss_fraction": "0",
+    "daily_loss_limit": "0.02",
+    "daily_halted": false,
+    "daily_trip": null,
+    "daily_net_pnl": "0.000",
+    "portfolio_peak_nav": "100041.536",
+    "portfolio_drawdown_fraction": "0",
+    "portfolio_drawdown_limit": "0.05",
+    "portfolio_halted": false,
+    "portfolio_trip": null,
+    "peak_basis": "maximum observed broker NAV; unobserved historical intraday peaks are unknown",
+    "flatten_required": false,
+    "observation_persisted": true,
+    "observation_sha256": "433efdfdb6ea8fcb7fb8866c749b521ffb6643df30a81ecce6f361c31d3e7054",
+    "reset_policy": "daily: next valid session with verified opening NAV; portfolio: no automatic reset",
+    "halt_note": "Neither halt is tripped and flatten_required is false, so this fire is the scheduled calendar close-out (15:45 ET), not a drawdown or halt liquidation. Nothing was forced out."
+  },
+
+  "protection": {
+    "open_qty": 0,
+    "stop_trigger": null,
+    "stop_mechanism": "none",
+    "target_order_id": null,
+    "sibling_cancelled": null,
+    "handed_off_at_et": "2026-11-19T15:48:44-05:00",
+    "book_after": "{\"ret_code\":0,\"ret_msg\":\"success\",\"data\":{\"positions\":[]}}",
+    "verified": true,
+    "note": "stop_mechanism is none because there is no position to watch, not because a position was left unmanaged. No open position exists on 5830214, so pam-monitor inherits nothing; a flat monitor tick takes its own early exit."
+  },
+
+  "evidence": {
+    "et_session_date": "2026-11-19",
+    "attempt_1_snapshot": "cloud/state/runs/2026-11-19/20261119-1545-flatten-snapshot.json",
+    "attempt_1_captured_at": "2026-11-19T15:45:37-05:00",
+    "attempt_1_verdict": "exit 2 pass=false reject_reasons=[incomplete_or_invalid_evidence: stale or future broker snapshot] at checked_at 15:47:02 ET (85 s old against the 60 s evidence_max_age); no risk_record_path, nothing to publish",
+    "attempt_2_snapshot": "cloud/state/runs/2026-11-19/20261119-1547-flatten-b2-snapshot.json",
+    "attempt_2_captured_at": "2026-11-19T15:47:54-05:00",
+    "attempt_2_valid_until": "2026-11-19T20:48:54+00:00",
+    "snapshot_sha256": "beef56cd4538a695fa9afb11e5872377b6128fb2dd4bde20b8d911652dea197f",
+    "risk_record": "cloud/state/risk/risk-433efdfdb6ea8fcb7fb8866c749b521ffb6643df30a81ecce6f361c31d3e7054.json",
+    "chain": "One shell, uninterrupted: book --record-risk (exit 2, risk_observation_not_persisted, record path returned) -> publish BOTH cloud/state/risk and the exact snapshot file -> --fetch-only -> recheck --mode book on the SAME snapshot from the clone journal (exit 0, pass=true, observation_persisted=true). Timeline 15:48:40 -> 15:48:40 -> 15:48:43 -> 15:48:44 ET, 4 s of script time, inside valid_until 15:48:54.",
+    "risk_dir_used": "/data/out/cloud/state/risk for --record-risk only; the approving recheck read the clone default /data/clone/cloud/state/risk, never staging",
+    "now_flag": "not used"
+  },
+  "transport": {
+    "fetch_1": "FETCHED e96418687fce000cd16d09f9ad4c5a1920b74b6e remote=e96418687fce000cd16d09f9ad4c5a1920b74b6e",
+    "publish": "PUSHED b47085f38f17f483080ea7dbc767b7245033b1ab (run 2026-11-19 20261119-1547-flatten-b2): risk-433efdfd...json + 20261119-1547-flatten-b2-snapshot.json",
+    "refetch": "FETCHED b47085f38f17f483080ea7dbc767b7245033b1ab remote=b47085f38f17f483080ea7dbc767b7245033b1ab",
+    "concurrent_push_note": "The publish observed origin/main advancing e964186..ed56c01 between another role; this shard push landed on top as b47085f3 and the refetch confirmed SHA equality with remote."
+  },
+
+  "decision_log_fragment": "cloud/state/runs/2026-11-19/1545_flatten_executor.csv",
+  "decision_log_note": "exit_reason is deliberately blank: it records the mechanism that CLOSED a trade and this fire closed none. The calendar deadline would be eod, and it is named in prose, not booked as a fill. The row is the flat-book audit row for this evaluation, per the rule that an evaluation which became no order still gets a row.",
+  "friction_estimates": null,
+  "friction_note": "No order, so no friction estimate. No actual-fee claim is made: verified_fees and verified_interest are null in the checker output and residuals are not fees.",
+  "unclosed_or_unresolved": "None. Flat verified from position_list (empty), cash_info (hold/mv 0) and complete history (20/20 terminal). NAV 100041.536."
+}

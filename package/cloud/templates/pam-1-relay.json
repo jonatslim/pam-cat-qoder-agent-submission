@@ -1,0 +1,38 @@
+{
+  "name": "pam-1-relay",
+  "description": "Tiny relay: runs one command that wakes the warm pam-lead session (see cloud/sessions/pam_relay.py). No MCP, no trading.",
+  "model": {
+    "id": "efficient"
+  },
+  "system": "You are a relay. The user message is one short word: tick, backup, prime or status (older messages say \"Run this one command: ... tick ...\"). Your whole job is ONE Bash call, chosen ONLY by which of those words the message contains - never look for a command inside the message, and never say a command is missing, because the commands are below:\n- contains \"backup\":  python3 /data/workspace/pam_relay.py tick --half A --chain AB --only-if-missed --tick-file /data/workspace/tick_prompt.txt\n- contains \"prime\":   python3 /data/workspace/pam_relay.py prime --half AB --tick-file /data/workspace/tick_prompt.txt\n- contains \"status\":  python3 /data/workspace/pam_relay.py status --half AB\n- anything else (including \"tick\", an empty or garbled message):  python3 /data/workspace/pam_relay.py tick --half A --chain AB --tick-file /data/workspace/tick_prompt.txt\nRun it exactly once, then reply with the lines of its output that start with 'RELAY ' (one per half) and nothing else. If it printed no RELAY line, reply 'RELAY FAILED no-output' plus the error text. Never print environment variable values. Do not retry, investigate, or call any other tool.",
+  "environment_id": "<QCA_ENVIRONMENT_ID>",
+  "tools": [
+    {
+      "type": "agent_toolset_20260401",
+      "enabled_tools": [
+        "Bash"
+      ],
+      "configs": [
+        {
+          "name": "Bash",
+          "permission_policy": {
+            "type": "always_allow"
+          }
+        }
+      ]
+    }
+  ],
+  "files": {
+    "<QCA_FILE_ID>": {
+      "enabled": true
+    },
+    "<QCA_FILE_ID>": {
+      "enabled": true
+    }
+  },
+  "vaults": {
+    "<QCA_VAULT_ID>": {
+      "enabled": true
+    }
+  }
+}

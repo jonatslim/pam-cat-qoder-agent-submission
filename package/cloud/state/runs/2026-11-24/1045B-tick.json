@@ -1,0 +1,136 @@
+{
+ "role": "pam-2-lead (half B)",
+ "tick_label": "1045B",
+ "et_session_date": "2026-11-24",
+ "signal_bar_time_key_ms": 1795535100000,
+ "signal_bar_epoch": 1795535100,
+ "signal_bar_et": "2026-11-24 10:45:00 ET",
+ "written_at_utc": "2026-11-24T15:57:02Z",
+ "fetched_sha": "73da666e9232c24301ced9a66661dcb1d555be37",
+ "session_reused": true,
+ "clock": {
+  "cmd": "python3 /data/clone/scripts/compliance.py --mode clock",
+  "exit": 0,
+  "entries_allowed": true,
+  "reason": "entry_window",
+  "now_et": "2026-11-24T10:52:58.685152-05:00",
+  "close_out_et": "1545",
+  "entries_stop_et": "1600",
+  "flatten_due": false,
+  "hold_overnight": true,
+  "blackout_status": "open",
+  "blackout_events": [],
+  "blackout_at_signal_bar": false
+ },
+ "params_source": "cloud/state/inputs/pam_params.csv (clone @ fetched sha)",
+ "params_used": {
+  "scan_kline_num": 370,
+  "scan_slice_size": 120,
+  "gate_max_candidates": 5,
+  "lp_pool_size": 12,
+  "books_allowed": "strict",
+  "pipeline_slots_per_lead": 5,
+  "slot_pct_nav": 25,
+  "entry_order_type": "market",
+  "entry_max_drift_atr": 0.5,
+  "hold_overnight": "1",
+  "exec_fast_path": "1",
+  "executor_budget_seconds": 240,
+  "compliance_max_age_seconds": 480
+ },
+ "scan": {
+  "path": "scripts/scan_slice.py run inline in this session (no pam-scan child)",
+  "half": "B",
+  "slice_file": "cloud/state/runs/2026-11-24/scan_slice_2026-11-24.csv",
+  "coverage": "screened 60 / not screened 418 of 478 orderable names",
+  "names_scanned": 60,
+  "names_missing_bars": [],
+  "missing_bar_retry_needed": true,
+  "signals": 12,
+  "rejects": 48,
+  "reject_breakdown": {
+   "current_bar_is_not_an_EXE_sign": 4,
+   "no_setup_pattern_completed": 44
+  },
+  "candidates_after_gate_cap": 12,
+  "deferred_by_gate_cap": [],
+  "all_short_ur": true,
+  "shards": [
+   "cloud/state/runs/2026-11-24/1045B-scan.json",
+   "cloud/state/runs/2026-11-24/1045B-candidates.json"
+  ],
+  "sizing_status": "PRELIMINARY (scan passed no snapshot payload; not an approval)"
+ },
+ "quote_throttle": {
+  "m15_turn": "30 of 60 quote_cur_kline (ktype 7) OK; 30 returned ret_code=-11 rate limit exceeded (too many requests, retry after ~44s); snapshot, positions and history OK",
+  "repair": "sleep 46, then three rounds of 12/12/6 names, all ret_code=0",
+  "htf_turn": "all 24 daily+H1 calls rejected ret_code=-11 (retry after 1-7s) on the first attempt",
+  "htf_repair": "sleep 32 then sleep 26 between rounds of 8 calls (4 names x 2 frames); all 24 frames eventually ret_code=0",
+  "impact": "no name left untested, coverage missing=0"
+ },
+ "lp_verify": {
+  "path": "scripts/lp_verify.py run inline in the turn AFTER the HTF pulls",
+  "frames": "one quote_cur_kline daily (ktype 2, num 250, autype 1) and one H1 (ktype 9, num 370, autype 1) per candidate name; no start, no end",
+  "codes_with_series": 12,
+  "strict": 0,
+  "loose": 12,
+  "of": 12,
+  "out": "cloud/state/runs/2026-11-24/1045B-candidates-lp.json",
+  "uniform_reason": "no live unbreached high swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+  "bars_zero_reported": false,
+  "rerun_needed": false,
+  "notes_verbatim": [
+   "mcp_fa0d7b8f9c6517ea4291c8a5.txt holds no kline rows",
+   "mcp_18f074bea126890bd53945e8.txt holds no kline rows"
+  ],
+  "notes_assessed": "both flagged payloads are non-kline tool outputs swept up by the glob; all 12 candidate codes resolved series (codes_with_series=12), so no frame was tested with 0 bars"
+ },
+ "gate": "not dispatched - strict-only mode (books_allowed=strict) and lp_verify returned 0 strict of 12; the 12 loose names sit in deferred_not_gated and are never gated",
+ "executor": "not dispatched - no gate hand-off",
+ "reconcile": "not dispatched - no order was placed or amended this tick; the account book is non-flat but holds only other-half names (US.NVDA, US.CRWD, US.TSLA), each already owned by its pam-watch session",
+ "report": "not dispatched, empty tick, heartbeat row folded by the next report stage",
+ "book": {
+  "acc_id": "5830214",
+  "market": 100,
+  "read_via": "sim_trade_position_list + sim_trade_history_order_list (2 pages, has_more=false) in the step-3 turn",
+  "flat": false,
+  "positions": [
+   {"symbol": "US.NVDA", "qty": "11", "type": "long", "cost": "164.715", "market_value": "1677.28", "unrealized": "-134.585"},
+   {"symbol": "US.CRWD", "qty": "9", "type": "short", "cost": "205.54", "market_value": "-1887.39", "unrealized": "-37.53"},
+   {"symbol": "US.TSLA", "qty": "7", "type": "long", "cost": "388.46", "market_value": "2663.815", "unrealized": "-55.405"}
+  ],
+  "history_rows": "27, every one terminal (status 4 filled or 5 cancelled) - no resting order in the account",
+  "half_B_open_or_resting_names": 0,
+  "half_B_slots": "0 of 5 used",
+  "note": "none of the three positions is a half-B slice name, so half B has no held name to pass as --held; this read is the flatness evidence for the tick"
+ },
+ "risk_state": {
+  "compliance_book_run_this_tick": false,
+  "why": "no entry was approved, so no collect/publish/refetch/check cycle was required; the empty-tick short path does not gate against the journal",
+  "latest_persisted_observation": {
+   "file": "cloud/state/risk/risk-2b45f3794d2a236e15129a3ce2751014d0616d094ee798e082067d521c99706d.json",
+   "captured_at": "2026-11-24T15:45:25+00:00",
+   "nav": "99467.353",
+   "opening_nav": "99562.854",
+   "daily_halt_latched": false,
+   "baseline_eligible": true
+  },
+  "daily_loss_from_opening_nav_usd": "95.501 (0.096% of opening NAV; 2% halt not approached)",
+  "drawdown_flatten_flag": "not reported by any stage this tick",
+  "portfolio_halt": "no stage reported a trip; not re-evaluated this tick"
+ },
+ "disagreements_recorded": [
+  "tick_heartbeat.py reason text is boilerplate: it prints 'scan signals 0 of 60 names' and 'flat book' although this tick's scan recorded 12 signals of 60 names and the account book holds NVDA/CRWD/TSLA. The script's own row was kept verbatim and the facts are stated here instead (standing memory: heartbeat boilerplate).",
+  "scan_slice.py printed 'gate cap gate_max_candidates=12' while the params row says gate_max_candidates=5 (12 is lp_pool_size). No cap was applied by me; the candidates file carries all 12 signals with deferred_by_gate_cap empty."
+ ],
+ "halt_or_flatten_flags": false,
+ "persistence_failure": false,
+ "stages_skipped_or_errored": "gate, executor, report not dispatched per the empty-tick short path (0 strict candidates, nothing placed); no stage errored or timed out",
+ "shards": [
+  "cloud/state/runs/2026-11-24/1045B-scan.json",
+  "cloud/state/runs/2026-11-24/1045B-candidates.json",
+  "cloud/state/runs/2026-11-24/1045B-candidates-lp.json",
+  "cloud/state/runs/2026-11-24/1045B_heartbeat.csv",
+  "cloud/state/runs/2026-11-24/1045B-tick.json"
+ ]
+}

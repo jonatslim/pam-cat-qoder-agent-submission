@@ -1,0 +1,97 @@
+{
+ "action": "exit",
+ "breach_detection": {
+  "at_or_through": true,
+  "driver": "stop_trigger_breach",
+  "trigger": "322.925",
+  "target": "319.945",
+  "target_reached": false,
+  "quote_path_to_breach": "322.395 -> 322.17 -> 322.745 (0.056% from trigger, inside the 0.3% band) -> 322.96 (through 322.925)",
+  "source": "quote_stock_quote last_price 322.96 on the cycle immediately preceding the close; cadence tightened 60s -> 45s -> 30s as the distance shrank",
+  "close_out_et": "1245",
+  "flatten_due_at_check": false,
+  "clock": "date-specific half-day session 2026-11-27: entries_stop_et 1245, close_out_et 1245 (NYSE shuts 13:00 ET); the stop fired at 10:25 ET, well before it"
+ },
+ "direction": "short",
+ "entry_fill": "322.505",
+ "et_time": "2026-11-27T10:30:07-05:00",
+ "mode": "WATCH",
+ "notes": [
+  "exit_reason stop: this pam-watch session detected the breach on its own quote read and submitted the market close; the 322.925 level actually traded (322.96 print, then the close filled 323.01), so this is a monitored stop, not an N84 flatten",
+  "monitor session id cited for the stop per N91: <QCA_SESSION_ID>",
+  "no entry, target or stop leg was filed this session; the only accepted order is the market close 3315224",
+  "first close send was rejected: sim_trade_input_order(order_side 2 SELL, order_type 3, qty 77) -> {\"ret_code\":-5,\"ret_msg\":\"backend business error\"}. A short is closed by a BUY, not a SELL (corroborated by the STX watcher close 3315209, which used order_side 1 for a short); nothing priced, size integral, symbol valid, so the side was the only remaining cause. Resent ONCE with order_side 1 -> success 3315224. The rejected attempt created no order: the complete history read (91 rows, has_more false) contains no other JPM row",
+  "quota before the close came from a fresh complete sim_trade_history_order_list read (page_size 100, has_more false): 7 filled order ids on 2026-11-27 of the 200/day ceiling, nothing resting in JPM; post-exit book confirms close_order_slots 194",
+  "fallback monitor schedule <QCA_SCHEDULE_ID> was left as found and not paused by this session: US.KO, US.NEM and US.NFLX remain open, each owned by its own pam-watch session, and pausing the shared fallback would strip their secondary protection; status reported in this shard",
+  "race check before the close: no JPM close order pending (status 1/2/3) and none filled in the last 5 minutes; only entry 3315181 status 4 existed",
+  "executor entry shard 1000A-JPM-exec.json recorded recheck_disagreement (R6+R1+R8 flag only); not acted on by this session"
+ ],
+ "open_qty_before": 77,
+ "order": {
+  "avg_fill_price": "323.01",
+  "close_order_id": "3315224",
+  "create_time_us": 1795793135000000,
+  "cum_qty": "77",
+  "order_trade_time_type": 1,
+  "order_type": 3,
+  "price_sent": null,
+  "qty": "77",
+  "ret_code": 0,
+  "ret_msg": "success",
+  "side": "buy (close short)",
+  "status": 4,
+  "update_time_us": 1795793139000000
+ },
+ "post_exit_observation": {
+  "broker_nav_total_asset": "99464.313",
+  "captured_at": "2026-11-27T15:25:51Z",
+  "close_order_slots": 194,
+  "daily_halted": false,
+  "daily_net_pnl": "13.708",
+  "opening_nav": "99450.605",
+  "flatten_required": false,
+  "observation_persisted": true,
+  "observation_sha256": "3c03638cc6f691925ab8432f4e0bc6244322efd92f07b9ab78f09c16cfed9790",
+  "open_symbols": [
+   "US.KO",
+   "US.NEM",
+   "US.NFLX"
+  ],
+  "order_rows": 91,
+  "pass": true,
+  "pending_orders": 0,
+  "portfolio_drawdown_fraction": "0.0059105977",
+  "portfolio_halted": false,
+  "portfolio_peak_nav": "100055.702",
+  "published": "PUSHED b25d64893bb00f6540f605fc51343286d5fade93",
+  "refetch": "FETCHED b25d64893bb00f6540f605fc51343286d5fade93 remote=b25d64893bb00f6540f605fc51343286d5fade93",
+  "risk_records": [
+   "cloud/state/risk/risk-3c03638cc6f691925ab8432f4e0bc6244322efd92f07b9ab78f09c16cfed9790.json"
+  ],
+  "snapshot": "cloud/state/runs/2026-11-27/watchjpm-postexit-snapshot.json",
+  "snapshot_sha256": "4c3bf91a5fee61f418931c6ff0635f4202ac2fbbcd3309391388a136584c293f",
+  "jpm_open": false
+ },
+ "protection": {
+  "book_after": "JPM qty 0 (pstn_id 727320, today_turnover -38.885); KO +255, NEM -200, NFLX -179 remain, each owned by its own session",
+  "handed_off_at_et": "10:30:07",
+  "open_qty": 0,
+  "record": "cloud/state/protection/US_JPM.json status=closed closed_reason=stop closed_by_session=<QCA_SESSION_ID>",
+  "sibling_cancelled": "none - record carried target_order_id null, nothing rested",
+  "stop_mechanism": "watch_session",
+  "stop_trigger": "322.925",
+  "target_order_id": null,
+  "verified": true
+ },
+ "realized": {
+  "gross_round_trip": -38.885,
+  "friction_estimate": "not exposed by the checker; one full spread at the breach read is a scenario, not an empirical slippage guarantee; historical gross risk_realized left unchanged",
+  "vs_entry_basis": "entry fill 322.505 vs reference 322.31 (+0.195 adverse for a short); close fill 323.01 vs trigger 322.925 (+0.085 adverse) = the measured stop slippage",
+  "write_to_gross_risk_realized": false
+ },
+ "role": "pam-3-executor",
+ "session_date_et": "2026-11-27",
+ "session_id": "<QCA_SESSION_ID>",
+ "symbol": "US.JPM",
+ "ticker": "JPM"
+}

@@ -1,0 +1,118 @@
+{
+ "role": "pam-3-executor",
+ "mode": "MONITOR",
+ "tick_label": "0916",
+ "et_session_date": "2026-11-19",
+ "now_et": "2026-11-19T09:16:08-05:00",
+ "account": "5830214",
+ "market": 100,
+ "monitor": "FAIL",
+ "open": 0,
+ "resting": 0,
+ "headline": "Book is factually flat and quiet, but the risk-evidence check expired 2 seconds past valid_until, so monitor=CLEAN is NOT claimed. Three complete evidence attempts were used for this tick; per policy exhaustion means no healthy claim.",
+ "clock": {
+  "raw_json": {"close_out_et": "1545", "entries_allowed": false, "entries_stop_et": "1530", "flatten_due": false, "now_et": "2026-11-19T09:11:14.165044-05:00", "reason": "outside_entry_window", "session_date_et": "2026-11-19"},
+  "exit_code": 2,
+  "date_specific_deadline": "2026-11-19 is not Nov 25 (13:00 stop / 13:45 flat) or Nov 27 (12:45); normal 09:30-15:30 entries and 15:45 close-out apply; flatten_due=false so no early deadline enforcement this tick",
+  "note": "MONITOR never enters regardless of clock; pre-open window means no new entry is permitted anyway"
+ },
+ "book_read": {
+  "cash_info": {"ret_code": 0, "ret_msg": "success", "data": {"balance": "100041.536", "hold": "0", "long_mv": "0", "max_power_long": "200083.072", "mv": "0", "realized_profit": null, "short_mv": "0", "total_asset": "100041.536", "unrealized_profit": null}},
+  "position_list": {"ret_code": 0, "ret_msg": "success", "data": {"positions": []}},
+  "history_pages": "1 page, pagination.has_more=false, next_key=0, 19 orders, every leg terminal (status 4 filled / 5 cancelled); zero NEW / PARTIAL_FILLED / PENDING legs; identical responses at 09:11:28, 09:13:40 and 09:15:06 ET",
+  "last_terminal_legs_et": [
+   "3299829 META target SELL-limit 56@616.01 cancelled, cum_qty 0",
+   "3299828 META stop exit SELL 56 filled avg 615.472",
+   "3299774 WMT target BUY 158@126.82 filled (short cover)"
+  ],
+  "fills_since_et_midnight_2026_11_19": 0,
+  "fills_basis": "max order update_time in the batch is 1795033219000000 us; ET midnight 2026-11-19 = 1795064400000000 us, so no leg was touched today"
+ },
+ "nav_report": {
+  "broker_nav_total_asset": "100041.536",
+  "initial_capital": "100000",
+  "account_net_change_since_start": "41.536",
+  "account_return_since_start_pct": "0.04153600",
+  "daily_opening_nav_frozen": "100041.536",
+  "daily_net_pnl": "0.000",
+  "daily_loss_fraction": "0",
+  "daily_loss_limit": "0.02",
+  "daily_halted": false,
+  "daily_trip": null,
+  "portfolio_peak_nav": "100041.536",
+  "portfolio_drawdown_fraction": "0",
+  "portfolio_drawdown_limit": "0.05",
+  "portfolio_halted": false,
+  "portfolio_trip": null,
+  "flatten_required": false,
+  "baseline_eligible": true,
+  "observation_persisted_final_claim": "NOT confirmed for a healthy claim: the record-risk pass emitted the observation and it was published, but the post-publish book check on the refetched clone ran after valid_until, so drawdown.observation_persisted=true was never returned by a passing check this tick",
+  "peak_basis": "maximum observed broker NAV; unobserved historical intraday peaks are unknown",
+  "static_nav_basis_note": "static_nav_basis 99935 is a stored parameter, not initial capital and not a NAV substitute; none was used"
+ },
+ "quota": {
+  "close_order_slots": 196,
+  "executed_orders_lookback": 4,
+  "quota_basis": "unique filled order IDs updated in conservative rolling lookback; partial cancellations count once",
+  "used_this_tick": 0,
+  "note": "quota figure came from the --record-risk pass output; no order was submitted, so nothing was consumed"
+ },
+ "halt_and_alert_state": {
+  "daily_halted": false,
+  "portfolio_halted": false,
+  "flatten_required": false,
+  "liquidity_alert": false,
+  "maintenance_headroom_estimate": "100041.536",
+  "broker_remaining_liquidity": null,
+  "date_specific_flatten_due": false,
+  "note": "no halt trip, so no forced flattening was due; risk-reducing duty was not triggered"
+ },
+ "protection": {
+  "open_qty": 0,
+  "stop_trigger": null,
+  "stop_mechanism": "none",
+  "target_order_id": null,
+  "sibling_cancelled": null,
+  "handed_off_at_et": null,
+  "book_after": "sim_trade_position_list -> positions: [] ; sim_trade_history_order_list -> 19 orders, has_more=false, no NEW/PARTIAL leg (09:15:06 ET batch)",
+  "verified": true,
+  "note": "Nothing is open, so no position is unmanaged and no protection record is required. stop_mechanism none is stated plainly: there is no resting stop and nothing to watch."
+ },
+ "shard_search": {
+  "paths_searched": ["cloud/state/runs/2026-11-18/*_exec*.json", "cloud/state/runs/2026-11-18/*_executor*.json", "cloud/state/runs/2026-11-19/*_exec*.json", "cloud/state/runs/2026-11-19/*_executor*.json"],
+  "latest": "cloud/state/runs/2026-11-19/0909_executor.json (monitor=CLEAN, open 0, resting 0)",
+  "conclusion": "No open-position protection record in any executor shard; this fire's independent broker read agrees the book is flat."
+ },
+ "orders_placed": [],
+ "orders_cancelled": [],
+ "orders_modified": [],
+ "exits": [],
+ "evidence": {
+  "raw_snapshot_attempt3": "cloud/state/runs/2026-11-19/20261119-091506-m3-book-snapshot.json",
+  "snapshot_sha256": "9c863ff34916837730dff17f7abd514e19a705db5d03f6717a12192bfe890e6e",
+  "risk_observation": "cloud/state/risk/risk-7f109b0fa3fd661a278666f2371c018acca2f3cccd08c3fd45a5e8c052041f7d.json",
+  "observation_sha256": "7f109b0fa3fd661a278666f2371c018acca2f3cccd08c3fd45a5e8c052041f7d",
+  "captured_at": "2026-11-19T09:15:06-05:00",
+  "history_start": "2025-01-01T00:00:00Z",
+  "history_end_used": "1795097706000000 (2026-11-19T14:15:06Z)",
+  "valid_until": "2026-11-19T14:16:06+00:00",
+  "record_risk_pass": "--mode book --record-risk exit 2 with reject_reasons=[risk_observation_not_persisted]; risk_record_path returned, so publication was mandatory and performed",
+  "transport": "PUSHED 323464b59acf5086a2658531af875edea5ed5eb2 (risk journal dir + exact snapshot filename); then FETCHED 323464b59acf5086a2658531af875edea5ed5eb2 remote=323464b59acf5086a2658531af875edea5ed5eb2 - observation and raw snapshot present in the clone",
+  "post_publish_check_verbatim": "exit 2, pass=false, reject_reasons=[\"incomplete_or_invalid_evidence: stale or future broker snapshot\"] at now_et 2026-11-19T09:16:08 (62s after capture, 2s past valid_until)"
+ },
+ "attempts": [
+  "attempt 1 (captured_at 09:11:28 ET, snapshot 20261119-091128-m1): --record-risk exit 2 reject incomplete_or_invalid_evidence: stale or future broker snapshot at 09:13:04 (96s elapsed); no risk_record_path, nothing published from that batch",
+  "attempt 2 (captured_at 09:13:40 ET, snapshot 20261119-091340-m2): --record-risk exit 2 same reject reason at 09:14:46 (66s elapsed); no risk_record_path, nothing published; files retained in staging, not used for any claim",
+  "attempt 3 (captured_at 09:15:06 ET, snapshot 20261119-091506-m3): --record-risk at 58s produced observation risk-7f109b0f and risk_record_path; observation + exact snapshot PUSHED (323464b) and refetch FETCHED SHA = remote SHA with both present in the clone; the post-publish book check at 09:16:08 ET missed valid_until by 2s -> FAIL, no CLEAN and no healthy claim. Three complete attempts is the cap; no stale approval substituted."
+ ],
+ "actions_not_taken": [
+  "No entry, no target leg, no close, no cancel - flat book with no resting orders and no halt trip.",
+  "No polling loop, no sleep; the one-minute clock is the loop.",
+  "No account_* tool called (that family addresses the real FUTUSG margin account and is denied for this book).",
+  "No trading_order_place / _replace / _cancel / _confirm called.",
+  "No --now supplied to compliance.py; no fabricated baseline; no journal edit, deletion or rebootstrap; no replacement record manufactured.",
+  "No decision-log row: this tick evaluated no candidate signal and executed nothing."
+ ],
+ "remediation_note": "Recurring friction: the collect -> record -> publish -> refetch -> check chain needs ~60s wall time, and two of three batches lose it to tool round-trips. This tick's chain needed 62s. Worth fixing on the scheduler/pipeline side (tighter batched chain, or fewer interleaved reads), not by widening the 60s control, which stays as written.",
+ "run_state": "FAIL monitor=NOT_CLEAN evidence_window_expired open=0 resting=0 (book factually flat, no halt, nothing unmanaged)"
+}

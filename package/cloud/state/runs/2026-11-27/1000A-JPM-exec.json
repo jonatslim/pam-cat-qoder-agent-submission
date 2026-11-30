@@ -1,0 +1,148 @@
+{
+ "tick": "1000A",
+ "role": "pam-3-executor",
+ "symbol": "US.JPM",
+ "et_date": "2026-11-27",
+ "session_id": "pam-exec-2026-11-27-1000A-JPM",
+ "mode": "entry",
+ "path": "fast",
+ "fast_verdict": {
+  "verdict": "PLACE",
+  "drift": 0.2171,
+  "collar_atr20": 0.8521,
+  "approved_valid_until": "2026-11-27T15:18:55.339458+00:00",
+  "f1_quote_read_utc": "2026-11-27T15:12:51.461Z",
+  "inputs_from_fresh_reads": {
+   "position_qty": 0,
+   "resting_orders_jpm": 0,
+   "ref_price_live_bid": 322.36,
+   "max_sell_short_qty": 448
+  },
+  "book": "strict",
+  "lp_verified": true
+ },
+ "gate_prescreen": {
+  "handoff": "cloud/state/runs/2026-11-27/1000A-handoff.json",
+  "plan_batch_captured_at": "2026-11-27T15:10:55.339458+00:00",
+  "valid_until": "2026-11-27T15:18:55.339458+00:00",
+  "snapshot_sha256": "332c532ec6e7220d581d52d43ec9c6fde661f2b552dcb85ef0595b40e0c02095",
+  "setup_class": "UR",
+  "atr20": "1.7042",
+  "signal_bar": null,
+  "signal_bar_note": "gate plan and 1000A-candidates.json both carry signal_bar None for this bullet; not guessed here",
+  "note": "advisory pre-screen only; the authority was exec_fast PLACE on that approval, verified against my own fresh book/quote reads"
+ },
+ "entry_basis": {
+  "mode": "market",
+  "planned_entry": "322.1429",
+  "reference_price": "322.31",
+  "estimated_fill": "322.31",
+  "entry_order_type": 3,
+  "resting": false
+ },
+ "order": {
+  "order_id": "3315181",
+  "acc_id": "5830214",
+  "market": 100,
+  "symbol": "US.JPM",
+  "direction": "short",
+  "qty": "77",
+  "order_type": 3,
+  "price_sent": null,
+  "order_trade_time_type": 1,
+  "text": "PAM 1000A-JPM fast-JPM market entry short x77",
+  "create_time_us": 1795792390000000,
+  "update_time_us": 1795792392000000,
+  "approval_to_order_seconds": 19,
+  "approval_to_order_bound": "F1 quote 15:12:51.461Z -> broker create_time 15:13:10Z"
+ },
+ "fill": {
+  "status": 4,
+  "status_label": "FILLED",
+  "cum_qty": "77",
+  "avg_fill_price": "322.505",
+  "unfilled_remainder": 0,
+  "cancel_needed": false,
+  "slippage_vs_reference": 0.195,
+  "slippage_vs_reference_pct": 0.0605,
+  "note": "market-order price cost measured against entry_basis.reference_price 322.31; nothing else measures it"
+ },
+ "book_readback": {
+  "position": "JPM qty -77, qty_avbl -77, cost 322.505, cur 322.37, mv -24822.49",
+  "siblings_this_tick": {
+   "US.KO": "long 255 (order 3315177, fill 97.167)",
+   "US.NFLX": "short 179 (order 3315178, fill 60.466)",
+   "US.STX": "short 11 (order 3315180, fill 488.06)",
+   "NEM": "short 200 (1000B, entry order 3315172 status 5 cancelled)"
+  },
+  "history": "single page, has_more false, 5 orders, all terminal (status 4/5); no resting leg on the book",
+  "cash": {
+   "balance": "37434.204",
+   "total_asset": "99451.698",
+   "mv": "-37310.69",
+   "long_mv": "24769.425",
+   "short_mv": "-62080.115",
+   "hold": "0"
+  }
+ },
+ "protection": {
+  "open_qty": -77,
+  "entry_fill": "322.505",
+  "stop_trigger": "322.925",
+  "stop_mechanism": "watch_session",
+  "target_order_id": null,
+  "target_price": "319.945",
+  "sibling_cancelled": null,
+  "canonical_record": "cloud/state/protection/US_JPM.json",
+  "levels_reanchored": false,
+  "handed_off_at_utc": "2026-11-27T15:14:05Z",
+  "book_after": "JPM qty -77 @ cost 322.505",
+  "verified": true
+ },
+ "no_target_order": "Florence 2026-11-20: the watcher is the only exit, stop AND target; nothing rests after the entry. legs.stop place=never; a close-side limit there is the N84 flatten.",
+ "watch": "WATCH STARTED <QCA_SESSION_ID> first message HTTP 200 (fallback schedule not touched)",
+ "post_entry_observation": {
+  "snapshot": "cloud/state/runs/2026-11-27/1000A-JPM-postentry-snapshot.json",
+  "snapshot_sha256": "905106f53045b3c89f53fe9db61ac9beccb6359df498d09e101d8cf2fa8ea2c1",
+  "captured_at": "2026-11-27T15:14:25.716544+00:00",
+  "valid_until": "2026-11-27T15:22:25.716544+00:00",
+  "risk_record": "cloud/state/risk/risk-f41d1c1ea2cc9f7f15f71526762614abad642a95a3d653193526e73e17e59019.json",
+  "pushed": [
+   "f78d2d3 (protection record + shard)",
+   "aa5b865 (risk observation + exact snapshot)"
+  ],
+  "refetched_sha": "aa5b8655a1a8666f2bda984698a28aead51a5d6a",
+  "rerun_on_clone_same_snapshot": {
+   "pass": true,
+   "nav": "99451.698",
+   "opening_nav": "99450.605",
+   "daily_net_pnl": "1.093",
+   "daily_halted": false,
+   "portfolio_halted": false,
+   "portfolio_peak_nav": "100055.702",
+   "portfolio_drawdown_fraction": "0.0060366774",
+   "flatten_required": false,
+   "entry_allowed": true,
+   "close_order_slots": 196,
+   "pending_orders": 0,
+   "open_positions": 5,
+   "liquidity_alert": false,
+   "observation_persisted": true
+  }
+ },
+ "recheck": {
+  "path": "full rule-15 cycle AFTER the order (F4), flag-only",
+  "plan": "cloud/state/runs/2026-11-27/exec-1000A-JPM-plan.json",
+  "plan_sha256": "47924848187fae426d7324b34b066c92012bc713c9534e1156585f950e7a99be",
+  "exec_guard": "/data/out/2026-11-27/exec-1000A-JPM.guard.json started_at 15:14:25.716343Z budget 240 s; decide ran 15:15:48Z, inside budget",
+  "payload": "/tmp/exec/1000A-JPM/01..06 (6 raw answers, decide parsed all, no exit 3)",
+  "verdict": {
+   "action": "no_entry",
+   "pass": false,
+   "rule_ref": "R6 + R1 + R8",
+   "dispatchable": false
+  },
+  "classification": "recheck_disagreement (FLAG, not a decline): after the fill the fresh cycle necessarily sees the position already open (R6), the entry risk cap spent (R1) and close-side capacity booked against the short (R8) - the known post-fill artifact recorded for this project. No cancel, no close, no retry; the entry stands on the exec_fast PLACE inside its own valid_until.",
+  "evidence": "blackout: compliance.py --blackout-audit ok=true, 18 rows parsed; the only 2026-11-27 row is 13:00 ET macro star 1 (below the star>=3 threshold) - no star>=3 event within +/-15 min of the 10:12-10:13 ET dispatch, so no event_blackout bar (N79/N21, section 0.3 rule 1). Universe: order accepted and filled ret_code 0, so not broker-untradeable (N110)."
+ }
+}

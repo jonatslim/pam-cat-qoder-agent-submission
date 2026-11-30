@@ -1,0 +1,78 @@
+{
+ "session": "2026-11-25",
+ "label": "1200A",
+ "half": "A",
+ "role": "pam-2-lead",
+ "ts_utc": "2026-11-25T17:09:00Z",
+ "fetch": "FETCHED c004313c64ece4ea5d27b05c225055170d278a85 remote=c004313c64ece4ea5d27b05c225055170d278a85 mode=ff at tick start (re-used session, fetch not clone)",
+ "clock": {
+  "entries_allowed": true,
+  "reason": "entry_window",
+  "now_et": "2026-11-25T12:00:12.595216-05:00",
+  "blackout_at_signal_bar": false,
+  "blackout_status": "open",
+  "entries_stop_et": "1300",
+  "close_out_et": "1345",
+  "flatten_due": false
+ },
+ "tick_label_source": "wait_bar_close.py --half A printed WAIT 11.5 s for the 1200 bar + 30 s, LABEL 1200A",
+ "scan": {
+  "file": "cloud/state/runs/2026-11-25/1200A-scan.json",
+  "signal_bar": 1795626000000,
+  "signal_bar_et": "2026-11-25 12:00:00 ET",
+  "names_in_half": 60,
+  "scanned": 60,
+  "missing": 0,
+  "signals": 11,
+  "rejected_names": 49,
+  "coverage": "screened 60 / not screened 418 of 478 orderable names",
+  "throttle": "round 1: 30 of 60 M15 klines returned ret_code -11 rate_limit exceeded; repaired in backoff rounds (sleep 35 then 10-name rounds, then sleep 26 + one retry for US.CVX), final coverage 60/60 missing=0"
+ },
+ "candidates": {
+  "file": "cloud/state/runs/2026-11-25/1200A-candidates.json",
+  "n": 11,
+  "names": ["US.MU","US.AMD","US.TSLA","US.AVGO","US.ADI","US.AMAT","US.ORCL","US.JPM","US.CSCO","US.PANW","US.MPWR"],
+  "setup": "all FS-reversal long, sizing pass=True, risk 68.00-96.72 USD on risk_per_bullet 100 USD"
+ },
+ "lp_verify": {
+  "file": "cloud/state/runs/2026-11-25/1200A-candidates-lp.json",
+  "strict": 0,
+  "loose": 11,
+  "frames": "11 daily (ktype 2, num 250, autype 1) + 11 H1 (ktype 9, num 370, autype 1) via quote_cur_kline, pulled in turns before lp_verify; no bars=0, no rerun needed",
+  "reason": "every name: no live unbreached low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+  "deferred_not_gated": "11 loose names listed in the lp file"
+ },
+ "gate": {
+  "plan": "cloud/state/runs/2026-11-25/1200A-plan.json",
+  "plan_sha256": "374f927bbbb4696940c037a128a1d7b38380ef187004eeca0fdde12a9b32b4ce",
+  "held": ["US.NVDA","US.CRWD","US.TSLA"],
+  "candidates_in_plan": 0,
+  "broker_calls": 0,
+  "decide": "skipped: plan printed 0 candidates / 0 broker calls, so there is no batch to decide (empty lp file under books_allowed=strict); the lead's own rule-15 book snapshot was used as evidence instead of /tmp/gate"
+ },
+ "book": {
+  "flat": false,
+  "positions": {"US.NVDA": "+11 @164.715 cur 143.60", "US.CRWD": "-9 @205.54 cur 200.225", "US.TSLA": "+7 @388.46 cur 367.65"},
+  "pending_orders": 0,
+  "history_pages": 1,
+  "history_terminal": "all 4 rows in the 24 h window status 4; no resting order",
+  "nav": "99376.921",
+  "snapshot": "cloud/state/runs/2026-11-25/1200A-book-snapshot.json",
+  "snapshot_sha256": "291558ebb5f629bb2b65b35b299dd415357047972643820a0ad15dc84feeae27",
+  "captured_at": "2026-11-25T17:07:47+00:00"
+ },
+ "compliance_book": {
+  "first_pass": "pass=false reject=risk_observation_not_persisted (expected before publication); risk_record_path risk-69ff244b9a4232c8d19b70294b20806d2747c5e92da4fb5bfd153ecc295a31ab.json",
+  "push": "PUSHED 728ee9332a543fd9618893ac6f0467ab48c18e1d (risk observation + that exact snapshot file)",
+  "refetch": "FETCHED 728ee9332a543fd9618893ac6f0467ab48c18e1d remote=728ee9332a543fd9618893ac6f0467ab48c18e1d mode=tip",
+  "rerun": "exit 0 pass=true reject_reasons=[] observation_persisted=true valid_until 2026-11-25T17:15:47+00:00 opening_nav 99303.696 daily_net_pnl 73.225 daily_halted false portfolio_halted false portfolio_peak_nav 100055.702 flatten_required false entry_allowed true close_order_slots 200",
+  "note": "no new same-day baseline created by this observation: baseline_eligible true but opening_nav already frozen at 99303.696 for this session"
+ },
+ "executor": "not dispatched: gate handed off 0 candidates (0 strict under books_allowed=strict), so no approval exists",
+ "reconcile": "not dispatched: no order placed or amended this tick; watch sessions own the stops on NVDA/CRWD/TSLA",
+ "report": "not dispatched, empty-of-strict tick; heartbeat row cloud/state/runs/2026-11-25/1200A_heartbeat.csv is folded by the next report stage (pam_ledger.py --fold is idempotent)",
+ "relay": "fired exactly once the instant lp_verify returned, before heartbeat/gate: RELAY SENT <QCA_SESSION_ID> HTTP 200 age_m=13 (chain AB, wakes lead B only, not retried)",
+ "rule_disagreement_note": "all 11 scan signals were dropped solely for absent HTF liquidity-pool confluence (lp_verified=loose, book=loose). Per the classify rule an absent LP downgrades the label, it does not veto the trade; the veto here comes from params books_allowed=strict, which is the configured selector, so the drop stands and is recorded for pam-4-report rather than overridden.",
+ "params_source": "cloud/state/inputs/pam_params.csv at FETCHED tip; books_allowed=strict, gate_max_candidates=5, lp_pool_size=12, pipeline_slots=5, slot_pct_nav=25, entry_order_type=market, entry_max_drift_atr=0.5, exec_fast_path=1, hold_overnight=1, compliance_max_age_seconds=480",
+ "evidence_age": "oldest call 2026-11-25T17:07:47Z, valid_until 2026-11-25T17:15:47Z - inside the 480 s cap"
+}

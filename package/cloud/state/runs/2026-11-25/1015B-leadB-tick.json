@@ -1,0 +1,467 @@
+{
+ "book": {
+  "acc_id": "5830214",
+  "cash": {
+   "balance": "94200.216",
+   "hold": "0",
+   "long_mv": "4114.755",
+   "max_power_long": "192515.187",
+   "mv": "2348.505",
+   "realized_profit": null,
+   "short_mv": "-1766.25",
+   "total_asset": "99374.721",
+   "unrealized_profit": null
+  },
+  "flat": false,
+  "history_pagination": null,
+  "history_rows": [
+   {
+    "order_id": "3311378",
+    "side": 2,
+    "status": 4,
+    "symbol": "DASH",
+    "text": "PAM watch-DASH stop monitored market close x155 (trigger 159.52) sess <QCA_SESSION_ID>"
+   },
+   {
+    "order_id": "3311366",
+    "side": 1,
+    "status": 4,
+    "symbol": "DASH",
+    "text": "PAM 1515-DASH fast-DASH market entry long x155"
+   },
+   {
+    "order_id": "3311293",
+    "side": 1,
+    "status": 4,
+    "symbol": "TTWO",
+    "text": "PAM watch-TTWO target monitored market close x63 (target 222.45) sess <QCA_SESSION_ID>"
+   },
+   {
+    "order_id": "3311247",
+    "side": 2,
+    "status": 4,
+    "symbol": "TTWO",
+    "text": "PAM 1315B-TTWO fast-TTWO market entry short x63"
+   }
+  ],
+  "market": 100,
+  "note": "the tick read no order; book is unchanged from 0945B (NVDA +11, CRWD -9, TSLA +7) and every history row is terminal (status 4), so nothing new executed; per-trade pam-watch sessions own these stops",
+  "positions": [
+   {
+    "buy_avg_price": "164.715",
+    "cost_price": "164.715",
+    "cur_price": "143.307",
+    "market": 100,
+    "mv": "1576.377",
+    "profit": "-235.488",
+    "profit_ratio": "-12.996994809215916",
+    "pstn_id": "726136",
+    "pstn_type": 0,
+    "qty": "11",
+    "qty_avbl": "11",
+    "realized_profit": null,
+    "stock_name": "NVIDIA",
+    "symbol": "NVDA",
+    "today_buy_avg_price": null,
+    "today_buy_qty": null,
+    "today_buy_turnover": null,
+    "today_profit": null,
+    "today_sell_avg_price": null,
+    "today_sell_qty": null,
+    "today_sell_turnover": null,
+    "today_turnover": "-132.803",
+    "unrealized_profit": null
+   },
+   {
+    "buy_avg_price": "205.54",
+    "cost_price": "205.54",
+    "cur_price": "196.25",
+    "market": 100,
+    "mv": "-1766.25",
+    "profit": "83.61",
+    "profit_ratio": "4.519801498491778",
+    "pstn_id": "726094",
+    "pstn_type": 1,
+    "qty": "-9",
+    "qty_avbl": "-9",
+    "realized_profit": null,
+    "stock_name": "CrowdStrike",
+    "symbol": "CRWD",
+    "today_buy_avg_price": null,
+    "today_buy_qty": null,
+    "today_buy_turnover": null,
+    "today_profit": null,
+    "today_sell_avg_price": null,
+    "today_sell_qty": null,
+    "today_sell_turnover": null,
+    "today_turnover": "131.49",
+    "unrealized_profit": null
+   },
+   {
+    "buy_avg_price": "388.46",
+    "cost_price": "388.46",
+    "cur_price": "362.46",
+    "market": 100,
+    "mv": "2537.22",
+    "profit": "-182",
+    "profit_ratio": "-6.6930958142408485",
+    "pstn_id": "726093",
+    "pstn_type": 0,
+    "qty": "7",
+    "qty_avbl": "7",
+    "realized_profit": null,
+    "stock_name": "Tesla",
+    "symbol": "TSLA",
+    "today_buy_avg_price": null,
+    "today_buy_qty": null,
+    "today_buy_turnover": null,
+    "today_profit": null,
+    "today_sell_avg_price": null,
+    "today_sell_qty": null,
+    "today_sell_turnover": null,
+    "today_turnover": "-155.54",
+    "unrealized_profit": null
+   }
+  ]
+ },
+ "clock": {
+  "blackout_at_signal_bar": false,
+  "command": "python3 scripts/compliance.py --mode clock",
+  "entries_allowed": true,
+  "reason": "entry_window",
+  "special_session": "2026-11-25 early_flatten: entries_stop_et 1300, close_out_et 1345 (gate clock echoes both)"
+ },
+ "data_calls": {
+  "first_pass": "30/60 ret_code 0; 28/60 ret_code -11 'rate limit exceeded' (too many requests, retry after 38s); VRTX+HPQ returned no result block",
+  "htf_pulls": "18 calls for the 9 candidates (quote_cur_kline ktype 2 num 250 autype 1 daily + ktype 9 num 370 autype 1 H1), all ret_code 0, none deferred_by_gate_cap",
+  "m15_frame_params": {
+   "autype": 1,
+   "ktype": 7,
+   "num": 370
+  },
+  "m15_frames": 60,
+  "repair": "3 rounds of re-issue with 40 s backoff (12/12/6 names at 15:22:30Z, 15:23:38Z, then 6 names); every name came back ret_code 0; no call retried more than twice",
+  "snapshot": "quote_market_snapshot 60 codes -> /tmp/tool-outputs/mcp_88e8dc088d4753359ab75c84.txt",
+  "tool_name_note": "the bare name quote_cur_kline and moomoo-mcp__quote_cur_kline both answered 'Tool does not exist in this session'; only mcp__moomoo-mcp__quote_cur_kline resolves in THIS lead session, so it was used. Recorded, not reinterpreted."
+ },
+ "disagreement_recorded": {
+  "gate_claim": "risk_observation_not_persisted: the observation of this snapshot is not in the refetched remote journal (summary.evidence_not_persisted=1)",
+  "handling": "the script's answer wins for the verdict (no_entry, no dispatch); the contradiction is recorded here and in the journal-visible gate shard rather than resolved silently. The primary blocker (risk_state_unavailable) is independent of it, so the outcome stands either way.",
+  "lead_direct_check": "at the refetched tip 5b66099288a73190579d47d2cec2af531bc4ed98 the observation risk-f33b3d6487d...json IS present in cloud/state/risk and `git log -1 -- <that file>` returns 5b66099; snapshot_sha256 85af8bbf19cdde19ac5a168d115aba8e6266de2d50bb495d5fcffab8d97e1ecf matches the compliance block"
+ },
+ "duplicate_guard": "no 10xx B shards existed in the clone at tick start, so the bar was not already evaluated",
+ "executor": {
+  "dispatched": false,
+  "reason": "dispatch_ready=false; the only strict candidate (GE) was refused by compliance, so there is no hand-off and nothing to place"
+ },
+ "gate": {
+  "action": "no_entry",
+  "captured_at": "2026-11-25T15:27:54.233278+00:00",
+  "compliance_verbatim": {
+   "approved_order": null,
+   "captured_at": "2026-11-25T15:27:54.233278+00:00",
+   "close_order_slots": 200,
+   "executed_orders_lookback": 0,
+   "nav": "99374.721",
+   "open_positions": 3,
+   "open_symbols": [
+    "US.CRWD",
+    "US.NVDA",
+    "US.TSLA"
+   ],
+   "pass": false,
+   "pending_orders": 0,
+   "reject_reasons": [
+    "risk_state_unavailable: conflicting persisted opening NAV"
+   ],
+   "snapshot_sha256": "85af8bbf19cdde19ac5a168d115aba8e6266de2d50bb495d5fcffab8d97e1ecf",
+   "valid_until": "2026-11-25T15:35:54.233278+00:00"
+  },
+  "dispatch_ready": false,
+  "evidence": "raw broker answers saved verbatim under /tmp/gate (01_cash_info, 02_position_list, 03_history_order_list, 04_market_snapshot, 05_order_book_GE, 06_max_buy_sell_GE); all parsed; snapshot+observation published by the gate as cloud/state/runs/2026-11-25/ge-a1-snapshot.json + cloud/state/risk/risk-f33b3d6487d70064c28d19ac1cf0d62b93211d74d1742ed76251995ecc8a0d10.json",
+  "held_symbols_at_plan": [
+   "US.NVDA",
+   "US.CRWD",
+   "US.TSLA"
+  ],
+  "phases": "gate_batch.py --phase plan (6 broker calls) -> one turn issuing all 6 -> --phase decide",
+  "plan_sha256": "d00fb7ad5e161836412a6ef60e64e4050a6c5187c0683f8aff213b6a044c713d",
+  "rule_ref": "risk_state_unavailable + risk-observation-not-persisted-remote",
+  "shards": [
+   "cloud/state/runs/2026-11-25/1015B-plan.json",
+   "cloud/state/runs/2026-11-25/1015B.json",
+   "cloud/state/runs/2026-11-25/1015B-gate.csv"
+  ],
+  "summary": {
+   "candidates": 1,
+   "compliance_pass": 0,
+   "dispatchable": 0,
+   "displaced": 0,
+   "evidence_not_persisted": 1,
+   "expired_at_check": 0,
+   "orders_placed_by_gate": 0,
+   "refusal_code": null
+  },
+  "valid_until": "2026-11-25T15:35:54.233278+00:00"
+ },
+ "half": "B",
+ "label_source": "scripts/wait_bar_close.py --half B printed LABEL 1015B (NOWAIT, bar already closed)",
+ "lp_verify": {
+  "command": "python3 scripts/lp_verify.py --candidates 1015B-candidates.json --params cloud/state/inputs/pam_params.csv --out 1015B-candidates-lp.json",
+  "deferred_not_gated": [
+   {
+    "book": "loose",
+    "symbol": "US.LIN",
+    "why": "loose"
+   },
+   {
+    "book": "loose",
+    "symbol": "US.REGN",
+    "why": "loose"
+   },
+   {
+    "book": "loose",
+    "symbol": "US.EOG",
+    "why": "loose"
+   },
+   {
+    "book": "loose",
+    "symbol": "US.TGT",
+    "why": "loose"
+   },
+   {
+    "book": "loose",
+    "symbol": "US.DHR",
+    "why": "loose"
+   },
+   {
+    "book": "loose",
+    "symbol": "US.HON",
+    "why": "loose"
+   },
+   {
+    "book": "loose",
+    "symbol": "US.CVS",
+    "why": "loose"
+   },
+   {
+    "book": "loose",
+    "symbol": "US.VRTX",
+    "why": "loose"
+   }
+  ],
+  "loose_deferred": [
+   "LIN",
+   "REGN",
+   "EOG",
+   "TGT",
+   "DHR",
+   "HON",
+   "CVS",
+   "VRTX"
+  ],
+  "shard": "cloud/state/runs/2026-11-25/1015B-candidates-lp.json",
+  "strict": [
+   {
+    "direction": "long",
+    "distance_atr": 0.6948,
+    "lp_level": 312.22,
+    "ticker": "GE"
+   }
+  ],
+  "summary": "1 strict / 8 loose of 9; strict-only: 1 go to the gate, 8 dropped or deferred",
+  "verdicts": {
+   "CVS": "loose",
+   "DHR": "loose",
+   "EOG": "loose",
+   "GE": "strict",
+   "HON": "loose",
+   "LIN": "loose",
+   "REGN": "loose",
+   "TGT": "loose",
+   "VRTX": "loose"
+  }
+ },
+ "params_of_record": {
+  "books_allowed": "strict",
+  "cash_floor": "5000",
+  "compliance_max_age_seconds": "480",
+  "entry_max_drift_atr": "0.5",
+  "entry_order_type": "market",
+  "exec_fast_path": "1",
+  "executor_budget_seconds": "240",
+  "gate_max_candidates": "5",
+  "hold_overnight": "1, but 2026-11-25 is a special session: entries stop 1300 ET, close-out 1345 ET",
+  "lp_pool_size": "12",
+  "per_ticker_notional_cap": "35000",
+  "pipeline_slots": "5",
+  "risk_per_bullet": "100",
+  "scan_slice_size": "120 (frozen slice today = 120 names; half B block = 60)",
+  "slot_pct_nav": "25 percent of NAV (per_ticker_cap measured 24843.68025 = 0.25 x NAV 99374.721)"
+ },
+ "post_push_note": {
+  "collision_side_effect": "the same push re-overwrote cloud/state/runs/2026-11-25/0945B-book-snapshot.json, which a duplicate half-B session had changed after my 0945 push; the remote copy now holds MY 0945B bytes (captured_at 2026-11-25T15:05:51+00:00, NAV 99355.024, role pam-2-lead B). No immutable evidence was lost: both raw batches still exist as their own hash-named observations (risk-083cf5a3e.json 15:05:51 and risk-90571ca00.json 15:06:10) in cloud/state/risk. The snapshot-file path is shared and last-writer-wins, which is exactly why this tick's shards were named 1015B-leadB-tick.json.",
+  "no_order_this_tick": true,
+  "pushed": "PUSHED 605036b04b9757a7cd08421dd7a3bcf42e92ef52; refetch FETCHED 605036b remote=605036b (verified)",
+  "remote_files_confirmed": [
+   "1015B-scan.json",
+   "1015B-candidates.json",
+   "1015B-candidates-lp.json",
+   "1015B-plan.json",
+   "1015B.json",
+   "1015B-gate.csv",
+   "1015B-leadB-tick.json"
+  ]
+ },
+ "produced_by": "pam-2-lead (HALF=B)",
+ "reconcile": {
+  "dispatched": false,
+  "reason": "no order was placed or amended this tick and no stage reported a halt/flatten/unconfirmed readback of an order; the book was already non-flat at tick open and its watchers own the stops"
+ },
+ "report": {
+  "dispatched": false,
+  "reason": "evaluation evidence is already persisted as 1015B-gate.csv (one row, GE, strict, compliance F) plus the scan/lp/plan/gate/lead shards; the EOD report folds every shard with pam_ledger.py --fold. The halt is the already-escalated conflicting-baseline state and a bookkeeper cannot resolve it; recorded here for the next report stage instead of spending a child session per tick."
+ },
+ "risk_journal": {
+  "baseline_eligible_observations_today": [
+   [
+    "2026-11-25T14:36:08+00:00",
+    "99303.696",
+    "risk-802c1848f.json"
+   ],
+   [
+    "2026-11-25T14:40:39+00:00",
+    "99288.746",
+    "risk-fb4ca30f4.json"
+   ],
+   [
+    "2026-11-25T14:53:28+00:00",
+    "99299.026",
+    "risk-eceaf4572.json"
+   ],
+   [
+    "2026-11-25T14:57:26+00:00",
+    "99317.611",
+    "risk-d8b354804.json"
+   ],
+   [
+    "2026-11-25T14:59:05+00:00",
+    "99338.37",
+    "risk-c82fb0a3b.json"
+   ],
+   [
+    "2026-11-25T15:05:51+00:00",
+    "99355.024",
+    "risk-083cf5a3e.json"
+   ],
+   [
+    "2026-11-25T15:06:10+00:00",
+    "99359.876",
+    "risk-90571ca00.json"
+   ],
+   [
+    "2026-11-25T15:19:52+00:00",
+    "99383.661",
+    "risk-0bb41ac5d.json"
+   ],
+   [
+    "2026-11-25T15:27:54.233278+00:00",
+    "99374.721",
+    "risk-f33b3d648.json"
+   ]
+  ],
+  "close_order_slots": 200,
+  "count": 9,
+  "daily_halt": false,
+  "escalation": "already raised at 0930/0945/1015A; needs explicit human review of which observation is the session-opening baseline - the rule-15 collect->publish->refetch->check routine is itself the generator, so it must not be skipped, but this lead published no extra baseline of its own because the gate's batch already carried this tick's observation.",
+  "flatten_required": false,
+  "portfolio_halt": false,
+  "reject_reason": "risk_state_unavailable: conflicting persisted opening NAV",
+  "state": "fail-closed for new entries, account-wide"
+ },
+ "scan": {
+  "candidates_written": 9,
+  "command": "python3 scripts/scan_slice.py --tick 1015B-scan --date 2026-11-25 --half B --slice-file cloud/state/runs/2026-11-25/scan_slice_2026-11-25.csv",
+  "coverage": "screened 60 / not screened 418 of 478 orderable names",
+  "deferred_by_gate_cap": [],
+  "deferred_by_gate_cap_source": "1015B-candidates.json (the scan shard has no such key)",
+  "names_missing_bars": [],
+  "names_scanned": 60,
+  "reject_breakdown": {
+   "current_bar_is_not_an_EXE_sign": [
+    "DIS",
+    "PEP",
+    "DE",
+    "PM",
+    "APH",
+    "NOW",
+    "C",
+    "ISRG",
+    "TJX",
+    "BKNG",
+    "DLTR",
+    "CEG",
+    "WFC",
+    "RTX",
+    "PFE",
+    "ADBE",
+    "RCL",
+    "LMT",
+    "BSX",
+    "COP"
+   ],
+   "no_setup_pattern_completed": [
+    "MCD",
+    "NXPI",
+    "COHR",
+    "TTWO",
+    "ANET",
+    "TMO",
+    "MCHP",
+    "NKE",
+    "UBER",
+    "INTU",
+    "VRT",
+    "TMUS",
+    "ETN",
+    "ON",
+    "T",
+    "HOOD",
+    "PWR",
+    "GLW",
+    "BA",
+    "FCX",
+    "TER",
+    "MCK",
+    "SBUX",
+    "SMCI",
+    "CMI",
+    "ABT",
+    "VZ",
+    "UNP",
+    "ACN",
+    "SCHW",
+    "HPQ"
+   ]
+  },
+  "rejects": 51,
+  "shards": [
+   "cloud/state/runs/2026-11-25/1015B-scan.json",
+   "cloud/state/runs/2026-11-25/1015B-candidates.json"
+  ],
+  "signal_bar_time_key_ms": 1795619700000,
+  "signals": 9
+ },
+ "session_date_et": "2026-11-25",
+ "signal_bar_epoch_s": 1795619700,
+ "signal_bar_et": "2026-11-25 10:15:00 ET",
+ "signal_bar_time_key_ms": 1795619700000,
+ "tick_label": "1015B",
+ "transport": {
+  "fetch_at_shard_time": "FETCHED 5b66099288a73190579d47d2cec2af531bc4ed98 remote=5b66099288a73190579d47d2cec2af531bc4ed98 mode=tip kept=0",
+  "fetch_at_tick_start": "FETCHED e6864550e8f3f945af6a64b22dfe48bd30c4556b (re-used session, fetch not clone)",
+  "gate_publish": "PUSHED 5b66099288a73190579d47d2cec2af531bc4ed98 run 2026-11-25 1015B gate batch: 1 observation + cloud/state/runs/2026-11-25/ge-a1-snapshot.json",
+  "refetch_after_gate": "FETCHED 5b66099288a73190579d47d2cec2af531bc4ed98 remote=5b66099288a73190579d47d2cec2af531bc4ed98 mode=tip"
+ },
+ "verdict": "1015B half B: 60 names scanned, 9 setups, 1 strict (GE long, LP 312.22), gated with a complete fresh 480 s batch; compliance refused it with risk_state_unavailable: conflicting persisted opening NAV (plus the gate's own risk_observation_not_persisted claim, which my direct check of the refetched journal contradicts and which is recorded above). dispatch_ready=false -> no executor, no reconcile, no report child. No order touched the account. Book still NVDA +11 / CRWD -9 / TSLA +7, NAV 99374.721. Entries stay blocked account-wide for this session until the opening-NAV baseline conflict is reviewed."
+}

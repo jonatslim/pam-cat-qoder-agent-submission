@@ -1,0 +1,224 @@
+{
+ "role": "pam-2-lead",
+ "half": "B",
+ "tick_label": "1415B",
+ "et_session_date": "2026-11-24",
+ "ts_utc": "2026-11-24T19:28:30Z",
+ "signal_bar_time_key_ms": 1795547700000,
+ "signal_bar_et": "2026-11-24 14:15:00 ET",
+ "source": "clone fetched via mounted transport; FETCHED 66db0f9a3318914f81c49bb8b448aadaead96050 (remote tip, mode=ff), re-used session, no fresh clone",
+ "clock": {
+  "command": "python3 scripts/compliance.py --mode clock",
+  "exit": 0,
+  "entries_allowed": true,
+  "reason": "entry_window",
+  "blackout_at_signal_bar": false,
+  "note": "reported by scripts/scan_slice.py clock line; entry window 0930-1530 ET open at 14:15"
+ },
+ "duplicate_bar_check": "cloud/state/runs/2026-11-24/1415B-scan.json absent before this tick; label from scripts/wait_bar_close.py --half B (printed NOWAIT + LABEL 1415B)",
+ "universe": {
+  "slice_file": "cloud/state/runs/2026-11-24/scan_slice_2026-11-24.csv",
+  "slice_size_total": 120,
+  "half": "B",
+  "names_in_block": 60,
+  "names_scanned": 60,
+  "names_missing_bars": [],
+  "coverage": "screened 60 / not screened 418 of 478 orderable names"
+ },
+ "data_calls": {
+  "m15_klines": "60 x quote_cur_kline {ktype 7, num 370, autype 1}; round 0 returned 30/60, 30 failed with ret_code -11 rate limit exceeded (retry after 34-40s); repaired in three backoff rounds of 10 names (sleep 42 / 45 / 45), all 60 captured, no residual failures",
+  "snapshot": "one quote_market_snapshot for the 60 half-B codes -> /tmp/tool-outputs/mcp_d34caf9edb5aa9c561b8e7bc.txt (163,829 bytes)",
+  "account": "sim_trade_cash_info, sim_trade_position_list, sim_trade_history_order_list pages 1-2 (has_more=false on page 2), acc_id 5830214 market 100 only; no account_* call was made",
+  "htf": "6 x quote_cur_kline for the 3 candidates (daily ktype 2 num 250 autype 1; H1 ktype 9 num 370 autype 1), no start/end, all ret_code 0"
+ },
+ "scan": {
+  "command": "python3 scripts/scan_slice.py --tick 1415B-scan --date 2026-11-24 --half B --slice-file .../scan_slice_2026-11-24.csv --out .../1415B-scan.json --candidates-out .../1415B-candidates.json",
+  "first_try": true,
+  "signals": 3,
+  "candidate_count": 3,
+  "reject_breakdown_counts": {
+   "current_bar_is_not_an_EXE_sign": 12,
+   "no_setup_pattern_completed": 45
+  },
+  "not_exe_sign_names": [
+   "BKNG",
+   "LIN",
+   "AXP",
+   "TJX",
+   "NKE",
+   "T",
+   "VZ",
+   "CMI",
+   "ISRG",
+   "SCHW",
+   "VLO",
+   "MPC"
+  ],
+  "totals": {
+   "gross_notional_usd": 74561.59,
+   "gross_risk_realized_usd": 114.6,
+   "nav_usd": 99935
+  },
+  "candidates": [
+   {
+    "symbol": "US.PWR",
+    "setup_class": "FS-reversal",
+    "direction": "long",
+    "entry": 588.2575,
+    "zone": [
+     588.2575,
+     589.915
+    ],
+    "stop": 586.6,
+    "target": 591.58,
+    "qty": 42,
+    "risk": 69.72,
+    "pass": true
+   },
+   {
+    "symbol": "US.UNP",
+    "setup_class": "FS-continuation",
+    "direction": "long",
+    "entry": 289.695,
+    "zone": [
+     289.695,
+     290.03
+    ],
+    "stop": 289.36,
+    "target": 290.63,
+    "qty": 86,
+    "risk": 29.24,
+    "pass": true
+   },
+   {
+    "symbol": "US.MCD",
+    "setup_class": "FS-continuation",
+    "direction": "long",
+    "entry": 280.2221,
+    "zone": [
+     280.2221,
+     280.39
+    ],
+    "stop": 280.0543,
+    "target": 280.5857,
+    "qty": 89,
+    "risk": 15.64,
+    "pass": true
+   }
+  ],
+  "sizing_caveat": "scan_slice sizing block: spread_source=no snapshot payload given, spread unknown, sizing is preliminary and an upper bound; status=PRELIMINARY, NOT approval (no gate ran this tick, so no exact approved qty exists)"
+ },
+ "lp_verify": {
+  "command": "python3 scripts/lp_verify.py --candidates .../1415B-candidates.json --params cloud/state/inputs/pam_params.csv --out .../1415B-candidates-lp.json",
+  "generated_at": "2026-11-24T19:27:51.480569+00:00",
+  "strict_only": true,
+  "rule": "3-bar unbreached pivots on daily+H1, tolerance 1 x ATR20(M15), wing 3",
+  "strict": 0,
+  "loose": 3,
+  "codes_with_series": [
+   "US.MCD",
+   "US.PWR",
+   "US.UNP"
+  ],
+  "bars_zero_names": [],
+  "verdicts": {
+   "PWR": "loose",
+   "UNP": "loose",
+   "MCD": "loose"
+  },
+  "drop_reason": "no live unbreached low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it (all three are long setups)",
+  "deferred_not_gated": [
+   "US.PWR",
+   "US.UNP",
+   "US.MCD"
+  ],
+  "data_completeness": "all three candidates had daily, H1 and M15 series with no bars=0 frame, so 0 strict is a real determination under books_allowed=strict, not a -12 quota gap",
+  "notes": [
+   "mcp_9ebb7a232233a33570034b51.txt holds no kline rows",
+   "mcp_d34caf9edb5aa9c561b8e7bc.txt holds no kline rows - these are the account/snapshot payloads, expected: lp_verify only needs kline files"
+  ]
+ },
+ "gate": "not run - 0 strict candidates under books_allowed=strict; the 3 loose names are in deferred_not_gated and are never gated, sized or probed",
+ "executor": "not dispatched - no candidate ready",
+ "orders_placed_or_amended": 0,
+ "book": {
+  "flat": false,
+  "cash_at_this_tick": {
+   "total_asset": "99575.468",
+   "balance": "94057.519",
+   "mv": "2467.885",
+   "long_mv": "4374.175",
+   "short_mv": "-1906.29",
+   "hold": "0",
+   "max_power_long": "192489.213",
+   "read_at_utc": "2026-11-24T19:21Z (before the throttle-repair rounds, oldest call of this tick's batch)"
+  },
+  "positions": [
+   {
+    "symbol": "US.NVDA",
+    "qty": 11,
+    "cur": 153.307,
+    "unrealized": -125.488
+   },
+   {
+    "symbol": "US.CRWD",
+    "qty": -9,
+    "cur": 211.81,
+    "unrealized": -56.43
+   },
+   {
+    "symbol": "US.TSLA",
+    "qty": 7,
+    "cur": 383.99,
+    "unrealized": -31.29
+   },
+   {
+    "symbol": "US.TTWO",
+    "qty": 0,
+    "cur": 223.1,
+    "realized": 88.2,
+    "note": "watch target 3311293 filled @222.1 earlier; closed"
+   }
+  ],
+  "history": "79+ rows read across pages 1-2 (page 2 has_more=false, next_key 0); every row terminal (status 4 filled or 5 cancelled); no status 1/2/3 row, therefore no resting order in the account",
+  "resting_orders": 0,
+  "half_B_slot_use": "0 of 5 - none of NVDA/CRWD/TSLA is in the half-B block, so no open or resting name of this block consumes a slot",
+  "stop_ownership": "existing positions are managed by their per-trade pam-watch sessions; this lead places nothing and owns no stop order"
+ },
+ "risk": {
+  "params": {
+   "static_nav_basis": 99935,
+   "daily_loss_fraction": 0.02,
+   "portfolio_drawdown_fraction": 0.05,
+   "cash_floor": 5000,
+   "per_ticker_notional_cap": 35000,
+   "risk_per_bullet": 100,
+   "pipeline_slots": 5,
+   "slot_pct_nav": 25,
+   "compliance_max_age_seconds": 480
+  },
+  "latest_journal_observation": {
+   "file": "risk-799bbc770d0ddf899a19f5992ca3f334a54919a60965115f2ede8b570879b599.json",
+   "captured_at": "2026-11-24T19:15:02+00:00",
+   "nav": "99570.068",
+   "opening_nav": "99562.854",
+   "daily_halt_latched": false,
+   "baseline_eligible": false
+  },
+  "journal_is_live": "watchers published observations at 19:02:39Z, 19:08:49Z, 19:08:58Z and 19:15:02Z, i.e. the book is being re-read and journalled between ticks without a lead-side collect",
+  "halt_math": "this-tick broker NAV 99575.468 vs static basis 99935 = -0.36%; vs opening_nav 99562.854 = +12.61 USD, so the -2% daily trigger (-1991.26 from opening) is not approached; no flatten flag, no daily or portfolio halt in any stage output",
+  "override": "cloud/state/risk/override.json mode=none, fail_closed=false"
+ },
+ "stages_skipped_or_incomplete": [
+  "no lead-side compliance.py --mode book pass was obtained at 1415B, so this tick is NOT claimed healthy/CLEAN on the book-evidence leg. Reason: the sim broker answers (cash/positions/history) are below the ~100 KB persistence threshold and never land in /tmp/tool-outputs, so assembling a raw snapshot would mean hand-retyping broker JSON - the documented source of payload defects (1145 transcription, dropped update_time). The per-trade watchers published fresh observations instead (latest 19:15:02Z).",
+  "gate and executor not run: 0 strict candidates (not an error, a determination by the strict-only lp selector).",
+  "quote throttle: 30 of 60 M15 kline calls hit ret_code -11 and needed ~5 minutes of backoff repair; final coverage was 60/60 missing=0, so no name was scanned on stale bars."
+ ],
+ "heartbeat": {
+  "file": "cloud/state/runs/2026-11-24/1415B_heartbeat.csv",
+  "written_by": "python3 scripts/tick_heartbeat.py --date 2026-11-24 --label 1415B --signal-bar-epoch 1795547700000 --ts 2026-11-24T19:28:30Z --entry-window OPEN --slice-size 60 --names-scanned 60",
+  "boilerplate_caveat": "the script's template reason_if_rejected says 'scan signals 0 of 60 ... flat book'; the true numbers for this tick are scan signals 3 of 60, 0 strict after lp_verify, and a NON-flat book (NVDA +11, CRWD -9, TSLA +7). The real reject counts are carried in --rejects. Fold stage should treat this row's setup_class/ticker as none-candidate boilerplate, not as evidence of a zero-signal scan."
+ },
+ "reconcile": "not dispatched - no order was sent or amended this tick, no stage reported a halt, flatten flag, unconfirmed readback or persistence failure, and no stage errored after a possible send",
+ "report": "not dispatched, empty tick (0 strict candidates), heartbeat row folded by the next report stage (pam_ledger.py --fold is idempotent)"
+}

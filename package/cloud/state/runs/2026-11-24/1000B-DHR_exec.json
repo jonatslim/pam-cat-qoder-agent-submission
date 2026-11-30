@@ -1,0 +1,77 @@
+{
+ "label": "1000B-DHR",
+ "tick": "1000B",
+ "half": "B",
+ "et_session_date": "2026-11-24",
+ "role": "pam-3-executor",
+ "mode": "entry (FAST PATH)",
+ "symbol": "US.DHR",
+ "account_id": "5830214",
+ "market": 100,
+ "evaluated_at_utc": "2026-11-24T15:28:02+00:00",
+ "gate_prescreen": {
+  "verdict": "PASS",
+  "valid_until": "2026-11-24T15:29:06.023148+00:00",
+  "tickers": [
+   "US.DHR",
+   "US.RTX"
+  ],
+  "book": "strict",
+  "lp_verified": true,
+  "snapshot_sha256": "3bb1c0b6420a9714734e41500697baa8703ff22aed77d534db67e5e26f45053a",
+  "advisory_only": true
+ },
+ "fast_path": {
+  "enabled": true,
+  "command": "scripts/exec_fast.py --symbol US.DHR --label 1000B-DHR --position-qty 0 --resting-orders 0 --ref-price 228.87 --max-qty 700",
+  "verdict": "REFUSE",
+  "reasons": [
+   "entry_drift_beyond_collar"
+  ],
+  "drift": 0.9801,
+  "collar_atr20": 0.74055,
+  "exit_code": 2,
+  "inputs_from_fresh_live_reads": {
+   "position_qty_DHR": 0,
+   "non_terminal_orders_DHR_page1": 0,
+   "best_bid": 228.87,
+   "book_data_time_ms": 1795534001203,
+   "max_sell_short_qty": "700"
+  },
+  "note": "REFUSE is final for this tick: nothing placed, executor independent recheck NOT started (rule F2)"
+ },
+ "order_placed": false,
+ "approval_to_order_seconds": null,
+ "sizing_reference": {
+  "entry_basis": {
+   "mode": "market",
+   "planned_entry": "229.8501",
+   "reference_price": "229.14",
+   "estimated_fill": "229.14"
+  },
+  "quantity": "64",
+  "stop_trigger": "230.52",
+  "target_price": "228.65",
+  "atr20": "1.4811"
+ },
+ "protection": {
+  "open_qty": 0,
+  "stop_trigger": null,
+  "stop_mechanism": "none",
+  "target_order_id": null,
+  "sibling_cancelled": null,
+  "handed_off_at_et": null,
+  "book_after": "no DHR position (sim_trade_position_list 15:26Z: NVDA +11, CRWD -9, TSLA +7; DHR absent)",
+  "verified": false
+ },
+ "watcher": "not started (no position)",
+ "evidence": {
+  "handoff": "/data/out/cloud/state/runs/2026-11-24/1000B-handoff.json",
+  "plan": "/data/out/cloud/state/runs/2026-11-24/1000B-plan.json",
+  "gate_snapshot": "/data/clone/cloud/state/runs/2026-11-24/dhr-a1-snapshot.json",
+  "gate_snapshot_sha256": "3bb1c0b6420a9714734e41500697baa8703ff22aed77d534db67e5e26f45053a"
+ },
+ "verified_note": "verified false: no order was sent, so no post-order readback exists; history page 1 (has_more true) contained no US.DHR row at all",
+ "book_state_unchanged": true,
+ "budget_seconds_used": "~150 of 240"
+}

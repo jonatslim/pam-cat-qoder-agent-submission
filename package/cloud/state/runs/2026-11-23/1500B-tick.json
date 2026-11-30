@@ -1,0 +1,56 @@
+{
+ "role": "pam-2-lead",
+ "half": "B",
+ "tick_label": "1500B",
+ "et_session_date": "2026-11-23",
+ "ts_utc": "2026-11-23T20:14:00Z",
+ "signal_bar_time_key_ms": 1795464000000,
+ "compliance_clock": {
+  "entries_allowed": true,
+  "reason": "entry_window",
+  "now_et": "2026-11-23T15:07:02-05:00",
+  "blackout": false
+ },
+ "scan": {
+  "names_scanned": 60,
+  "missing": 0,
+  "candidate_count": 9,
+  "rejects": {
+   "current_bar_is_not_an_EXE_sign": 9,
+   "no_setup_pattern_completed": 42
+  },
+  "shard": "cloud/state/runs/2026-11-23/1500B-scan.json"
+ },
+ "lp_verify": {
+  "strict": 0,
+  "loose": 9,
+  "gate_max_candidates": 5,
+  "tested_loose": [
+   "US.HOOD",
+   "US.COIN",
+   "US.DE",
+   "US.CEG",
+   "US.LOW"
+  ],
+  "not_tested_history_quota_12": [
+   "US.PM",
+   "US.SMCI",
+   "US.AXP",
+   "US.SNPS"
+  ],
+  "note": "PM/SMCI/AXP/SNPS daily+H1 pulls rejected ret_code=-12 history_quota_exceeded (shared login, new-target quota spent today). 0 bars here is a DATA GAP, not a clean tape; a rerun of lp_verify after backoff+retry reproduced it. Books allow strict only, so untested names are never gated.",
+  "shard": "cloud/state/runs/2026-11-23/1500B-candidates-lp.json"
+ },
+ "gate": "not dispatched - lp_verify strict=0",
+ "executor": "not dispatched - no strict candidate, no approval",
+ "book_at_step3": {
+  "TSLA": "long 7 @388.46 open",
+  "CRWD": "short 9 @205.54 open",
+  "note": "watch sessions own these stops; also history shows sibling NVDA long 11 filled 15:09:55 ET (cat1500) after the position read. No order placed or amended by this lead this tick."
+ },
+ "reconcile": "not dispatched - no order this tick, no halt/flatten/unconfirmed readback; watchers own open stops",
+ "report": "not dispatched, empty-tick path (0 strict to gate), heartbeat row folded by the next report stage (pam_ledger.py --fold, N52)",
+ "heartbeat": "cloud/state/runs/2026-11-23/1500B_heartbeat.csv",
+ "rate_limit_note": "60-name kline turn hit ret_code=-11 on 30 names; repaired in 4 rounds of <=10 with 35s backoff, coverage ended 60/60",
+ "fetch_sha": "2c37c06406bbb610240e999c8be5496964a480b9"
+}

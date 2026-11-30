@@ -1,0 +1,94 @@
+{
+ "schema": 1,
+ "role": "pam-3-executor",
+ "tick_label": "1315A",
+ "half": "A",
+ "session_date_et": "2026-11-23",
+ "symbol": "US.XOM",
+ "direction": "long",
+ "account_id": "5830214",
+ "market": 100,
+ "source": "fetched clone via mounted transport (FETCHED daf4724b58186dec0bb0c1182f748195f7c94105 remote=daf4724b58186dec0bb0c1182f748195f7c94105)",
+ "handoff": "/data/out/cloud/state/runs/2026-11-23/1315A-handoff.json",
+ "gate_plan": "/data/out/cloud/state/runs/2026-11-23/1315A-plan.json",
+ "outcome": "NO_ORDER_fast_refuse",
+ "gate_prescreen": {
+  "verdict": "PASS",
+  "approved_order": "US.XOM long x141 MARKET (order_type 3, price null, order_trade_time_type 1)",
+  "valid_until": "2026-11-23T18:31:00.458155+00:00",
+  "tickers": ["US.XOM"],
+  "book": "strict",
+  "lp_verified": true,
+  "lp_level": "158.271002974",
+  "lp_source": "H1",
+  "planned_entry": "157.9175",
+  "reference_price": "158.21",
+  "estimated_fill": "158.21",
+  "atr20": "0.6662",
+  "stop_trigger": "157.555",
+  "target_price": "158.885",
+  "note": "advisory pre-screen only; the gate places nothing and its approval did not travel"
+ },
+ "fast_path": {
+  "exec_fast_path": true,
+  "command": "cd /data/clone && python3 scripts/exec_fast.py --handoff /data/out/cloud/state/runs/2026-11-23/1315A-handoff.json --plan /data/out/cloud/state/runs/2026-11-23/1315A-plan.json --symbol US.XOM --label 1315A-XOM --position-qty 0 --resting-orders 0 --ref-price 158.31 --max-qty 503",
+  "verdict": "REFUSE",
+  "exit_code": 2,
+  "reasons": ["entry_drift_beyond_collar"],
+  "drift": 0.3925,
+  "collar_atr20": 0.3331,
+  "stdout_verbatim": "{\n \"verdict\": \"REFUSE\",\n \"reasons\": [\n  \"entry_drift_beyond_collar\"\n ],\n \"drift\": 0.3925,\n \"collar_atr20\": 0.3331\n}",
+  "pre_order_reads": {
+   "taken_at_utc": "2026-11-23T18:26:47Z (ET 13:26:47)",
+   "position_qty_xom": 0,
+   "resting_orders_xom": 0,
+   "ref_price_ask": 158.31,
+   "max_cash_buy_qty_round_lot": 503
+  },
+  "readback_detail": "sim_trade_position_list: XOM qty 0 (pstn_id 726054, cur_price 158.29); only non-zero rows TSLA long 7 @388.46 and CRWD short -9 @205.54. sim_trade_history_order_list page 1: no status 1/2/3 row for XOM (all rows terminal 4/5); has_more true but no live leg appears in the newest 50 rows, which are ordered create_time desc. quote_order_book num=1: NASDAQ bid 158.29 x31 / ask 158.31 x125, ARCA bid 158.29 x42 / ask 158.32 x35. sim_trade_max_buy_sell order_type 3: max_cash_buy_qty_round_lot 503, max_margin_buy_qty_round_lot 1021.",
+  "drift_context": "the live best ask ran from the approval reference 158.21 (coordinator read 18:23 UTC) to 158.31 (my read 18:26:47 UTC); ref-price was measured this tick as the live ask per the hand-off placeholder, not retyped from the dispatch",
+  "action": "REFUSE is final for this tick: no order sent, no retry, no alternate price, no alternate tool, and per F4/F2 the full plan/decide recheck was NOT started (there is no fill to recheck)"
+ },
+ "order": null,
+ "fill": null,
+ "entry_basis": {
+  "mode": "market",
+  "planned_entry": "157.9175",
+  "reference_price": "158.21",
+  "estimated_fill": "158.21",
+  "live_ask_at_check": "158.31",
+  "atr20": "0.6662"
+ },
+ "recheck": {
+  "run": false,
+  "reason": "fast-path REFUSE - F2 forbids starting the recheck after a refuse"
+ },
+ "friction_estimate": {
+  "note": "checker-side estimate only, never verified fees",
+  "spread_estimate_from_legs": 0.03,
+  "risk_at_placed_from_gate_legs": 91.65
+ },
+ "book_state_after": "unchanged by this fire: TSLA long 7 @388.46, CRWD short -9 @205.54, XOM qty 0, no PAM leg filed; both open positions remain under their existing protection records/watchers (1245A-GOOG closed, 1300 TSLA/CRWD entries owned by their own watchers)",
+ "protection": {
+  "open_qty": 0,
+  "stop_trigger": null,
+  "stop_mechanism": "none",
+  "target_order_id": null,
+  "sibling_cancelled": null,
+  "handed_off_at_et": null,
+  "book_after": "sim_trade_position_list XOM qty 0 (read this tick); nothing filed, nothing to protect",
+  "verified": true
+ },
+ "evidence": {
+  "handoff": "/data/out/cloud/state/runs/2026-11-23/1315A-handoff.json",
+  "gate_run_detail": "/data/out/cloud/state/runs/2026-11-23/1315A.json",
+  "gate_snapshot": "/data/clone/cloud/state/runs/2026-11-23/xom-a3-snapshot.json",
+  "guard": "/data/out/2026-11-23/exec-1315A-XOM.guard.json (not stamped - plan/decide never ran, only exec_fast.py)"
+ },
+ "clock": {
+  "dispatch_utc": "2026-11-23T18:23:00.458155+00:00",
+  "fast_verdict_utc": "2026-11-23T18:26:5xZ (verdict printed seconds after the 18:26:47Z reads)",
+  "valid_until_utc": "2026-11-23T18:31:00.458155+00:00",
+  "classification_note": "this is NOT approval_lapsed_at_executor - the approval was still live; the drift collar took the bullet"
+ }
+}

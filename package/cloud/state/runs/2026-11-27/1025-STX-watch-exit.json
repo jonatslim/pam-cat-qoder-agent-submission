@@ -1,0 +1,131 @@
+{
+ "action": "exit",
+ "breach_detection": {
+  "at_or_through": true,
+  "clock": {
+   "close_out_et": "1245",
+   "entries_allowed": true,
+   "flatten_due_at_check": false,
+   "reason": "entry_window"
+  },
+  "driver": "stop_trigger_breach",
+  "market_snapshot_confirm": {
+   "ask": "491.69",
+   "bid": "491.18",
+   "last_price": "491.435",
+   "update_time": 1795792773005
+  },
+  "n50_directive": {
+   "close_all_positions": false,
+   "deadline_flatten_applies": true,
+   "exits_never_blocked": true,
+   "mode": "none",
+   "suppress_unmanaged_position_close": false
+  },
+  "position_cur_price": "492.28",
+  "quote_last_at_breach": "492.435",
+  "source": "quote_stock_quote data_time 1795792716497 (10:18:36 ET)",
+  "target": "477.38",
+  "target_reached": false,
+  "trigger": "491.0"
+ },
+ "direction": "short",
+ "entry_fill": "488.06",
+ "et_time": "2026-11-27T10:23:17-05:00",
+ "mode": "WATCH",
+ "notes": [
+  "exit_reason stop: this pam-watch session detected the breach on its own quote read and submitted the market close; the 491.0 level traded (492.435 then 491.435), so this is a monitored stop, not a flatten",
+  "monitor session id cited for the stop per N91: <QCA_SESSION_ID>",
+  "no entry, target or stop leg was filed this session; the only order sent is the market close 3315209",
+  "fallback monitor schedule <QCA_SCHEDULE_ID> was ALREADY status=paused at watch=DONE; this session neither paused nor unpaused it, and four other symbols remain open, owned by their own pam-watch sessions",
+  "date-specific close_out deadline today is 12:45 ET (clock close_out_et=1245); the stop fired well before it",
+  "executor entry shard 1000A-STX-executor.json recorded recheck=recheck_disagreement (flag only, R6+R1+R8); not acted on by this session"
+ ],
+ "open_qty_before": 11,
+ "order": {
+  "avg_fill_price": "490.75",
+  "close_order_id": "3315209",
+  "create_time_us": 1795792818000000,
+  "cum_qty": "11",
+  "order_trade_time_type": 1,
+  "order_type": 3,
+  "price_sent": null,
+  "qty": "11",
+  "ret_code": 0,
+  "ret_msg": "success",
+  "side": "buy (close short)",
+  "status": 4,
+  "status_text": "FILLED",
+  "update_time_us": 1795792821000000
+ },
+ "post_exit_observation": {
+  "broker_nav_total_asset": "99529.823",
+  "captured_at": "2026-11-27T15:20:26Z",
+  "close_order_slots": 195,
+  "daily_halt": null,
+  "flatten_required": false,
+  "observation_persisted": true,
+  "open_symbols": [
+   "US.JPM",
+   "US.KO",
+   "US.NEM",
+   "US.NFLX"
+  ],
+  "order_rows": 6,
+  "pass": true,
+  "pending_orders": 0,
+  "portfolio_halt": null,
+  "published": "PUSHED 9316fd49c0a570ab8f159d69919061174e71cfad",
+  "refetch": "FETCHED 9316fd49c0a570ab8f159d69919061174e71cfad remote=9316fd49",
+  "risk_records": [
+   "cloud/state/risk/risk-034904c0fc65085276d8702d9c7667a214045d25ca1ca5a8cab4a9f0b22bf96d.json",
+   "cloud/state/risk/risk-44b07941cd89e3c1df769dd86f34782eeba3a7a489b4cb5e15629be191af1c63.json"
+  ],
+  "snapshot": "cloud/state/runs/2026-11-27/w1021STX-postexit-snapshot.json",
+  "stx_open": false
+ },
+ "protection": {
+  "book_after": "STX qty 0 (pstn_id 727319, today_turnover -29.59); JPM -77, NFLX -179, KO +255, NEM -200 remain, each owned by its own session",
+  "handed_off_at_et": "10:23:17",
+  "open_qty": 0,
+  "record": "cloud/state/protection/US_STX.json status=closed closed_reason=stop closed_by_session=<QCA_SESSION_ID>",
+  "sibling_cancelled": "none - record carried target_order_id null, nothing rested",
+  "stop_mechanism": "watch_session",
+  "stop_trigger": "491.0",
+  "target_order_id": null,
+  "verified": true
+ },
+ "quota_evidence": {
+  "note": "close sent on verified quota while the only reject was the un-persisted observation (rule 16); observation published immediately after",
+  "pre_close_book": {
+   "close_order_slots": 196,
+   "nav": "99447.092",
+   "pass": false,
+   "quota_basis": "unique filled order IDs in the quota day (resets 04:00 ET)",
+   "reject_reasons": [
+    "risk_observation_not_persisted"
+   ],
+   "valid_until": "2026-11-27T15:27:04+00:00"
+  },
+  "pre_close_captured_at": "2026-11-27T15:19:04Z",
+  "pre_close_snapshot": "cloud/state/runs/2026-11-27/w1020STX-close-snapshot.json"
+ },
+ "race_check": {
+  "has_more": false,
+  "method": "sim_trade_history_order_list windowed time_begin 1795702760000000 time_end 1795800000000000 page_size 200",
+  "note": "only the entry 3315180 (side 2, status 4) existed for STX before the close; no competing close order, no sibling target leg (record target_order_id null)",
+  "stx_close_pending_or_recent": 0,
+  "stx_rows": 2
+ },
+ "realized": {
+  "friction_estimate": "not exposed by the checker; one full spread (1.10 at the F1 read) is a scenario, not an empirical slippage guarantee; gross risk_realized left unchanged",
+  "gross_round_trip": -29.59,
+  "vs_entry_basis": "entry fill 488.06 vs reference 483.68 (+4.38 adverse for a short); close fill 490.75 vs trigger 491.0 (+0.25 favourable)",
+  "write_to_gross_risk_realized": false
+ },
+ "role": "pam-3-executor",
+ "session_date_et": "2026-11-27",
+ "session_id": "<QCA_SESSION_ID>",
+ "symbol": "US.STX",
+ "ticker": "STX"
+}

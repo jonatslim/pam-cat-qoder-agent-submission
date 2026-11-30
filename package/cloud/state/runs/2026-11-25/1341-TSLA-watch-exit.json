@@ -1,0 +1,102 @@
+{
+ "action": "exit",
+ "breach_detection": {
+  "at_or_through": false,
+  "clock": {
+   "close_out_et": "1345",
+   "entries_allowed": false,
+   "flatten_due_at_check": "13:40:18 ET false",
+   "reason": "outside_entry_window"
+  },
+  "driver": "flatten_deadline",
+  "quote_last": "377.55",
+  "target": "454.33",
+  "target_reached": false,
+  "trigger": "354.97"
+ },
+ "direction": "long",
+ "et_time": "2026-11-25T13:40:46-05:00",
+ "mode": "WATCH",
+ "notes": [
+  "exit_reason logged as eod per pam-log (the calendar deadline is eod, not flatten); the watch DONE line uses the template's four-value vocabulary and reports flatten",
+  "no entry, target or stop leg was filed this session; the only order sent was the deadline close 3313032",
+  "fallback monitor schedule <QCA_SCHEDULE_ID> paused at watch=DONE per WATCH step 3 flat branch; NVDA remains owned by its own pam-watch session"
+ ],
+ "post_exit_observation": {
+  "all_terminal": true,
+  "captured_at": "2026-11-25T18:40:55Z",
+  "close_order_slots": 198,
+  "daily_halted": false,
+  "flatten_required": false,
+  "observation_persisted": true,
+  "open_positions": 1,
+  "order_rows": 6,
+  "pass": true,
+  "pending_orders": 0,
+  "portfolio_halted": false,
+  "published": "PUSHED b827f1411d2b44d88b26216f739039ebe669e617",
+  "risk_record": "cloud/state/risk/risk-4c7e9c264df8c398c5d10fba673b2e572fee22753feeb2c3b8c7c4a7ebb23e96.json",
+  "snapshot": "/data/out/cloud/state/runs/2026-11-25/w1341TSLA-exit-snapshot.json"
+ },
+ "pre_close_validation": {
+  "book2": {
+   "captured_at": "2026-11-25T18:40:05Z",
+   "close_order_slots": 199,
+   "daily_halted": false,
+   "flatten_required": false,
+   "observation_persisted": true,
+   "open_positions": 2,
+   "pass": true,
+   "portfolio_halted": false,
+   "published": "PUSHED 37f949503ba5be9697c6c89f284885ad107e7f72",
+   "risk_record": "cloud/state/risk/risk-6c7f0ade59b6b07caa8cb879ea67ffc77ccebf130bbc03dde506775b5dc5eb25.json",
+   "snapshot": "/data/out/cloud/state/runs/2026-11-25/w1340TSLA-snapshot.json",
+   "valid_until": "2026-11-25T18:48:05+00:00"
+  },
+  "chain": "collect/publish/refetch/check per rule 15 on w1340TSLA (captured_at 2026-11-25T18:40:05Z, history_start 2026-11-24T17:40:10Z, 5 rows all terminal)",
+  "history_complete": true
+ },
+ "protection": {
+  "book_after": "sim_trade_position_list at 18:41:05Z: TSLA qty 0 qty_avbl 0 mv 0; NVDA 11; CRWD qty 0. sim_trade_history_order_list 25h window: 6 rows, all status 4",
+  "handed_off_at_et": "2026-11-25T13:41 ET (position closed, record closed)",
+  "open_qty": 0,
+  "sibling_cancelled": "none resting (record target_order_id null)",
+  "stop_mechanism": "watch_session",
+  "stop_trigger": "354.97",
+  "target_order_id": null,
+  "verified": true
+ },
+ "readbacks": {
+  "close_order": "3313032 status 4 FILLED cum_qty 7 avg_fill_price 377.761 (create 1795632046000000, update 1795632048000000, order_type 3, order_trade_time_type 1)",
+  "position_after": "TSLA qty 0 / qty_avbl 0, row profit -74.893; remaining book US.NVDA 11 belongs to its own watch session",
+  "post_exit_cash_total_asset": "99444.268"
+ },
+ "record_closed": {
+  "closed_by_session": "<QCA_SESSION_ID>",
+  "closed_reason": "flatten",
+  "path": "cloud/state/protection/US_TSLA.json",
+  "status": "closed"
+ },
+ "session_id": "<QCA_SESSION_ID>",
+ "symbol": "US.TSLA",
+ "trade": {
+  "entry_basis_reference_price": "388.09",
+  "entry_fill": "388.46",
+  "entry_order_id": "3309393",
+  "exit_fill": "377.761",
+  "exit_order_id": "3313032",
+  "exit_reason": "eod",
+  "gross_realized": "-74.893",
+  "market_order_cost_vs_trigger": "n/a - exit was the deadline, not the trigger; fill 377.761 is 22.791 above the 354.97 stop",
+  "mechanism": "watch_session submitted a MARKET close for the date-specific close_out deadline (close_out_et 1345, 2026-11-25); no stop leg can rest on this venue (legs.stop place:never) and no target leg existed (record target_order_id null)",
+  "qty": 7,
+  "stop_trigger": "354.97",
+  "target_price": "454.33"
+ },
+ "utc_time": "2026-11-25T18:40:46Z",
+ "watch_cycles": {
+  "cadence": "60-240s quote reads in session; FULL cycles at 13:12/13:22 chains",
+  "cycles_observed": "price 372.44-377.95, never within 0.3% band of 354.97",
+  "first_cycle_et": "13:10"
+ }
+}

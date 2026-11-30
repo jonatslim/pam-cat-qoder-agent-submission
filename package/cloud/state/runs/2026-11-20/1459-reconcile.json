@@ -1,0 +1,89 @@
+{
+ "tick_label": "1459",
+ "role": "pam-3-executor / RECONCILE (tick-end audit, own session)",
+ "session_date_et": "2026-11-20",
+ "acc_id": "5830214",
+ "market": 100,
+ "clone_sha_fetched": "1fcb22cde5f91cffede39d30e3d3e599e3bff6d3",
+ "clone_sha_after_publish": "a41afc3e31b0d4aef493d6f55381818838aa6ac7",
+ "transport": "FETCHED 1fcb22cd == remote tip; PUSHED a41afc3e; refetch FETCHED a41afc3e == remote",
+ "entries_placed_this_fire": 0,
+ "orders_placed_or_closed_this_fire": 0,
+ "evidence": {
+  "captured_at": "2026-11-20T19:59:57+00:00",
+  "history_start": "2026-08-22T19:59:37+00:00 (actual query start time_begin=1787428777000000, end=1795205100000000)",
+  "snapshot": "cloud/state/runs/2026-11-20/recon-1459-snapshot.json",
+  "snapshot_sha256": "7262d8b6609e4d71c76a198c7df7cb5c645d082dd4c2d618923a21e5145788dd",
+  "risk_observation": "cloud/state/risk/risk-39c57657ece16977b90e5a5c98c560a5e6b4d09b4ffe2b51850db6d67fdae802.json",
+  "observation_sha256": "39c57657ece16977b90e5a5c98c560a5e6b4d09b4ffe2b51850db6d67fdae802",
+  "pre_publish_check": "exit 2, pass=false, reject_reasons=[risk_observation_not_persisted] only",
+  "post_publish_refetch_check": "exit 0, pass=true, drawdown.observation_persisted=true, valid_until 2026-11-20T20:07:57+00:00",
+  "note_first_attempt": "my first history call used time_end=1790000000000000, which ended before now and returned orders:[] with ret_code 0; that empty success is NOT proof of a flat or thin book, so the whole batch (cash+positions+history) was re-collected with a 90-day window through now; history returned 46 rows, pagination.has_more=false in one page",
+  "quotes_used_for_levels": "quote_stock_quote US.INC/US.NXPI at data_time 1795204986132 / 1795204980107 ms (15:03 ET), inside the 480 s window"
+ },
+ "book_after": {
+  "nav_total_asset": "99944.11",
+  "balance": "66430.9",
+  "long_mv": "33513.21",
+  "short_mv": "0",
+  "max_power_long": "166375.01",
+  "open_positions": 2,
+  "open_symbols": ["US.INTC", "US.NXPI"],
+  "pending_orders": 0,
+  "history_rows": 46,
+  "all_history_terminal": true,
+  "resting_orders": 0,
+  "positions_detail": {
+   "US.INTC": {"qty": "326", "qty_avbl": "326", "cost_price": "52.86099999999999", "cur_price": "53.105", "mv": "17312.23", "order_id": "3306610"},
+   "US.NXPI": {"qty": "67", "qty_avbl": "67", "cost_price": "241.791", "cur_price": "241.83", "mv": "16202.61", "order_id": "3306612"}
+  }
+ },
+ "risk": {
+  "opening_nav_frozen": "100041.536",
+  "daily_net_pnl": "-97.426",
+  "daily_loss_fraction": "0.0009738554993797776 (limit 0.02)",
+  "daily_halted": false,
+  "portfolio_peak_nav": "100055.702",
+  "portfolio_drawdown_fraction": "0.0011152987562867731 (limit 0.05)",
+  "portfolio_halted": false,
+  "flatten_required": false,
+  "liquidity_alert": false,
+  "account_return_since_start_pct": "-0.0558900",
+  "close_order_slots": 181,
+  "executed_orders_lookback": 19,
+  "quota_day": "2026-11-20",
+  "n50_directive": "mode=none; new_entries allowed; close_all_positions false; suppress_unmanaged_position_close false; exits_never_blocked true"
+ },
+ "clock": {
+  "now_et": "2026-11-20T15:03:08-05:00",
+  "entries_allowed": true,
+  "entries_stop_et": "1600",
+  "close_out_et": "1545",
+  "flatten_due": false,
+  "hold_overnight": true,
+  "blackout_status": "open, entries_blocked=false, min_stars=3, window 15 min, no >=3-star event covered 14:45-15:03 ET"
+ },
+ "audit": {
+  "fill_vs_approval": "decide approved sizes were INTC 326 / NXPI 67 / MSFT 71; broker cum_qty is INTC 326 status 4 avg 52.861 and NXPI 67 status 4 avg 241.791 - filled exactly, no partial, no unfilled remainder to cancel, so no cancel-confirm-reread was owed.",
+  "market_slippage_vs_reference": "INTC fill 52.861 vs reference 52.57 = +0.554%; NXPI fill 241.791 vs reference 241.62 = +0.071%; fees NOT verified (API reports none); these are the checker's friction basis, kept separate from gross risk_realized.",
+  "protection": "scripts/protection.py state: US.INTC open qty 326 long, stop_trigger 52.2826, target_price 53.4776, target_order_id null, written_by_session pam-exec-2026-11-20-1445; US.NXPI open qty 67 long, stop_trigger 240.46, target_price 244.82, target_order_id null, same session. Both canonical records are present on remote HEAD, so both positions are MANAGED, not unmanaged.",
+  "levels_vs_market": "INTC last 53.11: 1.558% above its 52.2826 trigger, 0.692% below its 53.4776 target - NOT breached, outside the 0.3% proximity band. NXPI last 241.24: 0.323% above its 240.46 trigger, 1.484% below its 244.82 target - NOT breached but only just outside the 0.3% band, so the next full cycle is near. Flag for the lead: NXPI's printed session low 240.25 is BELOW its 240.46 trigger, and the entry filled 19:55:52Z, so an earlier-in-session print already traded through the level; the live quote is above it now, so no close is owed, but this name is the one to watch.",
+  "watcher_ownership": "python3 /data/workspace/pam_relay.py watch-start --symbol US.INTC -> WATCH ALREADY <QCA_SESSION_ID> status=running; --symbol US.NXPI -> WATCH ALREADY <QCA_SESSION_ID> status=running. Both symbols are OWNED by live watchers, so this audit closed nothing, cancelled nothing and re-armed no target; neither record carries a target_order_id (watcher-only exits).",
+  "stale_records": "no stale-open records: US.DELL, US.GOOGL, US.META, US.V, US.WMT are all status=closed with qty 0, matching a broker book that holds no qty in those names; nothing needed protection.py close.",
+  "post_entry_gap_closed": "this fire is the missing 1445 post-entry round: the fresh post-fill cash/positions/ALL-history observation was recorded, published (both paths, commit a41afc3e), refetched and re-checked pass=true with observation_persisted=true, so intra-minute loss after the 14:52-14:57 ET fills is now on the journal. The 1445 exec guard's exit 4 (executor_budget_seconds 240) stands as an infrastructure reject for that round, not a strategy reject.",
+  "msft_no_book_row": "independently confirmed: positions list carries no MSFT row and the full 46-row history carries no MSFT order, so the venue refusal left nothing resting and nothing unprotected. Verbatim from the executor shard: refusal_code -5, ret_msg 'backend business error' (error_code backend_biz_error), send_no 1, not re-sent and not resized. rule_ref is NOT set to broker_untradeable here - one -5 on a market order does not prove the name, and the same code answers a size or price the venue dislikes; the 12 msft-aN-snapshot probe files in this run directory are the evidence trail that must resolve it.",
+  "gross_exposure": "long_mv 33513.21 = 33.5% of NAV across 2 names; per-name max notional 17312.23 < 35000 cap; cash 66430.9 > 5000 buffer; close_order_slots 181 >= 1."
+ },
+ "protection_block_for_log": {
+  "open_qty": "INTC 326 / NXPI 67",
+  "stop_trigger": "52.2826 / 240.46",
+  "stop_mechanism": "watch_session",
+  "target_order_id": null,
+  "sibling_cancelled": null,
+  "handed_off_at_et": "14:57 (entries 14:55-14:56 ET), audit at 15:03 ET",
+  "book_after": "INTC 326 qty_avbl 326 @52.861, NXPI 67 qty_avbl 67 @241.791, no other open qty, 0 resting orders",
+  "verified": true
+ },
+ "decision_log_note": "one NONE audit row written to cloud/state/runs/2026-11-20/1459-reconcile.csv for this fire's own evaluation; the two ENTRY_FILL rows and the MSFT reject row stay the executor's venue facts in 1445-executor.json (log_rows_intended) for pam-report to fold, and this audit does not restate them as its own decision.",
+ "next_duty": "watchers own both exits until flat or the date-specific close-out (15:45 ET per clock, hold_overnight=true, entries stop 16:00 ET); this role placed nothing."
+}

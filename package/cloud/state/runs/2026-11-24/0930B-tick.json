@@ -1,0 +1,175 @@
+{
+  "role": "pam-2-lead",
+  "half": "B",
+  "tick_label": "0930B",
+  "session_date_et": "2026-11-24",
+  "fire_et": "2026-11-24T09:45:18-05:00",
+  "signal_bar": {
+    "epoch_ms": 1795467600000,
+    "et": "2026-11-23 16:00:00",
+    "note": "first tick of the session evaluates the previous session's 16:00 bar (known behaviour); label taken only from wait_bar_close.py --half B"
+  },
+  "transport": {
+    "fetched_sha": "590eef19b33ee7385fbef9758bf7857df2acc4d5",
+    "origin_main_at_start": "590eef19b33ee7385fbef9758bf7857df2acc4d5",
+    "source": "pam_state.sh --fetch-only, clone /data/clone"
+  },
+  "clock": {
+    "cmd": "python3 scripts/compliance.py --mode clock",
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "close_out_et": "1545",
+    "hold_overnight": true,
+    "flatten_due": false,
+    "blackout_status": "open",
+    "blackout_events": []
+  },
+  "universe": {
+    "slice_file": "cloud/state/runs/2026-11-24/scan_slice_2026-11-24.csv",
+    "slice_size": 120,
+    "half": "B",
+    "names_scanned": 60,
+    "names_missing_bars": 0,
+    "coverage": "screened 60 / not screened 418 of 478 orderable names"
+  },
+  "scan": {
+    "shard": "cloud/state/runs/2026-11-24/0930B-scan.json",
+    "candidates_shard": "cloud/state/runs/2026-11-24/0930B-candidates.json",
+    "candidate_count": 3,
+    "candidates": [
+      {
+        "symbol": "US.HOOD",
+        "class": "FS-reversal",
+        "direction": "short",
+        "entry": "67.456",
+        "stop": "67.717",
+        "target": "67.023",
+        "qty": 363,
+        "risk": "96.92"
+      },
+      {
+        "symbol": "US.CEG",
+        "class": "FS-continuation",
+        "direction": "long",
+        "entry": "251.325",
+        "stop": "250.34",
+        "target": "253.1",
+        "qty": 97,
+        "risk": "96.03"
+      },
+      {
+        "symbol": "US.PWR",
+        "class": "FS-reversal",
+        "direction": "short",
+        "entry": "610.81",
+        "stop": "612.85",
+        "target": "605.15",
+        "qty": 40,
+        "risk": "81.60"
+      }
+    ],
+    "rejects": {
+      "current_bar_is_not_an_EXE_sign": 20,
+      "no_setup_pattern_completed": 37
+    },
+    "kline_throttle": "quote_cur_kline returned ret_code -11 (rate limit) on 30 of 60 calls; repaired with 45/40/40 s backoffs in three 10-name retry rounds, all 60 names harvested (missing=0). No pam-scan fallback needed."
+  },
+  "lp_verify": {
+    "shard": "cloud/state/runs/2026-11-24/0930B-candidates-lp.json",
+    "strict": 0,
+    "loose": 3,
+    "strict_only": true,
+    "codes_with_series": [
+      "US.CEG",
+      "US.HOOD",
+      "US.PWR"
+    ],
+    "deferred_not_gated": [
+      {
+        "symbol": "US.HOOD",
+        "book": "loose",
+        "why": "no live unbreached high swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it"
+      },
+      {
+        "symbol": "US.CEG",
+        "book": "loose",
+        "why": "no live unbreached low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it"
+      },
+      {
+        "symbol": "US.PWR",
+        "book": "loose",
+        "why": "no live unbreached high swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it"
+      }
+    ],
+    "rerun_check": "lp_verify reran once after the first pass; verdicts identical (HOOD/CEG/PWR all loose, strict=0), all three names had daily/H1/M15 series in codes_with_series, so the result is data-complete, not a history gap. The 'mcp_0fc0d835346b62b66b9bc36d.txt holds no kline rows' note persisted across both runs and did not reduce coverage.",
+    "gated": 0
+  },
+  "gate": "not run: books_allowed=strict and lp_verify returned 0 strict candidates, so there is nothing to gate; the 3 loose names stay in deferred_not_gated and were never gated or sized.",
+  "executor": "not dispatched: no gate hand-off, no dispatch_ready.",
+  "orders_this_tick": {
+    "placed": 0,
+    "amended": 0,
+    "cancelled": 0
+  },
+  "book": {
+    "flat": false,
+    "read_captured_at": "2026-11-24T14:41:55+00:00",
+    "account": "5830214 market 100 (sim_trade_* only)",
+    "cash": {
+      "balance": "93986.861",
+      "hold": "0",
+      "long_mv": "4415.94",
+      "short_mv": "-1896.57",
+      "mv": "2519.37",
+      "max_power_long": "192389.662",
+      "total_asset": "99540.743"
+    },
+    "positions": [
+      {
+        "symbol": "US.TSLA",
+        "qty": 7,
+        "cur": "387.2",
+        "unrealized": "-8.82"
+      },
+      {
+        "symbol": "US.NVDA",
+        "qty": 11,
+        "cur": "155.05",
+        "unrealized": "-106.315"
+      },
+      {
+        "symbol": "US.CRWD",
+        "qty": -9,
+        "cur": "210.529",
+        "unrealized": "-44.901"
+      }
+    ],
+    "resting_orders": 0,
+    "history": "sim_trade_history_order_list, both pages read (page1 has_more=true next_key 3305417, page2 has_more=false); every row terminal (status 4/5), so nothing is resting."
+  },
+  "risk_journal": {
+    "latest_persisted_observation": "cloud/state/risk/risk-0e5440f0513bb1d04911a3ba63cd9cde247ae47717eaff800182e1a199782d1a.json",
+    "captured_at": "2026-11-24T14:30:07+00:00",
+    "nav": "99528.253",
+    "opening_nav": "99562.854",
+    "daily_halt_latched": false,
+    "baseline_eligible": true,
+    "produced_by": "the 14:30:07Z monitor chain (pam-3-executor MONITOR), already pushed and refetched by that session",
+    "new_observation_this_tick": false,
+    "why_not": "No entry, exit, amend or approval was made this tick, so no fresh entry-approval evidence was required. The fresh 14:41:55Z cash/positions/history reads above are recorded as a tick observation only: the harness did not externalise those account payloads to /tmp/tool-outputs (all 69 persisted files are klines), and rebuilding the snapshot by hand retyping ~58 KB of broker JSON is the documented source of transcription defects (see hand-saved payload defects), so no raw snapshot was fabricated or patched. The next monitor/watcher cycle publishes the next journal record on its own complete batch."
+  },
+  "halt_status": {
+    "daily_halt": false,
+    "daily_loss_used": "0.00022 of NAV vs daily_loss_fraction 0.02 (99540.743 vs opening 99562.854)",
+    "portfolio_drawdown": "0.00515 vs portfolio_drawdown_fraction 0.05 (peak 100055.702)",
+    "portfolio_halted": false,
+    "flatten_required": false,
+    "cash_floor_5000": "clear (balance 93986.861)"
+  },
+  "position_review": {
+    "NVDA_stop_breach_concern": "REFUTED. The -106.315 unrealized on US.NVDA (+11 @164.715, now 155.05) exceeds risk_per_bullet=100, which prompted a breach check. The position's recorded protection (cloud/state/runs/2026-11-23/exec-cat1500-NVDA.json and the 2026-11-24 monitor shards) is stop_trigger 142.63 / target 212.92, so at 155.05 price is still 8.7% ABOVE its trigger: not breached, and the watcher owns it. No action taken by this lead (this session has no order tools).",
+    "recorded_disagreement": "The recorded NVDA stop implies per-trade risk of about 22.09 x 11 = 243 USD at entry, against pam_params risk_per_bullet 100. The scripts' numbers stand (entry 164.715, stop 142.63, RR 2.0 from the 2026-11-23 catalyst candidate) and the disagreement with the sizing parameter is recorded here rather than resolved silently; the next report stage should log it."
+  },
+  "reconcile": "not dispatched: no order was placed or amended this tick, no stage reported a halt, flatten flag, unconfirmed readback or persistence failure, and all three overnight positions are COVERED with live pam-watch sessions (watcher owns the stops).",
+  "report": "not dispatched, empty-gate tick: 0 strict candidates, no gate, no executor, no halt; heartbeat row 0930B_heartbeat.csv folded by the next report stage via pam_ledger.py --fold (idempotent, N52)."
+}

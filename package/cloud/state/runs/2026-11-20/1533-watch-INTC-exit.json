@@ -1,0 +1,73 @@
+{
+  "session_id": "pam-watch-2026-11-20-INTC",
+  "role": "pam-watch",
+  "mode": "WATCH",
+  "symbol": "US.INTC",
+  "date_et": "2026-11-20",
+  "action": "stop_exit",
+  "exit_reason": "stop",
+  "record": {
+    "direction": "long",
+    "open_qty": 326,
+    "entry_fill": "52.861",
+    "entry_order_id": "3306610",
+    "stop_trigger": "52.2826",
+    "target_price": "53.4776",
+    "target_order_id": null,
+    "written_by_session": "pam-exec-2026-11-20-1445"
+  },
+  "breach": {
+    "observed_at_et": "2026-11-20T15:31",
+    "quote_last_price": "52.215",
+    "quote_low_price": "52.18",
+    "trigger": "52.2826",
+    "prior_position_cur_price": "52.16",
+    "method": "watcher quote_stock_quote at/through recorded stop_trigger; 326 residual confirmed by fresh sim_trade_position_list"
+  },
+  "close_order": {
+    "order_id": "3306775",
+    "order_type": 3,
+    "order_trade_time_type": 1,
+    "side": "SELL",
+    "qty": "326",
+    "price_sent": null,
+    "status": 4,
+    "avg_fill_price": "52.26",
+    "cum_qty": "326",
+    "create_time_us": "1795206704000000",
+    "update_time_us": "1795206711000000",
+    "text": "PAM watch-INTC stop monitored market close x326 (trigger 52.2826) sess pam-watch-2026-11-20-INTC"
+  },
+  "realized": {
+    "broker_turnover_after_close": "-195.926",
+    "gross_from_fills": "-195.926",
+    "note": "gross = (52.26 - 52.861) * 326 = -195.93; broker today_turnover for INTC reads -195.926. Friction estimate stored separately, not verified fees: one full spread on a 52.3 market is scenario-only; no verified fee record returned (verified_fees null)."
+  },
+  "competing_close_check": {
+    "method": "fresh sim_trade_history_order_list 1795205000000000..1795247999000000, has_more false",
+    "intc_close_pending_before_my_order": false,
+    "recent_other_session_close_within_5min": false
+  },
+  "protection": {
+    "open_qty": 0,
+    "stop_trigger": "52.2826",
+    "stop_mechanism": "watch_session",
+    "target_order_id": null,
+    "sibling_cancelled": null,
+    "handed_off_at_et": null,
+    "book_after": "INTC qty 0 qty_avbl 0 cur_price 52.17 turnover -195.926; only open position on book is US.SNPS 24 (another session's symbol)",
+    "verified": true
+  },
+  "evidence": {
+    "captured_at": "2026-11-20T20:32:01+00:00",
+    "snapshot": "cloud/state/runs/2026-11-20/watch-intc-exit-book-snapshot.json",
+    "snapshot_sha256": "91f16e1780322f42b76968801ad4ca52aeecef0df12f6d074fdca29316724b31",
+    "risk_observation": "cloud/state/risk/risk-9afe1724451865f759456100f34b1f0363327daf6160869ab5bdf98b3b4780ec.json",
+    "protection_record": "cloud/state/protection/US_INTC.json",
+    "pushed_sha": "200b1c8028754591db9d2da36e72f2dde9f20caf",
+    "book_check_after_refetch": "pass true, drawdown.observation_persisted true, nav 99530.722, close_order_slots 178, flatten_required false, daily_loss_fraction 0.005106, liquidity_alert false, pending_orders 0",
+    "clock_at_1528": "entries_allowed true, flatten_due false, close_out_et 1545, blackout status open, hold_overnight true"
+  },
+  "watch_cycles_summary": "cycles from 14:56 ET; band entries 52.375-52.415 at 15:22-15:26 and 52.375 at 15:29, low print 52.215 at 15:31 breached 52.2826; target 53.4776 never reached",
+  "fallback_schedule": "not paused - book still holds US.SNPS 24 owned by another session; the one-minute monitor remains the fallback for that position"
+}

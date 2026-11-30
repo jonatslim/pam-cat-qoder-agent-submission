@@ -1,0 +1,119 @@
+{
+  "produced_by": "pam-2-lead (half B), inline tick",
+  "tick_label": "1145B",
+  "half": "B",
+  "et_session_date": "2026-11-27",
+  "signal_bar_time_key_ms": 1795797900000,
+  "signal_bar_et": "2026-11-27 11:45:00 ET",
+  "label_source": "scripts/wait_bar_close.py --half B -> LABEL 1145B (NOWAIT, bar closed >30 s ago)",
+  "transport": {
+    "fetch": "FETCHED d6306884ff9524e2e561a10b9a3606b318a3344d remote=same mode=deepened kept=0",
+    "risk_publish": "PUSHED a89bcd6dbb6add59343fd5c4f41ac75484a1d24c",
+    "refetch": "FETCHED a89bcd6dbb6add59343fd5c4f41ac75484a1d24c remote=same kept=0"
+  },
+  "tool_naming": "quote/sim reads issued with this session's registered names (mcp__moomoo-mcp__*); bare names and moomoo-mcp__* are rejected here - recorded, not a broker fault",
+  "clock": {
+    "entries_allowed": true,
+    "now_et": "2026-11-27T12:00:18-05:00",
+    "entries_stop_et": "1245",
+    "close_out_et": "1245",
+    "flatten_due": false,
+    "blackout": {
+      "status": "open",
+      "entries_blocked": false,
+      "min_stars": 3,
+      "window_minutes": 15,
+      "events": []
+    },
+    "note": "half day: entries stop 1245 ET"
+  },
+  "book_read_step3": {
+    "acc_id": "5830214",
+    "market": 100,
+    "open_positions": [
+      {
+        "symbol": "US.NFLX",
+        "qty": "-179",
+        "cost": "60.466",
+        "cur": "60.676",
+        "entry_tick": "1000A (lead A)"
+      }
+    ],
+    "resting_orders": 0,
+    "flat_for_half_B": true,
+    "note": "NFLX is not in half B's 60-name block and was not opened by this lead; its stop/target are owned by the per-trade pam-watch session (watch-nflx-1115-snapshot.json evidence). No position or order in my block is open, so my 5 slots are unused."
+  },
+  "scan": {
+    "names_scanned": 60,
+    "names_missing_bars": 0,
+    "candidate_count": 5,
+    "rejected_names": 55,
+    "reject_breakdown": {
+      "current_bar_is_not_an_EXE_sign": 25,
+      "no_setup_pattern_completed": 30
+    },
+    "coverage": "screened 60 / not screened 418 of 478 orderable names",
+    "shards": [
+      "/data/out/cloud/state/runs/2026-11-27/1145B-scan.json",
+      "/data/out/cloud/state/runs/2026-11-27/1145B-candidates.json"
+    ],
+    "throttle": "30 of 60 quote_cur_kline (ktype 7, num 370, autype 1) calls returned ret_code -11 in the first turn; repaired with a 58 s backoff then 15-name rounds (BA COIN ACN SMCI T LMT VZ VRTX UNP DDOG PEP RTX GLW TGT ADBE, then ABT BKNG CVS WFC MMM REGN MCHP FCX ADSK CMI NEM COP MPC SHW COF); all 60 landed, missing=0",
+    "signal_bar_check": "1795797900000 matches the label 1145B; no stale-payload rescan"
+  },
+  "lp_verify": {
+    "out": "/data/out/cloud/state/runs/2026-11-27/1145B-candidates-lp.json",
+    "strict": 0,
+    "loose": 5,
+    "candidates_in": 5,
+    "strict_only": true,
+    "verdicts": {
+      "US.HOOD": "loose - no live unbreached high swing of daily/H1 intersects the signal bar or sits within 1 x ATR20",
+      "US.NKE": "loose",
+      "US.T": "loose",
+      "US.TGT": "loose",
+      "US.ABT": "loose"
+    },
+    "deferred_not_gated": [
+      "US.HOOD",
+      "US.NKE",
+      "US.T",
+      "US.TGT",
+      "US.ABT"
+    ],
+    "data_gap_check": "all 5 candidates appear in codes_with_series; the 10 HTF answers (daily ktype 2 num 250, H1 ktype 9 num 370, autype 1, no start/end) all returned ret_code 0, no frame reported bars=0, so this is a genuine strict cut, not a blanked candidate. Two lp notes name non-kline payloads (mcp_080b8700874cf2f733823281 = market snapshot, mcp_5e630ca8be6d79be790b07b1), which is expected.",
+    "books_allowed": "strict"
+  },
+  "gate": "not dispatched - strict-only cut left 0 gateable candidates; no plan, no decide, no hand-off, no displaced_queue write",
+  "executor": "none (no candidate ready)",
+  "risk_evidence": {
+    "snapshot": "/data/out/cloud/state/runs/2026-11-27/1145B-leadB-book-snapshot.json",
+    "snapshot_sha256": "567854298bb060aeb6fd9a60991011587ec0bda347cef89da45110d579adac28",
+    "risk_record": "cloud/state/risk/risk-1d979a9d27445f10594a755eae9a3304e832fa48b33d0aed85b5bc1c75401f14.json",
+    "captured_at": "2026-11-27T16:59:00.139612+00:00",
+    "history_start": "2026-11-26T16:59:00.139612+00:00",
+    "collect": "sim_trade_cash_info + sim_trade_position_list + sim_trade_history_order_list (window time_begin 2026-11-26T16:59:00Z, has_more false, 13 rows, 12 executed IDs) - the two unbounded history pages read at 16:59Z agree with this window page",
+    "rerun_on_clone": {
+      "mode": "book",
+      "pass": true,
+      "nav": "99300.128",
+      "opening_nav": "99450.605",
+      "daily_loss_fraction": "0.00151308 (limit 0.02)",
+      "portfolio_drawdown_fraction": "0.00755153 (limit 0.05)",
+      "peak_nav": "100055.702",
+      "daily_halted": false,
+      "portfolio_halted": false,
+      "flatten_required": false,
+      "entry_allowed": true,
+      "observation_persisted": true,
+      "close_order_slots": 188,
+      "valid_until": "2026-11-27T17:07:00.139612+00:00",
+      "first_run_reject": "risk_observation_not_persisted (expected pre-publish; exit 0, not a halt)"
+    }
+  },
+  "reconcile": "not dispatched - nothing was placed or amended this tick, no stage halted or failed, executor not needed; the open US.NFLX short stays with its own pam-watch session",
+  "report": "not dispatched, empty tick, heartbeat row folded by the next report stage (pam_ledger.py --fold)",
+  "heartbeat": "/data/out/cloud/state/runs/2026-11-27/1145B_heartbeat.csv",
+  "heartbeat_boilerplate": "tick_heartbeat template text prints 'scan signals 0 of 60 names', 'empty candidate file' and 'flat book'; the true state is 5 signals / 5 candidates cut to 0 strict by lp_verify, and one non-flat position (US.NFLX, lead A's, watched). Accurate counts are in the --rejects field of the same row and in this shard.",
+  "stage_skipped_or_failed": "none",
+  "next_tick_note": "entries stop 1245 ET; keep the gate inside the 480 s window from that clock"
+}

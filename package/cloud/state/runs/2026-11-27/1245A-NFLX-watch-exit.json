@@ -1,0 +1,79 @@
+{
+  "session_id": "<QCA_SESSION_ID>",
+  "role": "pam-watch",
+  "mode": "watch",
+  "date_et": "2026-11-27",
+  "symbol": "US.NFLX",
+  "action": "flatten",
+  "exit_reason": "eod",
+  "position_before": {
+    "direction": "short",
+    "qty": -179,
+    "cost_price": "60.466",
+    "entry_order_id": "3315178"
+  },
+  "levels": {
+    "stop_trigger": "60.94",
+    "target_price": "59.88",
+    "target_order_id": null
+  },
+  "trigger_source": "deadline",
+  "detail": "Date-specific flatten deadline 12:45 ET (closed_dates.csv 2026-11-27 half_day 1245, NYSE shuts 13:00). compliance.py --mode clock: flatten_due false at 12:43:28, true at 12:45:17. Price never reached either level: last pre-close quote 60.605 (12:43:23 ET); close-side levels 60.94 (stop) and 59.88 (target) were untouched, so the mechanism is the deadline, not a stop or target.",
+  "pre_close_check": {
+    "quote_et": "12:45:17",
+    "history_read": "complete, page_size 50, has_more=false, 13 rows at 12:45:17; no NFLX close pending (status 1/2/3) and none filled in the last 5 minutes; only 3315178 (status 4 entry) for NFLX",
+    "position_read": "qty -179, qty_avbl -179 at 12:45:17 - residual sized from this fresh read, not from the record",
+    "quota": {
+      "close_order_slots": 188,
+      "source": "compliance.py --mode book on watch-nflx-1240-snapshot.json, recheck after refetch",
+      "evidence_window_valid_until": "2026-11-27T17:48:15+00:00"
+    }
+  },
+  "close_order": {
+    "order_id": "3315533",
+    "side": "BUY",
+    "qty": 179,
+    "order_type": 3,
+    "price_sent": null,
+    "order_trade_time_type": 1,
+    "placed_at_et": "12:45:31",
+    "status_final": 4,
+    "cum_qty": "179",
+    "avg_fill_price": "60.672",
+    "filled_at_et": "12:46:03",
+    "fill_vs_trigger": "bought back at 60.672 against entry 60.466; gross -0.206/share on 179 shares"
+  },
+  "protection": {
+    "open_qty": 0,
+    "stop_trigger": "60.94",
+    "stop_mechanism": "watch_session",
+    "target_order_id": null,
+    "sibling_cancelled": null,
+    "handed_off_at_et": "12:46:03",
+    "book_after": "positions read at 12:46:45 ET: all qty 0 (NFLX pstn_id 727318 qty 0, qty_avbl 0); cash total_asset 99298.732, mv 0",
+    "verified": true
+  },
+  "record_update": "python3 scripts/protection.py close --symbol US.NFLX --reason flatten --session-id <QCA_SESSION_ID> -> CLOSED /data/out/cloud/state/protection/US_NFLX.json (flatten)",
+  "evidence": {
+    "pre_exit_snapshot": "cloud/state/runs/2026-11-27/watch-nflx-1240-snapshot.json",
+    "pre_exit_risk_record": "risk-94aa1431854e0360dcda59d6d531b877767fec0f26de2d90a3afca4f0e046479...16dbe5473a8fe80035aa51f0e09391cff9c772d97c.json (HEAD 254680698e5bf1b21e6d05923cdcf46813d4ea10)",
+    "post_exit_snapshot": "cloud/state/runs/2026-11-27/watch-nflx-1246-exit-snapshot.json",
+    "post_exit_snapshot_sha256": "67759858e5e8355ebdec508d1660f1c5e2b56162ef",
+    "post_exit_head": "8cd6716e358fa593b81b4e7637d924e9b94ccc76",
+    "post_exit_verdict": "pass=true, drawdown.observation_persisted=true, open_positions=[], pending_orders=0, close_order_slots=187, nav=99298.732, no daily/portfolio halt, liquidity_alert=false"
+  },
+  "watch_cycles": {
+    "first_cycle_et": "1025",
+    "risk_refreshes_et": [
+      "1041",
+      "1115",
+      "1236",
+      "1240"
+    ],
+    "stop_breach_observed": false,
+    "closest_approach_to_stop": "60.9189 at ~11:05 ET and 60.765 at 12:34 ET (0.29% band, triggered full cycles, no breach)"
+  },
+  "exit_reason_note": "pam-log contract: the calendar deadline is `eod`, not `flatten`. The watcher's own DONE line calls this same deadline close a flatten; the committed log row (1245A-NFLX-watch-exit.csv) carries eod. No halt, no drawdown flatten_required and no N50 close_all_positions were involved - those are the `flatten` mechanism.",
+  "log_fragment": "cloud/state/runs/2026-11-27/1245A-NFLX-watch-exit.csv",
+  "mid_fill_readback": "first readback 12:45:43 ET reported order 3315533 status 2 qty 159 cum_qty 0 while the position already showed -159; nothing was resent, and one cycle later (12:46:12) the same order reported status 4 cum_qty 179 avg_fill_price 60.672 with NFLX qty 0"
+}

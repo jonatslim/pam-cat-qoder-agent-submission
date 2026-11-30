@@ -1,0 +1,116 @@
+{
+  "produced_by": "pam-2-lead",
+  "schema": 1,
+  "tick_label": "1315A",
+  "half": "A",
+  "session_date_et": "2026-11-23",
+  "signal_bar_time_key_ms": 1795457700000,
+  "signal_bar_et": "2026-11-23 13:15:00 ET",
+  "written_at_utc": "2026-11-23T18:31:30+00:00",
+  "mode": "inline scan+gate by the lead (no pam-scan, no pam-gate child); one pam-3-executor child",
+  "clock": {
+    "cmd": "python3 scripts/compliance.py --mode clock",
+    "exit": 0,
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "blackout_at_signal_bar": false
+  },
+  "coverage": {
+    "slice": "cloud/state/runs/2026-11-23/scan_slice_2026-11-23.csv",
+    "half_block_names": 60,
+    "scanned": 60,
+    "missing_bars": 0,
+    "screened_line": "screened 60 / not screened 418 of 478 orderable names",
+    "signals": 9,
+    "rejected_names": 51,
+    "kline_quota_note": "M15 pull hit ret_code -11 too many requests on 30 of 60 names; honored the broker's own retry-after 44-49 s (slept 52 s) and re-issued only the throttled names, all succeeded",
+    "errors_and_notes": []
+  },
+  "setup_names": {
+    "signals": ["US.AVGO", "US.UNH", "US.B", "US.V", "US.XOM", "US.INTU", "US.HD", "US.CVX", "US.MA"],
+    "strict_after_lp_verify": ["US.XOM"],
+    "loose_deferred_not_gated": ["US.AVGO", "US.UNH", "US.B", "US.V", "US.INTU", "US.HD", "US.CVX", "US.MA"],
+    "books_allowed": "strict",
+    "gate_max_candidates": 5
+  },
+  "lp_verify": {
+    "cmd": "python3 scripts/lp_verify.py --candidates .../1315A-candidates.json --params cloud/state/inputs/pam_params.csv --out .../1315A-candidates-lp.json",
+    "result_line": "wrote .../1315A-candidates-lp.json: 1 strict / 8 loose of 9; strict-only: 1 go to the gate, 8 dropped or deferred",
+    "xom": {"book": "strict", "lp_level": 158.271002974, "lp_distance_atr": 0.0766, "lp_source": "H1", "lp_verified": true},
+    "reruns": 2,
+    "defect_B": "US.B reported daily bars=0 and H1 bars=0 below the 60-bar floor on BOTH runs, although the two answer files exist (/tmp/tool-outputs/mcp_e3300a4c02a50a27fbb521db.txt daily, 250 bars; /tmp/tool-outputs/mcp_1250c60f89dae8a1e112be25.txt H1, 441 bars, both Barrick Mining, ret_code 0). Reran once per procedure; identical output. Recorded as a data-pairing defect (ticker B is a single letter), not as a strategy reject: B was loose either way and strict-only never gates it."
+  },
+  "relay": {
+    "cmd": "python3 /data/workspace/pam_relay.py tick --half B --chain AB --tick-file /data/workspace/tick_prompt.txt",
+    "receipt_verbatim": "RELAY ROTATED <QCA_SESSION_ID> newest <QCA_SESSION_ID> status=idle age_m=51; first message HTTP 200",
+    "fired": "immediately after lp_verify returned, before heartbeat/gate/shard/push; exactly one call, not retried"
+  },
+  "gate": {
+    "plan": ".../1315A-plan.json, plan_sha256 e8930b4c07ab79d46b7b1bd0ad81fa10e15c73842cef5c7deeb51bd5d6323855, captured_at 2026-11-23T18:23:00.458155+00:00, 6 broker calls, held US.TSLA,US.CRWD",
+    "attempt_1_verbatim": "action refetch_evidence, refusal_code evidence_unavailable: \"these answers predate this plan's captured_at 2026-11-23T18:23:00.458155+00:00 and belong to an earlier attempt: 05_order_book_GOOG.json,06_max_buy_sell_GOOG.json\"",
+    "attempt_1_cause": "my own payload hygiene: the 1245A hand-saved files were still in /tmp/gate and matched the --payload glob. Removed only those two stale 1245A scratch files (their evidence is already published), re-ran decide on the untouched fresh 1315A payloads. Nothing was edited, touched or re-typed.",
+    "attempt_2_verdict": "PASS approved_order US.XOM x141 at 158.21, valid_until 2026-11-23T18:31:00.458155+00:00; the gate places nothing",
+    "shard": ".../1315A.json",
+    "gate_csv": ".../1315A-gate.csv",
+    "dispatch_ready": true,
+    "numbers_verbatim": {
+      "nav": "99518.867",
+      "opening_nav": "99486.762",
+      "daily_net_pnl": "32.105",
+      "portfolio_peak_nav": "100055.702",
+      "portfolio_drawdown_fraction": "0.005365361386400547167216916833",
+      "budget": "94518.867",
+      "per_ticker_cap": "24879.71675",
+      "spent_before": "22307.61",
+      "atr20": "0.6662",
+      "sizing": {"size": 141, "notional": 22307.61, "risk_intended": 100.0, "risk_realized": 92.36, "pass": true},
+      "scan_quantity": 158,
+      "class": "unclassified",
+      "setup_class": "FS-reversal",
+      "book": "strict",
+      "lp_verified": true,
+      "compliance_pass": true,
+      "close_order_slots": 180,
+      "snapshot_sha256": "b79851abb390d28e8d7b5fd325e58fbc1d60f36c230ccdcc0c2d54b6ad6d1e97",
+      "observation_sha256": "5a9b06c7c76bfa28dc1c66da3fea762286db19b8d660c0c6deabdff2418406bc",
+      "observation_persisted": true,
+      "diagnostic_pass": false,
+      "diagnostic_reasons": ["risk_observation_not_persisted", "fee_aware_sizing_or_book_limit"],
+      "attempt_used": 3
+    },
+    "disagreements_recorded": [
+      "diagnostic.pass=false (risk_observation_not_persisted) while compliance.pass=true and drawdown.observation_persisted=true in the same shard; left as the scripts answered",
+      "class=unclassified on a strict, lp_verified=true FS-reversal candidate; not relabeled by me",
+      "scan quantity 158 vs fee-aware sized 141: the script's 141 is the approved size"
+    ]
+  },
+  "executor": {
+    "child": "pam-3-executor sthr_00wdz9w7miosghkj826q, US.XOM only, fast path, dispatched the same turn as the hand-off",
+    "result": "NO ORDER - fast-path REFUSE",
+    "verdict_verbatim": "{\"verdict\":\"REFUSE\",\"reasons\":[\"entry_drift_beyond_collar\"],\"drift\":0.3925,\"collar_atr20\":0.3331} (exec_fast.py exit 2)",
+    "live_reads_at_18_26_47_utc": {"xom_qty": 0, "resting_xom_orders": 0, "best_ask_long_ref": "158.31", "nasdaq": "bid 158.29 x31 / ask 158.31 x125", "arca": "bid 158.29 x42 / ask 158.32 x35", "max_cash_buy_qty_round_lot": "503", "max_margin_buy_qty_round_lot": "1021"},
+    "why": "the gate's reference 158.21 (quote at 18:23 UTC) vs live ask 158.31 = 0.10 of drift, 0.3925 x ATR20 against the 0.5 x ATR20 collar (0.3331). Not an approval lapse (valid_until 18:31:00 UTC was still live), not a strategy reject, no retry per F2.",
+    "executor_standalone_reads_used": "the executor filled --ref-price/--max-qty from its own fresh reads instead of my dispatch numbers; correct, and it flagged the difference",
+    "order_id": null,
+    "fill": null,
+    "verified": true,
+    "protection": "none written - nothing was filed, no watcher started on a flat symbol",
+    "shards_pushed_by_executor": ["cloud/state/runs/2026-11-23/1315A-XOM_exec.json", "cloud/state/runs/2026-11-23/1315A_exec_XOM.csv"],
+    "executor_push": "PUSHED 5e1689bf80b5422928a786b9d21a05a648b404fa, refetch FETCHED 5e1689bf... remote=5e1689bf..., both files confirmed on the remote tree"
+  },
+  "book_after_tick": {
+    "US.TSLA": "long 7 @388.46",
+    "US.CRWD": "short -9 @205.54",
+    "US.XOM": "qty 0",
+    "note": "read by me at step 3 and re-read by the executor at 18:26:47 UTC; unchanged by this tick"
+  },
+  "reconcile": "not dispatched - no order was placed or amended this tick and the executor returned verified: true",
+  "report": "not dispatched - no halt, flatten flag, unconfirmed readback or persistence failure; the scan/candidates/lp/plan/gate shards, the gate CSV, the executor shard + reject CSV and this tick shard are the evidence, folded by the next pam-4-report run and the EOD report via pam_ledger.py --fold (N52)",
+  "heartbeat": "NOT written - this is not the empty-tick path (9 signals, 1 strict candidate gated); the gate shard and CSV carry the evaluation evidence",
+  "defects": [
+    "lp_verify could not see US.B's HTF frames (bars=0) although both answer files exist with 250 and 441 bars; reproduced on the single permitted rerun",
+    "gate attempt 1 lost to stale 1245A scratch files in /tmp/gate (my hygiene), spending one of the three evidence attempts for this decision; attempt_used reached 3",
+    "the approved reference price is 2-4 minutes stale by the time the executor acts, so 0.10 of drift cost this bullet whole; the 480 s window is longer than the drift collar tolerates on names priced near 158"
+  ],
+  "platform_tool_name_conflict": "unchanged - rule 1 of my prompt demands bare broker names, but THIS lead session only registers mcp__moomoo-mcp__* (used here for every quote and sim read); the executor session reports the bare names work there. Recorded as a platform disagreement, not resolved silently."
+}

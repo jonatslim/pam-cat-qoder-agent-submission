@@ -1,0 +1,184 @@
+{
+  "role": "pam-3-executor",
+  "mode": "RECONCILE",
+  "session_date_et": "2026-11-19",
+  "tick_et": "2026-11-19T10:30-05:00 (M15 tick-end audit, executed 11:04-11:08 ET)",
+  "action": "none",
+  "verdict": "RECONCILE=CLEAN open=0 resting=0 nav=100041.536 no_protection_required no_risk_reduction_needed",
+  "account": {
+    "acc_id": "5830214",
+    "market": 100,
+    "family": "sim_trade_*",
+    "account_type": "2 paper"
+  },
+  "clock": {
+    "close_out_et": "1545",
+    "entries_allowed": true,
+    "entries_stop_et": "1530",
+    "flatten_due": false,
+    "now_et": "2026-11-19T11:07:30.566614-05:00",
+    "reason": "entry_window",
+    "session_date_et": "2026-11-19",
+    "deadline_note": "Normal full session. Date-specific flatten deadlines (Nov 25 13:45, Nov 27 12:45) are not today, so no early flatten is due. Entries remain allowed by the clock but this fire is RECONCILE and places nothing."
+  },
+  "book_check_final": {
+    "mode": "book",
+    "exit_code": 0,
+    "pass": true,
+    "reject_reasons": [],
+    "drawdown_observation_persisted": true,
+    "daily_halted": false,
+    "daily_trip": null,
+    "daily_net_pnl": "0.000",
+    "daily_loss_fraction": "0",
+    "daily_loss_limit": "0.02",
+    "opening_nav": "100041.536",
+    "portfolio_halted": false,
+    "portfolio_trip": null,
+    "portfolio_peak_nav": "100041.536",
+    "portfolio_drawdown_fraction": "0",
+    "portfolio_drawdown_limit": "0.05",
+    "flatten_required": false,
+    "entry_allowed": true,
+    "close_order_slots": 196,
+    "executed_orders_lookback": 4,
+    "pending_orders": 0,
+    "open_positions": 0,
+    "open_symbols": [],
+    "quota_basis": "unique filled order IDs updated in conservative rolling lookback; partial cancellations count once",
+    "nav": "100041.536",
+    "balance": "100041.536",
+    "initial_capital": "100000",
+    "account_net_change_since_start": "41.536",
+    "account_return_since_start_pct": "0.04153600",
+    "liquidity_alert": false,
+    "broker_remaining_liquidity": null,
+    "margin_estimates": {
+      "initial_requirement": "0.00",
+      "maintenance_requirement": "0.00",
+      "maintenance_headroom": "100041.536",
+      "note": "estimates, not verified broker charges; flat book so all zero"
+    },
+    "valid_until": "2026-11-19T16:07:42+00:00",
+    "checked_at_utc": "2026-11-19T16:07:30+00:00 (48s inside the 60s window)"
+  },
+  "raw_readbacks": {
+    "cash": "{\"ret_code\":0,\"ret_msg\":\"success\",\"data\":{\"balance\":\"100041.536\",\"hold\":\"0\",\"long_mv\":\"0\",\"max_power_long\":\"200083.072\",\"mv\":\"0\",\"realized_profit\":null,\"short_mv\":\"0\",\"total_asset\":\"100041.536\",\"unrealized_profit\":null}}",
+    "positions": "{\"ret_code\":0,\"ret_msg\":\"success\",\"data\":{\"positions\":[]}}",
+    "history_pages": 1,
+    "history_has_more": false,
+    "history_next_key": "0",
+    "history_rows": 20,
+    "history_statuses": [
+      4,
+      5
+    ],
+    "history_non_terminal": [],
+    "history_query": {
+      "time_begin_us": "1794787200000000 = 2026-11-16T00:00:00Z",
+      "time_end_us": "1795107884000000 = 2026-11-19T17:04:44Z",
+      "page_size": 50
+    },
+    "newest_row": "order 3301097 DOC probe BUY 1@3.87 status 5 cum_qty 0 create 1795098362000000 (2026-11-19T14:26:02Z) update 1795098376000000 - cancelled by another fire, terminal",
+    "fills_in_24h": "3299772 WMT short 158@127.435 filled, 3299774 WMT target 158@126.82 filled, 3299822 META long 56@615.24 filled, 3299828 META 56@615.472 filled; 3299829 META target cancelled unfilled - all closed, none live"
+  },
+  "audit": {
+    "open_positions": "none - sim_trade_position_list returned data.positions == [] on both collections",
+    "protection_required": "no - with zero open positions there is no quantity to protect and no recorded stop_trigger to compare against a quote",
+    "resting_orders": "none - checker pending_orders=0 and independently all 20 history rows carry status 4 (filled) or 5 (cancelled/expired); zero rows in a non-terminal status",
+    "other_fires_orders": "Nothing cancelled. The only order created today by another fire that appears in history is 3301097 (DOC orderability probe, text says 'cancel after readback'), already status 5 cum_qty 0 before this tick - no live leg of any fire to reconcile.",
+    "shard_scan": "Scanned the 38 of today's non-snapshot shards carrying a protection block: none reports open_qty > 0 and none reports open_positions > 0. HITS: none.",
+    "double_watcher_avoided": "pam-monitor fires every minute on its own clock and its newest shard (160559_monitor_executor.json, 11:05:59 ET, pushed by the concurrent fire) already records monitor=CLEAN open=0 stop_mechanism=none. This reconcile starts no watcher and claims none.",
+    "stop_mechanism_reality": "sim_trade_input_order accepts order_type 1 (limit) or 3 (market) only - no stop type, no trigger/aux price, no bracket, no OCO. No stop order is or can be resting on this book; protection is a monitor duty, not a filed order. The two history rows labelled 'stop' (3299828 META) and 'target' (3299774 WMT, 3299829 META) are the evidence for that: 3299828 was filed as a SELL-limit stop and filled at 615.472, which is the N84 flatten, not a stop."
+  },
+  "orders_placed_or_cancelled": {
+    "entries": 0,
+    "target_legs": 0,
+    "closes": 0,
+    "cancels": 0,
+    "amends": 0,
+    "expected": "none",
+    "note": "Flat, unhalted, no unmanaged exposure, so step 6's risk-reduction path did not trigger and nothing was sent to the broker by this fire. No account_* tool was called; 5809095 was not touched."
+  },
+  "protection": {
+    "open_qty": 0,
+    "stop_trigger": null,
+    "stop_mechanism": "none",
+    "target_order_id": null,
+    "sibling_cancelled": null,
+    "handed_off_at_et": null,
+    "book_after": "{\"ret_code\":0,\"ret_msg\":\"success\",\"data\":{\"positions\":[]}}",
+    "verified": true,
+    "note": "stop_mechanism is 'none' because there is nothing to watch: the final sim_trade_position_list is empty and the final sim_trade_history_order_list has zero non-terminal rows, and those two readbacks are exactly what this shard reports. Never implies a resting stop - this API cannot hold one."
+  },
+  "evidence": {
+    "attempt_1": {
+      "snapshot": "cloud/state/runs/2026-11-19/160457-reconcile-snapshot.json",
+      "captured_at": "2026-11-19T16:04:57+00:00",
+      "record_exit": 2,
+      "reject_reasons": [
+        "incomplete_or_invalid_evidence: stale or future broker snapshot"
+      ],
+      "cause": "final check ran at 16:06:14Z, 77s after captured_at, outside compliance_max_age_seconds=60; the cost was an extra tool round-trip to write the snapshot, not broker latency",
+      "risk_record_path": null,
+      "observation_persisted": false,
+      "published": "PUSHED 4dbb684369dc9a1abd0e2de1142bc4bc18fa9576 (snapshot only, no risk observation in the commit)",
+      "disposition": "retained as immutable evidence; it is a stale snapshot with no paired observation and must not be read as an approval"
+    },
+    "attempt_2_accepted": {
+      "snapshot_local_path": "/data/out/cloud/state/runs/2026-11-19/160642-reconcile-snapshot.json",
+      "snapshot_repo_path": "cloud/state/runs/2026-11-19/160642-reconcile-snapshot.json",
+      "captured_at": "2026-11-19T16:06:42+00:00",
+      "history_start": "1794787200000000 (2026-11-16T00:00:00Z; at/before contest inception 2026-11-17 AND at/before now-24h)",
+      "snapshot_sha256_as_written_bytes": "6ff361410f221915749ef08c7c307f630336cf1676132d36d867919a647aafbd",
+      "snapshot_sha256_reported_by_compliance": "6d11f2264a9f800809f488adca147737ddbd830d4d66e50b7692e7e6412a1ac8",
+      "hash_note": "the two differ by design: the script hashes its canonical re-serialization of the raw batch, not the file bytes; both are recorded rather than reconciled by editing the file",
+      "record_risk_exit": 2,
+      "record_risk_reject": [
+        "risk_observation_not_persisted"
+      ],
+      "risk_record_path": "/data/out/cloud/state/risk/risk-defc95f7cd59822f653703c9c9594ef61c7f006716a59502a055e7fd764289c8.json",
+      "observation_sha256": "defc95f7cd59822f653703c9c9594ef61c7f006716a59502a055e7fd764289c8",
+      "baseline_eligible": true,
+      "publish": "PUSHED c309359a757631cbfec547a4a11bfc7b92ae7fa6 (both cloud/state/risk and the exact snapshot filename)",
+      "refetch": "FETCHED c309359a757631cbfec547a4a11bfc7b92ae7fa6 remote=c309359a757631cbfec547a4a11bfc7b92ae7fa6",
+      "clone_verify": "both cloud/state/risk/risk-defc95f7...json and cloud/state/runs/2026-11-19/160642-reconcile-snapshot.json present in the refetched clone; final --mode book ran against the clone journal (default --risk-dir, never staging) and returned observation_persisted=true",
+      "chain": "captured_at from date -u immediately before the oldest call -> cash+positions+ALL history pages in one parallel block -> snapshot written inside the same shell as record-risk -> publish -> refetch -> check (one round-trip saved vs attempt 1, 48s total)",
+      "attempts_used": 2,
+      "no_production_now_flag": true
+    },
+    "journal": {
+      "risk_records_in_clone": 54,
+      "bootstrap_and_history_preserved": true
+    }
+  },
+  "transport": {
+    "fetch_start": "FETCHED 2176f961222535166ccbd72404930a61258c59a0 remote=2176f961222535166ccbd72404930a61258c59a0 (drift from 0560239 was the concurrent fire's 160226 monitor shard)",
+    "remote_drift_observed": [
+      "2176f96 -> d8f3388 -> 4dbb684 (my attempt 1) -> ae99e26 (concurrent 160559 monitor) -> c309359 (my attempt 2)"
+    ],
+    "no_reset_used": true,
+    "final_sha": "c309359a757631cbfec547a4a11bfc7b92ae7fa6 at the point of the accepted check; shard push sha recorded in my final report"
+  },
+  "declined_signal": {
+    "symbol": "NVDA short, gate approved_order qty 52 @154.66 target 153.59 stop trigger 156.47",
+    "status": "NOT executed, per the lead's recorded VOID; not re-argued and not re-derived",
+    "my_independent_reading": "consistent with the void. This RECONCILE snapshot carries no candidate/quotes/order_book/capacity block (book mode does not require them), so there is no self-standing entry evidence for NVDA on this fire at all; a decision to enter would need a fresh full entry-mode batch, not this one."
+  },
+  "residual_risk_alert": "NONE. Book flat (positions []), zero resting orders (pending_orders=0, all 20 history rows terminal), no daily halt, no portfolio halt, flatten_required=false, liquidity_alert=false, close_order_slots=196 of 200 with 4 executed IDs in the rolling window. Nothing unclosed, nothing unmanaged.",
+  "discrepancies_seen_not_fixed": [
+    "attempt 1's stale batch (160457-reconcile-snapshot.json) was committed to the repo before the staleness was detected, so the tree now holds a raw snapshot with no paired risk observation. Left in place: the journal and evidence files are immutable and deleting inconvenient evidence is forbidden.",
+    "pam_state.sh signs every commit '(pam-unknown)' although the role is pam-3-executor; the identity label in the git history is therefore wrong for my two commits (4dbb684, c309359) as well as for the concurrent fire's. Reported, not patched - the transport is not mine to edit.",
+    "compliance.py --mode book reports no strict/loose field, which is the same producer gap that made the NVDA PASS depend on a label nothing emits. Not fixable from executor; it stays with the lead/build.",
+    "cash data.hold is the string \"0\" while realized_profit and unrealized_profit are null rather than 0, so a naive numeric consumer would see no daily P&L source; the script derived daily_net_pnl 0.000 from NAV vs the frozen opening NAV instead. Noted only."
+  ],
+  "decision_log_row_eligible": {
+    "note": "not written by this role - pam-report is the single writer of cloud/state/logs/DECISION_LOG.csv and this dispatch did not request a fragment. Facts if the lead wants a row for this tick: ts 2026-11-19T16:07:30Z, ticker NONE, tf M15, book loose, size/order_id/fill_price blank, reason_if_rejected 'no candidate on this fire; reconcile tick-end audit found flat book, zero resting orders, no protection duty', rule_ref reconcile",
+    "risk_realized_gross_unchanged": true
+  },
+  "friction_separate": {
+    "note": "no new friction estimate produced this fire (no candidate sized); historical gross risk_realized in the log is untouched per R5",
+    "verified_fees": null,
+    "verified_interest": null
+  }
+}

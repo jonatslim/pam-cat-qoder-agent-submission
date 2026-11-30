@@ -1,0 +1,194 @@
+{
+  "tick": "1045A",
+  "lead": "A",
+  "role": "pam-2-lead",
+  "session_date_et": "2026-11-23",
+  "signal_bar_epoch": 1795448700000,
+  "signal_bar_et": "2026-11-23 10:45:00 ET",
+  "label_source": "scripts/wait_bar_close.py --half A printed LABEL 1045A (not hand-derived); the same call was the D3 wait",
+  "status": "COMPLETE_ONE_ENTRY_FILLED_ONE_GATE_REJECT",
+  "entry_window": "OPEN",
+  "clock_entries_allowed": true,
+  "clock": {
+    "cmd": "cd /data/clone && python3 scripts/compliance.py --mode clock (no --now)",
+    "exit": 0,
+    "reason": "entry_window",
+    "now_et": "2026-11-23T10:48:25.693109-05:00",
+    "entries_allowed": true,
+    "entries_stop_et": "1600",
+    "close_out_et": "1545",
+    "flatten_due": false,
+    "hold_overnight": true,
+    "blackout": "status=open, 0 events, min_stars 3, entries_blocked=false"
+  },
+  "coverage": {
+    "block_size": 60,
+    "names_scanned": 60,
+    "names_missing_bars": 0,
+    "other_blocks_not_mine": 418,
+    "coverage_line": "screened 60 / not screened 418 of 478 orderable names",
+    "throttle_note": "ret_code -11 rate_limited on 30 of the first 60 quote_cur_kline calls (8 leads share one kline quota); the remaining names were re-pulled in two batches of 15, so coverage ended scanned=60 missing=0 and no pam-scan fallback was dispatched."
+  },
+  "scan_result": {
+    "produced_by": "inline in this session (scripts/scan_slice.py), no pam-scan child",
+    "signals_found": 13,
+    "names_rejected": 49,
+    "reject_breakdown": {
+      "current_bar_is_not_an_EXE_sign": 11,
+      "no_setup_pattern_completed": 38
+    },
+    "candidate_count": 11,
+    "candidates_in_scan_order": [
+      "US.NVDA", "US.META", "US.INTC", "US.TXN", "US.JPM", "US.QCOM", "US.V", "US.COHR", "US.BAC", "US.NXPI", "US.MA"
+    ],
+    "totals": {
+      "gross_notional_usd": "79124.51",
+      "gross_risk_realized_usd": "366.95",
+      "nav_usd": "99935"
+    },
+    "shards": [
+      "cloud/state/runs/2026-11-23/1045A-scan.json",
+      "cloud/state/runs/2026-11-23/1045A-candidates.json"
+    ]
+  },
+  "lp_verify": {
+    "produced_by": "inline; quote_history_kline turn first (daily ktype2 num250 autype1 end=2026-11-23 with NO start; H1 ktype9 num370 autype1 end=2026-11-23 start=2026-08-25), lp_verify run only in the NEXT turn after all answers returned",
+    "strict": 5,
+    "loose": 6,
+    "of_total": 11,
+    "books_allowed": "strict",
+    "strict_only": true,
+    "lp_pool_size": 20,
+    "gate_max_candidates": 2,
+    "bars_zero_frames": "none",
+    "gated": ["US.NVDA", "US.INTC"],
+    "strict_candidates": [
+      "US.NVDA short UR lp_level 170.0 lp_source H1 lp_distance_atr 0.0 lp_verified true",
+      "US.INTC short UR lp_level 59.44 lp_source H1 lp_distance_atr 0.7496 lp_verified true"
+    ],
+    "deferred_not_gated": [
+      "US.V (strict, why=gate_max_candidates)",
+      "US.NXPI (strict, why=gate_max_candidates)",
+      "US.MA (strict, why=gate_max_candidates)",
+      "US.META (loose)", "US.TXN (loose)", "US.JPM (loose)", "US.QCOM (loose)", "US.COHR (loose)", "US.BAC (loose)"
+    ],
+    "note": "the 3 strict names over gate_max_candidates and all 6 loose names were never gated; per N113/D3 no top-N of my own was applied - the scan's own order and the cap did the cut.",
+    "shard": "cloud/state/runs/2026-11-23/1045A-candidates-lp.json"
+  },
+  "gate": {
+    "produced_by": "inline (scripts/gate_batch.py --phase plan then --phase decide), no pam-gate child",
+    "attempt": 1,
+    "complete_cycles": 1,
+    "held": "omitted - my own step-3 book read was flat (GOOG qty 0, GOOGL qty 0, every history row terminal status 4/5)",
+    "captured_at": "2026-11-23T15:49:21.111402+00:00",
+    "decide_run_at_utc": "2026-11-23T15:53:11Z (date -u, real)",
+    "valid_until": "2026-11-23T15:57:21.111402+00:00",
+    "plan_sha256": "f2ea9024424731c423c92ab9c5b78107d7c12014cdfde8f8eb9c8f324952b92f",
+    "broker_calls_issued": 8,
+    "payload_persistence_note": "none of the 8 broker answers exceeded ~100 KB, so nothing was auto-persisted to /tmp/tool-outputs; all 8 were re-issued in one turn at 15:52Z and hand-saved verbatim to /tmp/gate/ (max_buy_sell files named after their ticker), JSON-validity checked per file before the first decide round - no transcription defect found, nothing patched.",
+    "evidence": "missing [] / missing_quote_codes [] / rejected_before_captured [] / capacity pairing by_name",
+    "dispatch_ready": true,
+    "verdicts": {
+      "US.NVDA": {
+        "pass": true,
+        "dispatchable": true,
+        "reason": "PASS approved_order US.NVDA x36 at 168.79, valid_until 2026-11-23T15:57:21.111402+00:00; the gate places nothing",
+        "rule_ref": "compliance_pass",
+        "approved": "short x36, reference_price 168.79, planned_entry 169.4446, order_type 3 (market), price null, order_trade_time_type 1",
+        "book": "strict",
+        "lp_verified": true,
+        "stop": "170.7692",
+        "target": "166.5308",
+        "RR": "2.2",
+        "atr20": "5.6279",
+        "notional": "6076.44"
+      },
+      "US.INTC": {
+        "pass": false,
+        "dispatchable": false,
+        "rule_ref": "entry_drift_beyond_collar",
+        "detail": "approved entry 58.745 vs live 57.82 at decide = 0.925 drift against collar 0.5 x ATR20 1.4007 = 0.7004; no order sent, no executor dispatched for it.",
+        "book": "strict",
+        "lp_verified": true
+      }
+    },
+    "summary": {
+      "candidates": 2,
+      "compliance_pass": 1,
+      "dispatchable": 1,
+      "displaced": 0,
+      "evidence_not_persisted": 0,
+      "expired_at_check": 0,
+      "orders_placed_by_gate": 0,
+      "refusal_code": null
+    },
+    "gate_nav_at_evidence": "99442.28",
+    "basket": "budget 94442.28, per_ticker_cap 6215.1425, spent 6076.44, tickers [NVDA], displaced []",
+    "risk_observation": "risk-eeca7d10662023cb5ea0e2318dcd9d8785448f057ef0d5fed2c1f3d546cfd2d3.json (captured_at 2026-11-23T15:49:21.111402+00:00), published and refetched by the gate cycle; snapshots cloud/state/runs/2026-11-23/nvda-a1-snapshot.json + intc-a1-snapshot.json",
+    "handoff": "cloud/state/runs/2026-11-23/1045A-handoff.json",
+    "shards": [
+      "cloud/state/runs/2026-11-23/1045A-plan.json",
+      "cloud/state/runs/2026-11-23/1045A.json",
+      "cloud/state/runs/2026-11-23/1045A-gate.csv",
+      "cloud/state/runs/2026-11-23/1045A-handoff.json"
+    ]
+  },
+  "executor": {
+    "dispatched": 1,
+    "mode": "one pam-3-executor for the single cleared symbol, FAST PATH (exec_fast_path=1: place the gate's approved entry after a short pre-order check, run the full independent compliance re-check AFTER the order and flag disagreement instead of declining); thread sthr_00wdlnr5pukg02ru45qj",
+    "fills": [
+      {
+        "symbol": "US.NVDA",
+        "order_id": "3308975",
+        "side": "short",
+        "qty": 36,
+        "order_type": "market (no price), order_trade_time_type 1",
+        "fill": "168.67",
+        "status": "4 fully filled",
+        "position": "-36 @ 168.67",
+        "fill_vs_reference": "+0.7746 adverse for the short (reference 169.4446); -0.12 vs sizing estimated_fill 168.79",
+        "pre_order_drift": "1.0846 within collar_atr20 2.814",
+        "nav_after": "99453.52 (opening 99486.762, daily_loss_fraction 0.000334, portfolio dd 0.006018)",
+        "halt": "none, flatten_required false",
+        "verified": true,
+        "shards": [
+          "cloud/state/runs/2026-11-23/1045A-NVDA_exec.json",
+          "cloud/state/runs/2026-11-23/1045A-NVDA-executor.csv",
+          "cloud/state/protection/US_NVDA.json",
+          "cloud/state/risk/risk-43da7c595e12a5147cb7d3ce0311d50caf06209736f8ee7204a3ca1a3bab1f72.json",
+          "cloud/state/runs/2026-11-23/nvda-a2-snapshot.json"
+        ]
+      }
+    ],
+    "quantity_check": "x36 exactly the gate's sizing.size; no resize, no invented 2R floor, no price re-derivation by hand",
+    "recheck_disagreement": "The executor's post-order full re-check (gate_batch --phase decide on its own plan) answered exit 2 pass=false rule_ref \"R6 + evidence_unavailable\" with reasons symbol_already_open_or_pending_reconcile_first | incomplete_or_invalid_evidence: crossed bid/ask | risk_observation_not_persisted. The place stood and the disagreement is recorded here rather than resolved silently: R6 is the known artifact of re-running entry compliance after the entry is already on the book (see the F4 pattern); \"crossed bid/ask\" is produced by the verbatim two-exchange book (NASDAQ bid 168.39 vs ARCA ask 168.38); \"risk_observation_not_persisted\" is contradicted by the same verdict's own drawdown block (observation_persisted true, risk-43da7c59) and by its own transport_log PUSHED+FETCHED 33276229. The executor's independent management verdict on the refetched bytes, compliance.py --mode book, returned exit 0 pass=true, open_symbols US.NVDA, pending_orders 0, close_order_slots 195, entries_allowed true, flatten_due false, hold_overnight true. The scripts' answers stand as printed; nothing was patched.",
+    "stop_protection": "no resting legs - this sim API cannot rest a stop (STRATEGY.md 11.1); stop_trigger 170.76 / target 166.54 recorded verbatim from the sizing legs in cloud/state/protection/US_NVDA.json and owned by the per-trade watcher <QCA_SESSION_ID> (stop_mechanism=watch_session)"
+  },
+  "reconcile": "reconcile: not dispatched, executor verified, watcher owns stops",
+  "report": "not dispatched, empty-of-judgement tick - no halt, no flatten flag, no unconfirmed readback (the NVDA fill read back status 4 cum_qty 36 with a fresh position+history pair), no persistence failure (all three executor pushes re-fetched to matching remote SHAs). The scan/candidates/lp/plan/gate/handoff/tick shards plus the executor shard and the gate/executor risk observations are the evidence; the next pam-4-report run folds them into DECISION_LOG.csv with pam_ledger.py --fold (N52, idempotent).",
+  "lp_disagreement_for_report": {
+    "rule_cited": "classify rule (pam-lp-levels / N113 D3): an absent HTF LP downgrades the label to loose, it does not veto the trade.",
+    "observation": "books_allowed=strict plus lp_verify's strict-only path under gate_max_candidates=2 means the 6 loose candidates (META, TXN, JPM, QCOM, COHR, BAC) and the 3 strict names over the cap (V, NXPI, MA) were never gated this tick, a de-facto veto by label rather than by R1-R8. No gate or executor rejection this tick cited only an absent LP confluence - NVDA and INTC were both lp_verified=true strict, and INTC died on the drift collar, not on the level.",
+    "values": [
+      {"symbol": "US.NVDA", "book": "strict", "lp_verified": true},
+      {"symbol": "US.INTC", "book": "strict", "lp_verified": true},
+      {"symbol": "US.V", "book": "strict", "lp_verified": true, "why": "gate_max_candidates"},
+      {"symbol": "US.NXPI", "book": "strict", "lp_verified": true, "why": "gate_max_candidates"},
+      {"symbol": "US.MA", "book": "strict", "lp_verified": true, "why": "gate_max_candidates"},
+      {"symbol": "US.META", "book": "loose", "lp_verified": null},
+      {"symbol": "US.TXN", "book": "loose", "lp_verified": null},
+      {"symbol": "US.JPM", "book": "loose", "lp_verified": null},
+      {"symbol": "US.QCOM", "book": "loose", "lp_verified": null},
+      {"symbol": "US.COHR", "book": "loose", "lp_verified": null},
+      {"symbol": "US.BAC", "book": "loose", "lp_verified": null}
+    ],
+    "loose_reason_verbatim": "no live unbreached low/high swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it"
+  },
+  "params_drift": "mounted /data/workspace/pam_params.csv still disagrees with the clone on slot_pct_nav (mount 6 vs clone 6.25); per ground rule 5 the clone copy was used, the mount was not patched.",
+  "chain_relay": "python3 /data/workspace/pam_relay.py tick --half B --chain AB --tick-file /data/workspace/tick_prompt.txt -> RELAY SENT <QCA_SESSION_ID> HTTP 200 age_m=18, run once, after the NVDA executor was dispatched and before the readback.",
+  "book_at_end_of_tick": "one open position: US.NVDA short 36 @ 168.67, stop_trigger 170.76, target 166.54, watcher live. 1 of 2 half-A slots spent; nothing displaced into the queue.",
+  "transport": {
+    "fetch": "sh /data/workspace/pam_state.sh --fetch-only -> FETCHED a07ca8e1b518e9442ff774ffaf2b60ff0b60d257 remote=a07ca8e1 (mode=tip, re-used session)",
+    "executor_pushes": ["be09d36d12457d51bec0f67ac1b6017fb89f781b", "33276229872f2fa66331626776f6d05646ab7032", "e9036c478bf8f36a53bacb0d62873345739d6f20"]
+  }
+}

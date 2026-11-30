@@ -1,0 +1,49 @@
+{
+  "shard": "tick",
+  "tick_label": "0515",
+  "session_date_et": "2026-11-20",
+  "signal_bar_epoch": 1795169700,
+  "signal_bar_et": "2026-11-20T05:15:00-05:00",
+  "produced_at_utc": "2026-11-20T10:26:44Z",
+  "source": "mounted transport, FETCHED 6342f852549eb417fc0d5d9752869a1948a26855 remote=6342f852549eb417fc0d5d9752869a1948a26855 mode=tip",
+  "clock": {
+    "command": "python3 scripts/compliance.py --mode clock (from fetched clone, exit code 2)",
+    "now_et": "2026-11-20T05:25:34.703577-05:00",
+    "entries_allowed": false,
+    "reason": "outside_entry_window",
+    "session_date_et": "2026-11-20",
+    "blackout_status": "open",
+    "blackout_entries_blocked": false,
+    "blackout_events": [],
+    "entries_stop_et": "1600",
+    "close_out_et": "1545",
+    "hold_overnight": true,
+    "flatten_due": false
+  },
+  "decision": "NO NEW ENTRY and no evaluation this tick: CONTEST_CONTROL_V2 clock reports entries_allowed=false, reason=outside_entry_window (05:25 ET; entry window opens 0930 ET). Per the inline tick rule a closed window writes a heartbeat row with --entry-window CLOSED and ends - no klines, no scan, no candidates, no gate, no executor.",
+  "already_evaluated_check": "cloud/state/runs/2026-11-20/ contains 0430_heartbeat.csv, 0430-tick.json and scan_slice_2026-11-20.csv (60 symbols); no 0515-scan.json or 0515_heartbeat.csv existed before this tick, so bar 0515 was unevaluated.",
+  "stages": {
+    "scan": "not run (entry window closed); no kline or snapshot calls were made",
+    "gate": "not dispatched (no candidates; clock forbids new entry)",
+    "executor": "not dispatched (no approved order)",
+    "reconcile": "not dispatched - reason: book flat and nothing placed or amended this tick; the one-minute pam-monitor clock owns every stop (N12/W-speed)",
+    "report": "not dispatched, closed-window tick, heartbeat row folded by the next report stage (N52 idempotent pam_ledger.py --fold)"
+  },
+  "book_evidence": {
+    "acc_id": "5830214",
+    "market": 100,
+    "family": "sim_trade_* only (5830214 is account_type 2 PAPER; no account_* tool was called)",
+    "sim_trade_position_list": {"positions": [], "flat": true},
+    "sim_trade_history_order_list": {"page_size": 50, "rows": 21, "has_more": false, "statuses_seen": [4, 5], "all_terminal": true, "newest_order_create_time_us": "1795165289000000", "newest_order_id": "3303883", "newest_note": "order-plumbing test KO 1@48.05 status 5 cancelled 2026-11-20T09:01:29Z, not a PAM entry"},
+    "sim_trade_cash_info": {"total_asset": "100041.536", "balance": "100041.536", "mv": "0", "hold": "0", "max_power_long": "200083.072"},
+    "verdict": "FLAT by the lead's own read: positions empty and every history row terminal (status 4 or 5), one page, has_more=false. Nothing placed or amended this tick."
+  },
+  "risk_journal": "no new observation this tick: no entry candidate, no order, no exit, so no collect/publish/refetch/check entry cycle was run. No halt, no flatten flag, no persistence failure reported by any stage.",
+  "evidence_shards": [
+    "cloud/state/runs/2026-11-20/0515_heartbeat.csv",
+    "cloud/state/runs/2026-11-20/0515-tick.json"
+  ],
+  "notes": [
+    "tick_heartbeat.py accepted the closed-window row with --names-scanned left at its default \"?\"; passing 0 is refused by the script's own guard (\"A failed scan is not a quiet tape\") and no scan was permitted to run this tick, which is neither a failed scan nor a scanned quiet tape. Same handling recorded by the 0430 tick; reported again for the report stage."
+  ]
+}

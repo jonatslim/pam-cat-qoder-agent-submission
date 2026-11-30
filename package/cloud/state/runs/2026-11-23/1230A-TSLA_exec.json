@@ -1,0 +1,167 @@
+{
+ "tick": "1230A",
+ "half": "A",
+ "session_date": "2026-11-23",
+ "role": "pam-3-executor",
+ "symbol": "US.TSLA",
+ "account": "5830214",
+ "market": 100,
+ "path": "fast",
+ "pre_order_reads": {
+  "position_qty": 0,
+  "resting_orders_us_tsla": 0,
+  "book_bid": 389.53,
+  "book_ask": 389.65,
+  "max_sell_short_qty": 400,
+  "read_at_utc": "2026-11-23T17:36Z",
+  "history_pages_read": "2 (page1 50 rows + page2 11 rows, pagination.has_more false); no TSLA row anywhere, every row terminal status 4 or 5"
+ },
+ "fast": {
+  "verdict": "PLACE",
+  "drift": 1.115,
+  "collar_atr20": 2.195,
+  "drift_atr_limit": 0.5,
+  "approved_valid_until": "2026-11-23T17:42:42.426664+00:00",
+  "order": {
+   "acc_id": "5830214",
+   "market": 100,
+   "symbol": "US.TSLA",
+   "order_side": 2,
+   "order_type": 3,
+   "order_trade_time_type": 1,
+   "qty": "25",
+   "text": "PAM 1230A-TSLA fast-TSLA market entry short x25"
+  }
+ },
+ "entry": {
+  "order_id": "3309330",
+  "side": "short",
+  "qty": 25,
+  "order_type": "MARKET",
+  "price_sent": null,
+  "order_trade_time_type": 1,
+  "final_status": 4,
+  "cum_qty": "25",
+  "avg_fill_price": 389.423,
+  "reference_price": 389.86,
+  "planned_entry": 390.645,
+  "fill_vs_reference": -0.437,
+  "fill_vs_planned": -1.222,
+  "market_order_cost_usd": 10.93,
+  "drift_atr": 1.115,
+  "collar": 0.5,
+  "collar_breached": false,
+  "approval_to_order_seconds": null,
+  "approval_to_order_note": "exact verdict time not recorded by exec_fast.py (no stdout timestamp); broker create_time 1795455378000000 us = 2026-11-23T17:36:18Z; the order was the single call after the verdict turn, so the interval is a few seconds and inside the 30 s bound and valid_until 17:42:42Z",
+  "entry_basis": {
+   "mode": "market",
+   "planned_entry": 390.645,
+   "reference_price": 389.86,
+   "estimated_fill": 389.86
+  }
+ },
+ "sizing_legs": {
+  "entry": {
+   "order_type": "MARKET",
+   "price": null,
+   "resting": false
+  },
+  "target": {
+   "price": 387.31,
+   "placed": false,
+   "note": "watcher is the only exit for stop and target; no leg rests on the book"
+  },
+  "stop": {
+   "place": "never",
+   "trigger": 391.83,
+   "on_breach": "MARKET close"
+  }
+ },
+ "book": "strict",
+ "lp_verified": true,
+ "lp_level": 393.598,
+ "lp_dist_atr": 0.9175,
+ "lp_source": "H1",
+ "setup": "FS-reversal",
+ "signal_bar_time_key_ms": 1795455000000,
+ "atr20": 4.39,
+ "gate_prescreen": {
+  "verdict": "PASS",
+  "approved_order": "US.TSLA short x25 MARKET tts1",
+  "valid_until": "2026-11-23T17:42:42.426664+00:00",
+  "snapshot": "cloud/state/runs/2026-11-23/tsla-a1-snapshot.json",
+  "snapshot_sha256": "457cb8e935f40800150ba7d74955c0799bfa8a20e656ae100414999b3cce5ad3",
+  "note": "advisory pre-screen only; authority for the order was the FAST PATH exec_fast.py verdict PLACE, which read this hand-off approval"
+ },
+ "blackout": {
+  "status": "open",
+  "entries_blocked": false,
+  "events": [],
+  "min_stars": 3,
+  "window_minutes": 15,
+  "checked_at_et": "2026-11-23T12:38:04.206647-05:00",
+  "source": "recheck candidate block (compliance >= aa664a3, blackout present); mounted /data/workspace/event_blackout.csv consistent; dispatch 12:30 ET is not inside any star>=3 +/-15 min window"
+ },
+ "clock": {
+  "entries_allowed": true,
+  "flatten_due": false,
+  "hold_overnight": true,
+  "close_out_et": "1545",
+  "entries_stop_et": "1600",
+  "reason": "entry_window",
+  "session_date_et": "2026-11-23"
+ },
+ "risk_cycle": {
+  "captured_at": "2026-11-23T17:36:47.876233+00:00",
+  "valid_until": "2026-11-23T17:44:47.876233+00:00",
+  "plan_sha256": "0f85ac5734257d6351d4573915191eec130913b0ca28524a3e13245e69dbe68c",
+  "nav_post_entry": "99501.321",
+  "opening_nav": "99486.762",
+  "daily_net_pnl": "14.559",
+  "daily_halted": false,
+  "portfolio_halted": false,
+  "flatten_required": false,
+  "observation_persisted": true,
+  "observation_sha256": "e8427c7a4b89310e418ca142e3b0e7bd0321c4924572329ba3f77324164711b8",
+  "snapshot_file": "cloud/state/runs/2026-11-23/tsla-a2-snapshot.json",
+  "snapshot_sha256": "ae0f0465a9b40217b8b3b952c68d03602bb8202cb1018e54e2e529e4b3a239e2",
+  "close_order_slots": 188,
+  "published_by_decide": "PUSHED, verified as remote tip 5e3bd480e52a0beeddb080dc1ac44d569b455b78 (commit adds observation e8427c7a + tsla-a2-snapshot.json); refetch FETCHED 5e3bd48 == remote",
+  "payload_defect_note": "the first hand-saved 04_quote_market_snapshot.json dropped the update_time keys; instead of patching the file, the snapshot call was re-issued fresh and saved verbatim (tsla-a2 is that second, complete read); decide reported no PAYLOAD_INVALID"
+ },
+ "recheck": {
+  "verdict": "recheck_disagreement",
+  "action": "no_entry",
+  "rule_ref": "R6 + R1",
+  "reason_codes": [
+   "symbol_already_open_or_pending_reconcile_first (R6)",
+   "fee_aware_sizing_or_book_limit (R1)"
+  ],
+  "note": "Expected post-fill answer (same as 1200A-XOM and 1215A-V): the independent recheck round sees the -25 short it was asked to authorise as an already-open position and the per-name cap as spent, so R6 and R1 both fail. Per FAST PATH F4 this is a FLAG only - the fill was not cancelled, reduced or closed and the entry was not retried. Everything else in the round was clean: blackout open with entries_blocked false, clock entries_allowed true and flatten_due false, NAV 99501.321 with daily/portfolio halts clear, observation_persisted true, close_order_slots 188, book strict with lp_verified true.",
+  "fast_verdict_recorded": "PLACE"
+ },
+ "protection": {
+  "open_qty": -25,
+  "stop_trigger": 391.83,
+  "stop_mechanism": "watch_session",
+  "watcher_session_id": "<QCA_SESSION_ID>",
+  "watch_start_line": "WATCH STARTED <QCA_SESSION_ID> first message HTTP 200",
+  "target_price": 387.31,
+  "target_order_id": null,
+  "sibling_cancelled": null,
+  "record_path": "cloud/state/protection/US_TSLA.json",
+  "record_pushed_in": "ee1d241ed3dec0ce148e9e1c2bf68eade4160b8f",
+  "book_after": "TSLA -25 @389.423 (pstn_type 1, qty_avbl -25), V -24 @410.11 (watcher-owned, untouched), XOM/NVDA/GOOG/GOOGL qty 0; 0 pending orders, latest leg 3309330 status 4",
+  "verified": true,
+  "record_sha256_local": "08d2bcfe894fba2444d2e3f2609394693407e656b34d50f4a553821e1c9eb0cf",
+  "record_remote": "08d2bcfe894fba2444d2e3f2609394693407e656b34d50f4a553821e1c9eb0cf",
+  "watch_start_line_final": "WATCH ALREADY <QCA_SESSION_ID> status=running (re-check after the shard push)"
+ },
+ "pushes": {
+  "protection_record": "PUSHED ee1d241ed3dec0ce148e9e1c2bf68eade4160b8f (cloud/state/protection/US_TSLA.json)",
+  "risk_observation": "PUSHED, remote tip 5e3bd480e52a0beeddb080dc1ac44d569b455b78 (observation e8427c7a + tsla-a2-snapshot.json)",
+  "shard": "PUSHED e0b3359dd7511828366196c38f3df18291a1a73f (cloud/state/runs/2026-11-23/1230A-TSLA_exec.json + 1230A-TSLA_exec.csv); refetch FETCHED e0b3359 == remote tip, both files present on the tree",
+  "verification": "pam_ledger.py --fold on the fragment: no conflicts, APPEND 2 rows (rule_ref normalised to §2.1 R6 + §2.1 R1 on the second row)"
+ },
+ "decision_log_fragment": "cloud/state/runs/2026-11-23/1230A-TSLA_exec.csv"
+}

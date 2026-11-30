@@ -1,0 +1,26 @@
+{
+  "role": "evidence-disclosure",
+  "tick_label": "1445",
+  "et_session_date": "2026-11-20",
+  "produced_by": "pam-2-lead",
+  "discloses": "one stray JSON field in the hand-saved broker evidence of the FIRST inline gate round of this tick",
+  "detail": {
+    "field": "\"overnight_change_rate_note\": null inside the US.MSFT row of the quote_market_snapshot payload",
+    "how_it_happened": "the harness does not persist small broker answers, so the lead retypes them into /tmp/gate/NN_*.json; on the first save of 04_quote_market_snapshot.json the lead introduced one key the broker did not return. No price, volume or timestamp was altered.",
+    "detected": "before the executor was dispatched, by the lead re-reading its own saved file against the answer",
+    "affected_immutable_records": [
+      "cloud/state/runs/2026-11-20/msft-a10-snapshot.json",
+      "cloud/state/runs/2026-11-20/intc-a2-snapshot.json",
+      "cloud/state/runs/2026-11-20/nxpi-a1-snapshot.json"
+    ],
+    "clean_retry_records": [
+      "cloud/state/runs/2026-11-20/msft-a11-snapshot.json",
+      "cloud/state/runs/2026-11-20/intc-a3-snapshot.json",
+      "cloud/state/runs/2026-11-20/nxpi-a2-snapshot.json"
+    ],
+    "round1_risk_observations_captured_at": "2026-11-20T19:49:41.802301+00:00 (plan_sha256 b8174497b6463940d53abe494af1f35802eb2ac84c49102a6beae8d03716775b)",
+    "resolution": "the payload file was corrected and gate_batch.py --phase decide was rerun on the same plan; both rounds returned identical verdicts (US.MSFT / US.INTC / US.NXPI PASS). The hand-off the executor consumed is from the CLEAN round. The flawed round-1 snapshots and their hash-linked observations are kept exactly as written: rule 14 forbids editing or deleting a persisted record, so this file discloses instead of repairing."
+  },
+  "consequence_for_readers": "only the three files under affected_immutable_records carry the stray key (an intc-a2 or nxpi-a2 file may be clean - the lists above are by filename, not by suffix pattern); every numeric field in them is verbatim broker data, and no order was placed on that round's evidence.",
+  "orders_placed_on_round1_evidence": 0
+}

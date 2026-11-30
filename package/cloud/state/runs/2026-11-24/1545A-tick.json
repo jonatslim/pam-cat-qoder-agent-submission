@@ -1,0 +1,192 @@
+{
+ "role": "pam-2-lead",
+ "half": "A",
+ "chain": "AB",
+ "date": "2026-11-24",
+ "label": "1545A",
+ "tick_time_et": "2026-11-24 15:45 ET (label from wait_bar_close.py --half A; LABEL 1545A; the call also performed the D3 30 s wait)",
+ "verdict": "NO TRADE",
+ "summary": "15:45 ET bar evaluated inline on slice-A (60 names, missing=0): one signal, US.XOM FS-continuation long, and lp_verify found 0 strict / 1 loose, so with books_allowed=strict there was nothing to gate and no executor. Book is not flat (US.NVDA 11 long, US.CRWD -9 short, US.TSLA 7 long, 0 pending orders, NAV 99537.292); the lead's own risk evidence cycle ran instead of the gate (publish -> refetch -> same-snapshot recheck pass=true, observation_persisted=true). The sibling's US.DASH 155 long was stopped out at 15:47:34 ET inside this tick by its own watcher; no order was sent by this lead and reconcile is not dispatched.",
+ "transport": {
+  "fetch_at_tick_start": "FETCHED 044276417e7fea3e2fe1ef983fb7e05c7704013f remote=044276417e7fea3e2fe1ef983fb7e05c7704013f mode=ff",
+  "risk_publish": "PUSHED 67cf7ed722898dc304a9e436fc2bee88ae200b02 (risk-9c41919f...json + 1545A-book-snapshot.json)",
+  "refetch_after_publish": "FETCHED 67cf7ed722898dc304a9e436fc2bee88ae200b02 remote=67cf7ed722898dc304a9e436fc2bee88ae200b02",
+  "shard_push": "PUSHED 3910642f032a5f3cc4a5f92a5da30fb92322f56d",
+  "final_push": "see the tick.json push line below"
+ },
+ "clock": {
+  "source": "python3 scripts/compliance.py --mode clock from the fetched clone (also echoed by scan_slice)",
+  "as_recorded_by_scan": {
+   "cmd": "/usr/bin/python3 /data/clone/scripts/compliance.py --mode clock",
+   "exit": 0,
+   "output": {
+    "blackout": {
+     "checked_at_et": "2026-11-24T15:51:24.302213-05:00",
+     "entries_blocked": false,
+     "error": null,
+     "events": [],
+     "min_stars": 3,
+     "status": "open",
+     "window_minutes": 15
+    },
+    "close_out_et": "1545",
+    "entries_allowed": true,
+    "entries_stop_et": "1600",
+    "flatten_due": false,
+    "hold_overnight": true,
+    "now_et": "2026-11-24T15:51:24.302213-05:00",
+    "reason": "entry_window",
+    "session_date_et": "2026-11-24"
+   },
+   "stderr": ""
+  },
+  "note": "compliance answered entries_allowed=true, reason=entry_window, entries_stop_et=1600, close_out_et=1545, flatten_due=false, blackout status=open at 15:51:24 ET. Its answer governs: no flatten was commanded by this lead (flatten_required=false, hold_overnight=1) and no entry was needed because lp_verify left 0 strict candidates."
+ },
+ "scan": {
+  "mode": "inline (scripts/scan_slice.py, no pam-scan child)",
+  "command": "scan_slice.py --tick 1545A-scan --date 2026-11-24 --half A",
+  "coverage": "screened 60 / not screened 418 of 478 orderable names",
+  "scanned": 60,
+  "missing": 0,
+  "signals": 1,
+  "rejected_names": 59,
+  "signal_bar_time_key_ms": 1795553100000,
+  "signal_bar_et": "2026-11-24 15:45:00 ET",
+  "forming_bar_present": false,
+  "bar_convention_check": "verified against the pushed 1515A shard (15:15 ET -> 1795551300000, forming_bar_present False): time_key marks the bar close, so 1795553100000 is the 15:30-15:45 bar that closed at 15:45 - the correct signal bar for label 1545A",
+  "reasons": {
+   "already_open": 1,
+   "below_floor": 9,
+   "external_shock": 1,
+   "momentum_lag": 10,
+   "no_setup": 14,
+   "no_trigger": 5,
+   "outside_entry_zone": 4
+  },
+  "shard": "cloud/state/runs/2026-11-24/1545A-scan.json",
+  "repair": "second 30-name kline round answered ret_code -11 rate limit exceeded on all 30; after a 42 s backoff the outstanding names were re-pulled in 8/8/8/6 rounds, all success (shared-login throttle with sibling lead B running the same slice block)"
+ },
+ "candidates": [
+  {
+   "symbol": "US.XOM",
+   "setup_class": "FS-continuation",
+   "direction": "long",
+   "entry": 158.6425,
+   "entry_zone": [
+    158.6425,
+    158.84
+   ],
+   "stop": 158.445,
+   "target": 159.045,
+   "qty": 157,
+   "risk_realized_usd": 32.18,
+   "book": "loose",
+   "flags": [
+    "preliminary_sizing",
+    "below_atr_floor",
+    "degraded_bullet"
+   ],
+   "lp_verified": false,
+   "gated": false
+  }
+ ],
+ "lp_verify": {
+  "command": "lp_verify.py --candidates 1545A-candidates.json --params cloud/state/inputs/pam_params.csv",
+  "result": "0 strict / 1 loose of 1",
+  "strict_only": true,
+  "deferred_not_gated": [
+   {
+    "symbol": "US.XOM",
+    "book": "loose",
+    "why": "loose"
+   }
+  ],
+  "reason": "no live unbreached low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+  "htf_calls": "quote_cur_kline daily ktype 2 num 250 autype 1 and H1 ktype 9 num 370 autype 1 for US.XOM only, no start/end, in a turn holding nothing else",
+  "shard": "cloud/state/runs/2026-11-24/1545A-candidates-lp.json"
+ },
+ "gate": {
+  "dispatched": false,
+  "why": "books_allowed=strict and lp_verify returned 0 strict candidates, so the lp file holds an empty shortlist; gate_batch --phase plan would print 0 broker calls and decide is skipped (memory project_pam_gate_plan_empty). The lead's own book evidence cycle was run instead."
+ },
+ "executor": {
+  "dispatched": false,
+  "why": "no dispatch_ready symbol"
+ },
+ "reconcile": {
+  "dispatched": false,
+  "why": "reconcile: not dispatched - this lead sent no order; the sibling US.DASH entry closed to qty 0 through its own watcher (order 3311378, fill 159.44, realized -79.05) and pam-watch owns the remaining stops"
+ },
+ "report": {
+  "dispatched": false,
+  "why": "report: not dispatched, no halt, no flatten flag, no unconfirmed readback and no persistence failure; the heartbeat row is folded into DECISION_LOG.csv by the next report/EOD pam_ledger --fold"
+ },
+ "book": {
+  "nav_usd": "99537.292",
+  "balance": "93992.159",
+  "mv": "2510.765",
+  "open_positions": 3,
+  "positions": [
+   {
+    "symbol": "US.NVDA",
+    "qty": "11",
+    "cost": "164.715",
+    "cur": "155.195",
+    "u_pl": "-104.72"
+   },
+   {
+    "symbol": "US.CRWD",
+    "qty": "-9",
+    "cost": "205.54",
+    "cur": "210.72",
+    "u_pl": "-46.62"
+   },
+   {
+    "symbol": "US.TSLA",
+    "qty": "7",
+    "cost": "388.46",
+    "cur": "385.81",
+    "u_pl": "-18.55"
+   }
+  ],
+  "zero_qty_rows": [
+   "US.TTWO (realized +88.20)",
+   "US.DASH (realized -79.05)"
+  ],
+  "pending_orders": 0,
+  "history_pages": "1 page, 4 orders, all status 4, has_more=false for the routine window captured_at-1d..captured_at",
+  "flat": false
+ },
+ "risk_routine": {
+  "snapshot": "cloud/state/runs/2026-11-24/1545A-book-snapshot.json",
+  "captured_at": "2026-11-24T20:53:02Z",
+  "history_start": "2026-11-23T20:53:02+00:00",
+  "snapshot_sha256": "33bf9a88c650e16b3e5c73405388b6d82ef5588cdf01d06303583bc207d98f76",
+  "first_check": "pass=false reject=risk_observation_not_persisted (exit 2), record /data/out/cloud/state/risk/risk-9c41919fb473765d0db9271eaff8a56a9029222e06c8b96564ddbcac92208571.json",
+  "publish": "PUSHED 67cf7ed722898dc304a9e436fc2bee88ae200b02",
+  "refetch": "FETCHED 67cf7ed... remote=67cf7ed...",
+  "recheck_same_snapshot_from_clone": "pass=true reject_reasons=[] observation_persisted=true daily_halted=false flatten_required=false valid_until=2026-11-24T21:01:02Z",
+  "attempts": 1
+ },
+ "chain_relay": "RELAY PREWARMED <QCA_SESSION_ID> HTTP 200 age_m=33; replacement <QCA_SESSION_ID> setup message HTTP 200 (one call, fired the instant lp_verify returned, never retried)",
+ "data_call_notes": [
+  "all broker/quote calls used the session's registered mcp__moomoo-mcp__* names; account_id 5830214 market 100; no account_*/crypto_* call was made",
+  "quote_cur_kline for the 60 A-block names is ~120 KB each and was externalised to /tmp/tool-outputs; nothing was transcribed by hand",
+  "sim_trade_history_order_list with a 2-day window and the page-1 cursor 3305433 returned orders=[] has_more=false; the routine-window re-read returned 4 orders and is the evidence used",
+  "the DASH stop-close (order 3311378, 15:47:34 ET) landed between the step-3 position read and the risk snapshot; the snapshot is the later, authoritative book read"
+ ],
+ "params_used": "cloud/state/inputs/pam_params.csv in the fetched clone (books_allowed=strict, scan_slice_size=120, scan_kline_num=370, lp_pool_size=12, gate_max_candidates=5, entry_order_type=market, compliance_max_age_seconds=480, per_ticker_notional_cap=35000, cash_floor=5000, pipeline_slots=5, slot_pct_nav=25)",
+ "params_disagreement_recorded": "TICK message describes up to 8 leads with 2 slots of 6.25% NAV each; pam_params.csv has no pipeline_leads row and states pipeline_slots=5 x slot_pct_nav=25 with 'two leads A and B'. half_of() therefore cut the frozen 120-name slice into 2 blocks and the A block was ranks 1-60, which is what was scanned. Scripts/params win; recorded, not resolved.",
+ "books_allowed_disagreement_recorded": "US.XOM was excluded only because lp_verify could not find a live unbreached daily/H1 low-swing LP within 1 x ATR20 (book=loose, lp_verified=false). The classify rule (N113) says an absent HTF LP confluence downgrades the label rather than vetoing the trade, while books_allowed=strict is the selector compliance.py uses and it kept this candidate out of the gate. Left for pam-4-report to log; not reinterpreted by this lead.",
+ "heartbeat_boilerplate_caveat": "scripts/tick_heartbeat.py wrote the template reason 'NO CANDIDATES THIS TICK ... scan signals 0 of 60 names ... flat book', which is false for this tick (1 signal, 3 open positions); reason_if_rejected, gate_results and rule_ref were rewritten from the scan/lp/compliance evidence with the 23-column CRLF schema preserved. Do not read that column as evidence.",
+ "shards_pushed": [
+  "cloud/state/runs/2026-11-24/1545A-scan.json",
+  "cloud/state/runs/2026-11-24/1545A-candidates.json",
+  "cloud/state/runs/2026-11-24/1545A-candidates-lp.json",
+  "cloud/state/runs/2026-11-24/1545A-book-snapshot.json",
+  "cloud/state/risk/risk-9c41919fb473765d0db9271eaff8a56a9029222e06c8b96564ddbcac92208571.json",
+  "cloud/state/runs/2026-11-24/1545A_heartbeat.csv",
+  "cloud/state/runs/2026-11-24/1545A-tick-shard.md",
+  "cloud/state/runs/2026-11-24/1545A-tick.json"
+ ]
+}

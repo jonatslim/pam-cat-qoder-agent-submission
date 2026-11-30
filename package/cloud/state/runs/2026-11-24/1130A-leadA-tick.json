@@ -1,0 +1,238 @@
+{
+  "book_evidence": {
+    "account": "5830214 market 100",
+    "all_history_statuses_terminal": true,
+    "captured_at": "2026-11-24T16:36:32.131799+00:00",
+    "drawdown": {
+      "account_return_since_start_pct": "-0.58102700",
+      "daily_loss_fraction": "0.0014451",
+      "opening_nav": "99562.854",
+      "peak_nav": "100055.702",
+      "portfolio_drawdown_fraction": "0.0063637"
+    },
+    "first_check": "exit 2, pass=false, reject_reasons=[risk_observation_not_persisted], risk_record_path=cloud/state/risk/risk-e3713d9711c05a23d779ac8978f380f877cd98b803b1ad6f5f03972f401de54e.json",
+    "history_start": "2026-11-23T15:36:26.198093+00:00",
+    "nav": "99418.973",
+    "open_positions": 3,
+    "pending_orders": 0,
+    "positions": [
+      {
+        "cost": "164.715",
+        "cur": "150.905",
+        "qty": "11",
+        "symbol": "NVDA"
+      },
+      {
+        "cost": "205.54",
+        "cur": "210.62",
+        "qty": "-9",
+        "symbol": "CRWD"
+      },
+      {
+        "cost": "388.46",
+        "cur": "376.198",
+        "qty": "7",
+        "symbol": "TSLA"
+      }
+    ],
+    "publish": "sh /data/workspace/pam_state.sh 2026-11-24 1130A \"risk observation\" cloud/state/risk cloud/state/runs/2026-11-24/1130A-book-snapshot.json -> PUSHED 2ed35bc221c6bdf4b9838fb0095e2bcdf19b718a",
+    "raw_calls": [
+      "sim_trade_cash_info",
+      "sim_trade_position_list",
+      "sim_trade_history_order_list (time_begin 1795448186198093 us, time_end 1795538250000000 us, 23 rows, has_more false; the next_key=0 re-read returned the identical 23 rows)"
+    ],
+    "refetch": "FETCHED 2ed35bc221c6bdf4b9838fb0095e2bcdf19b718a remote=2ed35bc2 (equal); journal record present in the clone",
+    "rerun_same_snapshot_from_clone": "exit 0, pass=true, reject_reasons=[], observation_persisted=true, daily_halted=false, portfolio_halted=false, flatten_required=false, entry_allowed=true, valid_until 2026-11-24T16:44:32Z checked at 11:40:01 ET - inside the 480 s window",
+    "snapshot": "cloud/state/runs/2026-11-24/1130A-book-snapshot.json",
+    "snapshot_sha256": "ace43c677156284d9b432b5c21e06e8c88a2329e090f1f16790616105e52f158"
+  },
+  "candidates": [
+    {
+      "book": "loose",
+      "direction": "long",
+      "entry": 494.85,
+      "lp_verdict": "loose",
+      "preliminary_quantity": 50,
+      "risk_intended": 100.0,
+      "setup_class": "FS-continuation",
+      "stop": 492.91,
+      "symbol": "US.MSFT",
+      "target": 499.37
+    },
+    {
+      "book": "loose",
+      "direction": "short",
+      "entry": 210.81,
+      "lp_verdict": "loose",
+      "preliminary_quantity": 94,
+      "risk_intended": 100.0,
+      "setup_class": "FS-continuation",
+      "stop": 211.84,
+      "symbol": "US.CRWD",
+      "target": 208.24
+    },
+    {
+      "book": "loose",
+      "direction": "short",
+      "entry": 1406.6675,
+      "lp_verdict": "loose",
+      "preliminary_quantity": 17,
+      "risk_intended": 100.0,
+      "setup_class": "FS-reversal",
+      "stop": 1409.355,
+      "symbol": "US.LLY",
+      "target": 1401.045
+    },
+    {
+      "book": "loose",
+      "direction": "long",
+      "entry": 414.195,
+      "lp_verdict": "loose",
+      "preliminary_quantity": 60,
+      "risk_intended": 100.0,
+      "setup_class": "FS-continuation",
+      "stop": 413.42,
+      "symbol": "US.V",
+      "target": 415.71
+    }
+  ],
+  "candidates_totals": {
+    "candidate_count": 4,
+    "gross_notional_usd": 93323.86,
+    "gross_risk_realized_usd": 286.44,
+    "nav_usd": 99935,
+    "signals_before_gate_cap": 4
+  },
+  "clock": {
+    "close_out_et": "1545",
+    "entries_allowed": true,
+    "entry_window_end_et": "1530",
+    "flatten_due": false,
+    "hold_overnight": true,
+    "reason": "entry_window"
+  },
+  "et_session_date": "2026-11-24",
+  "executor": "not dispatched - 0 strict candidates, no gate hand-off, nothing placed",
+  "flags": {
+    "daily_halted": false,
+    "duplicate_candidate": "US.CRWD came back as a fresh short candidate while a CRWD short (qty -9) is already open. Strict-only dropped it on LP confluence so no held-name re-entry was tested; it was still counted as held (passed via --held US.NVDA,US.CRWD,US.TSLA). If CRWD turns strict in a later tick the gate must judge it against half-A slots and the already-open position.",
+    "flatten_required": false,
+    "halt": null,
+    "portfolio_halted": false,
+    "stage_skips": [
+      "gate decide skipped because the plan carried 0 broker calls - stated above, not silent"
+    ]
+  },
+  "gate": {
+    "broker_calls": 0,
+    "candidates": 0,
+    "captured_at": "2026-11-24T16:36:26.198093+00:00",
+    "decide": "skipped - the plan printed 0 candidates / 0 broker calls, so decide had nothing to judge; replaced by the lead's own raw book snapshot plus compliance --mode book (established empty-plan path), recorded here rather than silently",
+    "half_symbols": 60,
+    "held_symbols": [
+      "US.CRWD",
+      "US.NVDA",
+      "US.TSLA"
+    ],
+    "history_start": "2026-11-23T15:36:26.198093+00:00",
+    "outcome": "dispatch_ready false: 0 strict candidates, no hand-off",
+    "path": "cloud/state/runs/2026-11-24/1130A-plan.json",
+    "phase": "plan",
+    "plan_sha256": "8c41cfcc2310607f9778e7a369c9ee22b4d53632b66f9197f1b82338ea6035e4"
+  },
+  "half": "A",
+  "heartbeat": {
+    "discrepancy": "tick_heartbeat.py emits a fixed template reason ('scan signals 0 of 60 names ... empty candidate file, flat book'). This tick had 4 scan signals (MSFT long, CRWD short, LLY short, V long), all 4 dropped by strict-only LP verification, and the book was NOT flat (NVDA +11, CRWD -9, TSLA +7, 0 pending orders). The script text is a template and is not evidence of the tape; this shard is authoritative and the report leg should fold the true counts.",
+    "entry_window": "OPEN",
+    "exit": 0,
+    "path": "cloud/state/runs/2026-11-24/1130A_heartbeat.csv",
+    "signal_bar": 1795537800
+  },
+  "lp_verify": {
+    "candidates_in": 4,
+    "codes_with_series": [
+      "US.CRWD",
+      "US.LLY",
+      "US.MSFT",
+      "US.V"
+    ],
+    "deferred_not_gated": [
+      {
+        "book": "loose",
+        "symbol": "US.MSFT",
+        "why": "loose"
+      },
+      {
+        "book": "loose",
+        "symbol": "US.CRWD",
+        "why": "loose"
+      },
+      {
+        "book": "loose",
+        "symbol": "US.LLY",
+        "why": "loose"
+      },
+      {
+        "book": "loose",
+        "symbol": "US.V",
+        "why": "loose"
+      }
+    ],
+    "notes": [
+      "mcp_e8c80a142394ff365f7a3f2c.txt holds no kline rows",
+      "mcp_12dead1cc27877163d23fa71.txt holds no kline rows"
+    ],
+    "notes_meaning": "the two flagged /tmp/tool-outputs payloads are quote_market_snapshot answers (60-code snapshots), not klines - all four candidates had daily and H1 series tested (codes_with_series), so no verdict here is a data gap",
+    "outcome": "books_allowed=strict: 0 of 4 signals passed HTF LP confluence, so 0 reached the gate. A missing LP confluence downgrades the label, it does not veto the setup (classify rule); all four are recorded with their verdict as loose, not as a clean tape.",
+    "path": "cloud/state/runs/2026-11-24/1130A-candidates-lp.json",
+    "rule": "3-bar pivots, unbreached including the forming bar, signal range intersects or close within 1 x ATR20(M15); daily and H1 both tested, ties go to the higher frame",
+    "strict": 0,
+    "strict_only": true,
+    "tolerance_atr": 1.0,
+    "verdicts": {
+      "CRWD": "loose",
+      "LLY": "loose",
+      "MSFT": "loose",
+      "V": "loose"
+    },
+    "wing": 3
+  },
+  "produced_at_utc": "2026-11-24T16:43:04Z",
+  "reconcile": "not dispatched - nothing was placed or amended this tick and the executor was never invoked; the per-position pam-watch sessions own the stops (the fetched remote head f13767c2 is itself watch-crwd-c85's risk observation for the open CRWD short)",
+  "relay": {
+    "answer": "RELAY PREWARMED <QCA_SESSION_ID> HTTP 200 age_m=30; replacement <QCA_SESSION_ID> setup message HTTP 200",
+    "command": "python3 /data/workspace/pam_relay.py tick --half B --chain AB --tick-file /data/workspace/tick_prompt.txt",
+    "fired": "the instant lp_verify returned, before gate/heartbeat/shard; once, not retried; only lead B woken"
+  },
+  "report": "not dispatched - no halt, no flatten flag, no unconfirmed readback, no persistence failure; scan/candidates/lp/plan/heartbeat/book-snapshot shards plus this tick shard are the evidence, folded by the next pam-4-report run and the EOD report with pam_ledger.py --fold",
+  "role": "pam-2-lead",
+  "scan": {
+    "coverage": "screened 60 / not screened 418 of 478 orderable names",
+    "names_missing_bars": [],
+    "names_scanned": 60,
+    "path": "cloud/state/runs/2026-11-24/1130A-scan.json",
+    "reject_breakdown_counts": {
+      "current_bar_is_not_an_EXE_sign": 34,
+      "no_setup_pattern_completed": 22
+    },
+    "rejects": 56,
+    "signals": 4,
+    "throttle": "quote_cur_kline ret_code -11 on 10 of the first 20 half-A names (WMT,GS,GEV,NFLX,KO,JPM,STX,BRK.B,JNJ,CSCO); repaired after one 33 s backoff and a re-pull round; final scan names_missing_bars=[] - coverage preserved, no candidate lost to the throttle"
+  },
+  "signal_bar_et": "2026-11-24 11:30:00 ET",
+  "signal_bar_time_key_ms": 1795537800000,
+  "slots": {
+    "half": "A",
+    "open_or_resting_in_half_A": 3,
+    "pipeline_leads": 2,
+    "pipeline_slots": 5,
+    "slot_pct_nav": 25,
+    "used_this_tick": 0
+  },
+  "tick_label": "1130A",
+  "transport": {
+    "duplicate_fire_guard": "no cloud/state/runs/2026-11-24/1130A-* path existed in the fetched remote tree f13767c2, so this bar was not already evaluated; shard filenames carry the A suffix and collide with nothing",
+    "script_sha": "161b56be5fee6fdf359d88fba99675380f970a43a26fc31a21893f93b4437c05",
+    "start_fetch": "FETCHED f13767c22fc1aea98ecfd27c0882cc4e785b7fbc remote=f13767c2 mode=deepened kept=0"
+  }
+}

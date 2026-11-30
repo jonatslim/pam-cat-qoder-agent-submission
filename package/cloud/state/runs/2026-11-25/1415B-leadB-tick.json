@@ -1,0 +1,60 @@
+{
+  "role": "pam-2-lead",
+  "half": "B",
+  "label": "1415B",
+  "session_date_et": "2026-11-25",
+  "ts_utc": "2026-11-25T19:16:07Z",
+  "transport": {
+    "script_sha256": "161b56be5fee6fdf359d88fba99675380f970a43a26fc31a21893f93b4437c05",
+    "fetched_sha": "f6212a25728f1c892c173db17025c4878eab1055",
+    "remote_sha": "f6212a25728f1c892c173db17025c4878eab1055",
+    "mode": "tip",
+    "source": "mount",
+    "note": "remote tip is this lead's own 1400B commit; no upstream change since the previous tick"
+  },
+  "clock": {
+    "command": "python3 scripts/compliance.py --mode clock",
+    "now_et": "2026-11-25T14:15:52-05:00",
+    "session_date_et": "2026-11-25",
+    "entries_allowed": false,
+    "reason": "outside_entry_window",
+    "entries_stop_et": "1300",
+    "close_out_et": "1345",
+    "flatten_due": true,
+    "blackout_status": "open",
+    "blackout_entries_blocked": false,
+    "blackout_note": "beige_book_day_flattens_1345 window 13:45-14:15 ET has ended; entries remain blocked by the 25Nov early-flatten cutoff (entries_stop_et 1300), so the closed-window path still applies"
+  },
+  "tick_path": "closed-entry-window short path: no kline calls, no scan, no lp_verify, no gate, no executor",
+  "scan": "not run (clock blocks entries for the remainder of this session)",
+  "gate": "not dispatched",
+  "executor": "not dispatched",
+  "label_source": "python3 scripts/wait_bar_close.py --half B printed 'NOWAIT the latest bar closed more than 30 s ago' then 'LABEL 1415B'",
+  "signal_bar_epoch": 1795634100,
+  "prior_bar_check": "no 1415* shards existed in the clone before this tick",
+  "slice": {
+    "file": "cloud/state/runs/2026-11-25/scan_slice_2026-11-25.csv",
+    "rows": 120,
+    "names_in_my_block": 30,
+    "block_source": "scan_slice.py --half B --print-names (same 30 names as the 1400B tick)"
+  },
+  "book": {
+    "acc_id": "5830214",
+    "market": 100,
+    "evidence": "fresh 14:16 ET read (sim_trade_position_list + sim_trade_history_order_list newest page), this lead's own read",
+    "positions": [
+      {"symbol": "CRWD", "qty": "0", "mv": "0"},
+      {"symbol": "TSLA", "qty": "0", "mv": "0"},
+      {"symbol": "NVDA", "qty": "0", "mv": "0"}
+    ],
+    "flat": true,
+    "resting_orders": "none - newest order is still NVDA 3313044 create_time 2026-11-25T13:45:27 ET status 4; no status 1/2/3 row; no new order since the 1400B tick",
+    "close_out": "complete - CRWD 3313026 13:38:31 x9, TSLA 3313032 13:40:46 x7, NVDA 3313044 13:45:27 x11, all status 4 (watch sessions)"
+  },
+  "risk_journal": "no entry/gate batch this tick, so no new observation produced; nothing to record",
+  "flatten_due_handling": "flatten_due=true from the clock, but the close-out is complete and re-confirmed flat with no residual and no resting order, so no risk-reducing close remains",
+  "reconcile": "not dispatched - no order placed or amended by this tick, all legs terminal, book flat on fresh evidence",
+  "report": "not dispatched, empty tick, heartbeat row folded by the next report stage",
+  "params_note": "unchanged at f6212a25: books_allowed=strict, scan_slice_size=120, lp_pool_size=12, gate_max_candidates=5, pipeline_slots=5, slot_pct_nav=25, entry_order_type=market, exec_fast_path=1, compliance_max_age_seconds=480. Mounted copy still differs (scan_slice_size=480, pipeline_leads=8, pipeline_slots=2, slot_pct_nav=6, gate_max_candidates=2, lp_pool_size=20); clone used per ground rule 1/5. Coverage gap still open: --half B returns 30 of 120 rows while only leads A and B fire, so ranks 61-120 were never scanned today.",
+  "outcome": "no signal, no entry, book flat, session entries closed for the remainder of 2026-11-25"
+}

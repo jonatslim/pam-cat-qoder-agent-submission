@@ -1,0 +1,97 @@
+{
+  "tick_et": "2026-11-19T09:30 ET",
+  "tick_prefix": "0930",
+  "tf": "M15",
+  "generated_by": "pam-1-scan (entry-signal role; read-only, no order tools, nothing placed or cancelled)",
+  "result": "NO_CANDIDATES",
+  "candidates": [],
+  "headline_finding": "No completed current-session M15 bar exists yet at 09:30 ET. The US regular session opened at 1795098600 (2026-11-19 09:30:00 ET); the first in-session 15-minute bar closes at 09:45:00 ET. quote_cur_kline (ktype=7) still returns 2026-11-18 as the newest bar for every name sampled, and the newest row is time_key 1795035600000 = the 2026-11-18 15:45->16:00 ET close bar. By the repo convention established in the 2026-11-18 1445 fire ('Any row with a still-forming bar time was dropped before scanning'), the only scannable bar at this tick is a prior-session bar whose entry window closed at 15:30 ET yesterday (closed_dates.csv / entries_stop_et=1530). There is therefore no fresh signal bar for any universe name on this tick, and no candidate list can be produced.",
+  "clock": {
+    "command": "python3 scripts/compliance.py --mode clock   (run from /data/clone, fetched sha 27340fb12445f1e0e54f3a1883fd7422595ee0b2 = remote sha)",
+    "exit": 0,
+    "verbatim": {
+      "close_out_et": "1545",
+      "entries_allowed": true,
+      "entries_stop_et": "1530",
+      "flatten_due": false,
+      "now_et": "2026-11-19T09:30:59.968230-05:00",
+      "reason": "entry_window",
+      "session_date_et": "2026-11-19"
+    },
+    "note": "Clock allows entries, so nothing was suppressed on account of the window. The empty result is a data-availability result, not a rule reject."
+  },
+  "universe": {
+    "file": "cloud/universe/sp500_moomoo.csv",
+    "rows": 503,
+    "screened_with_full_bar_series": 1,
+    "bar_tail_checked": ["US.AAPL", "US.MSFT", "US.MU"],
+    "session_state_checked": ["US.AAPL", "US.MSFT", "US.NVDA"],
+    "cap_rank_intersect_from_screen": "AAPL MSFT NVDA GOOGL GOOG AMZN AVGO META TSLA LLY BRK.B WMT AMD JPM MU V XOM JNJ MA ABBV COST KO CVX PLTR CSCO PG ORCL BAC MRK GE HD (31 of the 40 returned by the US market-cap screen that are members of the universe CSV)"
+  },
+  "why_no_full_universe_pass": "A full-universe pass would mean 503 quote_cur_kline calls whose newest completed row is the same 2026-11-18 15:45->16:00 ET close bar for every name (bar boundaries are an exchange clock, not a per-name property: no in-session M15 bar can exist before 09:45:00 ET). Scanning 503 stale bars cannot yield a bullet that the §5.11 entry window can work today, and by the 24-minute scan+gate latency measured for this pipeline the bullet would be dead before an order could rest. Coverage of prior-session bars is declared as a gap rather than presented as a screen.",
+  "evidence": {
+    "market_state": {
+      "tool_call": "quote_market_state(code_list=[US.AAPL, US.MSFT, US.NVDA])",
+      "verbatim_key_fields": {
+        "market_state": "AFTERNOON",
+        "time_date": 20261119,
+        "trade_section": [{"begin_timestamp": 1795098600, "end_timestamp": 1795122000, "trade_section_type": 12}],
+        "traded_seconds": 213
+      },
+      "interpretation": "Regular session live since 1795098600 = 2026-11-19 09:30:00 ET; ~213 s of session elapsed at the read."
+    },
+    "kline_tails": {
+      "US.AAPL_num55": "quote_cur_kline(symbol=US.AAPL, ktype=7, num=55) -> 56 rows, newest time_key 1795035600000, date 20261118",
+      "US.AAPL_num2_recheck_at_0935": "quote_cur_kline(symbol=US.AAPL, ktype=7, num=2) -> newest time_key 1795035600000 (unchanged ~5 min into the session; no 20261119 row)",
+      "US.MSFT_num3": "newest time_key 1795035600000, date 20261118",
+      "US.MU_num3": "newest time_key 1795035600000, date 20261118"
+    },
+    "bar_time_conversion": "python3 datetime/zoneinfo: 1795035600000 -> 2026-11-18T16:00:00-05:00 ; 1795098600000 -> 2026-11-19T09:30:00-05:00 ; shell now_et at AAPL scan 2026-11-19T09:34:58.863813-05:00"
+  },
+  "scan_py_selftest": "python3 scripts/scan.py --selftest -> '14 checks, 0 failed'",
+  "scan_json_verbatim_scanned_names": {
+    "AAPL": {
+      "atr20_exp": 0.8818,
+      "bars_seen": 55,
+      "close": 352.45,
+      "close_position_in_range": 0.2897,
+      "exe_sign": "bearish",
+      "flow": "up",
+      "rejects": ["no_setup_pattern_completed"],
+      "signal_bar": 1795035600000,
+      "signals": [],
+      "sma50": 352.3055,
+      "ticker": "AAPL"
+    }
+  },
+  "command_used_for_aapl": "python3 scripts/scan.py --bars /tmp/scan/AAPL.json --ticker AAPL --stop-mode bar --target-rr 2.0",
+  "sizing": {
+    "runs": 0,
+    "reason": "scripts/sizing.py was not invoked: scan.py produced no signal for the one name with a full series, and no other name had a current-session bar to classify. No size, notional or gross risk_realized is reported because there is nothing to size. No number was invented to complete a table."
+  },
+  "params_used": {
+    "file": "cloud/state/inputs/pam_params.csv",
+    "scan_tf": "M15",
+    "risk_per_bullet": "100 USD",
+    "per_ticker_notional_cap": "35000 USD",
+    "contest_min_price": "1 USD",
+    "contest_min_market_cap": "500000000 USD",
+    "sim_account_id": "5830214",
+    "entry_window_et": "0930-1530",
+    "close_out_et": "1545",
+    "tick": "0.01 (scripts/scan.py default TICK_DEFAULT, not overridden)",
+    "stop_mode": "bar (default)",
+    "target_rr": "2.0 (default)"
+  },
+  "book_note_for_downstream": "Not read on this tick (no candidate to size). Latest persisted evidence in the fetched clone: 092743_monitor.json shows book FLAT, 0 positions, 0 resting orders, broker NAV 100041.536, frozen daily opening NAV 100041.536, daily/portfolio halt fractions 0. pam-1-scan holds no account tools and called neither sim_trade_* nor account_*; no account_* tool was used.",
+  "errors": [
+    "First quote_stock_screen call was malformed by me: I passed {\"simple_field_query\":{\"property\":{\"name\":1},\"screen_value_list\":[2]}} instead of {\"simple_field_query\":{\"simple_field\":1,\"screen_value_list\":[2]}}, so the market=US filter did not bind and the page returned KR./JP. names (ret_code 0, no error text). Re-issued correctly; the corrected call returned ret_code 0 with US names sorted by market cap descending. No script error, no MCP error; recorded because it was my mistake, not the tools'.",
+    "scripts/scan.py: no errors. scripts/sizing.py: not run. scripts/compliance.py --mode clock: exit 0."
+  ],
+  "recommendation": "Re-fire this scan at or after 09:45:11 ET, when the first in-session M15 bar (09:30->09:45) is complete and time_key 1795099500000 appears in quote_cur_kline. With the measured ~24-minute scan+gate latency, a tick dispatched after ~14:50 ET should be treated as too late for the 15:30 entries_stop_et.",
+  "out_files": [
+    "/data/out/cloud/state/runs/2026-11-19/scan-0930.json (staging, PAM_STAGE)",
+    "repo-relative target: cloud/state/runs/2026-11-19/scan-0930.json"
+  ],
+  "scratch": "/tmp/scan/AAPL.json (56-bar M15 series written from the quote_cur_kline response; 1794861000000..1795035600000)"
+}

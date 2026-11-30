@@ -1,0 +1,40 @@
+{
+  "role": "pam-2-lead",
+  "half": "B",
+  "label": "1100B",
+  "session_date_et": "2026-11-26",
+  "ts_utc": "2026-11-26T16:02:14Z",
+  "source": "re-used session; sh /data/workspace/pam_state.sh --fetch-only -> FETCHED 7efe7660faa0a8127cc72905f6760eba4cefc0d4 remote=7efe7660faa0a8127cc72905f6760eba4cefc0d4 mode=ff kept=0 (FETCHED SHA = remote SHA)",
+  "compliance_clock": {
+    "entries_allowed": false,
+    "reason": "closed_or_unknown_session",
+    "now_et": "2026-11-26T11:00:55.145186-05:00",
+    "flatten_due": true,
+    "session_date_et": "2026-11-26",
+    "blackout": {"status": "open", "entries_blocked": false, "events": [], "min_stars": 3, "window_minutes": 15}
+  },
+  "closed_day_evidence": "cloud/state/inputs/closed_dates.csv row 8 on the fetched tip 7efe7660: 2026-11-26,market_closed,,,Thanksgiving; no US session; SGT cron mask 2-6 already skips Fri 22:30 Sat 04:45. The clock's closed_or_unknown_session is a VERIFIED full closure, not an unknown date, so this is a skipped day inside an open contest window (contest_last_session 2026-11-27), not a stopped run.",
+  "tick_label_source": "ONE Bash call `python3 scripts/wait_bar_close.py --half B` printed: NOWAIT the latest bar closed more than 30 s ago / LABEL 1100B. Label used verbatim, including the B suffix, in every filename. signal_bar epoch 1795708800 = 2026-11-26 11:00 ET (checked against the 1030B shard's 1795707000 = 10:30 ET).",
+  "duplicate_bar_check": "no 1100B-scan.json and no 1100B* file in the fetched clone (ls of cloud/state/runs/2026-11-26 showed nothing starting 11) - this bar was not previously evaluated by half B.",
+  "decision": "NO NEW ENTRY - closed session (Thanksgiving 2026-11-26, market_closed). Procedure step 1 closed-window path taken: heartbeat row with --entry-window CLOSED, and no klines, no scan, no lp_verify, no gate, no executor. 1100B is not a live market bar; there is no tape to classify.",
+  "flatten_due_note": "flatten_due=true is this flag's default outside a live window under hold_overnight=1, not a flatten command and not a halt. The book is already flat from this tick's own reads below, and no close can be sent to a venue that is shut. Nothing reduced, nothing requested.",
+  "book_evidence": {
+    "acc_id": "5830214",
+    "market": 100,
+    "captured_at_before_oldest_call": "2026-11-26T16:01:26Z",
+    "sim_trade_cash_info": {"ret_code": 0, "ret_msg": "success", "total_asset": "99450.605", "balance": "99450.605", "mv": "0", "hold": "0", "long_mv": "0", "short_mv": "0", "max_power_long": "198901.21"},
+    "sim_trade_position_list": {"ret_code": 0, "ret_msg": "success", "positions": []},
+    "sim_trade_history_order_list": "fresh BOTH-page read this tick. Page 1: 50 rows, newest order_id 3313044 (NVDA watch deadline flatten from 25 Nov, close_out 1345) - unchanged since 0945B/1000B/1015B/1030B, pagination.has_more=true next_key=3305495. Page 2 via next_key 3305495: 33 rows down to order_id 3296204, pagination.has_more=false. Every row on both pages carries a terminal status (4 filled or 5 cancelled); no status 1/2/3 leg anywhere, so nothing is resting and no position stands behind any order.",
+    "flat": true,
+    "flatness_evidence": "this tick's own step-3 read (positions empty AND all history rows terminal), not a monitor shard",
+    "tool_names_note": "the durable first rule says call broker tools by bare names; in THIS session a bare call returned \"Tool 'sim_trade_cash_info' does not exist in this session's tool set\" (the session's MCP config changed this fire), so the reads went through the registered names mcp__moomoo-mcp__sim_trade_cash_info / _position_list / _history_order_list. Same account 5830214, market 100; the sim_trade_* family only, no account_* call was made."
+  },
+  "risk_journal": "no new risk observation this tick: no rule-15 entry batch was collected because entries are forbidden by a verified closed day and no approval was sought, so nothing needed persisting. NAV 99450.605 (identical to the 0945B-1030B reads; venue closed, no movement possible). No halt claimed - daily and portfolio checks were not run against a new snapshot, and none was required; the flat-book claim above rests on this tick's raw reads only.",
+  "heartbeat": "cloud/state/runs/2026-11-26/1100B_heartbeat.csv",
+  "gate": "not dispatched (closed session, no scan, no candidates)",
+  "executor": "not dispatched (no approval exists; venue closed)",
+  "reconcile": "not dispatched - no order sent this tick, book flat on this tick's own read, no stage halt, no flatten flag actioned, no persistence failure",
+  "report": "not dispatched, empty tick, heartbeat row folded by the next report stage",
+  "params_read": "from cloud/state/inputs/pam_params.csv on tip 7efe7660: books_allowed=strict, entry_order_type=market, entry_max_drift_atr=0.5, hold_overnight=1, gate_max_candidates=5, lp_pool_size=12, scan_slice_size=120, scan_kline_num=370, pipeline_slots=5, slot_pct_nav=25, compliance_max_age_seconds=480, executor_budget_seconds=240, sim_account_id=5830214.",
+  "half_block": "scan_slice.py --slice-file cloud/state/runs/2026-11-26/scan_slice_2026-11-26.csv --half B --print-names re-run fresh this session (2-way cut: half B = ranks 61-120 of the 120-name slice); the block was not worked out by hand. No klines were pulled for it because the day is closed."
+}

@@ -1,0 +1,263 @@
+{
+  "role": "pam-gate",
+  "tick_et": "2026-11-18T13:15",
+  "tick_label": "1315",
+  "signal_bar": 1795025700,
+  "run_fired_et": "2026-11-18 13:15:13 ET / 18:15:13 UTC",
+  "gate_read_utc": "2026-11-18T18:39Z (= 13:39 ET)",
+  "transport": "sh /data/workspace/pam_state.sh --fetch-only -> FETCHED 6ee257b460c9b2e7020dd526abfb58006bb1d6e8 remote=98ae6dae10f9eb449656e91a23aed43cafc5071a files=closed_dates.csv event_blackout.csv fileprobe.csv pam_params.csv",
+  "params_file": "/data/clone/cloud/state/inputs/pam_params.csv",
+  "params_used": {
+    "risk_per_bullet": "100 USD (R1)",
+    "per_ticker_notional_cap": "35000 USD (R1+R6)",
+    "atr_clamp_threshold": "0.29 pct_of_close (R2, clamp not filter)",
+    "max_open_notional_pct_nav": "100 pct (R3)",
+    "cash_floor": "5000 USD (R8)",
+    "min_tickers_above": "70000 USD_of_open_notional, min_tickers_required 3 (R7)",
+    "min_quantity": "1 share (R4)",
+    "static_nav_basis": "99935 USD",
+    "sim_account_id": "5830214 (market 100, account_type 2 paper)",
+    "entry_window_start_et": "0930",
+    "entry_window_end_et": "1530",
+    "close_out_et": "1545"
+  },
+  "account_reads": {
+    "family": "sim_trade_* ONLY; no account_* tool was called; no sim_trade_input_order / _cancel_order / _modify_order was called (gate does not trade)",
+    "sim_trade_account_list": "5830214 = \"Moomoo x Qoder AI Paper Trading Agent Challenge\", account_type 2, market_id 100 — the book this gate reads. 5809095 / 5809096 / 5809097 / 58100-ish siblings are decoys and were not queried beyond the list response itself.",
+    "sim_trade_cash_info_5830214": {
+      "ret_code": 0,
+      "ret_msg": "success",
+      "data": {
+        "balance": "99935.37",
+        "hold": "0",
+        "long_mv": "0",
+        "max_power_long": "199870.74",
+        "mv": "0",
+        "realized_profit": null,
+        "short_mv": "0",
+        "total_asset": "99935.37",
+        "unrealized_profit": null
+      }
+    },
+    "sim_trade_position_list_5830214_market100": {
+      "ret_code": 0,
+      "ret_msg": "success",
+      "data": {
+        "positions": []
+      }
+    },
+    "sim_trade_history_order_list_5830214_market100": {
+      "window_us": [1794787200000000, 1795046399000000],
+      "ret_code": 0,
+      "ret_msg": "success",
+      "pagination": {
+        "has_more": false,
+        "next_key": "0"
+      },
+      "rows": [
+        {"order_id": "3298466", "symbol": "SPY", "text": "PAM probe true ETF", "side": 1, "qty": "1", "price": "5", "status": 5, "cum_qty": "0", "update_time": "1795007420000000"},
+        {"order_id": "3298465", "symbol": "KHC", "text": "PAM probe control STOCK far price", "side": 1, "qty": "1", "price": "5", "status": 5, "cum_qty": "0", "update_time": "1795007420000000"},
+        {"order_id": "3298464", "symbol": "AAPL", "text": "PAM GTC-TEST-B tts1 intraday-only", "side": 1, "qty": "1", "price": "300", "status": 5, "cum_qty": "0", "update_time": "1795025915000000"},
+        {"order_id": "3298462", "symbol": "NVDA", "text": "PAM tradability probe NVDA", "side": 1, "qty": "1", "price": "130", "status": 5, "cum_qty": "0", "update_time": "1795007341000000"},
+        {"order_id": "3298461", "symbol": "KHC", "text": "PAM tradability probe KHC", "side": 1, "qty": "1", "price": "20", "status": 5, "cum_qty": "0", "update_time": "1795007341000000"},
+        {"order_id": "3298460", "symbol": "AAPL", "text": "PAM control recheck", "side": 1, "qty": "1", "price": "300", "status": 5, "cum_qty": "0", "update_time": "1795025916000000"},
+        {"order_id": "3298448", "symbol": "AAPL", "text": "PAM R4 smoke test decimal-format probe", "side": 1, "qty": "1", "price": "300", "status": 5, "cum_qty": "0", "update_time": "1795006520000000"},
+        {"order_id": "3298446", "symbol": "AAPL", "text": "PAM R4 smoke test integer control", "side": 1, "qty": "1", "price": "300", "status": 5, "cum_qty": "0", "update_time": "1795006514000000"},
+        {"order_id": "3296379", "symbol": "SPXW261117C7460000", "text": "qca-forward-mech-20261117-01", "side": 1, "qty": "1", "price": "0.05", "status": 5, "cum_qty": "0", "update_time": "1794927883000000"},
+        {"order_id": "3296313", "symbol": "SPXW261117C7460000", "text": "closeout mech2 floor 5.50", "side": 2, "qty": "1", "price": "5.5", "status": 4, "cum_qty": "1", "avg_fill_price": "5.5", "update_time": "1794927009000000"},
+        {"order_id": "3296302", "symbol": "SPXW261117C7460000", "text": "closeout mech2 position", "side": 2, "qty": "1", "price": "6.6", "status": 5, "cum_qty": "0", "update_time": "1794926929000000"},
+        {"order_id": "3296247", "symbol": "SPXW261117C7450000", "side": 1, "qty": "1", "price": "11", "status": 5, "cum_qty": "0", "update_time": "1794926415000000"},
+        {"order_id": "3296221", "symbol": "SPXW261117C7460000", "text": "test-20261117-mech2 flatten", "side": 2, "qty": "1", "price": "6.6", "status": 5, "cum_qty": "0", "update_time": "1794926833000000"},
+        {"order_id": "3296204", "symbol": "SPXW261117C7460000", "text": "test-20261117-mech2 pipeline test", "side": 1, "qty": "1", "price": "8", "status": 4, "cum_qty": "1", "avg_fill_price": "6.1", "update_time": "1794926040000000"}
+      ],
+      "gate_reading": "CONTEST_PLAN.md §smoke-test records that sim_trade_cancel_order leaves status 5, so status 5 = cancelled and status 4 with cum_qty = qty = filled. Every row in the window is 5 or 4; ZERO working orders. The two stale PAM-labeled AAPL test orders (3298464, 3298460) that pam-health saw resting at 09:15 were cancelled at 13:18:35 / 13:18:36 ET (update_time 1795025915000000 / 1795025916000000), i.e. ~3 minutes after this tick fired and before this gate read."
+    },
+    "sim_trade_max_buy_sell_capacity": {
+      "GOOG": {"ret_code": 0, "data": {"max_cash_buy_qty_round_lot": "358", "max_margin_buy_qty_round_lot": "717", "max_sell_qty_round_lot": "0", "max_sell_short_qty": "594", "max_buy_back_qty": "0"}, "vs_size": "84 <= 358"},
+      "LLY": {"ret_code": 0, "data": {"max_cash_buy_qty_round_lot": "71", "max_margin_buy_qty_round_lot": "143", "max_sell_qty_round_lot": "0", "max_sell_short_qty": "119", "max_buy_back_qty": "0"}, "vs_size": "short 21 <= max_sell_short_qty 119"}
+    }
+  },
+  "live_book": {
+    "nav": 99935.37,
+    "cash": 99935.37,
+    "open_notional": 0.0,
+    "open_positions": [],
+    "resting_orders": []
+  },
+  "rules_reference": "CONTEST_PLAN.md §2.1 R1-R8 table (lines ~290-300) and §0.3 derived blackout rules 1-4 (line ~153).",
+  "verdicts": [
+    {
+      "ticker": "GOOG",
+      "moomoo_symbol": "US.GOOG",
+      "setup_class": "FS-reversal",
+      "direction": "bull (long)",
+      "decision": "PASS",
+      "size_shares": 84,
+      "notional_usd": 23412.9,
+      "risk_usd": 99.54,
+      "rules": {
+        "R1": "PASS — script risk_realized 99.54 USD <= risk_per_bullet 100 USD (stop_distance 1.185, qty_raw 84.3882 floored to 84).",
+        "R2": "CLAMP OFF — atr20_pct_of_close 0.4528 >= atr_clamp_threshold 0.29, so the $100 risk budget, not the $35,000 cap, sets the size. flags [] (no degraded_bullet, no below_atr_floor). R2 is a clamp, not a filter, so nothing here vetoes the setup either way.",
+        "R3": "PASS — projected_open_notional 23,412.90 vs book_cap 99,935.37 (100% NAV); spendable_before_this 94,935.37 >= notional 23,412.90.",
+        "R4": "PASS — size 84 >= min_quantity 1 share (floor shortfall 0.46%).",
+        "R6": "PASS — per_name_cap_remaining 35,000.00 (live book holds no GOOG); notional 23,412.90 <= 35,000, one bullet in the name.",
+        "R7": "DOES NOT BIND — reading from CONTEST_PLAN line 295: reject the entry that would create a <=2-name book with Σ open > $70,000. Projected 1-name book is 23,412.90, far under 70,000. State fact: the book after both bullets would be 2 names, so the \"≥3 distinct tickers\" condition is not yet MET as a state, but the rule only rejects entries that push Σ open above 70,000 while names < 3, and with R6's 35,000 cap a 2-name book tops out at exactly 70,000 and cannot exceed it.",
+        "R8": "PASS — cash 99,935.37 - 23,412.90 = 76,522.47 after the fill, floor 5,000 intact; script spendable_by_cash 94,935.37 > notional.",
+        "blackout": "PASS WITH CONSTRAINT — event_blackout.csv row 2026-11-18T14:00 macro star 5 fomc_october_minutes_blackout_1345_1415 gives no-entries 13:45-14:15 ET. §0.3 rule 1 is \"no new entries within ±15 min of a star >= 3 print; widen or flatten existing positions through it rather than adding\". So the order may be worked now, but any unfilled remainder must be cancelled before 13:45 ET: a resting limit that fills at 13:45-14:15 WOULD be a new entry inside the blackout and is what rule 1 forbids. Once filled, holding through 13:45-14:15 is explicitly allowed (existing position, stop stays live); no force-flatten before the print. Timing fact for the executor: this gate read at 13:39 ET, so only ~6 minutes of the 13:15-13:45 working window remain, not 30. close_out 15:45 ET is unaffected.",
+        "entry_window": "OPEN — closed_dates.csv 2026-11-18,normal,entries_stop_et=1530,close_out_et=1545; tick 13:15 ET is inside 09:30-15:30 ET and before the 13:45-14:15 blackout."
+      },
+      "sizing_json_verbatim": {
+        "RR": 0.671,
+        "atr20_pct_of_close": 0.4528,
+        "book": {
+          "book_cap": 99935.37,
+          "cash_floor": 5000.0,
+          "nav": 99935.37,
+          "open_names": [],
+          "open_notional": 0,
+          "projected_names": 1,
+          "projected_open_notional": 23412.9,
+          "spendable_before_this": 94935.37
+        },
+        "direction": "long",
+        "entry": 278.725,
+        "flags": [],
+        "moomoo_symbol": "US.GOOG",
+        "notional": 23412.9,
+        "pass": true,
+        "per_name_cap_remaining": 35000.0,
+        "qty_floor_shortfall_pct": 0.46,
+        "qty_raw": 84.3882,
+        "reject_reasons": [],
+        "risk_intended": 100.0,
+        "risk_realized": 99.54,
+        "risk_realized_pct_of_intended": 99.54,
+        "rule_ref": "§2.1 R1-R8",
+        "size": 84,
+        "stop": 277.54,
+        "stop_distance": 1.185,
+        "target": 279.52,
+        "ticker": "GOOG"
+      },
+      "command": "python3 scripts/sizing.py --params cloud/state/inputs/pam_params.csv --ticker GOOG --entry 278.725 --stop 277.54 --target 279.52 --atr20 1.2613 --close 278.53 --nav 99935.37 --direction long",
+      "exit_code": 0,
+      "conditions_on_the_pass": [
+        "Work and resolve the order before 13:45:00 ET; cancel whatever is unfilled rather than let it rest into the 13:45-14:15 blackout.",
+        "Delivered rr 0.671 against target_rr nominal 2.0 is pam-scan's output, not a sizing-rule breach — no rule in R1-R8 vetoes it; recorded so the log carries the real R."
+      ]
+    },
+    {
+      "ticker": "LLY",
+      "moomoo_symbol": "US.LLY",
+      "setup_class": "FS-continuation",
+      "direction": "bear (short)",
+      "decision": "PASS",
+      "size_shares": 21,
+      "notional_usd": 29228.01,
+      "risk_usd": 97.65,
+      "rules": {
+        "R1": "PASS — script risk_realized 97.65 USD <= 100 USD (stop_distance 4.65 vs bar stop 1396.46, qty_raw 21.5054 floored to 21).",
+        "R2": "CLAMP OFF — atr20_pct_of_close 0.4848 >= 0.29; cap does not bind (per_name_cap_remaining 35,000 vs notional 29,228.01); flags [] — not a degraded_bullet.",
+        "R3": "PASS against the LIVE book (open 0 -> projected 29,228.01 <= book_cap 99,935.37). PASS also as the second bullet on top of GOOG: projected_open_notional 52,640.91 <= 99,935.37, spendable_before_this 71,522.47 >= 29,228.01.",
+        "R4": "PASS — size 21 >= 1 share, though the floor shortfall is 2.35% (21.5054 -> 21), the largest realized-risk haircut in this tick.",
+        "R6": "PASS — live book holds no LLY; 29,228.01 <= 35,000 per-ticker cap; one bullet in the name.",
+        "R7": "DOES NOT BIND — worst case at this tick is the 2-name book 52,640.91 (GOOG 23,412.90 + LLY 29,228.01), which is below the 70,000 trigger, so this is not the entry that creates a <=2-name book above $70,000. State fact, not a rejection: a 2-name book cannot even exceed 70,000 under R6, so R7 stays latent until the Σ-open test matters in >=3 names.",
+        "R8": "PASS — cash after both fills 99,935.37 - 52,640.91 = 47,294.46 >= 5,000 floor; script spendable_before_this 71,522.47 (with GOOG projected) vs notional 29,228.01.",
+        "blackout": "PASS WITH CONSTRAINT — same 13:45-14:15 ET no-entries window from the star-5 FOMC-minutes row. Short entry must be worked and resolved before 13:45 ET; unfilled remainder cancelled rather than held into the window (§0.3 rule 1 forbids new entries within ±15 min of a star >= 3 print; a fill at 13:50 would be exactly that). After the fill the short is an existing position and is held through the print with its stop live; close_out stays 15:45 ET.",
+        "entry_window": "OPEN — 13:15 ET inside 09:30-15:30 ET entries window, normal full session."
+      },
+      "sizing_json_verbatim": {
+        "RR": 0.83,
+        "atr20_pct_of_close": 0.4848,
+        "book": {
+          "book_cap": 99935.37,
+          "cash_floor": 5000.0,
+          "nav": 99935.37,
+          "open_names": [],
+          "open_notional": 0,
+          "projected_names": 1,
+          "projected_open_notional": 29228.01,
+          "spendable_before_this": 94935.37
+        },
+        "direction": "short",
+        "entry": 1391.81,
+        "flags": [],
+        "moomoo_symbol": "US.LLY",
+        "notional": 29228.01,
+        "pass": true,
+        "per_name_cap_remaining": 35000.0,
+        "qty_floor_shortfall_pct": 2.35,
+        "qty_raw": 21.5054,
+        "reject_reasons": [],
+        "risk_intended": 100.0,
+        "risk_realized": 97.65,
+        "risk_realized_pct_of_intended": 97.65,
+        "rule_ref": "§2.1 R1-R8",
+        "size": 21,
+        "stop": 1396.46,
+        "stop_distance": 4.65,
+        "target": 1387.95,
+        "ticker": "LLY"
+      },
+      "second_pass_verbatim_projected_on_GOOG": {
+        "RR": 0.83,
+        "atr20_pct_of_close": 0.4848,
+        "book": {
+          "book_cap": 99935.37,
+          "cash_floor": 5000.0,
+          "nav": 99935.37,
+          "open_names": ["GOOG"],
+          "open_notional": 23412.9,
+          "projected_names": 2,
+          "projected_open_notional": 52640.91,
+          "spendable_before_this": 71522.47
+        },
+        "direction": "short",
+        "entry": 1391.81,
+        "flags": [],
+        "moomoo_symbol": "US.LLY",
+        "notional": 29228.01,
+        "pass": true,
+        "per_name_cap_remaining": 35000.0,
+        "qty_floor_shortfall_pct": 2.35,
+        "qty_raw": 21.5054,
+        "reject_reasons": [],
+        "risk_intended": 100.0,
+        "risk_realized": 97.65,
+        "risk_realized_pct_of_intended": 97.65,
+        "rule_ref": "§2.1 R1-R8",
+        "size": 21,
+        "stop": 1396.46,
+        "stop_distance": 4.65,
+        "target": 1387.95,
+        "ticker": "LLY"
+      },
+      "command": "python3 scripts/sizing.py --params cloud/state/inputs/pam_params.csv --ticker LLY --entry 1391.81 --stop 1396.46 --target 1387.95 --atr20 6.7501 --close 1392.205 --nav 99935.37 --direction short  [second run appended --open-name GOOG:23412.90]",
+      "exit_code": 0,
+      "conditions_on_the_pass": [
+        "Resolve before 13:45:00 ET; cancel the unfilled remainder instead of resting into the blackout.",
+        "This is a SHORT in a paper margin account; max_sell_short_qty 119 covers 21 shares, so broker capacity does not bind."
+      ]
+    }
+  ],
+  "selftest": "python3 scripts/sizing.py --params cloud/state/inputs/pam_params.csv --selftest -> 12 checks, 0 failed (exit 0)",
+  "script_vs_scan_disagreements": [
+    "No arithmetic disagreement on either bullet: re-run of sizing.py on the LIVE empty book returns size 84 / notional 23,412.90 / risk_realized 99.54 for GOOG and size 21 / notional 29,228.01 / risk_realized 97.65 for LLY — identical to pam-scan's sizing_json_verbatim.",
+    "Book basis differs, verdicts unchanged: pam-scan sized LLY against a PROJECTED open (open_names [GOOG], open_notional 23,412.90, spendable_before_this 71,522.10). The LIVE book at this gate read is flat (positions []), so LLY's first live run shows open_notional 0 and spendable 94,935.37. Scan's 71,522.10 vs the script's 71,522.47 in the projection run is a 0.37 rounding difference caused by scan using nav 99,935 static vs live 99,935.37; not material to any binding limit.",
+    "NAV basis: scan used static_nav_basis 99,935; this gate used the live total_asset 99,935.37 (R3's \"measured at entry time\" on the live read). No cap changed state.",
+    "Live book vs the 09:15 ET pam-health snapshot: cash reported 99,333.39 then vs balance 99,935.37 now (delta +601.98), and the two \"resting\" AAPL test orders (3298464, 3298460) are now status 5 = cancelled at 13:18:35/36 ET. The snapshot was stale; this gate worked from the live read."
+  ],
+  "risk_facts_not_blockers": [
+    "Coverage: pam-scan screened 13 of 503 universe names (top-13 by market-cap rank, capped by one MCP kline call per name). 490 names unscanned at this tick; these two PASSes are conditional on that being the whole candidate set for 13:15.",
+    "Session clock: gate read at 13:39 ET leaves ~6 minutes before the 13:45 ET blackout start; the working window is much shorter than the nominal 13:15-13:45.",
+    "R7 latent: after both bullets the book is 2 names / 52,640.91. A later third name that pushes Σ open above 70,000 is the moment R7 is actually exercised.",
+    "Executed risk is under budget on both bullets by R4 flooring (99.54 and 97.65 vs 100 intended); per R5 the log must carry the realized numbers, not $100.",
+    "Delivered R is far from nominal: rr 0.671 (GOOG) and 0.83 (LLY) vs target_rr 2.0. Not an R1-R8 veto (bar stop/target come from scan), recorded here so the deviation is not lost."
+  ],
+  "errors": [],
+  "out_files": [
+    "/data/out/cloud/state/runs/2026-11-18/1315_gate.json",
+    "/data/out/cloud/state/runs/2026-11-18/1315_gate.md"
+  ],
+  "constraints_observed": "Read-only: no sim_trade_input_order / _cancel_order / _modify_order, no account_* call. /data/clone untouched; 1315_scan.* untouched; pam_state.sh NOT run (only --fetch-only at the start), so no PUSHED/NO_LOCAL_CHANGES proof for this shard — the coordinator must push it."
+}

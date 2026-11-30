@@ -1,0 +1,98 @@
+{
+ "tick_label": "1430B",
+ "executor_label": "1430B-PSX",
+ "session_id": "pam-exec-2026-11-23-1430B-PSX",
+ "et_session_date": "2026-11-23",
+ "symbol": "US.PSX",
+ "direction": "long",
+ "mode": "entry (fast path)",
+ "fast_path": {
+   "exec_fast_path": 1,
+   "verdict": "PLACE",
+   "drift": 0.2275,
+   "collar_atr20": 0.5323,
+   "approved_valid_until": "2026-11-23T19:50:18.503878+00:00",
+   "pre_order_reads": {
+     "position_qty": 0,
+     "resting_orders_psx": 0,
+     "live_ask": 237.80,
+     "max_cash_buy_qty_round_lot": 335
+   }
+ },
+ "gate_prescreen": {
+   "verdict": "dispatch_ready=true, single order US.PSX long 104 market",
+   "valid_until": "2026-11-23T19:50:18.503878+00:00",
+   "tickers": ["US.PSX"],
+   "book": "strict",
+   "lp_verified": true,
+   "setup_class": "FS-reversal",
+   "handoff": "cloud/state/runs/2026-11-23/1430B-handoff.json"
+ },
+ "executor_entry": {
+   "note": "fast path placed the order before the independent executor evidence cycle; that cycle ran as the F4 recheck below",
+   "plan_captured_at": "2026-11-23T19:49:56.921416+00:00",
+   "plan_sha256": "3a7560bec41079d23ceb642cc556f6ff4abe3ef1e4a6bdc77f7c86b57d2b49ff",
+   "evidence_rules": "6 broker calls issued in one turn, bare tool names, history complete (has_more=false)",
+   "order_placed_at_utc": "2026-11-23T19:49:06Z (order create_time 1795463346000000)"
+ },
+ "order": {
+   "order_id": "3309522",
+   "account_id": "5830214",
+   "market": 100,
+   "symbol": "US.PSX",
+   "side": "buy",
+   "order_type": 3,
+   "order_trade_time_type": 1,
+   "requested_qty": 104,
+   "status_after_cancel": 5,
+   "remainder_cancelled": true,
+   "avg_fill_price": "237.762",
+   "filled_qty": 60,
+   "unfilled_remainder_qty": 44,
+   "text": "PAM 1430B-PSX fast-PSX market entry long x104"
+ },
+ "fill_evidence": "position readback pstn_id 726133 qty 60 buy_avg_price 237.762 cost_price 237.762; venue sliced the 104-share market order into a 60-share fill plus a 44-share residual order (status 2, cum_qty 0) which was cancelled and confirmed terminal (status 5); no further fill occurred during cancellation", "entry_basis": {
+   "mode": "market",
+   "planned_entry": "238.0275",
+   "reference_price": "237.86",
+   "estimated_fill": "237.86",
+   "actual_fill": "237.762",
+   "market_order_price_delta": -0.098
+ },
+ "levels": {
+   "stop_trigger": "237.69",
+   "target_price": "238.97",
+   "note": "levels are the planned ones (N125/N126) - never re-anchored on the fill"
+ },
+ "protection": {
+   "open_qty": 60,
+   "stop_trigger": "237.69",
+   "stop_mechanism": "watch_session",
+   "target_order_id": null,
+   "sibling_cancelled": null,
+   "handed_off_at_et": "2026-11-23T14:51Z approx",
+   "book_after": "PSX long 60 @ 237.762 (pstn_id 726133), no resting PSX order",
+   "verified": true,
+   "canonical_record": "cloud/state/protection/US_PSX.json",
+   "watch_start_line": "WATCH STARTED <QCA_SESSION_ID> first message HTTP 200"
+ },
+ "recheck": {
+   "verdict": "recheck_disagreement (expected, flag only - nothing unwound)",
+   "reason_codes": ["R6"],
+   "exit_code": 2,
+   "detail": "the after-order independent cycle re-ran all six broker calls on fresh reads and answered action=no_entry, candidates[0].pass=false rule_ref=R6 (US.PSX already open from the fill this tick placed), dispatch_ready=false. Per FAST PATH F4 this is a FLAG: no cancel, reduce or close was performed because of it, and the entry was not retried.",
+   "evidence": "/tmp/exec/1430B-PSX/01..06 payload files, plan /data/out/cloud/state/runs/2026-11-23/exec-1430B-PSX-plan.json"
+ },
+ "post_entry_book": {
+   "captured_at_utc": "2026-11-23T19:50:10Z",
+   "total_asset": "99646.785",
+   "balance": "81574.085",
+   "long_mv": "16972.45",
+   "short_mv": "-1833.75",
+   "open_positions": {"US.PSX": 60, "US.TSLA": 7, "US.CRWD": -9}
+ },
+ "risks": [
+   "the market entry filled 60 of 104 shares, so the position carries less notional than sized (risk used, not added)",
+   "PSX last 237.87 vs stop_trigger 237.69 is ~0.08% away; the watch session owns that level"
+ ]
+}

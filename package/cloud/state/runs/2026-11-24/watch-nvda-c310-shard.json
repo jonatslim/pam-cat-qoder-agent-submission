@@ -1,0 +1,41 @@
+{
+  "role": "pam-3-executor/WATCH",
+  "session_id": "<QCA_SESSION_ID>",
+  "symbol": "US.NVDA",
+  "date_et": "2026-11-24",
+  "cycle": 310,
+  "written_at_et": "1500",
+  "protection": {
+    "open_qty": 11,
+    "stop_trigger": "142.63",
+    "stop_mechanism": "watch_session",
+    "target_order_id": null,
+    "sibling_cancelled": null,
+    "handed_off_at_et": null,
+    "book_after": "sim_trade_position_list 15:00 ET: NVDA long 11 @164.715 (qty_avbl 11, cur 152.599); CRWD short 9; TSLA long 7; TTWO qty 0",
+    "verified": true,
+    "target_price": "212.92"
+  },
+  "levels": {
+    "last_quotes": [152.225, 152.415, 152.3684, 152.321, 152.36, 152.3, 152.455, 152.71, 152.685, 152.697, 152.8025, 152.98, 152.91, 152.985, 153.1301, 152.8628, 152.66, 152.6822, 152.485, 152.6184, 152.59],
+    "proximity_full_cycle": "<=143.058",
+    "min_distance_to_stop_pct": 6.87,
+    "breach": false,
+    "target_reached": false
+  },
+  "checks": {
+    "clock": "compliance.py --mode clock at 14:53 and 15:00 ET: session_date_et 2026-11-24, close_out_et 1545, hold_overnight True, flatten_due False",
+    "directive": "override_state.py directive at 14:55 ET: mode none, close_all_positions False, suppress_unmanaged_position_close False",
+    "journal": "fetch HEAD 15c77819f64af015bd1e1899a70e6f74696c44b6; newest committed observation watch-crwd-c245-snapshot.json captured_at 2026-11-24T19:58:56Z -> --mode book pass True, close_order_slots 198, observation_persisted True, daily_halted False, portfolio_halted False, flatten_required False",
+    "protection_match": "US_NVDA.json COVERED long qty 11 (record_qty 11 = broker_qty 11), target_order_id null, stop_trigger 142.63, target_price 212.92",
+    "history": "sim_trade_history_order_list 14:47 ET, complete (has_more false, 29 rows since 2026-11-23 00:00 ET), all terminal (status 4/5): no resting NVDA leg; NVDA rows = entry 3309536 buy 11 @164.715 filled",
+    "own_published_observation": "w101057-nvda-watch (15:10:50Z, commit 175bdb06...) remains this watcher's own last published chain; journal freshness supplied by sibling tick/watcher observations, verified by running --mode book on the newest committed snapshot"
+  },
+  "actions": [
+    "no order placed this window (20+ healthy cycles, price never within the proximity band)",
+    "watch-start US.TSLA restored at 12:26 ET (STARTED); TSLA watcher now publishing its own observations",
+    "housekeeping for pam-monitor/pam-reconcile: protection records GOOG/LOW/PSX/DELL/NXPI/WMT are stale against the broker position list (only NVDA/CRWD/TSLA open)",
+    "fallback pam-monitor schedule <QCA_SCHEDULE_ID> left as found; will NOT be paused while sibling CRWD/TSLA positions remain open"
+  ],
+  "next": "continue 60s cycles to 1545 close_out and 1600; full chain before any close, market-close only the residual 11, protection.py close --session-id <QCA_SESSION_ID>, then watch=DONE <reason>; outside the regular session sleep 540 with no book reads"
+}

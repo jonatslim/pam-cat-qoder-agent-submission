@@ -1,0 +1,44 @@
+{
+ "session_id": "<QCA_SESSION_ID>",
+ "role": "pam-watch",
+ "symbol": "US.PSX",
+ "date_et": "2026-11-23",
+ "exit_et": "2026-11-23T14:54:03-05:00",
+ "exit_reason": "stop",
+ "trade": {
+  "entry_order": "3309522 (PAM 1430B-PSX fast-PSX market entry long x104, MARKET, status 5 cancelled-part, avg_fill_price 237.762, filled 60 of 104)",
+  "planned": {"direction": "long", "entry_ref": "238.0275", "stop_trigger": "237.69", "target_price": "238.97", "quantity": "104", "atr20": "1.0646", "book": "strict"},
+  "fill": {"qty": 60, "avg": "237.762"},
+  "close_order": "3309528 SELL 60 MARKET order_trade_time_type 1, no price, status 4 cum_qty 60 avg_fill_price 237.825 at 19:54:03Z-update",
+  "gross_realized": "+3.78 = 60 x (237.825 - 237.762) (broker position today_turnover after close)",
+  "stop_slippage_scenario": "one spread at the 14:53 book 237.72/237.86 = 0.14/sh = 8.40 on 60 shares, scenario only, never a verified fee"
+ },
+ "breach_evidence": {
+  "record_source": "reconstructed from cloud/state/runs/2026-11-23/psx-a2-snapshot.json candidate captured_at 2026-11-23T19:42:18.5Z (executor pushed no protection record, no shard, no DECISION_LOG row and no post-entry NAV at fetch time 19:49:4xZ)",
+  "quote_at_detect": "quote_stock_quote last 237.62 at 19:52:37Z, day low 237.39 (predates the fill, not the breach)",
+  "kline_1min_post_fill": "19:51 bar low 237.685; 19:52 bar high 237.69 low 237.58 close 237.62; 19:53 bar low 237.62",
+  "verdict": "trigger 237.69 traded after the fill -> stop taken; close filled 237.825, 0.135/sh above the trigger because the tape recovered between detection and fill"
+ },
+ "protection": {
+  "open_qty": 0,
+  "stop_trigger": "237.69",
+  "stop_mechanism": "watch_session",
+  "target_order_id": null,
+  "sibling_cancelled": "none - record target_order_id null, nothing rested on the book",
+  "handed_off_at_et": "2026-11-23T14:54:30-05:00 (trade closed, nothing to hand off)",
+  "book_after": "PSX qty 0 mv 0; open symbols US.CRWD -9, US.TSLA 7; pending_orders 0",
+  "verified": true
+ },
+ "chain": [
+  "cycle-1 full read: cash 99630.43 / positions / 2 complete history pages / quote; record PUT + shard pushed a42d771 and refetched",
+  "book pre-close: watch-psx-c2-snapshot.json captured_at 2026-11-23T19:52:33Z exit 2 reject risk_observation_not_persisted only, close_order_slots 178, daily_halted false, portfolio_halted false, flatten_required false, pending_orders 0, NAV 99636.727; PUSHED b0825c6 + FETCHED b082c6 tip",
+  "close: 3309528 MARKET SELL 60 placed 19:53:30Z, filled 237.825 19:54:03Z",
+  "post-exit: watch-psx-postexit-snapshot.json captured_at 2026-11-23T19:55:24Z (25h windowed history, 24 rows, has_more false) -> book --record-risk -> push -> refetch",
+  "protection.py close --reason stop --session-id <QCA_SESSION_ID> -> status closed, pushed with this shard"
+ ],
+ "flags": [
+  "executor hand-off gap: entry placed 14:49:06Z with no protection record, no decision-log row, no post-entry NAV in the clone; the position was unprotected for ~2.5 min until this session pushed the record (a42d771)",
+  "size_mismatch approved 104 vs filled 60 belongs to gate/executor, not resolved here",
+  "no second close sent while 3309528 was live (status 2 read at 19:53:30Z, status 4 at 19:54:03Z)"
+ ]
+}

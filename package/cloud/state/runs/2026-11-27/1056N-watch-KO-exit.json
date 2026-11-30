@@ -1,0 +1,57 @@
+{
+ "session_id": "<QCA_SESSION_ID>",
+ "role": "pam-watch",
+ "mode": "WATCH",
+ "symbol": "US.KO",
+ "session_date_et": "2026-11-27",
+ "started_et": "2026-11-27T10:14",
+ "ended_et": "2026-11-27T10:57",
+ "record": {
+  "direction": "long",
+  "qty": 255,
+  "entry_fill": "97.167",
+  "stop_trigger": "97.0",
+  "target_price": "97.45",
+  "target_order_id": null
+ },
+ "watch_cycles": "price-only quote_stock_quote every ~60s in session; full book cycles at 10:21 and 10:51 ET",
+ "exit": {
+  "exit_reason": "target",
+  "mechanism": "watcher market close on recorded target level",
+  "trigger_quote_et": "2026-11-27T10:55:50 last_price 97.45 >= target_price 97.45",
+  "close_order_id": "3315283",
+  "order_type": "market (3)",
+  "side": "sell",
+  "qty": 255,
+  "cum_qty": 255,
+  "status": "4 filled",
+  "fill_price": "97.44",
+  "target_level": "97.45",
+  "slippage_vs_trigger": "-0.01",
+  "realized_turnover_KO": "+69.67 per broker position row"
+ },
+ "quota": {
+  "close_order_slots_before_close": 194,
+  "close_order_slots_after_close": 193,
+  "book_pass": true,
+  "snapshot": "/data/out/cloud/state/runs/2026-11-27/1053N-watch-KO-snapshot.json",
+  "snapshot_sha256": "1237a5c4261165cdbfa16100c17a3318fedf9e660b2fce2b081bcdde16213651",
+  "valid_until": "2026-11-27T15:59:00+00:00"
+ },
+ "protection": {
+  "open_qty": 0,
+  "stop_trigger": "97.0",
+  "stop_mechanism": "watch_session",
+  "target_order_id": null,
+  "sibling_cancelled": null,
+  "handed_off_at_et": null,
+  "book_after": "KO qty 0, qty_avbl 0, turnover +69.67; NEM -200, NFLX -179 remain with their own watchers",
+  "verified": true
+ },
+ "clock": {
+  "close_out_et": "1245",
+  "flatten_due_at_exit": false,
+  "entries_blocked_by_blackout": false
+ },
+ "note": "Earlier transient touch at 10:51:22 (97.47) was not closed because the full step-1 chain had to complete first; the level reprinted 97.45 at 10:55:50 and was closed on that print. Post-exit observation snapshot 1056N-watch-KO-exit-snapshot.json, risk record risk-4d60c88f7cdfd812a55f1fbf3a90808b2d3befa2192189ac1fe648c4437c2a77.json. Periodic every-5th-cycle journal refresh was skipped between 10:22 and 10:51 (no fresh full-batch read was taken in that span); the exit itself used a fresh chain."
+}

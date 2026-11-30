@@ -1,0 +1,89 @@
+{
+ "shard": "1345B-MRNA-executor",
+ "session": "pam-3-executor",
+ "et_date": "2026-11-23",
+ "tick": "1345B",
+ "symbol": "US.MRNA",
+ "mode": "entry-fast-path",
+ "verdict": "executed",
+ "fast_path": {
+   "verdict": "PLACE",
+   "ran_at_utc": "2026-11-23T18:55:44Z",
+   "drift": 0.5013,
+   "collar_atr20": 1.2012,
+   "inputs_from_own_reads": {
+     "position_qty": 0,
+     "resting_orders": 0,
+     "ref_price_bid": 211.05,
+     "max_sell_short_qty": 766
+   }
+ },
+ "gate_prescreen": {
+   "verdict": "PASS",
+   "tick_commit": "12e08a036e7c704a2d5bbf964e6749db24bd5f88",
+   "valid_until": "2026-11-23T19:00:54.568457+00:00",
+   "captured_at": "2026-11-23T18:52:54.568457+00:00",
+   "tickers": ["US.MRNA"],
+   "note": "advisory pre-screen; authority taken from fast-path approval check, not reused"
+ },
+ "executor_entry": {
+   "authority": "handoff order block (gate_batch produced), approval live at verdict time",
+   "book": "strict",
+   "lp_verified": true,
+   "entry_basis": {
+     "mode": "market",
+     "planned_entry": "211.5513",
+     "reference_price": "210.90",
+     "estimated_fill": "210.90"
+   },
+   "approval_to_order_seconds": 8,
+   "order_placed_at_utc": "2026-11-23T18:55:52Z"
+ },
+ "order": {
+   "order_id": "3309439",
+   "side": "short",
+   "qty_sent": 61,
+   "cum_qty": 61,
+   "avg_fill_price": 211.083,
+   "status": 4,
+   "order_type": 3,
+   "order_trade_time_type": 1,
+   "price_sent": null,
+   "fill_vs_gate_reference": 0.183,
+   "fill_vs_gate_reference_atr": 0.152,
+   "fill_vs_own_preorder_bid": 0.033
+ },
+ "position_after_fill": {"symbol": "MRNA", "qty": -61, "cost": 211.083, "read_at_utc": "2026-11-23T18:56:06Z"},
+ "post_entry_nav": {"total_asset": 99527.075, "balance": 87990.433, "captured_at": "2026-11-23T18:57:03.189173+00:00", "snapshot": "cloud/state/runs/2026-11-23/mrna-a2-snapshot.json", "snapshot_sha256": "02791dbe1ed93d30e2f1c9b27e67928ef4d886f496c5dd08cc52c896ab3a8824"},
+ "recheck": {
+   "verdict": "recheck_disagreement",
+   "reason_codes": ["R6", "symbol_already_open_or_pending_reconcile_first"],
+   "detail": "decide ran the full collect/publish/refetch/check cycle on fresh 18:57:03Z evidence; single reject R6 because the entry I placed under the live approval is itself the open position the recheck counts against R6. Known post-fill artifact (fast-path recheck always answers already-open). compliance_pass=false, dispatchable=false, observation_persisted=true, published=true.",
+   "valid_until": "2026-11-23T19:05:03.189173+00:00",
+   "blackout": {"status": "open", "entries_blocked": false, "window_minutes": 15, "checked_at_et": "2026-11-23T13:58:14.308863-05:00"},
+   "clock": {"entries_allowed": true, "flatten_due": false, "close_out_et": "1545", "hold_overnight": true},
+   "fresh_legs": {"entry_qty_at_new_bid_211.15": 56, "stop_trigger": "212.31", "target": "209.37", "tick": "0.01"},
+   "action_taken": "none - flag only; no cancel, no reduce, no close, no retry per fast-path F4"
+ },
+ "protection": {
+   "open_qty": -61,
+   "stop_trigger": "212.31",
+   "stop_mechanism": "watch_session",
+   "watch_start_line": "WATCH STARTED <QCA_SESSION_ID> first message HTTP 200",
+   "target_price": "209.37",
+   "target_order_id": null,
+   "sibling_cancelled": null,
+   "canonical_record": "cloud/state/protection/US_MRNA.json",
+   "canonical_pushed": "8cfb3ec559e019744e2cd1532b25288ca29e3a84",
+   "handed_off_at_et": "2026-11-23T13:58:30",
+   "book_after": "MRNA -61, CRWD -9, TSLA +7, all history terminal, no resting legs of mine",
+   "verified": true
+ },
+ "friction_estimate": {"estimated_fees": 2.979296, "estimated_total_loss": 72.979296, "gross_stop_risk_placed_basis": 64.96, "net_target_reward": 91.660704, "basis": "recheck sizing at new bid; estimate only, never verified fees"},
+ "evidence_paths": {
+   "raw_payload_dir": "/tmp/exec/1345B-MRNA/",
+   "decide_verdict": "cloud/state/runs/2026-11-23/exec-1345B-MRNA.json",
+   "risk_observation": "cloud/state/risk/risk-37208f9ea29241e400413d7c75083bb7978b767c1afb37717aca78c633b181cd.json",
+   "remote_head_with_evidence": "a8c6b05ad4516a54f8514b3fd0e1d2b3e1d8f8dc"
+ }
+}

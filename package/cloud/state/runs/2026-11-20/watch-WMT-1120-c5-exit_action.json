@@ -1,0 +1,96 @@
+{
+ "session": "pam-watch-2026-11-20-WMT",
+ "role": "pam-3-executor WATCH",
+ "mode": "WATCH",
+ "symbol": "US.WMT",
+ "date_et": "2026-11-20",
+ "label": "watch-WMT-1120-c5-exit",
+ "cycle": 5,
+ "outcome": "target exit at market",
+ "cycles": [
+  {
+   "cycle": 1,
+   "type": "full+healthy",
+   "captured_at_et": "13:46:32",
+   "quote": "129.68",
+   "action": "HOLD; book snapshot watch-WMT-1120-c1-book-snapshot.json risk-6e21e6c0... PUSHED ac78e92; HOLD shard watch-WMT-1120-c1_action.json PUSHED 9e03bcd",
+   "close_order_slots": 184
+  },
+  {
+   "cycle": 2,
+   "type": "every-5 refresh",
+   "captured_at_et": "13:58:37",
+   "quote": "129.55",
+   "action": "observation watch-WMT-1120-c2-book-snapshot.json risk-2fd07ece... PUSHED 877f0bf; valid_until 19:06:37Z; slots 184",
+   "close_order_slots": 184
+  },
+  {
+   "cycle": 3,
+   "type": "target breach -> pre-close chain",
+   "captured_at_et": "14:03:33",
+   "quote": "129.24 (<= target 129.30)",
+   "action": "history read first: no competing WMT close (last close 3299774 is 2026-11-18); pre-close chain watch-WMT-1120-c3-preclose-book-snapshot.json risk-94114d29... PUSHED 1f4cc6c; pass=true valid_until 19:12:13Z close_order_slots=184",
+   "close_order_slots": 184
+  },
+  {
+   "cycle": 4,
+   "type": "close",
+   "sent_et": "14:05:19",
+   "order": "sim_trade_input_order MARKET BUY 269 US.WMT order_trade_time_type=1 -> order_id 3306319",
+   "filled_et": "14:05:24",
+   "fill_price": "129.135",
+   "cum_qty": "269",
+   "status": 4
+  },
+  {
+   "cycle": 5,
+   "type": "post-exit evidence",
+   "captured_at_et": "14:05:40",
+   "action": "flat-book observation watch-WMT-1120-c4-exit-book-snapshot.json risk-50a39f03... PUSHED 1c4fcaf; refetch FETCHED 1c4fcaf; recheck pass=true valid_until 19:13:40Z close_order_slots=183 nav=99865.563 open_symbols=[] pending_orders=0; all 44 history rows terminal (status 4/5), has_more false",
+   "protection_record": "scripts/protection.py close --symbol US.WMT --reason target -> CLOSED cloud/state/protection/US_WMT.json"
+  }
+ ],
+ "trade": {
+  "direction": "short",
+  "entry_order_id": 3306195,
+  "entry_fill": "129.805",
+  "planned_entry": "129.84",
+  "stop_trigger": "129.90",
+  "target_price": "129.30",
+  "qty": 269,
+  "exit_order_id": 3306319,
+  "exit_fill": "129.135",
+  "realized_gross_usd": 180.23,
+  "exit_reason": "target",
+  "mechanism": "watcher compared quote 129.24 with recorded target_price and market-closed; no close-side limit was ever filed (N84)"
+ },
+ "evidence": {
+  "snapshots": [
+   "cloud/state/runs/2026-11-20/watch-WMT-1120-c1-book-snapshot.json (risk-6e21e6c04b43613557dc634e48ccf530f3ca3244e2f07e25e740a9770276305b.json, PUSHED ac78e92902d17adb66786f5a3f147e0fd4b59c73)",
+   "cloud/state/runs/2026-11-20/watch-WMT-1120-c2-book-snapshot.json (risk-2fd07ece73f43462fb2d92fafe446847c47aa8ba66b4fe5b1a4acc64ae98097e.json, PUSHED 877f0bf)",
+   "cloud/state/runs/2026-11-20/watch-WMT-1120-c3-preclose-book-snapshot.json (risk-94114d296925db9fa1e7b8643036a269adaa26ff47608af2709325ab140109a9.json, PUSHED 1f4cc6c)",
+   "cloud/state/runs/2026-11-20/watch-WMT-1120-c4-exit-book-snapshot.json (risk-50a39f03ce8718e6d16ea6955ef6d1ec69dd246afce113daf53de04f638c2a01.json, PUSHED 1c4fcafad87cb56cf3981a31097fd22c6ff2b2b3, FETCHED 1c4fcafad87cb56cf3981a31097fd22c6ff2b2b3)"
+  ],
+  "authoritative_check": {
+   "pass": true,
+   "valid_until": "2026-11-20T19:13:40+00:00",
+   "close_order_slots": 183,
+   "nav": 99865.563,
+   "open_symbols": [],
+   "pending_orders": 0,
+   "observation_persisted": true
+  }
+ },
+ "protection": {
+  "open_qty": 0,
+  "stop_trigger": "129.90",
+  "stop_mechanism": "watch_session",
+  "target_order_id": null,
+  "sibling_cancelled": null,
+  "handed_off_at_et": null,
+  "book_after": "sim_trade_position_list 14:05:40 ET: WMT qty 0 (no position rows); sim_trade_history_order_list 44 rows, every one status 4 or 5, has_more false",
+  "verified": true
+ },
+ "log_fragment": "cloud/state/runs/2026-11-20/1405_watch-wmt-exit.csv",
+ "watch_done": "target"
+}

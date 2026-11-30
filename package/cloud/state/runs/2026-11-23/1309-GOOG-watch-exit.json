@@ -1,0 +1,71 @@
+{
+  "role": "pam-watch US.GOOG",
+  "session": "pam-watch-2026-11-23-GOOG",
+  "session_id": "<QCA_SESSION_ID>",
+  "symbol": "US.GOOG",
+  "date_et": "2026-11-23",
+  "action": "stop exit",
+  "exit_reason": "stop",
+  "entry": {
+    "order_id": "3309365",
+    "direction": "short",
+    "qty": 35,
+    "fill": "280.80",
+    "filled_at_et": "12:56:03",
+    "ts_utc": "2026-11-23T17:55:17+00:00",
+    "setup_class": "FS-reversal",
+    "book": "strict",
+    "planned_entry": "280.955",
+    "price_of_market_order_vs_reference": "entry fill 280.80 vs reference 280.955 = -0.155 favourable; close fill 281.57 vs trigger 281.47 = 0.10 unfavourable slippage on the market close"
+  },
+  "exit": {
+    "stop_trigger": "281.47",
+    "target_price": "279.43",
+    "breach_print": {"price": "281.55", "broker_mark": "281.56", "at_utc": "2026-11-23T18:08:38Z"},
+    "close_order_id": "3309386",
+    "close_side": "BUY",
+    "close_order_type": "market",
+    "close_qty": 35,
+    "avg_fill_price": "281.57",
+    "status": 4,
+    "cum_qty": "35",
+    "filled_at_et": "13:09:03",
+    "broker_realized_profit": "-26.95"
+  },
+  "sibling_target_leg": "none - record target_order_id null; the watcher is the only exit for both levels",
+  "cycles": {
+    "watched_from_et": "12:56",
+    "total_cycles": 10,
+    "full_cycles": [1, 3, 5, 10],
+    "band_note": "price sat inside the 0.3% band of the stop_trigger (0.283% down to 0.016%) from cycle 1 to the breach; cadence 60s price-only between full cycles",
+    "price_path_et": ["12:56 280.675", "12:58 280.905", "12:58 280.875", "12:59 281.10", "13:01 281.165", "13:02 281.34", "13:03 281.325", "13:04 281.17", "13:05 281.28", "13:06 281.425", "13:08 281.55 BREACH"]
+  },
+  "pre_close_checks": {
+    "history": "sim_trade_history_order_list 2026-11-22T17:07:27Z -> now+2h page_size 200 has_more=false 16 rows all status 4; no US.GOOG close with status 1/2/3 and none filled in the prior 5 minutes (last GOOG close 3308860 at 12:07 ET, the previous trade)",
+    "residual_position": "GOOG qty -35 avbl -35 from the fresh sim_trade_position_list",
+    "close_order_slots": 184,
+    "chain": "watch-goog-c10-book: --mode book --record-risk -> PUSHED 2982aab -> FETCHED 2982aab -> recheck pass=true persisted=true slots=184 valid_until 2026-11-23T18:15:27+00:00; risk record risk-0c5d1ae6f7130dd383185580f5e6b0f0ce1f352cfab978c598aa1bd9624262b6.json",
+    "directive": "override_state.py directive mode=none: close_all_positions false, suppress_unmanaged_position_close false, exits_never_blocked true",
+    "clock": "--mode clock flatten_due=false close_out_et=1545 entries_allowed=true hold_overnight=true blackout status=open events=[]"
+  },
+  "protection": {
+    "open_qty": 0,
+    "stop_trigger": "281.47",
+    "stop_mechanism": "watch_session",
+    "target_order_id": null,
+    "sibling_cancelled": "none (no resting leg existed)",
+    "handed_off_at_et": "12:56",
+    "book_after": "sim_trade_position_list: GOOG qty 0 cur_price 281.515 realized -26.95; LOW -109 open (other executor's symbol, untouched); all other symbols qty 0",
+    "verified": true
+  },
+  "post_exit": {
+    "nav": "99553.077",
+    "opening_nav_baseline": "99486.762",
+    "cash": "84698.448",
+    "snapshot": "cloud/state/runs/2026-11-23/watch-goog-exit-snapshot.json",
+    "risk_record": "cloud/state/risk/risk-03ec18703f3fabfd1e1128b0cdfcf34a86b4a01ef3f40df7e0da1e14c228db92.json",
+    "recheck": "pass=true observation_persisted=true close_order_slots=183 valid_until 2026-11-23T18:17:34+00:00 head a98143f",
+    "protection_record": "cloud/state/protection/US_GOOG.json status=closed closed_reason=stop closed_by_session=<QCA_SESSION_ID>"
+  },
+  "friction_note": "friction estimate kept separate from risk_realized: intended gross risk 18.03 (35 x |280.955-281.47|); realized gross -26.95 against the sized entry 280.955 because the market entry filled 0.155 favourable but the market close filled 0.615 above the sized entry. One full spread is a scenario, not an empirical slippage guarantee."
+}

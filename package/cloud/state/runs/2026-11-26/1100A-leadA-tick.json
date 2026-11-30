@@ -1,0 +1,67 @@
+{
+  "role": "pam-2-lead",
+  "half": "A",
+  "date_et": "2026-11-26",
+  "label": "1100A",
+  "signal_bar_epoch": 1795708800,
+  "signal_bar_et": "2026-11-26T11:00:00-05:00 (the M15 bar that ENDS at 11:00 ET)",
+  "ts_utc": "2026-11-26T16:01:24Z",
+  "reused_session": true,
+  "transport": {
+    "command": "sh /data/workspace/pam_state.sh --fetch-only",
+    "script_sha256": "161b56be5fee6fdf359d88fba99675380f970a43a26fc31a21893f93b4437c05",
+    "fetched_sha": "7efe7660faa0a8127cc72905f6760eba4cefc0d4",
+    "remote_sha": "7efe7660faa0a8127cc72905f6760eba4cefc0d4",
+    "mode": "ff",
+    "match": true,
+    "kept": 0,
+    "files": "closed_dates.csv event_blackout.csv fileprobe.csv pam_params.csv",
+    "note": "fetch (fast-forward) into the existing /data/clone, not a fresh clone; entry tip was 61cd316c from the setup pre-read, so the remote moved by other leads' shards between setup and this tick"
+  },
+  "label_source": "cd /data/clone && python3 scripts/wait_bar_close.py --half A -> 'WAIT 5.8 s for the 1100 bar + 30 s (now 11:00:24 ET)' / 'LABEL 1100A' (label taken from the script, never hand-derived; the D3 30 s post-close wait was performed by the same call)",
+  "step1_guard": "ls cloud/state/runs/2026-11-26/ | grep -E '^(1100|1045)' -> 1045A/1045B shards present, NO 1100* file and no 1100A-scan.json, so this bar was not already evaluated; proceeded",
+  "clock": {
+    "command": "python3 scripts/compliance.py --mode clock",
+    "exit_code": 2,
+    "entries_allowed": false,
+    "flatten_due": true,
+    "reason": "closed_or_unknown_session",
+    "now_et": "2026-11-26T11:00:18.602247-05:00",
+    "session_date_et": "2026-11-26",
+    "blackout": {"status": "open", "entries_blocked": false, "events": [], "min_stars": 3, "window_minutes": 15, "error": null},
+    "closed_dates_row": "2026-11-26,market_closed,,,Thanksgiving; no US session; SGT cron mask 2-6 already skips Fri 22:30 Sat 04:45"
+  },
+  "decision": "NO NEW ENTRY - 2026-11-26 is market_closed in cloud/state/inputs/closed_dates.csv (Thanksgiving, no US session) and compliance --mode clock returns entries_allowed=false reason=closed_or_unknown_session (exit 2). Per step 1 of the tick procedure the closed-window path is taken: heartbeat row only with --entry-window CLOSED; no kline pull, no scan, no lp_verify, no gate, no executor, no report, no reconcile.",
+  "actions_skipped": {
+    "scan": "not run (entry window CLOSED, market closed day); frozen slice cloud/state/runs/2026-11-26/scan_slice_2026-11-26.csv still 120 data rows, untouched - half A's --print-names block was therefore never pulled",
+    "lp_verify": "not run (no scan, no candidates)",
+    "gate": "not dispatched (no candidates to gate; nothing to approve against)",
+    "executor": "not dispatched (no approved candidate; I place no orders and hold no order tools)",
+    "report": "not dispatched, empty tick, heartbeat row folded by the next report stage (pam_ledger.py --fold is idempotent, N52)",
+    "reconcile": "not dispatched - no order placed or amended this tick and the book is flat from the readback below; started nothing in this session (rule: RECONCILE is never a child of the lead)"
+  },
+  "book_evidence": {
+    "acc_id": "5830214",
+    "market": 100,
+    "family": "sim_trade_* only; no account_* tool was called",
+    "sim_trade_position_list": {"ret_code": 0, "ret_msg": "success", "positions": "[] (empty)"},
+    "sim_trade_history_order_list": {
+      "ret_code": 0,
+      "pages_read": "2 (page 1 -> pagination.has_more=true next_key=3305495; page 2 -> has_more=false next_key=0)",
+      "rows_page1": 50,
+      "rows_page2": 33,
+      "total_rows": 83,
+      "statuses_seen": "4 (filled) and 5 (cancelled/expired) only - every row terminal, no PENDING_NEW/NEW/PARTIAL_FILLED, so no resting leg on the book",
+      "newest_row": "order_id 3313044 NVDA SELL market x11 status 4 (PAM watch-NVDA deadline flatten), create_time 1795632327 s = 2026-11-25 close-out",
+      "note": "history rows span back to 2026-11-17; time_begin was not used as a filter (known: the sim API returns weeks of rows whatever time_begin is)"
+    },
+    "sim_trade_cash_info": {"ret_code": 0, "balance": "99450.605", "total_asset": "99450.605", "mv": "0", "hold": "0", "max_power_long": "198901.21"},
+    "flatness": "FLAT by the step-3 read rule: positions empty AND every history row terminal (status 4 or 5). No halt flag, no flatten action needed (nothing to close), no unconfirmed readback.",
+    "nav_note": "broker NAV 99450.605 vs contest_initial_capital 100000; the session-opening baseline for any future valid session is taken fresh on that session, not carried from this closed date."
+  },
+  "relay": "python3 /data/workspace/pam_relay.py tick --half B --chain AB --tick-file /data/workspace/tick_prompt.txt -> 'RELAY SENT <QCA_SESSION_ID> HTTP 200 age_m=15' (fired ONCE, immediately after the closed-session decision and before the heartbeat/shard/push; never retried). SENT = the 1100 prompt was delivered to lead B's session.",
+  "risk_observation": "none published: no entry approval and no management decision this tick, so no collect/publish/refetch/check cycle was required and nothing was written under cloud/state/risk. The fresh cash/position/history reads above are the flatness evidence.",
+  "stages_skipped_or_errored": "no stage errored and no persistence failure. compliance --mode clock exit 2 is the expected closed-session answer (entries forbidden), not an outage. Heartbeat wrote cleanly to /data/out/cloud/state/runs/2026-11-26/1100A_heartbeat.csv.",
+  "params_note": "read from the fetched clone this tick: books_allowed=strict, lp_pool_size=12, gate_max_candidates=5, pipeline_slots=5, slot_pct_nav=25, entry_order_type=market, entry_max_drift_atr=0.5, hold_overnight=1, exec_fast_path=1, compliance_max_age_seconds=480, executor_budget_seconds=240, cash_floor=5000, per_ticker_notional_cap=35000, scan_slice_size=120, contest_last_session=2026-11-27, market_closes_early_et=1300 (2026-11-27 half day).",
+  "next_session_note": "2026-11-27 (Friday) is the contest_last_session and a half day (early close, market_closes_early_et=1300 with the 1345 close-out in closed_dates/event terms); the SGT cron mask skips Fri 22:30/Sat 04:45 pre-open health, so the next live ticks depend on whatever the schedule fires. Until then every tick on 2026-11-26 is a closed-session heartbeat."
+}

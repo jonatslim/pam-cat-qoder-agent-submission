@@ -1,0 +1,57 @@
+{
+  "role": "pam-watch US.V",
+  "session": "pam-watch-2026-11-23-V",
+  "session_id": "<QCA_SESSION_ID>",
+  "symbol": "US.V",
+  "date_et": "2026-11-23",
+  "action": "target exit",
+  "exit_reason": "target",
+  "entry": {
+    "order_id": "3309316",
+    "direction": "short",
+    "qty": 24,
+    "fill": "410.11",
+    "filled_at_et": "12:20:44",
+    "ts_utc": "2026-11-23T17:20:20+00:00",
+    "setup_class": "FS-reversal",
+    "book": "strict",
+    "lp_verified": true
+  },
+  "exit": {
+    "target_price": "409.28",
+    "stop_trigger": "410.7",
+    "breach_print": {"price": "409.27", "at_utc": "2026-11-23T17:43:11.599Z"},
+    "close_order_id": "3309337",
+    "close_side": "BUY",
+    "close_order_type": "market",
+    "close_qty": 24,
+    "avg_fill_price": "409.284",
+    "status": 4,
+    "cum_qty": "24",
+    "filled_at_et": "12:43:39",
+    "broker_realized_profit": "19.824",
+    "price_of_market_order_vs_target": "0.004 (target 409.28 vs fill 409.284)"
+  },
+  "sibling_target_leg": "none - record target_order_id null; the watcher is the only exit for both levels",
+  "pre_close_checks": {
+    "history": "sim_trade_history_order_list 2026-11-22T16:43:12Z -> now+2h page_size 200 has_more=false 12 rows; no US.V close with status 1/2/3 and none filled in the prior 5 minutes (last V close 3309163 at 11:34 ET)",
+    "residual_position": "V qty -24 avbl -24 from the fresh sim_trade_position_list",
+    "close_order_slots": 188
+  },
+  "protection": {
+    "open_qty": 0,
+    "stop_trigger": "410.7",
+    "stop_mechanism": "watch_session",
+    "target_order_id": null,
+    "sibling_cancelled": "none (no resting leg existed)",
+    "handed_off_at_et": "12:20:55",
+    "book_after": "sim_trade_position_list: V qty 0 cur_price 409.29 realized 19.824; TSLA -25 open (other symbol); all other symbols qty 0",
+    "verified": true
+  },
+  "risk": {
+    "pre_exit_observation": {"sha256": "e9d217c0ef9883b83d52721a2a411243c9c57faa7fd7c6f0cd1fc29425d09f6f", "pushed": "9b136031abedd43246878939017b2cf01ad48b54", "snapshot": "cloud/state/runs/2026-11-23/watch-1240V-snapshot.json"},
+    "post_exit_observation": {"sha256": "5c89cc5d46e452d411ce35bf6f8ccda2e1daff24d588664757b33366356f9c34", "pushed": "6662ac30bac16a392c7fa7ec19a17393041bd111", "snapshot": "cloud/state/runs/2026-11-23/watch-1243V-exit-snapshot.json", "pass": true, "observation_persisted": true, "nav": "99555.895", "opening_nav": "99486.762", "daily_net_pnl": "69.133", "portfolio_peak_nav": "100055.702", "daily_halted": false, "portfolio_halted": false, "flatten_required": false, "close_order_slots": 187},
+    "friction_estimate": "stock_platform_fee 0.99/order + sell fee min(qty*0.000166, 8.30) - estimate only, never verified realized charges"
+  },
+  "watch": "DONE target"
+}

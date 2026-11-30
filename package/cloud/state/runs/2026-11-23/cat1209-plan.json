@@ -1,0 +1,107 @@
+{
+ "account_id": "5830214",
+ "calls": [
+  {
+   "args": {
+    "acc_id": "5830214"
+   },
+   "tool": "sim_trade_cash_info"
+  },
+  {
+   "args": {
+    "acc_id": "5830214",
+    "market": 100
+   },
+   "tool": "sim_trade_position_list"
+  },
+  {
+   "args": {
+    "acc_id": "5830214",
+    "market": 100,
+    "next_key": "",
+    "time_begin": 1795364239160865,
+    "time_end": 1795454239160865
+   },
+   "tool": "sim_trade_history_order_list"
+  },
+  {
+   "args": {
+    "code_list": [
+     "US.NVDA",
+     "US.XOM"
+    ]
+   },
+   "tool": "quote_market_snapshot"
+  },
+  {
+   "args": {
+    "code": "US.NVDA",
+    "num": 1
+   },
+   "tool": "quote_order_book"
+  },
+  {
+   "args": {
+    "acc_id": "5830214",
+    "market": 100,
+    "order_type": 3,
+    "symbol": "US.NVDA"
+   },
+   "tool": "sim_trade_max_buy_sell"
+  }
+ ],
+ "candidates": [
+  {
+   "atr20": "15.6188",
+   "book": "strict",
+   "direction": "long",
+   "entry": "165.99",
+   "entry_order_type": "market",
+   "entry_place": "165.99",
+   "legs_flags": [],
+   "lp_distance_atr": null,
+   "lp_level": null,
+   "lp_source": null,
+   "lp_verified": null,
+   "quantity": 4,
+   "rationale": "CAT catalyst US.NVDA: gap +33.1% vr 3.0; GATE TEST - synthetic verdict, never traded: NVIDIA's board filed an 8-K (Item 5.02) stating that on 2026-11-22 it reinstated Jen-Hsun (Jensen) Huang as President, CEO and director effective immediately, with Colette Kress remaining EVP/CFO \u2014 reversing the CEO exit that had knocked the stock down last week. | thesis: gate plumbing test | invalidation: n/a test | sources: \u82f1\u4f1f\u8fbe | 8-K\uff1a\u91cd\u5927\u4e8b\u4ef6; \u9ec4\u4ec1\u52cb\u56de\u5f52\u63a8\u52a8\u82f1\u4f1f\u8fbe\u80a1\u4ef7\u98d9\u5347\uff1aDan Ives\u79f0\u201c\u6709Jensen\u7684\u80a1\u7968\u503c$300\uff0c\u6ca1\u6709\u5219\u503c$225\u201d; \u7279\u6717\u666e\u5173\u4e8e\u82f1\u4f1f\u8fbe\u4e13\u8bbf\u53d1\u8a00\u8981\u70b9\u4e00\u89c8; \u5348\u95f4\u5e02\u573a\u7126\u70b9\uff1a\u6807\u666e500\u6307\u6570\u524d\u666f\u5206\u5316\uff0c\u82f1\u4f1f\u8fbe\u53cd\u5f39\uff0c\u4ee5\u53ca\u5176\u4ed6\u52a8\u6001",
+   "scan_notional": 663.96,
+   "setup_class": "CAT-catalyst",
+   "signal_bar_time_key_ms": 1795454204026,
+   "stop": "142.56",
+   "stop_trigger": "142.56",
+   "symbol": "US.NVDA",
+   "target": "212.85",
+   "target_atr_distance": "3.000230491459010935539221963",
+   "target_place": "212.85",
+   "ticker": "NVDA",
+   "trend_state": null
+  }
+ ],
+ "captured_at": "2026-11-23T17:17:19.160865+00:00",
+ "compliance_max_age_seconds": "480",
+ "duplicate_symbols_dropped": [],
+ "et_session_date": "2026-11-23",
+ "evidence_rules": [
+  "captured_at is stamped by this plan, immediately before the oldest call below; never edit it afterwards",
+  "issue every call in `calls` in one turn, in the order listed",
+  "sim_trade_max_buy_sell answers carry no symbol echo, so pairing is positional: the Nth answer file by mtime belongs to the Nth candidate; a shortfall is read as the tail calls having failed",
+  "quote_order_book answers are merged by code",
+  "fetch every order-history page until pagination.has_more is false",
+  "if a held or pending name has no quote row, decide asks for exactly those codes and this attempt buys nothing"
+ ],
+ "half": null,
+ "half_symbols": [],
+ "held_symbols": [
+  "US.XOM"
+ ],
+ "history_start": "2026-11-22T16:17:19.160865+00:00",
+ "market": 100,
+ "phase": "plan",
+ "plan_sha256": "1ee5afcc694f686403d2f968eb4d26052407ee6d379554bbcc2b26fbf39bc734",
+ "produced_by": "gate_batch",
+ "schema": 1,
+ "signal_bar_et": "2026-11-23T12:16:44.026000-05:00",
+ "signal_bar_time_key_ms": 1795454204026,
+ "tick_label": "cat1209"
+}

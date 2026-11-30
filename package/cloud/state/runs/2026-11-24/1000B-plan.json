@@ -1,0 +1,215 @@
+{
+ "account_id": "5830214",
+ "calls": [
+  {
+   "args": {
+    "acc_id": "5830214"
+   },
+   "tool": "sim_trade_cash_info"
+  },
+  {
+   "args": {
+    "acc_id": "5830214",
+    "market": 100
+   },
+   "tool": "sim_trade_position_list"
+  },
+  {
+   "args": {
+    "acc_id": "5830214",
+    "market": 100,
+    "next_key": "",
+    "time_begin": 1795443666023148,
+    "time_end": 1795533666023148
+   },
+   "tool": "sim_trade_history_order_list"
+  },
+  {
+   "args": {
+    "code_list": [
+     "US.CRWD",
+     "US.DHR",
+     "US.NVDA",
+     "US.RTX",
+     "US.TSLA"
+    ]
+   },
+   "tool": "quote_market_snapshot"
+  },
+  {
+   "args": {
+    "code": "US.DHR",
+    "num": 1
+   },
+   "tool": "quote_order_book"
+  },
+  {
+   "args": {
+    "code": "US.RTX",
+    "num": 1
+   },
+   "tool": "quote_order_book"
+  },
+  {
+   "args": {
+    "acc_id": "5830214",
+    "market": 100,
+    "order_type": 3,
+    "symbol": "US.DHR"
+   },
+   "tool": "sim_trade_max_buy_sell"
+  },
+  {
+   "args": {
+    "acc_id": "5830214",
+    "market": 100,
+    "order_type": 3,
+    "symbol": "US.RTX"
+   },
+   "tool": "sim_trade_max_buy_sell"
+  }
+ ],
+ "candidates": [
+  {
+   "atr20": "1.4811",
+   "book": "strict",
+   "direction": "short",
+   "entry": "229.8501",
+   "entry_order_type": "market",
+   "entry_place": "229.85",
+   "legs_flags": [],
+   "lp_distance_atr": 0.8068,
+   "lp_level": 230.78,
+   "lp_source": "H1",
+   "lp_verified": true,
+   "quantity": 108,
+   "rationale": "UR short on signal bar 1795533300000 (10:15 ET), close 229.585, scan.py stop_mode=bar target_rr=2.0; atr20_exp=1.4811, flow=up, sma50=224.9487, close_position_in_range=0.2992; level=232.6 expansion_in_atr=4.81 pivot_offset=2 group_bars=None; sizing.py on NAV 99935, spread=None (unknown: preliminary, size is an upper bound); flags=preliminary_sizing,degraded_bullet; PRELIMINARY sizing only - not entry approval",
+   "scan_notional": 24823.8,
+   "setup_class": "UR",
+   "signal_bar_time_key_ms": 1795533300000,
+   "stop": "230.52",
+   "stop_trigger": "230.52",
+   "symbol": "US.DHR",
+   "target": "228.65",
+   "target_atr_distance": "0.8102761461076227128485585038",
+   "target_place": "228.65",
+   "ticker": "DHR",
+   "trend_state": null
+  },
+  {
+   "atr20": "0.8853",
+   "book": "strict",
+   "direction": "short",
+   "entry": "196.7767",
+   "entry_order_type": "market",
+   "entry_place": "196.77",
+   "legs_flags": [],
+   "lp_distance_atr": 0.0,
+   "lp_level": 196.78,
+   "lp_source": "H1",
+   "lp_verified": true,
+   "quantity": 126,
+   "rationale": "FS-reversal short on signal bar 1795533300000 (10:15 ET), close 196.45, scan.py stop_mode=bar target_rr=2.0; atr20_exp=0.8853, flow=up, sma50=193.546, close_position_in_range=0.1643; level=196.96 expansion_in_atr=None pivot_offset=None group_bars=3; sizing.py on NAV 99935, spread=None (unknown: preliminary, size is an upper bound); flags=preliminary_sizing,degraded_bullet; PRELIMINARY sizing only - not entry approval",
+   "scan_notional": 24793.02,
+   "setup_class": "FS-reversal",
+   "signal_bar_time_key_ms": 1795533300000,
+   "stop": "197.2733",
+   "stop_trigger": "197.27",
+   "symbol": "US.RTX",
+   "target": "195.6267",
+   "target_atr_distance": "1.298994691065175646673444030",
+   "target_place": "195.63",
+   "ticker": "RTX",
+   "trend_state": null
+  }
+ ],
+ "captured_at": "2026-11-24T15:21:06.023148+00:00",
+ "compliance_max_age_seconds": "480",
+ "duplicate_symbols_dropped": [],
+ "et_session_date": "2026-11-24",
+ "evidence_rules": [
+  "captured_at is stamped by this plan, immediately before the oldest call below; never edit it afterwards",
+  "issue every call in `calls` in one turn, in the order listed",
+  "sim_trade_max_buy_sell answers carry no symbol echo, so pairing is positional: the Nth answer file by mtime belongs to the Nth candidate; a shortfall is read as the tail calls having failed",
+  "quote_order_book answers are merged by code",
+  "fetch every order-history page until pagination.has_more is false",
+  "if a held or pending name has no quote row, decide asks for exactly those codes and this attempt buys nothing"
+ ],
+ "half": "B",
+ "half_symbols": [
+  "US.ADBE",
+  "US.AMGN",
+  "US.AXP",
+  "US.BA",
+  "US.BKNG",
+  "US.C",
+  "US.CEG",
+  "US.CIEN",
+  "US.CL",
+  "US.CMI",
+  "US.COF",
+  "US.COIN",
+  "US.COP",
+  "US.CRM",
+  "US.CVS",
+  "US.DASH",
+  "US.DE",
+  "US.DHR",
+  "US.DIS",
+  "US.ELV",
+  "US.ETN",
+  "US.FCX",
+  "US.GE",
+  "US.GILD",
+  "US.GLW",
+  "US.HOOD",
+  "US.HWM",
+  "US.IBM",
+  "US.INTU",
+  "US.ISRG",
+  "US.KEYS",
+  "US.LIN",
+  "US.MCD",
+  "US.MCHP",
+  "US.MDT",
+  "US.MPC",
+  "US.MRK",
+  "US.MS",
+  "US.NEE",
+  "US.NEM",
+  "US.NKE",
+  "US.NOW",
+  "US.ON",
+  "US.PEP",
+  "US.PM",
+  "US.PWR",
+  "US.RTX",
+  "US.SBUX",
+  "US.SCHW",
+  "US.T",
+  "US.TER",
+  "US.TJX",
+  "US.TMO",
+  "US.TMUS",
+  "US.TTWO",
+  "US.UBER",
+  "US.UNP",
+  "US.VLO",
+  "US.VZ",
+  "US.WFC"
+ ],
+ "held_symbols": [
+  "US.CRWD",
+  "US.NVDA",
+  "US.TSLA"
+ ],
+ "history_start": "2026-11-23T14:21:06.023148+00:00",
+ "market": 100,
+ "phase": "plan",
+ "plan_sha256": "c258624adc5c03ee24d18ede84e68126403fd5573e2ab4b996c1b556281431f3",
+ "produced_by": "gate_batch",
+ "schema": 1,
+ "signal_bar_et": null,
+ "signal_bar_time_key_ms": null,
+ "tick_label": "gate"
+}

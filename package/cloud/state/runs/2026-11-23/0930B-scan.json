@@ -1,0 +1,1273 @@
+{
+  "bars_pull": {
+    "answer_files_harvested": 60,
+    "autype": 1,
+    "bars_dir": "/tmp/pam_bars",
+    "extended_time": 0,
+    "forming_bar_present": false,
+    "harvest_note": "the 60 externalised quote_cur_kline answers under /tmp/qoder-mcp-outputs, /tmp/qoder-mcp-outputs, /tmp/qoder-501/*/qoder-mcp-outputs, /tmp/qoder-501/*/qoder-mcp-outputs, /tmp/tool-outputs were read straight off disk; no bar text passed through the model",
+    "ktype": 7,
+    "note": "quote_cur_kline takes one symbol per call; a num=370 payload is externalised to a file by the harness, so the model reads the path and never the candles",
+    "num_kept_after_trim": 60,
+    "num_requested": 370,
+    "payloads_ingested": 60,
+    "per_symbol_calls": 60,
+    "snapshot_answer_files_harvested": 0,
+    "tool": "moomoo quote_cur_kline",
+    "trim_rule": "modal newest time_key across the slice, bars <= it, last 60 (scan.py sees exactly the bars the per-name path saw)"
+  },
+  "blackout_check": {
+    "blackout_at_signal_bar": false,
+    "checked_at": "signal_bar",
+    "error": null,
+    "events": [],
+    "file": "/data/clone/cloud/state/inputs/event_blackout.csv",
+    "matching_row": null,
+    "note": "entry-only; exits and the flatten deadline are never gated here (N25)",
+    "rule": "no new entries within +/-15 min of a star>=3 macro print (compliance.py \u00a70.3)",
+    "star_threshold": 3,
+    "status": "open",
+    "window_minutes": 15
+  },
+  "candidates": [],
+  "compliance_clock": {
+    "cmd": "/usr/bin/python3 /data/clone/scripts/compliance.py --mode clock",
+    "exit": 0,
+    "output": {
+      "blackout": {
+        "checked_at_et": "2026-11-23T09:43:56.879342-05:00",
+        "entries_blocked": false,
+        "error": null,
+        "events": [],
+        "min_stars": 3,
+        "status": "open",
+        "window_minutes": 15
+      },
+      "close_out_et": "1545",
+      "entries_allowed": true,
+      "entries_stop_et": "1600",
+      "flatten_due": false,
+      "hold_overnight": true,
+      "now_et": "2026-11-23T09:43:56.879342-05:00",
+      "reason": "entry_window",
+      "session_date_et": "2026-11-23"
+    },
+    "stderr": ""
+  },
+  "coverage": "screened 60 / not screened 418 of 478 orderable names",
+  "errors_and_notes": [],
+  "et_session_date": "2026-11-23",
+  "fire_time_et": "2026-11-20T16:00:00-05:00",
+  "params_source": "/data/clone/cloud/state/inputs/pam_params.csv",
+  "params_used": {
+    "atr_clamp_threshold": 0.29,
+    "close_out_et": 1545,
+    "contest_min_market_cap": 500000000,
+    "contest_min_price": 1,
+    "entry_window_end_et": 1530,
+    "entry_window_start_et": 930,
+    "per_ticker_notional_cap": 35000,
+    "risk_per_bullet": 100,
+    "scan_bars_keep": 60,
+    "scan_kline_num": 370,
+    "scan_slice_size": 480,
+    "scan_tf": "M15",
+    "static_nav_basis": 99935
+  },
+  "per_name": [
+    {
+      "atr20_exp": 0.5347,
+      "bars_used": 60,
+      "close": 140.54,
+      "close_position_in_range": 0.8118,
+      "exe_sign": "bullish",
+      "flow": "up",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 61,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 140.3852,
+      "symbol": "US.PEP"
+    },
+    {
+      "atr20_exp": 2.6486,
+      "bars_used": 60,
+      "close": 195.0,
+      "close_position_in_range": 0.5277,
+      "exe_sign": "neutral",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 62,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 199.1389,
+      "symbol": "US.MRNA"
+    },
+    {
+      "atr20_exp": 0.7442,
+      "bars_used": 60,
+      "close": 55.44,
+      "close_position_in_range": 0.4259,
+      "exe_sign": "neutral",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 63,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 58.2339,
+      "symbol": "US.MCHP"
+    },
+    {
+      "atr20_exp": 0.7209,
+      "bars_used": 60,
+      "close": 110.62,
+      "close_position_in_range": 0.3151,
+      "exe_sign": "bearish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 64,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 113.9241,
+      "symbol": "US.C"
+    },
+    {
+      "atr20_exp": 0.7536,
+      "bars_used": 60,
+      "close": 62.17,
+      "close_position_in_range": 0.3333,
+      "exe_sign": "neutral",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 65,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 67.1999,
+      "symbol": "US.HOOD"
+    },
+    {
+      "atr20_exp": 0.7066,
+      "bars_used": 60,
+      "close": 184.09,
+      "close_position_in_range": 0.4029,
+      "exe_sign": "neutral",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 66,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 186.2057,
+      "symbol": "US.PM"
+    },
+    {
+      "atr20_exp": 2.001,
+      "bars_used": 60,
+      "close": 502.83,
+      "close_position_in_range": 0.5377,
+      "exe_sign": "neutral",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 67,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 510.5696,
+      "symbol": "US.LIN"
+    },
+    {
+      "atr20_exp": 1.5336,
+      "bars_used": 60,
+      "close": 224.44,
+      "close_position_in_range": 0.3251,
+      "exe_sign": "bearish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 68,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 226.9717,
+      "symbol": "US.IBM"
+    },
+    {
+      "atr20_exp": 0.9661,
+      "bars_used": 60,
+      "close": 155.89,
+      "close_position_in_range": 0.2012,
+      "exe_sign": "bearish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 69,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 160.215,
+      "symbol": "US.BA"
+    },
+    {
+      "atr20_exp": 1.1504,
+      "bars_used": 60,
+      "close": 165.67,
+      "close_position_in_range": 0.3519,
+      "exe_sign": "neutral",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 70,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 172.3719,
+      "symbol": "US.MS"
+    },
+    {
+      "atr20_exp": 0.7494,
+      "bars_used": 60,
+      "close": 87.61,
+      "close_position_in_range": 0.2466,
+      "exe_sign": "bearish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 71,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 89.9992,
+      "symbol": "US.NOW"
+    },
+    {
+      "atr20_exp": 1.992,
+      "bars_used": 60,
+      "close": 309.62,
+      "close_position_in_range": 0.6829,
+      "exe_sign": "bullish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 72,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 317.2721,
+      "symbol": "US.GE"
+    },
+    {
+      "atr20_exp": 3.4736,
+      "bars_used": 60,
+      "close": 348.29,
+      "close_position_in_range": 0.382,
+      "exe_sign": "neutral",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 73,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 369.8247,
+      "symbol": "US.APP"
+    },
+    {
+      "atr20_exp": 1.0219,
+      "bars_used": 60,
+      "close": 273.24,
+      "close_position_in_range": 0.4162,
+      "exe_sign": "neutral",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 74,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 273.5723,
+      "symbol": "US.MCD"
+    },
+    {
+      "atr20_exp": 1.2303,
+      "bars_used": 60,
+      "close": 180.62,
+      "close_position_in_range": 0.3414,
+      "exe_sign": "neutral",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 75,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 185.5731,
+      "symbol": "US.CRM"
+    },
+    {
+      "atr20_exp": 3.3805,
+      "bars_used": 60,
+      "close": 669.54,
+      "close_position_in_range": 0.3025,
+      "exe_sign": "bearish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 76,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 685.0109,
+      "symbol": "US.TMO"
+    },
+    {
+      "atr20_exp": 1.1881,
+      "bars_used": 60,
+      "close": 94.38,
+      "close_position_in_range": 0.5493,
+      "exe_sign": "neutral",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 77,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 101.9367,
+      "symbol": "US.GLW"
+    },
+    {
+      "atr20_exp": 1.3199,
+      "bars_used": 60,
+      "close": 152.6,
+      "close_position_in_range": 0.434,
+      "exe_sign": "neutral",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 78,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 158.352,
+      "symbol": "US.DASH"
+    },
+    {
+      "atr20_exp": 1.2933,
+      "bars_used": 60,
+      "close": 239.33,
+      "close_position_in_range": 0.3623,
+      "exe_sign": "neutral",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 79,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 243.5026,
+      "symbol": "US.PSX"
+    },
+    {
+      "atr20_exp": 2.6637,
+      "bars_used": 60,
+      "close": 311.33,
+      "close_position_in_range": 0.6371,
+      "exe_sign": "neutral",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 80,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 324.3179,
+      "symbol": "US.ETN"
+    },
+    {
+      "atr20_exp": 1.2394,
+      "bars_used": 60,
+      "close": 101.97,
+      "close_position_in_range": 0.1313,
+      "exe_sign": "bearish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 81,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 108.4558,
+      "symbol": "US.COIN"
+    },
+    {
+      "atr20_exp": 0.5575,
+      "bars_used": 60,
+      "close": 117.98,
+      "close_position_in_range": 0.4615,
+      "exe_sign": "neutral",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 82,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 120.0275,
+      "symbol": "US.DIS"
+    },
+    {
+      "atr20_exp": 0.42,
+      "bars_used": 60,
+      "close": 45.99,
+      "close_position_in_range": 0.6383,
+      "exe_sign": "neutral",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 83,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 48.1514,
+      "symbol": "US.FCX"
+    },
+    {
+      "atr20_exp": 0.1838,
+      "bars_used": 60,
+      "close": 46.48,
+      "close_position_in_range": 0.1282,
+      "exe_sign": "bearish",
+      "flow": "up",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 84,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 46.1479,
+      "symbol": "US.VZ"
+    },
+    {
+      "atr20_exp": 0.6299,
+      "bars_used": 60,
+      "close": 69.72,
+      "close_position_in_range": 0.4199,
+      "exe_sign": "neutral",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 85,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 73.4514,
+      "symbol": "US.APH"
+    },
+    {
+      "atr20_exp": 0.6086,
+      "bars_used": 60,
+      "close": 139.62,
+      "close_position_in_range": 0.214,
+      "exe_sign": "bearish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 86,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 140.2579,
+      "symbol": "US.TJX"
+    },
+    {
+      "atr20_exp": 0.7582,
+      "bars_used": 60,
+      "close": 94.68,
+      "close_position_in_range": 0.7159,
+      "exe_sign": "bullish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 87,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 99.1378,
+      "symbol": "US.NEM"
+    },
+    {
+      "atr20_exp": 3.0931,
+      "bars_used": 60,
+      "close": 609.25,
+      "close_position_in_range": 0.692,
+      "exe_sign": "bullish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 88,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 620.0338,
+      "symbol": "US.DE"
+    },
+    {
+      "atr20_exp": 7.0996,
+      "bars_used": 60,
+      "close": 1101.72,
+      "close_position_in_range": 0.4679,
+      "exe_sign": "neutral",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 89,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 1133.4621,
+      "symbol": "US.BLK"
+    },
+    {
+      "atr20_exp": 2.1984,
+      "bars_used": 60,
+      "close": 237.41,
+      "close_position_in_range": 0.1868,
+      "exe_sign": "bearish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 90,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 249.1987,
+      "symbol": "US.CEG"
+    },
+    {
+      "atr20_exp": 1.6324,
+      "bars_used": 60,
+      "close": 213.46,
+      "close_position_in_range": 0.4358,
+      "exe_sign": "neutral",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 91,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 218.5958,
+      "symbol": "US.ROST"
+    },
+    {
+      "atr20_exp": 1.4251,
+      "bars_used": 60,
+      "close": 209.16,
+      "close_position_in_range": 0.4951,
+      "exe_sign": "neutral",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 92,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 215.4919,
+      "symbol": "US.HWM"
+    },
+    {
+      "atr20_exp": 0.7893,
+      "bars_used": 60,
+      "close": 166.43,
+      "close_position_in_range": 0.3841,
+      "exe_sign": "neutral",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 93,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 167.7215,
+      "symbol": "US.GILD"
+    },
+    {
+      "atr20_exp": 1.2835,
+      "bars_used": 60,
+      "close": 287.29,
+      "close_position_in_range": 0.3251,
+      "exe_sign": "bearish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 94,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 291.465,
+      "symbol": "US.UNP"
+    },
+    {
+      "atr20_exp": 0.4274,
+      "bars_used": 60,
+      "close": 78.62,
+      "close_position_in_range": 0.4492,
+      "exe_sign": "neutral",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 95,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 80.3185,
+      "symbol": "US.WFC"
+    },
+    {
+      "atr20_exp": 1.4447,
+      "bars_used": 60,
+      "close": 221.17,
+      "close_position_in_range": 0.2329,
+      "exe_sign": "bearish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 96,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 222.1691,
+      "symbol": "US.ACN"
+    },
+    {
+      "atr20_exp": 2.1763,
+      "bars_used": 60,
+      "close": 367.19,
+      "close_position_in_range": 0.2373,
+      "exe_sign": "bearish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 97,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 371.3611,
+      "symbol": "US.MPC"
+    },
+    {
+      "atr20_exp": 5.1334,
+      "bars_used": 60,
+      "close": 559.03,
+      "close_position_in_range": 0.9199,
+      "exe_sign": "bullish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 98,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 575.5719,
+      "symbol": "US.PWR"
+    },
+    {
+      "atr20_exp": 0.1221,
+      "bars_used": 60,
+      "close": 22.31,
+      "close_position_in_range": 0.0833,
+      "exe_sign": "bearish",
+      "flow": "up",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 99,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 22.1066,
+      "symbol": "US.T"
+    },
+    {
+      "atr20_exp": 1.4599,
+      "bars_used": 60,
+      "close": 217.71,
+      "close_position_in_range": 0.2612,
+      "exe_sign": "bearish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 100,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 223.5123,
+      "symbol": "US.ADBE"
+    },
+    {
+      "atr20_exp": 3.03,
+      "bars_used": 60,
+      "close": 204.775,
+      "close_position_in_range": 0.9651,
+      "exe_sign": "bullish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 101,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 221.0259,
+      "symbol": "US.TER"
+    },
+    {
+      "atr20_exp": 0.28,
+      "bars_used": 60,
+      "close": 83.45,
+      "close_position_in_range": 0.2836,
+      "exe_sign": "bearish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 102,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 84.0762,
+      "symbol": "US.NEE"
+    },
+    {
+      "atr20_exp": 0.8691,
+      "bars_used": 60,
+      "close": 165.83,
+      "close_position_in_range": 0.2323,
+      "exe_sign": "bearish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 103,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 167.5172,
+      "symbol": "US.TGT"
+    },
+    {
+      "atr20_exp": 0.9503,
+      "bars_used": 60,
+      "close": 190.17,
+      "close_position_in_range": 0.3122,
+      "exe_sign": "bearish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 104,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 194.2236,
+      "symbol": "US.RTX"
+    },
+    {
+      "atr20_exp": 0.6059,
+      "bars_used": 60,
+      "close": 136.12,
+      "close_position_in_range": 0.2515,
+      "exe_sign": "bearish",
+      "flow": "up",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 105,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 135.7448,
+      "symbol": "US.COP"
+    },
+    {
+      "atr20_exp": 0.5219,
+      "bars_used": 60,
+      "close": 103.13,
+      "close_position_in_range": 0.4545,
+      "exe_sign": "neutral",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 106,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 105.4211,
+      "symbol": "US.SBUX"
+    },
+    {
+      "atr20_exp": 0.9647,
+      "bars_used": 60,
+      "close": 144.91,
+      "close_position_in_range": 0.3971,
+      "exe_sign": "neutral",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 107,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 148.5744,
+      "symbol": "US.BKNG"
+    },
+    {
+      "atr20_exp": 2.228,
+      "bars_used": 60,
+      "close": 399.05,
+      "close_position_in_range": 0.2893,
+      "exe_sign": "bearish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 108,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 408.4945,
+      "symbol": "US.ISRG"
+    },
+    {
+      "atr20_exp": 1.1663,
+      "bars_used": 60,
+      "close": 220.84,
+      "close_position_in_range": 0.4615,
+      "exe_sign": "neutral",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 109,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 221.6177,
+      "symbol": "US.LOW"
+    },
+    {
+      "atr20_exp": 0.1964,
+      "bars_used": 60,
+      "close": 32.92,
+      "close_position_in_range": 0.0822,
+      "exe_sign": "bearish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 110,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 34.0437,
+      "symbol": "US.NKE"
+    },
+    {
+      "atr20_exp": 0.3088,
+      "bars_used": 60,
+      "close": 21.65,
+      "close_position_in_range": 0.3854,
+      "exe_sign": "neutral",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 111,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 23.2374,
+      "symbol": "US.SMCI"
+    },
+    {
+      "atr20_exp": 1.5182,
+      "bars_used": 60,
+      "close": 301.7,
+      "close_position_in_range": 0.2632,
+      "exe_sign": "bearish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 112,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 310.0678,
+      "symbol": "US.AXP"
+    },
+    {
+      "atr20_exp": 0.4462,
+      "bars_used": 60,
+      "close": 90.16,
+      "close_position_in_range": 0.3608,
+      "exe_sign": "neutral",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 113,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 91.8773,
+      "symbol": "US.SCHW"
+    },
+    {
+      "atr20_exp": 0.0952,
+      "bars_used": 60,
+      "close": 27.4,
+      "close_position_in_range": 0.2632,
+      "exe_sign": "bearish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 114,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 27.6312,
+      "symbol": "US.PFE"
+    },
+    {
+      "atr20_exp": 1.9701,
+      "bars_used": 60,
+      "close": 334.18,
+      "close_position_in_range": 0.167,
+      "exe_sign": "bearish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 115,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 340.5178,
+      "symbol": "US.VLO"
+    },
+    {
+      "atr20_exp": 0.8783,
+      "bars_used": 60,
+      "close": 177.99,
+      "close_position_in_range": 0.2596,
+      "exe_sign": "bearish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 116,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 179.2304,
+      "symbol": "US.MMM"
+    },
+    {
+      "atr20_exp": 0.7996,
+      "bars_used": 60,
+      "close": 165.6,
+      "close_position_in_range": 0.5806,
+      "exe_sign": "neutral",
+      "flow": "up",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 117,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 164.4949,
+      "symbol": "US.TMUS"
+    },
+    {
+      "atr20_exp": 1.6457,
+      "bars_used": 60,
+      "close": 356.25,
+      "close_position_in_range": 0.5355,
+      "exe_sign": "neutral",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 118,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 360.766,
+      "symbol": "US.HLT"
+    },
+    {
+      "atr20_exp": 3.5451,
+      "bars_used": 60,
+      "close": 396.17,
+      "close_position_in_range": 0.3167,
+      "exe_sign": "bearish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 119,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 423.4111,
+      "symbol": "US.SNPS"
+    },
+    {
+      "atr20_exp": 1.0191,
+      "bars_used": 60,
+      "close": 115.25,
+      "close_position_in_range": 0.3737,
+      "exe_sign": "neutral",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795208400000,
+      "rank": 120,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 121.182,
+      "symbol": "US.VST"
+    }
+  ],
+  "produced_by": "scripts/scan_slice.py (scan.py and sizing.py output verbatim; see its docstring)",
+  "role": "pam-1-scan",
+  "scan": {
+    "args": "--stop-mode bar --target-rr 2.0 --tick 0.01, bars trimmed to 60",
+    "names_missing_bars": [],
+    "names_scanned": 60,
+    "reject_breakdown": {
+      "current_bar_is_not_an_EXE_sign": [
+        "MRNA",
+        "MCHP",
+        "HOOD",
+        "PM",
+        "LIN",
+        "MS",
+        "APP",
+        "MCD",
+        "CRM",
+        "GLW",
+        "DASH",
+        "PSX",
+        "ETN",
+        "DIS",
+        "FCX",
+        "APH",
+        "BLK",
+        "ROST",
+        "HWM",
+        "GILD",
+        "WFC",
+        "SBUX",
+        "BKNG",
+        "LOW",
+        "SMCI",
+        "SCHW",
+        "TMUS",
+        "HLT",
+        "VST"
+      ],
+      "no_setup_pattern_completed": [
+        "PEP",
+        "C",
+        "IBM",
+        "BA",
+        "NOW",
+        "GE",
+        "TMO",
+        "COIN",
+        "VZ",
+        "TJX",
+        "NEM",
+        "DE",
+        "CEG",
+        "UNP",
+        "ACN",
+        "MPC",
+        "PWR",
+        "T",
+        "ADBE",
+        "TER",
+        "NEE",
+        "TGT",
+        "RTX",
+        "COP",
+        "ISRG",
+        "NKE",
+        "AXP",
+        "PFE",
+        "VLO",
+        "MMM",
+        "SNPS"
+      ]
+    },
+    "rejects": 60,
+    "script": "scripts/scan.py, called from scripts/scan_slice.py (verbatim)",
+    "signals": 0
+  },
+  "signal_bar_et": "2026-11-20 16:00:00 ET",
+  "signal_bar_time_key_ms": 1795208400000,
+  "sizing": {
+    "all_pass": false,
+    "nav": 99935,
+    "open_names_at_check": [],
+    "script": "scripts/sizing.py (run verbatim, one call per signal)",
+    "signal_count": 0,
+    "spread_source": "no snapshot payload given: spread unknown, sizing is preliminary and an upper bound",
+    "status": "PRELIMINARY - fee+spread estimate only, NOT approval; the gate pulls the live book and reruns compliance.py --mode entry for the exact qty"
+  },
+  "slice": {
+    "ranking": "not recorded by the caller",
+    "size": 60,
+    "source": "the --slice-file CSV",
+    "staged_to": "/data/clone/cloud/state/runs/2026-11-23/scan_slice_2026-11-23.csv",
+    "symbols_ranked": [
+      "US.PEP",
+      "US.MRNA",
+      "US.MCHP",
+      "US.C",
+      "US.HOOD",
+      "US.PM",
+      "US.LIN",
+      "US.IBM",
+      "US.BA",
+      "US.MS",
+      "US.NOW",
+      "US.GE",
+      "US.APP",
+      "US.MCD",
+      "US.CRM",
+      "US.TMO",
+      "US.GLW",
+      "US.DASH",
+      "US.PSX",
+      "US.ETN",
+      "US.COIN",
+      "US.DIS",
+      "US.FCX",
+      "US.VZ",
+      "US.APH",
+      "US.TJX",
+      "US.NEM",
+      "US.DE",
+      "US.BLK",
+      "US.CEG",
+      "US.ROST",
+      "US.HWM",
+      "US.GILD",
+      "US.UNP",
+      "US.WFC",
+      "US.ACN",
+      "US.MPC",
+      "US.PWR",
+      "US.T",
+      "US.ADBE",
+      "US.TER",
+      "US.NEE",
+      "US.TGT",
+      "US.RTX",
+      "US.COP",
+      "US.SBUX",
+      "US.BKNG",
+      "US.ISRG",
+      "US.LOW",
+      "US.NKE",
+      "US.SMCI",
+      "US.AXP",
+      "US.SCHW",
+      "US.PFE",
+      "US.VLO",
+      "US.MMM",
+      "US.TMUS",
+      "US.HLT",
+      "US.SNPS",
+      "US.VST"
+    ]
+  },
+  "tick_label": "0930B-scan",
+  "timeframe": "M15",
+  "totals": {
+    "candidate_count": 0,
+    "gross_notional_usd": 0,
+    "gross_risk_realized_usd": 0,
+    "nav_usd": 99935
+  },
+  "universe": {
+    "csv": "cloud/universe/sp500_moomoo.csv",
+    "excluded": [
+      {
+        "file": "cloud/universe/untradeable_2026-11-19.csv",
+        "rows": 25
+      }
+    ],
+    "orderable_names": 478,
+    "rows": 503
+  }
+}

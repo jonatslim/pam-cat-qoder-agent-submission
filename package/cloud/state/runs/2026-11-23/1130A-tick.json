@@ -1,0 +1,74 @@
+{
+  "tick": "1130A",
+  "date_et": "2026-11-23",
+  "half": "A",
+  "ts_utc": "2026-11-23T16:33:26Z",
+  "clock": {
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "checked_et": "2026-11-23T11:30:19-05:00",
+    "blackout_status": "open",
+    "blackout_events_at_signal_bar": [],
+    "flatten_due": false,
+    "hold_overnight": true,
+    "entries_stop_et": "1600",
+    "close_out_et": "1545"
+  },
+  "fetched_sha": "07accbf4827880f9af20696e9d8e8211aa3552c6",
+  "label_source": "wait_bar_close.py --half A printed 'WAIT 10.4 s for the 1130 bar + 30 s (now 11:30:19 ET)' then LABEL 1130A",
+  "signal_bar_epoch_ms": 1795451400000,
+  "signal_bar_et": "2026-11-23 11:30:00",
+  "scan": {
+    "source": "inline scan_slice.py (lead A, no scan child)",
+    "names_scanned": 30,
+    "slice_size": 480,
+    "coverage": "screened 30 / not screened 448 of 478 orderable names",
+    "missing": 0,
+    "signals": 2,
+    "rejected_names": 28,
+    "reject_counts": {
+      "current_bar_is_not_an_EXE_sign": 15,
+      "no_setup_pattern_completed": 13
+    },
+    "candidate_count": 2,
+    "shard": "cloud/state/runs/2026-11-23/1130A-scan.json"
+  },
+  "lp_verify": {
+    "file": "cloud/state/runs/2026-11-23/1130A-candidates-lp.json",
+    "strict": 0,
+    "loose": 0,
+    "candidates_in": 2,
+    "codes_with_series": ["US.NVDA", "US.UNH"],
+    "deferred_not_gated": [
+      {"symbol": "US.NVDA", "book": "loose", "why": "loose"},
+      {"symbol": "US.UNH", "book": "loose", "why": "loose"}
+    ],
+    "verdicts": {"NVDA": "loose", "UNH": "loose"},
+    "reasons": {
+      "NVDA": "no live unbreached low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+      "UNH": "no live unbreached low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it"
+    },
+    "bars": "no bars=0 frame reported; daily (250) and H1 (370 from 2026-08-25) series were read for both names",
+    "note_verbatim": "mcp_2d620832a4b07391d64fdf34.txt holds no kline rows (that answer file is the quote_market_snapshot payload, not a kline frame)",
+    "selector": "books_allowed=strict, so the two loose names stay in deferred_not_gated and were NOT gated. This is the params selector, not a gate/executor confluence veto, so no classify-rule disagreement is recorded."
+  },
+  "gate": "not dispatched: lp_verify returned 0 strict candidates, so the empty-tick short path applies (nothing to gate)",
+  "executor": "not dispatched: 0 candidates reached the gate",
+  "book": {
+    "flat": false,
+    "evidence": "step-3 sim_trade_position_list at acc_id 5830214 market 100: V qty -15 cost 410.503 cur 410.97 mv -6164.55 profit -7.005 (PAM 1045B-V fast market entry short, lead B's slot); NVDA / GOOG / GOOGL rows carry qty 0 (closed today by their watch sessions). sim_trade_history_order_list pages 1-2 (has_more=false on page 2): every row terminal status 4 or 5, no resting order; newest leg NVDA 3309103 BUY 36 @165.777 status 4 (watch-NVDA target close, create_time 1795450745000000 = 11:19:05 ET).",
+    "held_for_gate_if_needed": "US.V (lead B's slot; lead A's 2 slots are free this tick)",
+    "watchers": "US.V keeps its pam-watch session, which owns its stop; nothing was placed or amended this tick"
+  },
+  "reconcile": "not dispatched: nothing placed or amended this tick, no stage reported a halt, flatten flag, unconfirmed readback or persistence failure; the open short is owned by its own watcher",
+  "report": "not dispatched, empty tick, heartbeat row folded by the next report stage",
+  "relay": "fired exactly ONCE immediately after lp_verify.py returned, before heartbeat/shard/gate: python3 /data/workspace/pam_relay.py tick --half B --chain ABCDEFGH --tick-file /data/workspace/tick_prompt.txt -> verbatim 'RELAY SENT <QCA_SESSION_ID> HTTP 200 age_m=6'",
+  "pacing": "scan_calls_per_turn=20, scan_batch_gap_s=10 taken from pam_params.csv (cloud/state/tuning/active.json absent this fire); 30 names = 20 + 10 kline calls with one sleep 10 between, 0 rate_limited answers, no name skipped",
+  "shards_pushed": [
+    "cloud/state/runs/2026-11-23/1130A-scan.json",
+    "cloud/state/runs/2026-11-23/1130A-candidates.json",
+    "cloud/state/runs/2026-11-23/1130A-candidates-lp.json",
+    "cloud/state/runs/2026-11-23/1130A_heartbeat.csv",
+    "cloud/state/runs/2026-11-23/1130A-tick.json"
+  ]
+}

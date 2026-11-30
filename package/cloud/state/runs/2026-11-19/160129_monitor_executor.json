@@ -1,0 +1,71 @@
+{
+ "role": "pam-3-executor",
+ "mode": "MONITOR",
+ "session_date_et": "2026-11-19",
+ "tick_et": "2026-11-19T16:01:29+00:00",
+ "action": "none",
+ "monitor": "CLEAN",
+ "account": {
+  "acc_id": "5830214",
+  "market": 100,
+  "family": "sim_trade_*"
+ },
+ "clock": {
+  "close_out_et": "1545",
+  "entries_allowed": true,
+  "entries_stop_et": "1530",
+  "flatten_due": false,
+  "reason": "entry_window",
+  "session_date_et": "2026-11-19",
+  "now_et": "2026-11-19T11:00:41-05:00"
+ },
+ "evidence": {
+  "snapshot": "/data/clone/cloud/state/runs/2026-11-19/20261119-160036-m1-book-snapshot.json",
+  "snapshot_sha256": "3a056ae99f9151a9eeda9e7880dc1a45e5b73078b6aeb99791b839aa0de3cefc",
+  "observation_sha256": "b6ffd0a2baed5efdef7ef5c195e1b1ca14cc5d47f1334325f5903be02cd8e13a",
+  "captured_at": "2026-11-19T16:00:36+00:00",
+  "valid_until": "2026-11-19T16:01:36+00:00",
+  "history_start": "2026-11-18T15:00:36+00:00",
+  "history_pages": 1,
+  "history_rows": 20,
+  "has_more": false,
+  "attempts": "3 of 3; attempts 1-2 died in my own snapshot-build asserts (row-order compare, then an ET-midnight formula off by 5h) BEFORE --record-risk, so no evidence was published or consumed by them; attempt 3 passed on first check",
+  "publish": "PUSHED 0c1c619cc5932f1bd645ae2ddb94e267fccee588 -> FETCHED 0c1c619cc5932f1bd645ae2ddb94e267fccee588 (equal); clone contains this tick's snapshot and observation; risk journal files=50",
+  "check": "compliance.py --mode book on refetched clone: exit 0, pass=true, drawdown.observation_persisted=true, close at 2026-11-19T16:00:41+00:00 inside valid_until",
+  "reuse_verification": "prior committed blob reused only after asserts: 20 rows, exact order_id set match against this tick's fresh page, all statuses terminal (6 filled/14 cancelled), cum_qty sum 430, max create_time 1795098362000000, max update_time 1795098376000000, no fills since ET midnight 2026-11-19T05:00Z, cash 100041.536, positions empty"
+ },
+ "book": {
+  "open_positions": 0,
+  "pending_orders": 0,
+  "nav": "100041.536",
+  "opening_nav": "100041.536",
+  "daily_net_pnl": "0.000",
+  "daily_loss_fraction": "0",
+  "daily_halted": false,
+  "portfolio_peak_nav": "100041.536",
+  "portfolio_drawdown_fraction": "0",
+  "portfolio_halted": false,
+  "flatten_required": false,
+  "liquidity_alert": false,
+  "close_order_slots": 196,
+  "executed_orders_lookback": 4,
+  "initial_capital": "100000",
+  "account_return_since_start_pct": "0.04153600",
+  "position_list_raw": "{\"ret_code\":0,\"ret_msg\":\"success\",\"data\":{\"positions\":[]}}",
+  "cash_raw": "{\"ret_code\":0,\"ret_msg\":\"success\",\"data\":{\"balance\":\"100041.536\",\"hold\":\"0\",\"long_mv\":\"0\",\"max_power_long\":\"200083.072\",\"mv\":\"0\",\"realized_profit\":null,\"short_mv\":\"0\",\"total_asset\":\"100041.536\",\"unrealized_profit\":null}}"
+ },
+ "protection": {
+  "open_qty": 0,
+  "stop_trigger": null,
+  "stop_mechanism": "none",
+  "target_order_id": null,
+  "sibling_cancelled": null,
+  "handed_off_at_et": null,
+  "book_after": "{\"ret_code\":0,\"ret_msg\":\"success\",\"data\":{\"positions\":[]}}",
+  "verified": true,
+  "note": "No open position, therefore nothing to watch. Scanned all 37 */*_exec*.json shards (both *_exec.json and *_executor.json patterns): no shard claims open_qty>0; the only non-null hits were this-session audit/CLEAN records and the 0916 FAIL (pre-baseline). Newest prior shard 155500_monitor_executor already reported open_qty 0 / mechanism none. Fresh sim_trade_position_list is empty, so the fail-safe rule (unmanaged open position) does not apply."
+ },
+ "orders_this_tick": [],
+ "actions": "No cancels, no closes, no orders submitted. Read-only book + evidence publish. Not a deadline tick (close-out 15:45 ET; now 11:00 ET). No drawdown trip, no liquidity alert.",
+ "next": "pam-monitor owns the next minute; nothing rests on 5830214 to protect."
+}

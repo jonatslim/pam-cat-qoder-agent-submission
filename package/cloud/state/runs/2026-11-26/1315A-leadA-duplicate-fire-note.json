@@ -1,0 +1,24 @@
+{
+  "role": "pam-2-lead",
+  "half": "A",
+  "date_et": "2026-11-26",
+  "label": "1315A",
+  "kind": "duplicate-fire note",
+  "ts_utc": "2026-11-26T18:19:30Z",
+  "addressed_to": "pam-4-report (EOD fold of 2026-11-26)",
+  "summary": "Bar 1315A was evaluated by TWO fires of lead A. The earlier fire pushed the pair at 2b34f90; mine pushed at dc91344. Mine is now the tip content of 1315A-leadA-tick.json, i.e. it REPLACED the other fire's shard rather than adding a row. One DECISION_LOG row per bar is preserved because the heartbeat CSV was byte-identical.",
+  "evidence": {
+    "step1_guard_at_my_start": "my fetch was FETCHED 5fa0dc30 = remote and ls of cloud/state/runs/2026-11-26 showed no 13xx file past 1300A/1300B, so at the instant I checked, bar 1315 was genuinely unevaluated. The other fire wrote and pushed while I was mid-tick.",
+    "transport": "ALIGNED 2b34f9007836c2823294dabfb7fb6415e038ad28 remote=2b34f900... from=5fa0dc30... then PUSHED dc913445c9459a261af5f3c9db3ebf2042619b07; the commit stat was '1 file changed, 23 insertions(+), 22 deletions(-)' on 1315A-leadA-tick.json - a MODIFICATION, which is how the collision was detected. The heartbeat CSV was absent from the diff stat (no change).",
+    "log": "git log --all on 1315A-leadA-tick.json shows exactly two commits: 2b34f90 'lead A closed-session heartbeat 1315A (Thanksgiving market_closed, no entry)' (the other fire, ts_utc 2026-11-26T18:15:34Z) and dc91344 (mine, ts_utc 2026-11-26T18:17:30Z).",
+    "heartbeat_check": "git diff 2b34f90 dc91344 -- 1315A_heartbeat.csv is EMPTY - my tick_heartbeat.py run reproduced the other fire's row byte for byte (ts differs inside the row only where the script writes the lead's own --ts; content hash identical at the tip, file unchanged in the push). So the fold sees one unambiguous 1315A no_candidates row, not two, and nothing was repaired by append.",
+    "no_loss": "The replaced shard survives in git history at 2b34f90 and is recoverable by content, so no evidence was destroyed - only the tip version of one shard file changed."
+  },
+  "differing_facts_between_the_two_fires": {
+    "relay_answer": "the other fire's single relay call returned 'RELAY PREWARMED <QCA_SESSION_ID> HTTP 200 age_m=29; replacement <QCA_SESSION_ID> setup message HTTP 200'; mine returned 'RELAY SKIPPED_BUSY <QCA_SESSION_ID> status=running age_m=0'. Both fired exactly once, neither retried. The pair is consistent: the other fire prewarmed the replacement session sess_00wonoj..., which was running (age_m=0) by the time my call landed, so the chain skipped it. Lead B coverage for bar 1315 is intact on its own evidence: 1315B-leadB-tick.json and 1315B_heartbeat.csv are both present at the tip.",
+    "history_read_depth": "the other fire read page_size 10 (10 rows, all status 4, has_more next_key=3309536) and relied on a 1300A full-page read for the rest; my fire read the default 50-row page AND drove next_key=3305495 to has_more=false, i.e. 87 rows terminal, so my flatness claim is the stronger of the two. Same conclusion, no conflict: both reads saw the same newest order 3313044 (2026-11-25 13:45:27 ET) and nothing newer.",
+    "relayed_heartbeat_boilerplate": "the other fire recorded its own boilerplate_correction that the shared heartbeat clause 'chain relay lead B fired once: RELAY SENT ... age_m=14' is template text carried over from 1300A, not an observed relay answer. That correction was written INSIDE the shard file I replaced, so it is restated here on purpose: the heartbeat CSV relay/signal/monitor clauses are boilerplate for both fires and must not be cited as evidence by the fold. tick_heartbeat.py has no flag for relay answer, signal count or book state."
+  },
+  "action_taken": "no append to any pushed runs shard (post-push appends are refused as journal_reset=... and reverted by the transport); this new file carries the note, written under cloud/state/runs/2026-11-26/ and pushed via the mounted transport.",
+  "state_after_tick": "unchanged from the tick shard: entries_allowed=false on a market_closed date, book FLAT (positions [], mv/hold/long_mv/short_mv all 0, NAV 99450.605), nothing placed, amended or cancelled, no risk observation published, gate/executor/report/reconcile not dispatched."
+}

@@ -1,0 +1,105 @@
+{
+ "tick_label": "1115B",
+ "role": "pam-3-executor",
+ "et_date": "2026-11-27",
+ "symbol": "US.LIN",
+ "account_id": "5830214",
+ "market": 100,
+ "handoff_path": "/data/out/cloud/state/runs/2026-11-27/1115B-handoff.json",
+ "gate_prescreen": {
+  "verdict": "PASS",
+  "dispatch_ready": true,
+  "valid_until": "2026-11-27T16:38:43.630715+00:00",
+  "tickers": [
+   "US.LIN"
+  ],
+  "snapshot_path": "/data/clone/cloud/state/runs/2026-11-27/lin-a2-snapshot.json",
+  "snapshot_sha256": "6d7759338fe7cd34132f72604e0a7fd3f216ef7861e3cace25fe4328d97cbeef",
+  "book": "strict",
+  "lp_verified": true,
+  "lp_level": "530.35",
+  "lp_source": "H1",
+  "setup_class": "FS-reversal",
+  "signal_bar": 1795796100000,
+  "advisory_only": true
+ },
+ "fast_path": {
+  "command": "scripts/exec_fast.py --handoff 1115B-handoff.json --plan 1115B-plan.json --symbol US.LIN --label 1115B-LIN --position-qty 0 --resting-orders 0 --ref-price 530.49 --max-qty 206",
+  "ref_price_source": "own quote_order_book(US.LIN,num=1) best bid NASDAQ 530.48 / ARCA 530.49 -> 530.49 (short)",
+  "max_qty_source": "own sim_trade_max_buy_sell(order_type 3, US.LIN) max_sell_short_qty 206",
+  "position_qty_source": "own sim_trade_position_list: no LIN row -> 0",
+  "resting_orders_source": "own sim_trade_history_order_list page 1: 0 non-terminal US.LIN rows",
+  "verdict": "PLACE",
+  "drift": 0.305,
+  "collar_atr20": 0.8467,
+  "approved_valid_until": "2026-11-27T16:38:43.630715+00:00"
+ },
+ "order": {
+  "order_id": "3315362",
+  "symbol": "US.LIN",
+  "side": "SELL (short)",
+  "qty": "46",
+  "order_type": 3,
+  "order_trade_time_type": 1,
+  "price_sent": null,
+  "create_time_us": 1795797186000000,
+  "update_time_us": 1795797189000000,
+  "f1_quote_ms": 1795797175295,
+  "quote_to_broker_create_seconds": 10.7,
+  "text": "PAM 1115B-LIN fast-LIN market entry short x46"
+ },
+ "fill": {
+  "status": 4,
+  "cum_qty": "46",
+  "avg_fill_price": "530.525",
+  "entry_basis": {
+   "mode": "market",
+   "planned_entry": "530.185",
+   "reference_price": "530.44",
+   "estimated_fill": "530.44"
+  },
+  "market_order_price_of_fill_vs_reference": 0.085,
+  "market_order_cost_estimate_usd": 3.91
+ },
+ "levels": {
+  "stop_trigger": "530.7",
+  "target_price": "529.15",
+  "target_order_id": null,
+  "stop_leg": "place: never (no native stop on this API)"
+ },
+ "executor_entry": {
+  "plan_captured_at": "2026-11-27T16:33:40.186299+00:00",
+  "plan_sha256": "7811ee72ee6c5d2174b4723e903ec35486043f7e247b31b457d3f74f1d7cce27",
+  "payload_dir": "/tmp/exec/1115B-LIN",
+  "check_payload": "PAYLOAD_OK files=[]",
+  "decide_action": "no_entry",
+  "decide_pass": false,
+  "decide_rule_ref": "R6 + R1 + R8",
+  "snapshot_path": "/data/out/cloud/state/runs/2026-11-27/lin-a3-snapshot.json",
+  "guard": "/data/out/2026-11-27/exec-1115B-LIN.guard.json",
+  "exit_code_budget": "not exhausted (no exit 4)",
+  "post_publish_refetch": "FETCHED b6e34b066d0d079dc8a93e27e8ec4b5d8a516035 remote equal, contains lin-a3-snapshot.json + 590 journal records"
+ },
+ "recheck": "flagged",
+ "recheck_disagreement": {
+  "reason": "recheck ran after the fill, so R1 (same-name exposure) and R6 (aggregate name cap) and R8 fire on the position this very order opened; expected post-fill outcome, not a strategy failure",
+  "action_taken": "none - no cancel, no reduce, no close, no retry of the entry",
+  "quantity_check": "recheck candidate size path could not be compared independently for the same reason; ordered quantity 46 equalled the fast-path approved size 46 exactly (no hand rounding)",
+  "drift_check": "fast path drift 0.305 within collar_atr20 0.8467; approval valid_until 16:38:43Z not reached at order time 16:33:06Z-ish",
+  "blackout_check": "fast-path verdict carries no blackout block; read mounted /data/workspace/event_blackout.csv: only 2026-11-27T13:00 macro star 1 (nysc_early_close) today, no star>=3 row and no LIN row, so no +/-15 min window covers dispatch 11:15 ET or order create 11:13:06Z/16:33 ET; entry not in blackout"
+ },
+ "protection": {
+  "open_qty": -46,
+  "stop_trigger": "530.7",
+  "stop_mechanism": "watch_session",
+  "watch_session_id": "<QCA_SESSION_ID>",
+  "watch_start_line": "WATCH STARTED <QCA_SESSION_ID> first message HTTP 200",
+  "target_order_id": null,
+  "sibling_cancelled": null,
+  "canonical_record": "cloud/state/protection/US_LIN.json",
+  "protection_pushed_sha": "98834bc70232343c596ce706b123d6830ecabcdd",
+  "book_after": "sim_trade_position_list: LIN qty -46 qty_avbl -46 cur_price 530.61 (last fresh read); no resting PAM leg for US.LIN in history",
+  "verified": true
+ },
+ "blackout_table_read": true
+}

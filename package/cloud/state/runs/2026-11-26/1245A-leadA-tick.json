@@ -1,0 +1,89 @@
+{
+  "role": "pam-2-lead",
+  "half": "A",
+  "date_et": "2026-11-26",
+  "label": "1245A",
+  "signal_bar_epoch": 1795715100,
+  "signal_bar_et": "2026-11-26T12:45:00-05:00 (clock label only - no US session exists on this date)",
+  "ts_utc": "2026-11-26T17:45:50Z",
+  "reused_session": true,
+  "transport": {
+    "command": "sh /data/workspace/pam_state.sh --fetch-only (fetch, not a fresh clone - session re-used)",
+    "script_sha256": "161b56be5fee6fdf359d88fba99675380f970a43a26fc31a21893f93b4437c05",
+    "fetched_sha": "a2f74f0c4435f54663c88f36fd3f593ba9348275",
+    "remote_sha": "a2f74f0c4435f54663c88f36fd3f593ba9348275",
+    "match": true,
+    "mode": "ff",
+    "kept": 0,
+    "files": "closed_dates.csv event_blackout.csv fileprobe.csv pam_params.csv",
+    "note": "tip advanced from my 1230A push (32b9bd81) to a2f74f0c with mode=ff, i.e. other roles/leads pushed between ticks; FETCHED = remote"
+  },
+  "label_source": "cd /data/clone && python3 scripts/wait_bar_close.py --half A -> 'WAIT 14.9 s for the 1245 bar + 30 s (now 12:45:15 ET)' / 'LABEL 1245A'. Label from the script, not hand-derived; the same call performed the D3 30 s post-close wait by blocking - no hand-computed sleep.",
+  "step1_guard": "duplicate-fire check BEFORE writing: `git ls-tree --name-only FETCH_HEAD cloud/state/runs/2026-11-26/ | grep -c 1245` printed 0 (grep exit 1 = no match), so bar 1245 was not already evaluated by another fire of lead A.",
+  "clock": {
+    "command": "cd /data/clone && python3 scripts/compliance.py --mode clock",
+    "exit_code": 2,
+    "entries_allowed": false,
+    "flatten_due": true,
+    "reason": "closed_or_unknown_session",
+    "now_et": "2026-11-26T12:45:11.009444-05:00",
+    "session_date_et": "2026-11-26",
+    "blackout": {
+      "status": "open",
+      "entries_blocked": false,
+      "events": [],
+      "min_stars": 3,
+      "window_minutes": 15,
+      "error": null
+    },
+    "closed_dates_row": "2026-11-26,market_closed,,,Thanksgiving; no US session; SGT cron mask 2-6 already skips Fri 22:30 Sat 04:45"
+  },
+  "decision": "NO NEW ENTRY - 2026-11-26 is market_closed (Thanksgiving, closed_dates.csv row 8) and compliance --mode clock returns entries_allowed=false reason=closed_or_unknown_session (exit 2). Closed-window path per step 1: heartbeat row only with --entry-window CLOSED; no kline pull, no scan, no lp_verify, no gate, no executor, no report, no reconcile.",
+  "flatten_due_handling": "flatten_due=true with a FLAT book (positions empty; mv=0, hold=0, long_mv=0, short_mv=0). Nothing to cancel or close, so rule 16 safe reduction has no residual quantity to act on; nothing placed, amended or cancelled, no close_order_slots requested. The 2026-11-25 close_out 1345 deadline flatten (NVDA/TSLA/CRWD, orders 3313044/3313032/3313026) already closed the last positions and is terminal in the history read; no US venue exists today.",
+  "actions_skipped": {
+    "scan": "not run (entry window CLOSED on a closed session); frozen slice cloud/state/runs/2026-11-26/scan_slice_2026-11-26.csv (scan_slice_size=120) left untouched, so half A's --print-names block was never pulled",
+    "lp_verify": "not run (no scan, no candidates) - which is why the relay fired straight after the closed-session decision rather than after lp_verify",
+    "gate": "not run inline, nothing to approve against",
+    "executor": "not dispatched (no approved candidate; I place no orders and hold no order tools)",
+    "report": "not dispatched, empty tick - heartbeat row folded by the next report stage with the idempotent pam_ledger.py --fold (N52)",
+    "reconcile": "not dispatched, no order placed or amended this tick and the book read flat; nothing started in this session (RECONCILE is never a child of the lead)"
+  },
+  "book_evidence": {
+    "acc_id": "5830214",
+    "market": 100,
+    "family": "sim_trade_* only; no account_* and no crypto_account_* tool was called",
+    "captured_at_utc": "2026-11-26T17:45:4xZ window (positions, then cash and history page 1 read back to back right after the clock verdict; no --now in production)",
+    "sim_trade_cash_info": {
+      "ret_code": 0,
+      "balance": "99450.605",
+      "total_asset": "99450.605",
+      "mv": "0",
+      "hold": "0",
+      "long_mv": "0",
+      "short_mv": "0",
+      "max_power_long": "198901.21",
+      "realized_profit": null,
+      "unrealized_profit": null
+    },
+    "sim_trade_position_list": {
+      "ret_code": 0,
+      "ret_msg": "success",
+      "positions": "[] (empty)"
+    },
+    "sim_trade_history_order_list": {
+      "call": "default window, page_size 50 -> 50 rows, newest create_time 1795632327000000 (2026-11-25 13:45:27 ET, order 3313044 NVDA deadline flatten, status 4) down to 1795192649000000 (2026-11-20 13:37:29 ET, order 3305495 META target limit, status 5); statuses 4 (filled) and 5 (cancelled/expired) ONLY - all terminal; pagination has_more=true next_key=3305495",
+      "paging_note": "byte-identical page to the 1145A/1200A/1215A/1230A reads (no new order since 2026-11-25 13:45:27 ET); next_key 3305495 was proven self-referential on 2026-11-26 11:30 ET, so it was not re-driven - no blind retry",
+      "flatness": "FLAT: positions empty AND mv=0/hold=0/long_mv=0/short_mv=0 in the fresh cash read (window-independent, proves zero exposure), AND every one of the 50 most recent orders - spanning the whole 2026-11-25 close-out - is terminal."
+    },
+    "nav_note": "broker total_asset 99450.605, unchanged across the 1145A/1200A/1215A/1230A/1245A reads; -0.549% vs contest_initial_capital 100000: inside the 2% session-opening collar, far inside the 5% peak-drawdown latch. No halt flag, no risk observation published on a closed session."
+  },
+  "relay": "python3 /data/workspace/pam_relay.py tick --half B --chain AB --tick-file /data/workspace/tick_prompt.txt -> 'RELAY PREWARMED <QCA_SESSION_ID> HTTP 200 age_m=30; replacement <QCA_SESSION_ID> setup message HTTP 200'. Fired exactly ONCE for this tick, immediately after the closed-session decision and before heartbeat/shard/push, never retried. PREWARMED = B's previous session was older than 25 min (it ran the 1230 bar I sent), so the relay woke a NEW B session (<QCA_SESSION_ID>) with the chain tick; B's coverage of the 1245 bar is intact.",
+  "risk_observation": "none published: no entry approval and no management decision this tick, so no collect/publish/refetch/check cycle was required and nothing was written under cloud/state/risk. The fresh cash/position/history reads above are the flatness evidence.",
+  "stages_skipped_or_errored": "no stage errored and no persistence failure. compliance --mode clock entries_allowed=false is the expected closed-session answer (entries forbidden), not an outage.",
+  "tool_name_note": "this session registers the broker/quote tools as mcp__moomoo-mcp__* (hyphenated); the role card's bare-name rule is not callable here (the 1230A tick proved the bare name rejected), so the registered names were used and all three reads returned ret_code 0.",
+  "params_note": "read from the fetched clone (unchanged since 1230A): books_allowed=strict, lp_pool_size=12, gate_max_candidates=5, pipeline_slots=5, slot_pct_nav=25, entry_order_type=market, entry_max_drift_atr=0.5, hold_overnight=1, exec_fast_path=1, compliance_max_age_seconds=480, executor_budget_seconds=240, cash_floor=5000, per_ticker_notional_cap=35000, scan_slice_size=120, scan_kline_num=370, entry_window 0930-1530, close_out_et 1545, market_closes_early_et 1300, contest_last_session 2026-11-27 (half day, entries stop 1245, flatten 1245).",
+  "next_session_note": "every remaining 2026-11-26 fire is a closed-session heartbeat; the book is flat into 2026-11-27, the contest's last session, where entries stop at 1245 and flatten is due at 1245.",
+  "report": "not dispatched, empty tick, heartbeat row folded by the next report stage",
+  "sibling_note": "remote commit a2f74f0c is 1230B lead B with subject 'broker read tools unavailable, book not re-verified', i.e. half B's 1230 heartbeat asserts flatness without a fresh broker read in its own session. My 1245A reads (positions/cash/history above, all ret_code 0 on acc 5830214 market 100) are independent and DO re-verify the book as flat, so the flat claim on this tick is evidence-backed; flag the B gap for pam-4-report/EOD rather than repeating it.",
+  "duplicate_fire_note": "My step1_guard (`grep -c 1245` on FETCH_HEAD a2f74f0c) printed 0 at 12:45:15 ET, but a SECOND fire of lead A pushed this bar while I was working: commit 74a24df (committer pam-unknown, 17:46:15Z) added 1245A_heartbeat.csv + 1245A-leadA-tick.json. My push 4f55b8b (17:46:58Z) therefore SUPERSEDED that fire's two files instead of creating them (the diffstat showed +/- lines, which is how I caught it). Substance is identical - same label 1245A, same signal_bar_epoch 1795715100, same verdict 'NO NEW ENTRY ... heartbeat row only with --entry-window CLOSED, no kline pull, no scan, no lp_verify, no gate, no executor, no report, no reconcile' - and the history read shows no order anywhere near this bar, so there is no double-entry or sizing risk. The other fire's content remains recoverable verbatim at 74a24df (git show 74a24df:cloud/state/runs/2026-11-26/1245A-leadA-tick.json). The EOD fold keys one row per label, so exactly one 1245A row enters DECISION_LOG.csv. Half B also pushed 1245B twice (0601f26 then b191b04 modifying its own tick shard). Lesson kept: for a closed-session tick the duplicate guard must be re-checked immediately before the push, not only after the fetch, because the whole path takes under two minutes."
+}

@@ -1,0 +1,29 @@
+{
+  "role": "pam-2-lead",
+  "half": "A",
+  "date_et": "2026-11-27",
+  "label": "1415A",
+  "tick_utc": "2026-11-27T19:16:18Z",
+  "fetched_sha": "f83d5b54a4d375235b38444451a182a4eaa6b635",
+  "compliance_clock": {
+    "checked_at_et": "2026-11-27T14:15:14.745178-05:00",
+    "entries_allowed": false,
+    "reason": "outside_entry_window",
+    "entries_stop_et": "1245",
+    "close_out_et": "1245",
+    "flatten_due": true,
+    "blackout_status": "open",
+    "session_date_et": "2026-11-27"
+  },
+  "action": "no-scan closed-window tick: entries not allowed, kline pull and scan skipped per procedure",
+  "signal_bar": 1795806900,
+  "signal_bar_utc": "2026-11-27T19:15:00Z",
+  "heartbeat": "cloud/state/runs/2026-11-27/1415A_heartbeat.csv",
+  "relay_B": "RELAY PREWARMED <QCA_SESSION_ID> HTTP 200 age_m=30; replacement <QCA_SESSION_ID> setup message HTTP 200 (fired once, before heartbeat; no scan/lp_verify stage ran this tick because the clock closed entries)",
+  "gate": "not dispatched, no candidates (entry window closed)",
+  "executor": "not dispatched",
+  "report": "not dispatched, empty tick, heartbeat row folded by the next report stage",
+  "reconcile": "not dispatched, executor verified, watcher owns stops - no order sent this tick and no order path reachable",
+  "book_state": "FLAT on this tick's own read (sim_trade_position_list acc 5830214 market 100 at 2026-11-27T19:16:18Z): 7 residual rows KO/JPM/STX/COST/NFLX/LIN/NEM all qty=0 mv=0 qty_avbl=0, sum of today_turnover -134.894 USD; order history NOT re-read this tick (no entry or exit decision depended on it, nothing placed or amended by this lead)",
+  "notes": "14:15:14 ET, 90 min past the 1245 ET entry cutoff on the early-close (13:00 ET) final contest session; calendar flatten_due is not a halt and the book is already flat, so there was nothing to flatten. 1415A absent on the fetched tip f83d5b54 before this run. Data-integrity flag for the next pam-4-report: the earlier 1400A heartbeat row carries signal_bar 1798480800 = 2026-12-28T18:00:00Z, which is a month off and breaks the 900 s bar-END series (1345B 1795805100, 1400B 1795806000, 1415A 1795806900 are correct); recorded in a new row, not edited in the log. Tool-name note: this session registers broker tools only as mcp__moomoo-mcp__*; the bare names are rejected ('Tool sim_trade_position_list does not exist in this session tool set')."
+}

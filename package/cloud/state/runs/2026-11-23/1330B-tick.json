@@ -1,0 +1,121 @@
+{
+  "role": "pam-2-lead",
+  "half": "B",
+  "tick_label": "1330B",
+  "session_date_et": "2026-11-23",
+  "signal_bar_time_key_ms": 1795458600000,
+  "signal_bar_et": "2026-11-23 13:30:00 ET",
+  "evaluated_at_utc": "2026-11-23T18:37:06Z",
+  "fetched_sha": "335cb7cdcf6ac7d04e1ad8aed0075e1797e5d416",
+  "status": "EMPTY_AFTER_LP_STRICT_ONLY",
+  "clock": {
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "blackout_status": "open",
+    "blackout_events": [],
+    "hold_overnight": true,
+    "flatten_due": false,
+    "close_out_et": "1545",
+    "entries_stop_et": "1600",
+    "checked_at_et": "2026-11-23T13:33:41-05:00"
+  },
+  "params_used": {
+    "books_allowed": "strict",
+    "gate_max_candidates": 5,
+    "lp_pool_size": 20,
+    "scan_slice_size": 120,
+    "scan_kline_num": 370,
+    "scan_bars_keep": 60,
+    "pipeline_slots": 5,
+    "slot_pct_nav": 25,
+    "compliance_max_age_seconds": 480,
+    "entry_order_type": "market",
+    "entry_max_drift_atr": 0.5,
+    "risk_per_bullet": 100,
+    "per_ticker_notional_cap": 35000,
+    "cash_floor": 5000,
+    "static_nav_basis": 99935,
+    "sim_account_id": "5830214",
+    "hold_overnight": 1
+  },
+  "coverage": {
+    "names_in_half_B_block": 60,
+    "scanned": 60,
+    "missing_bars": 0,
+    "note": "30 of the first 60 quote_cur_kline calls returned ret_code -11 rate limit exceeded (retry after ~50s); re-issued after 60s and all 60 names returned ktype 7 num 370 bars, so the 13:30 bar is present for every name in the block. No pam-scan fallback was needed."
+  },
+  "scan_result": {
+    "candidates": 2,
+    "rejected_names": 58,
+    "signal_bar": 1795458600000,
+    "list": [
+      {
+        "symbol": "US.HWM",
+        "setup_class": "FS-reversal",
+        "side": "short",
+        "entry": 218.15,
+        "zone": [217.745, 218.15],
+        "stop": 218.555,
+        "target": 217.465,
+        "qty": 114,
+        "risk_usd": 46.17,
+        "pass": true
+      },
+      {
+        "symbol": "US.VLO",
+        "setup_class": "FS-reversal",
+        "side": "long",
+        "entry": 333.675,
+        "zone": [333.675, 334.36],
+        "stop": 332.99,
+        "target": 334.89,
+        "qty": 74,
+        "risk_usd": 51.06,
+        "pass": true
+      }
+    ]
+  },
+  "lp_verify": {
+    "strict": 0,
+    "loose": 2,
+    "books_allowed": "strict",
+    "strict_only": true,
+    "gate_max_candidates": 5,
+    "lp_pool_size": 20,
+    "deferred_not_gated": ["US.HWM", "US.VLO"],
+    "reasons": {
+      "US.HWM": "not tested - daily bars=0 and H1 bars=0; both quote_history_kline frames returned ret_code -12 history quota exceeded (no quota for a new historical target), retried once per frame, still -12, so no answer file exists to read",
+      "US.VLO": "tested on daily (250 bars, ends 2026-11-23) and H1 (window 2026-08-25 onward) - no live unbreached low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it"
+    },
+    "data_gaps": [
+      "US.HWM daily and H1 history: ret_code -12 history quota exceeded - the shared login's history quota is exhausted for new historical targets (same failure as US.SCHW at 1315B). Recorded as not tested, never as a clean reject.",
+      "VLO H1 pull returned bars up to 2026-11-20 16:00 with has_more false (the 370-bar cap consumed from the requested start date), so the H1 frame the LP test saw ends three sessions before the signal bar."
+    ]
+  },
+  "gate": "not dispatched (0 strict candidates; loose names are never gated under strict-only)",
+  "executor": "not dispatched (no gate hand-off)",
+  "report": "not dispatched, empty tick after lp strict-only, heartbeat row folded by the next report stage (pam_ledger.py --fold)",
+  "reconcile": "not dispatched, no order placed or amended this tick, no halt, no flatten flag, no persistence failure",
+  "book": {
+    "read_by": "this lead, step 3, acc_id 5830214 market 100",
+    "open_positions": [
+      {"symbol": "CRWD", "qty": "-9", "cost": "205.54", "half": "A/other lead"},
+      {"symbol": "TSLA", "qty": "7", "cost": "388.46", "half": "A/other lead"}
+    ],
+    "half_B_open_or_resting_names": 0,
+    "slots_used_of_5": 0,
+    "history_pages": 2,
+    "history_has_more": false,
+    "resting_orders": "none - every order row on both pages is terminal (status 4 filled or 5 cancelled)",
+    "flatness_note": "my block is flat; the two open names belong to other leads and their pam-watch sessions own the stops"
+  },
+  "disagreement_for_report": "N113: both candidates were dropped only on HTF liquidity-pool confluence (VLO tested and rejected; HWM untestable because the history quota returned ret_code -12), while the classify rule says an absent LP downgrades the label rather than vetoing the trade. The selector is books_allowed=strict, so this lead did not override it and did not gate either name. HWM in particular is a data gap, not a confluence reject.",
+  "tools": "no order tools in this session; this lead places nothing",
+  "shards": [
+    "cloud/state/runs/2026-11-23/1330B-scan.json",
+    "cloud/state/runs/2026-11-23/1330B-candidates.json",
+    "cloud/state/runs/2026-11-23/1330B-candidates-lp.json",
+    "cloud/state/runs/2026-11-23/1330B_heartbeat.csv",
+    "cloud/state/runs/2026-11-23/1330B-tick.json"
+  ]
+}

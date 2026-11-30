@@ -1,0 +1,1671 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>P178 Dashboard</title>
+<style>
+:root {
+  --bg: #f5f5f7; --bg-glow-1: rgba(0,122,255,.10); --bg-glow-2: rgba(255,159,10,.08);
+  --glass: rgba(255,255,255,.72); --glass-strong: rgba(255,255,255,.86); --stroke: rgba(0,0,0,.06);
+  --text: #1d1d1f; --text-2: #6e6e73; --text-3: #aeaeb2; --fill: rgba(120,120,128,.12); --fill-2: rgba(120,120,128,.20);
+  --green: #34c759; --red: #ff3b30; --blue: #007aff; --orange: #ff9500; --gold: #c9a227; --purple: #af52de;
+  --shadow: 0 1px 1px rgba(0,0,0,.02), 0 8px 24px rgba(0,0,0,.06), 0 24px 60px rgba(0,0,0,.04);
+  --radius: 22px;
+  --sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: "SF Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #000; --bg-glow-1: rgba(10,132,255,.20); --bg-glow-2: rgba(255,159,10,.10);
+    --glass: rgba(28,28,30,.68); --glass-strong: rgba(44,44,46,.80); --stroke: rgba(255,255,255,.08);
+    --text: #f5f5f7; --text-2: #98989d; --text-3: #636366; --fill: rgba(120,120,128,.24); --fill-2: rgba(120,120,128,.36);
+    --green: #30d158; --red: #ff453a; --blue: #0a84ff; --orange: #ff9f0a; --gold: #e3c15b; --purple: #bf5af2;
+    --shadow: 0 1px 1px rgba(0,0,0,.3), 0 12px 40px rgba(0,0,0,.45);
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #000; --bg-glow-1: rgba(10,132,255,.20); --bg-glow-2: rgba(255,159,10,.10);
+  --glass: rgba(28,28,30,.68); --glass-strong: rgba(44,44,46,.80); --stroke: rgba(255,255,255,.08);
+  --text: #f5f5f7; --text-2: #98989d; --text-3: #636366; --fill: rgba(120,120,128,.24); --fill-2: rgba(120,120,128,.36);
+  --green: #30d158; --red: #ff453a; --blue: #0a84ff; --orange: #ff9f0a; --gold: #e3c15b; --purple: #bf5af2;
+  --shadow: 0 1px 1px rgba(0,0,0,.3), 0 12px 40px rgba(0,0,0,.45);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; min-height: 100vh; font-family: var(--sans); color: var(--text); background: var(--bg);
+  -webkit-font-smoothing: antialiased; font-size: 14px; letter-spacing: -.01em;
+  background-image: radial-gradient(1200px 600px at 10% -10%, var(--bg-glow-1), transparent 60%),
+                    radial-gradient(900px 500px at 100% 0%, var(--bg-glow-2), transparent 60%);
+  background-attachment: fixed;
+}
+.num { font-variant-numeric: tabular-nums; }
+.up { color: var(--green); } .down { color: var(--red); } .muted { color: var(--text-2); } .faint { color: var(--text-3); }
+
+/* layout */
+.app { display: grid; grid-template-columns: 236px 1fr; min-height: 100vh; }
+aside { position: sticky; top: 0; height: 100vh; padding: 16px 12px; display: flex; flex-direction: column; gap: 4px;
+  background: var(--glass); border-right: .5px solid var(--stroke);
+  backdrop-filter: saturate(180%) blur(24px); -webkit-backdrop-filter: saturate(180%) blur(24px); }
+main { max-width: 1320px; width: 100%; margin: 0 auto; padding: 28px 24px 60px; min-width: 0; }
+.sec { margin-top: 30px; }
+.grid { display: grid; gap: 18px; }
+.g-hero { grid-template-columns: 1.3fr 1fr 1fr 1fr 1fr; }
+.g-2 { grid-template-columns: 1fr 1fr; }
+.g-3 { grid-template-columns: 2fr 1fr; }
+.g-eq3 { grid-template-columns: repeat(3, 1fr); }
+.kpis { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin-top: 18px; }
+@media (max-width: 1100px) { .g-hero { grid-template-columns: 1fr 1fr; } .g-3 { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .g-hero, .g-2, .g-eq3 { grid-template-columns: 1fr; } }
+@media (max-width: 820px) { .app { grid-template-columns: 1fr; } aside { position: static; height: auto; } .side-foot { margin-top: 8px; } }
+
+/* sidebar */
+.brand { font-weight: 600; font-size: 17px; letter-spacing: -.02em; display: flex; align-items: center; gap: 8px; padding: 4px 10px 12px; }
+.brand i { width: 22px; height: 22px; border-radius: 7px; display: inline-block;
+  background: linear-gradient(135deg, #ffd66b, #c9a227 55%, #8e8e93); box-shadow: inset 0 1px 0 rgba(255,255,255,.5); }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 8px 12px; }
+.tab { display: flex; align-items: center; gap: 10px; padding: 9px 10px; border-radius: 12px; color: var(--text-2); cursor: pointer;
+  font: inherit; font-weight: 500; border: 0; background: none; text-align: left; width: 100%; transition: background .2s, color .2s; }
+.tab:hover { background: var(--fill); color: var(--text); }
+.tab.on { background: var(--glass-strong); color: var(--text); box-shadow: var(--shadow); }
+.tab svg { width: 17px; height: 17px; flex: none; }
+.tab.on svg { color: var(--gold); }
+.side-foot { margin-top: auto; padding: 8px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+button.theme { border: 0; background: var(--fill); color: var(--text); width: 30px; height: 30px; border-radius: 50%; cursor: pointer; font-size: 14px; }
+
+/* type */
+h1 { font-size: 30px; font-weight: 700; letter-spacing: -.03em; margin: 0 0 4px 4px; }
+p.sub { font-size: 13px; color: var(--text-2); margin: 0 0 20px 4px; }
+h2 { font-size: 22px; font-weight: 700; letter-spacing: -.025em; margin: 0 0 14px; }
+h2 small { font-size: 13px; font-weight: 500; color: var(--text-2); letter-spacing: -.01em; margin-left: 6px; }
+.card h2 { font-size: 15px; font-weight: 600; letter-spacing: -.01em; margin: 0 0 8px; }
+.label { font-size: 12px; font-weight: 500; color: var(--text-2); }
+.big { font-size: 40px; font-weight: 600; letter-spacing: -.035em; line-height: 1.1; }
+.mid { font-size: 26px; font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
+.sub { font-size: 13px; color: var(--text-2); margin-top: 6px; }
+.between { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+code { font-family: var(--mono); font-size: 12px; background: var(--fill); padding: 1px 5px; border-radius: 5px; }
+
+/* card */
+.card { background: var(--glass); border: .5px solid var(--stroke); border-radius: var(--radius);
+  box-shadow: var(--shadow); padding: 20px 22px; position: relative; overflow: hidden;
+  backdrop-filter: saturate(180%) blur(30px); -webkit-backdrop-filter: saturate(180%) blur(30px);
+  transition: transform .25s ease, box-shadow .25s ease; }
+.card:hover { transform: translateY(-1px); }
+.card::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.14), transparent 40%); }
+.card > * { position: relative; }
+.kpi .value { font-size: 26px; font-weight: 600; letter-spacing: -.03em; line-height: 1.15; margin-top: 2px; }
+.kpi .foot { font-size: 13px; color: var(--text-2); margin-top: 6px; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 12px; margin-top: 16px; }
+.stat .v { font-size: 16px; font-weight: 600; margin-top: 2px; letter-spacing: -.02em; }
+.kv { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: .5px solid var(--stroke); font-size: 13px; }
+.kv:last-child { border-bottom: 0; }
+.kv span:first-child { color: var(--text-2); }
+.kv span:last-child { text-align: right; }
+
+/* pills, dots, banners */
+.pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 500; background: var(--fill); color: var(--text-2); white-space: nowrap; }
+.pill.green  { background: color-mix(in srgb, var(--green) 16%, transparent);  color: var(--green); }
+.pill.red    { background: color-mix(in srgb, var(--red) 16%, transparent);    color: var(--red); }
+.pill.orange { background: color-mix(in srgb, var(--orange) 18%, transparent); color: var(--orange); }
+.pill.blue   { background: color-mix(in srgb, var(--blue) 16%, transparent);   color: var(--blue); }
+.pill.gold   { background: color-mix(in srgb, var(--gold) 18%, transparent);   color: var(--gold); }
+.pill.purple { background: color-mix(in srgb, var(--purple) 16%, transparent); color: var(--purple); }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; display: inline-block; }
+.dot.live { animation: pulse 2s ease-in-out infinite; }
+@keyframes pulse { 0%,100% { opacity: 1 } 50% { opacity: .35 } }
+.banner { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; padding: 12px 16px; border-radius: 14px;
+  font-size: 13px; font-weight: 500; border: .5px solid transparent; }
+.banner.ok   { background: color-mix(in srgb, var(--green) 14%, var(--glass));  color: var(--green);  border-color: color-mix(in srgb, var(--green) 30%, transparent); }
+.banner.warn { background: color-mix(in srgb, var(--orange) 14%, var(--glass)); color: var(--orange); border-color: color-mix(in srgb, var(--orange) 30%, transparent); }
+.banner.bad  { background: color-mix(in srgb, var(--red) 14%, var(--glass));    color: var(--red);    border-color: color-mix(in srgb, var(--red) 30%, transparent); }
+
+/* chips, controls */
+.chips { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 16px; }
+.chip { border: .5px solid var(--stroke); background: var(--glass); color: var(--text-2); border-radius: 999px; padding: 7px 14px;
+  cursor: pointer; font: inherit; font-size: 13px; font-weight: 500; }
+.chip.on { color: var(--text); background: var(--glass-strong); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--gold) 60%, transparent); }
+select, input[type=text] { background: var(--glass); color: var(--text); border: .5px solid var(--stroke); border-radius: 10px; padding: 7px 10px; font: inherit; }
+button.btn { background: var(--fill); color: var(--text); border: 0; border-radius: 10px; padding: 7px 12px; font: inherit; cursor: pointer; }
+button.btn:hover { background: var(--fill-2); }
+.bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; }
+
+/* tables */
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th { font-weight: 500; color: var(--text-2); font-size: 12px; padding: 0 10px 10px; text-align: left; white-space: nowrap;
+  position: sticky; top: 0; background: var(--glass-strong); z-index: 1; }
+td { padding: 11px 10px; border-top: .5px solid var(--stroke); text-align: left; white-space: nowrap; }
+th.n, td.n { text-align: right; font-variant-numeric: tabular-nums; }
+td:first-child, th:first-child { padding-left: 4px; }
+td.reason { white-space: normal; min-width: 260px; max-width: 520px; color: var(--text-2); font-size: 12px; }
+tr:hover td { background: var(--fill); }
+.table-wrap { overflow: auto; max-height: 70vh; }
+.empty { color: var(--text-3); text-align: center; padding: 26px 0; font-size: 13px; }
+
+/* readiness */
+.check { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; padding: 11px 0; border-bottom: .5px solid var(--stroke); }
+.check:last-child { border-bottom: 0; }
+.check .ico { width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 11px; font-weight: 700; color: #fff; }
+.ok .ico { background: var(--green); } .warn .ico { background: var(--orange); } .bad .ico { background: var(--red); } .na .ico { background: var(--text-3); }
+.check .name { font-weight: 600; } .check .detail { color: var(--text-2); font-size: 12.5px; margin-top: 2px; }
+.tab .badge { margin-left: auto; }
+
+/* design page */
+.role { border-top: 3px solid var(--c); }
+.role .num-l { font-size: 12px; font-weight: 500; color: var(--text-2); }
+.role h3 { font-size: 15px; font-weight: 600; margin: 2px 0 8px; letter-spacing: -.01em; }
+.role dt { color: var(--text-2); margin-top: 10px; font-size: 12px; font-weight: 500; }
+.role dd { margin: 2px 0 0; font-size: 13px; }
+.role dl { margin: 0; }
+.card h3 { font-size: 15px; font-weight: 600; margin: 0 0 6px; letter-spacing: -.01em; }
+.card .body { font-size: 13px; line-height: 1.6; }
+.steps { counter-reset: s; list-style: none; padding: 0; margin: 0; }
+.steps li { counter-increment: s; padding: 8px 0 8px 34px; position: relative; font-size: 13px; line-height: 1.55; border-bottom: .5px solid var(--stroke); }
+.steps li:last-child { border-bottom: 0; }
+.steps li::before { content: counter(s); position: absolute; left: 0; top: 8px; width: 22px; height: 22px; border-radius: 50%;
+  background: color-mix(in srgb, var(--gold) 20%, transparent); color: var(--gold); font-size: 12px; text-align: center; line-height: 22px; font-weight: 700; }
+details { margin: 0 0 12px; }
+summary { cursor: pointer; font-weight: 600; font-size: 15px; margin-bottom: 10px; }
+svg text { font-family: var(--sans); }
+.sv { width: 100%; height: auto; display: block; }
+
+/* design cards (rendered from design_cards.json) */
+.dmap { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 14px; margin: 18px 0 6px; }
+@media (max-width: 1100px) { .dmap { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 720px) { .dmap { grid-template-columns: 1fr; } }
+.dgroup { background: var(--glass); border: .5px solid var(--stroke); border-top: 4px solid var(--fam); border-radius: 16px;
+  padding: 13px 15px; box-shadow: var(--shadow); }
+.dg-h { display: flex; align-items: center; gap: 8px; }
+.dg-h h3 { font-size: 14px; font-weight: 700; margin: 0; letter-spacing: -.01em; }
+.dfam { width: 22px; height: 22px; border-radius: 7px; background: var(--fam); color: #fff; font-size: 12px; font-weight: 700;
+  display: grid; place-items: center; flex: none; }
+.dg-role { font-size: 11.5px; color: var(--text-2); margin: 6px 0 2px; line-height: 1.45; }
+.dchips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 8px; }
+.dchip { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; padding: 3px 7px; border-radius: 999px;
+  font-size: 11.5px; font-weight: 600; line-height: 1.2; text-decoration: none; color: #fff; background: var(--fam);
+  opacity: .92; transition: transform .12s ease, opacity .12s ease; }
+.dchip:hover { opacity: 1; transform: translateY(-1px); }
+.dflow { margin: 14px 0 4px; padding: 12px 16px; background: var(--glass); border: .5px solid var(--stroke); border-radius: 16px;
+  box-shadow: var(--shadow); font-size: 12.5px; color: var(--text-2); line-height: 2.1; }
+.dflow b { color: var(--text); }
+.dflow .dchip { min-width: 26px; padding: 1px 6px; font-size: 11px; }
+.dflow .arw { color: var(--text-3); padding: 0 3px; }
+.dmapnote { font-size: 12px; color: var(--text-2); margin: 6px 4px 0; }
+.dpage { margin-top: 40px; scroll-margin-top: 16px; }
+.dpage-h { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.dpage-h h2 { margin: 0; font-size: 19px; }
+.dpage-b { font-size: 13px; color: var(--text-2); margin: 0 0 13px; max-width: 920px; line-height: 1.55; }
+.dpage-files { font-size: 11.5px; color: var(--text-3); margin: -5px 0 13px; }
+.dcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px,1fr)); gap: 14px; }
+@media (max-width: 720px) { .dcards { grid-template-columns: 1fr; } }
+.dcard { background: var(--glass); border: .5px solid var(--stroke); border-top: 3px solid var(--fam); border-radius: 16px;
+  padding: 15px 17px 13px; box-shadow: var(--shadow); scroll-margin-top: 16px; }
+.dcard:target { box-shadow: 0 0 0 2px var(--gold), var(--shadow); }
+.dc-head { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; }
+.dc-id { display: inline-flex; align-items: center; justify-content: center; min-width: 34px; padding: 3px 9px; border-radius: 999px;
+  background: var(--fam); color: #fff; font-size: 12px; font-weight: 700; text-decoration: none; letter-spacing: .01em; }
+.dc-title { font-size: 15px; font-weight: 650; letter-spacing: -.01em; }
+.dc-body { font-size: 13px; line-height: 1.6; margin: 9px 0 10px; }
+.dc-files { font-size: 11.5px; color: var(--text-2); line-height: 1.9; }
+.dc-files code { font-size: 11px; }
+.dc-foot { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 10px; padding-top: 9px;
+  border-top: .5px solid var(--stroke); font-size: 11.5px; color: var(--text-2); }
+.bkt { display: inline-block; padding: 2px 8px; border-radius: 999px; background: var(--fill); color: var(--text-2);
+  font-weight: 600; font-size: 11px; white-space: nowrap; }
+.dc-links a { color: var(--gold); text-decoration: none; font-weight: 600; margin-right: 5px; }
+.dc-links a:hover { text-decoration: underline; }
+.backmap { margin-left: auto; color: var(--text-2); text-decoration: none; font-weight: 600; }
+.backmap:hover { color: var(--text); }
+
+/* pages */
+.page { display: none; } .page.on { display: block; animation: fade .35s ease; }
+@keyframes fade { from { opacity: .3; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.ring { width: 92px; height: 92px; flex: none; }
+.ring text { font-family: var(--sans); font-weight: 600; fill: var(--text); }
+#p-design td,#p-design th{white-space:normal;vertical-align:top}#p-design td:first-child{white-space:nowrap}
+</style></head><body>
+<div class="app">
+<aside>
+  <div class="brand"><i></i>P178</div>
+  <div class="pills" id="chips"></div>
+  <button class="tab on" data-tab="ops">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Operations</button>
+  <button class="tab" data-tab="ready">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4"/><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>Readiness<span class="pill badge" id="rbadge"></span></button>
+  <div class="side-foot"><span class="pill" id="sync"><span class="dot"></span>Connecting</span><button class="theme" id="theme" title="Toggle theme">◐</button></div>
+</aside>
+<main>
+<section class="page on" id="p-ops">
+  <h1>Operations</h1>
+  <p class="sub">Moomoo × Qoder paper contest · decision log from origin/main, refreshed every minute · times in ET</p>
+  <div id="banner"></div>
+  <div class="bar"><label class="label">History <select id="hist"></select></label><button class="btn" id="liveBtn">Live</button></div>
+  <div class="grid g-hero" id="hero"></div>
+  <div class="grid kpis" id="sum"></div>
+  <div class="sub" id="sumnote" style="margin:12px 4px 0;font-size:12px"></div>
+  <div class="sec grid g-3" id="perf"></div>
+
+  <div class="sec"><h2>Results tally <small>NAV change = PAM + CAT + non-strategy orders + fees</small></h2>
+   <div class="card"><div class="table-wrap" style="max-height:none"><table id="tally"></table></div></div></div>
+  <div class="sec"><h2>Risk limits <small>used vs allowed (worst value reached)</small></h2>
+   <div class="card"><div class="table-wrap" style="max-height:none"><table id="lim"></table></div></div></div>
+  <div class="sec"><h2>Trades taken <small id="trN"></small></h2>
+   <div class="chips" id="trf"></div>
+   <div class="card"><div class="table-wrap"><table id="tr"></table></div></div></div>
+  <div class="sec"><h2>Everything the cloud agents looked at <small id="acN"></small></h2>
+   <div class="chips" id="fs"></div>
+   <div class="bar"><input type="text" id="q" placeholder="Ticker / text"><select id="dsel"></select><span class="label" id="acInfo"></span></div>
+   <div class="card"><div class="table-wrap"><table id="ac"></table></div></div>
+   <div class="bar" style="margin:12px 0 0"><button class="chip" id="more" style="display:none">Show more</button></div></div>
+  <div class="sec"><h2>Ticks</h2><div class="card"><div class="table-wrap" style="max-height:300px"><table id="tk"></table></div></div></div>
+</section>
+
+<section class="page" id="p-ready">
+  <h1>System readiness</h1>
+  <p class="sub">Green / red checks on the pipeline, risk limits and book · computed from the decision log and NAV history, re-checked every 30 s</p>
+  <div id="rsum"></div>
+  <div class="grid g-2" id="rgrid"></div>
+</section>
+
+</main>
+</div>
+<script type="application/json" id="design-cards-data">
+[
+ {
+  "page": "M0",
+  "id": "M0",
+  "title": "Index",
+  "body": "S2's hub map on one page: six families, A plan 8, B cloud team 13, C risk 11, D evidence 10, E build 8, F scars 10, every chip A1-F10 linked to its card. The same map returns as the appendix index of the deck.",
+  "files": [
+   "dashboard_live/design_cards.json",
+   "dashboard_live/index.html"
+  ],
+  "bucket": "all",
+  "links": [
+   "A1",
+   "B1",
+   "C1",
+   "D1",
+   "E1",
+   "F1"
+  ]
+ },
+ {
+  "page": "M1",
+  "id": "M1",
+  "title": "Plan and strategy (A1-A4)",
+  "body": "The brief, the option test that ended options, PAM's three course setups and the strict book that gates them. Every qualifying setup was taken; 29 of 31 PAM trades were strict.",
+  "files": [
+   "CONTEST_PLAN.md",
+   "submission/JUDGING_MAP.md",
+   "STRATEGY.md",
+   "scripts/lp_verify.py"
+  ],
+  "bucket": "Strategy & risk 30%",
+  "links": [
+   "A1",
+   "A2",
+   "A3",
+   "A4"
+  ]
+ },
+ {
+  "page": "M1",
+  "id": "A1",
+  "title": "Contest brief",
+  "body": "$100,000 paper, US only, 200 executed orders per quota day (reset 17:00 SGT, our reading of the organiser calendar), 40% per-name cap read as the tightest of $35,000, 40% of initial or NAV, 100 positions, no reset card. Score: return 25, Qoder usage 30, strategy and risk 30, reuse and docs 15.",
+  "files": [
+   "CONTEST_PLAN.md s0",
+   "submission/JUDGING_MAP.md"
+  ],
+  "bucket": "all",
+  "links": [
+   "A3",
+   "B6",
+   "C1"
+  ]
+ },
+ {
+  "page": "M1",
+  "id": "A2",
+  "title": "Options attempt dropped",
+  "body": "17 Nov SPXW 7460C 0DTE pipeline test: bought 1 @ 6.10, sold @ 5.50, -$60, broker-verified. From 18 Nov: no further option trades; two-leg fills were too hard to manage.",
+  "files": [
+   "docs/TRADE_FILLS.csv rows 1-2",
+   "CONTEST_PLAN.md line 221"
+  ],
+  "bucket": "Strategy & risk 30%",
+  "links": [
+   "A3"
+  ]
+ },
+ {
+  "page": "M1",
+  "id": "A3",
+  "title": "PAM strategy",
+  "body": "Three course setups on the S&P 500: UR1/DR1 (swing after a move of at least 4 ATR20, rejection close), FS-reversal and FS-continuation. M15 signals, H1 levels; 503 names pinned, 478 orderable. Every qualifying setup taken; $100 risk each.",
+  "files": [
+   "STRATEGY.md s1-15",
+   "README.md"
+  ],
+  "bucket": "Strategy & risk 30%",
+  "links": [
+   "A4",
+   "B5",
+   "D9"
+  ]
+ },
+ {
+  "page": "M1",
+  "id": "A4",
+  "title": "Strict book (LP levels)",
+  "body": "lp_verify reads 250 daily and 370 H1 bars and calls a setup strict when an unbreached 3-bar pivot level sits within 1 ATR20. Pool 12 names. Live funnel: 60 scanned, 10 signals, 1 strict. 29 of 31 PAM trades were strict.",
+  "files": [
+   "scripts/lp_verify.py",
+   "cloud/state/inputs/pam_params.csv books_allowed=strict"
+  ],
+  "bucket": "Strategy & risk 30%",
+  "links": [
+   "A3",
+   "B6",
+   "F1",
+   "F5"
+  ]
+ },
+ {
+  "page": "M2",
+  "id": "M2",
+  "title": "Second lane and evidence plan (A5-A8)",
+  "body": "CAT reads primary sources, six rival ideas were falsified first, the no-look-ahead backtest wrote the forecast down, and the retire rules were fixed before the contest. Status: PAM not falsified, not supported; CAT undecided.",
+  "files": [
+   "cat/README.md",
+   "CAT_LANE.md",
+   "cat/docs/GRAVEYARD.md",
+   "evaluation/backtest_2026-11-21/",
+   "docs/INVALIDATION.md"
+  ],
+  "bucket": "Strategy & risk 30%, Return 25%",
+  "links": [
+   "A5",
+   "A6",
+   "A7",
+   "A8"
+  ]
+ },
+ {
+  "page": "M2",
+  "id": "A5",
+  "title": "CAT strategy",
+  "body": "Primary-source surprises are absorbed over days. Screen gap >= 3%, volume ratio >= 1.5 (from 5% and 2 on 24 Nov); long on a positive surprise, short on a negative one; $250 risk, 1.5 ATR14 stop, 2R target, 3-session time stop. 3 trades, gross -$253.85.",
+  "files": [
+   "cat/README.md",
+   "CAT_LANE.md"
+  ],
+  "bucket": "Strategy & risk 30%, Qoder + Cloud Agents 30%",
+  "links": [
+   "A6",
+   "B12",
+   "C10",
+   "D8",
+   "F10"
+  ]
+ },
+ {
+  "page": "M2",
+  "id": "A6",
+  "title": "Graveyard",
+  "body": "Six candidates, rules and a placebo fixed before each run: ORB PF 0.82 against its 0.97 placebo; exit variants 0.82-0.83; reversed ORB 0.97-1.05; short-term reversal 1.03 uncapped, 0.97 capped; overnight drift -0.7 bp. None tradable.",
+  "files": [
+   "cat/docs/GRAVEYARD.md"
+  ],
+  "bucket": "Strategy & risk 30%",
+  "links": [
+   "A5"
+  ]
+ },
+ {
+  "page": "M2",
+  "id": "A7",
+  "title": "Backtest",
+  "body": "third-party SIP bars Jan-Nov 2026, higher-timeframe bars built only from data up to the signal bar. Strict PF 0.81, 4,425 trades, win 48.4%, R/R 0.84, E[R] -0.115, negative every month; six timeframe pairs 0.69-0.82. A first 30-day run at PF 1.23 leaked and was discarded.",
+  "files": [
+   "evaluation/backtest_2026-11-21/",
+   "CONTEST_PLAN.md s2.7"
+  ],
+  "bucket": "Return 25%, Strategy & risk 30%",
+  "links": [
+   "A8",
+   "D5",
+   "F7"
+  ]
+ },
+ {
+  "page": "M2",
+  "id": "A8",
+  "title": "Invalidation rules",
+  "body": "PAM: retire a family at PF \u003c 1.0 with n >= 50; under 50 is inconclusive, never a pass. CAT: retire after 20 closed approved trades if PF \u003c 1.0 or approved average R \u003c= the rejected shadow; pause at 4 losses or a -1% lane day. Now: PAM not falsified, not supported; CAT undecided.",
+  "files": [
+   "docs/INVALIDATION.md",
+   "cat/docs/INVALIDATION.md"
+  ],
+  "bucket": "Strategy & risk 30%",
+  "links": [
+   "A5",
+   "A7",
+   "D5"
+  ]
+ },
+ {
+  "page": "M3",
+  "id": "M3",
+  "title": "Clock and sessions (B1-B4)",
+  "body": "ET cron fires the day; a relay message wakes a warm lead session instead of a fresh sandbox; a pre-open health pass freezes the day's 120-name slice before the open.",
+  "files": [
+   "cloud/schedules/",
+   "cloud/sessions/pam_relay.py",
+   "cloud/templates/pam-0-health.json",
+   "scripts/freeze_slice.py"
+  ],
+  "bucket": "Qoder + Cloud Agents 30%",
+  "links": [
+   "B1",
+   "B2",
+   "B3",
+   "B4"
+  ]
+ },
+ {
+  "page": "M3",
+  "id": "B1",
+  "title": "Schedules",
+  "body": "pam-0-health-preopen 09:15, pam-1-relay-prime 09:17, pam-2-relay-tick */15 9-15, pam-3-relay-backup :02/:17/:32/:47, pam-4-report-eod 16:30, pam-5-flatten-final 12:45 on 27 Nov, cat-tick hourly 10-15 (23 Nov), 10-12 (24 Nov). No PATCH API: create new, pause old. All paused 28 Nov.",
+  "files": [
+   "cloud/schedules/*.json",
+   "cloud/schedules/paused_after_contest_2026-11-28.json"
+  ],
+  "bucket": "Qoder + Cloud Agents 30%",
+  "links": [
+   "B2",
+   "B10",
+   "B11"
+  ]
+ },
+ {
+  "page": "M3",
+  "id": "B2",
+  "title": "Relay",
+  "body": "pam-1-relay runs one shell command, pam_relay.py tick: SENT, PREWARMED, ROTATED, SKIPPED_BUSY, SKIPPED_CLOSED, FAILED. The backup re-sends only if the main run did not answer. Hardened after a 15:45 no-output skip: commands live in the template, messages are one word.",
+  "files": [
+   "cloud/sessions/pam_relay.py",
+   "cloud/templates/pam-1-relay.json"
+  ],
+  "bucket": "Qoder + Cloud Agents 30%",
+  "links": [
+   "B1",
+   "B3",
+   "F5"
+  ]
+ },
+ {
+  "page": "M3",
+  "id": "B3",
+  "title": "Warm lead sessions",
+  "body": "A fresh sandbox per fire repeats clone and setup; a session keeps host and disk across messages. Pre-warm a replacement at 25 min, rotate at 45 min (3 h until 22 Nov, when 7 of 10 sessions compacted mid-tick); stuck after 25 min busy, judged from real session events.",
+  "files": [
+   "cloud/sessions/pam_relay.py --preheat-s / --max-age-s"
+  ],
+  "bucket": "Qoder + Cloud Agents 30%",
+  "links": [
+   "B2",
+   "B5",
+   "F5"
+  ]
+ },
+ {
+  "page": "M3",
+  "id": "B4",
+  "title": "Health + frozen slice",
+  "body": "pam-0-health checks the quote token, account, active orders and git transport. freeze_slice ranks by turnover and fills from the orderable list; validate_universe: 478/478 pass price >= $1 and cap >= $500M. Final slice 120 names.",
+  "files": [
+   "cloud/templates/pam-0-health.json",
+   "scripts/freeze_slice.py",
+   "scripts/validate_universe.py"
+  ],
+  "bucket": "Qoder + Cloud Agents 30%, Strategy & risk 30%",
+  "links": [
+   "B5",
+   "C1"
+  ]
+ },
+ {
+  "page": "M4",
+  "id": "M4",
+  "title": "Decide and trade (B5-B8)",
+  "body": "Lead A scans half the slice and wakes B; A's lp_verify starts B, so the two quote bursts do not collide. The gate plans, reads the broker, then decides. One executor per trade, one watcher per position.",
+  "files": [
+   "cloud/templates/pam-2-lead.json",
+   "scripts/gate_batch.py",
+   "cloud/templates/pam-3-executor.json",
+   "scripts/exec_fast.py"
+  ],
+  "bucket": "Qoder + Cloud Agents 30%, Strategy & risk 30%",
+  "links": [
+   "B5",
+   "B6",
+   "B7",
+   "B8"
+  ]
+ },
+ {
+  "page": "M4",
+  "id": "B5",
+  "title": "Leads A and B",
+  "body": "wait_bar_close prints the bar label and waits, 60 s cap. scan_slice --half A|B scans 60 names each in batched kline turns; A starts B right after its lp_verify (--chain AB) so their quote bursts do not collide. Zero signals is a normal, complete tick with a heartbeat row.",
+  "files": [
+   "cloud/templates/pam-2-lead.json",
+   "scripts/scan_slice.py",
+   "scripts/wait_bar_close.py"
+  ],
+  "bucket": "Qoder + Cloud Agents 30%",
+  "links": [
+   "B4",
+   "B6",
+   "F6",
+   "F9"
+  ]
+ },
+ {
+  "page": "M4",
+  "id": "B6",
+  "title": "Gate",
+  "body": "gate_batch: plan, broker answers saved verbatim, decide. compliance.py checks R1-R8, clock, blackout, override, quota, kill switches and evidence age; capacity displaces rather than vetoes; at most 5 candidates, one per symbol; prints the order ticket.",
+  "files": [
+   "scripts/gate_batch.py",
+   "scripts/compliance.py",
+   "scripts/capacity.py"
+  ],
+  "bucket": "Strategy & risk 30%, Qoder + Cloud Agents 30%",
+  "links": [
+   "B5",
+   "B7",
+   "C2",
+   "C3",
+   "C4"
+  ]
+ },
+ {
+  "page": "M4",
+  "id": "B7",
+  "title": "Executor",
+  "body": "One executor per ticker. exec_fast decides PLACE or REFUSE on 3-4 fresh numbers (approval unexpired, no override, regular hours, not held, no resting order, stop side, drift collar, capacity); market order; read-back; protection record; watch-start; a full re-check that only flags. Budget 240 s.",
+  "files": [
+   "cloud/templates/pam-3-executor.json",
+   "scripts/exec_fast.py",
+   "scripts/protection.py"
+  ],
+  "bucket": "Qoder + Cloud Agents 30%, Strategy & risk 30%",
+  "links": [
+   "B6",
+   "B8",
+   "C9",
+   "F3"
+  ]
+ },
+ {
+  "page": "M4",
+  "id": "B8",
+  "title": "Per-trade watcher",
+  "body": "pam-watch \u003cSYM> per position: price check, sleep 60; position read every fifth cycle or near a trigger; market-close at stop, target, deadline or halt; watch=DONE on a proven-flat read. watch_guard woke dead watchers during the contest; restart of one already ended on an earlier date was added 28 Nov. The only exit: no resting stop exists.",
+  "files": [
+   "cloud/sessions/pam_relay.py watch-start / watch_guard"
+  ],
+  "bucket": "Qoder + Cloud Agents 30%, Strategy & risk 30%",
+  "links": [
+   "B7",
+   "B9",
+   "C9",
+   "F4"
+  ]
+ },
+ {
+  "page": "M5",
+  "id": "M5",
+  "title": "Bookkeeping and the second team (B9-B13)",
+  "body": "Reconcile runs in its own session; the 16:30 report is the sole writer of the decision log; git is the data bus; the CAT team is a reader/reviewer fan-out into PAM's gate.",
+  "files": [
+   "scripts/pam_ledger.py",
+   "cloud/templates/pam-4-report.json",
+   "cat/templates/",
+   "scripts/pam_state.sh"
+  ],
+  "bucket": "Qoder + Cloud Agents 30%, Reuse & docs 15%",
+  "links": [
+   "B9",
+   "B10",
+   "B11",
+   "B12",
+   "B13"
+  ]
+ },
+ {
+  "page": "M5",
+  "id": "B9",
+  "title": "Reconcile session",
+  "body": "pam-recon runs in its own session (recon-start). As a child thread it kept the lead busy (relay SKIPPED_BUSY) and raced the DELL watcher. Rule since 20 Nov: a symbol with a live watcher belongs to that watcher.",
+  "files": [
+   "cloud/sessions/pam_relay.py recon-start"
+  ],
+  "bucket": "Qoder + Cloud Agents 30%",
+  "links": [
+   "B7",
+   "B8",
+   "F4"
+  ]
+ },
+ {
+  "page": "M5",
+  "id": "B10",
+  "title": "Report",
+  "body": "pam-4-report 16:30: EOD NAV is the last snapshot at or before 16:05; folds run shards into DECISION_LOG.csv (sole writer); daily eval; push. A fold crash on offset-less timestamps hid 27 Nov rows; repaired 28 Nov, append-only.",
+  "files": [
+   "cloud/templates/pam-4-report.json",
+   "scripts/pam_ledger.py",
+   "scripts/eod_daily_eval.py"
+  ],
+  "bucket": "Qoder + Cloud Agents 30%, Reuse & docs 15%",
+  "links": [
+   "B13",
+   "D1",
+   "B1"
+  ]
+ },
+ {
+  "page": "M5",
+  "id": "B11",
+  "title": "Fallbacks",
+  "body": "pam-scan if the frozen slice is missing; pam-gate unused after the inline gate; pam-monitor (every minute) and pam-flatten paused; pam-lead-tick is the old direct tick. Dashed on every diagram.",
+  "files": [
+   "cloud/templates/pam-scan.json",
+   "cloud/templates/pam-gate.json",
+   "cloud/schedules/"
+  ],
+  "bucket": "Qoder + Cloud Agents 30%",
+  "links": [
+   "B1",
+   "B5"
+  ]
+ },
+ {
+  "page": "M5",
+  "id": "B12",
+  "title": "CAT agent team",
+  "body": "cat-0-lead: clone, clock, blackout, pause file, then screen; up to 20 parallel cat-1-reader briefs; parallel cat-2-reviewer verdicts, approve and reject logged; verify; capcheck; PAM gate; cat-3-executor, a clone of PAM's executor. A tick took 6-24 min.",
+  "files": [
+   "cat/templates/*.json",
+   "cat/docs/RUNBOOK.md"
+  ],
+  "bucket": "Qoder + Cloud Agents 30%",
+  "links": [
+   "A5",
+   "B6",
+   "C10",
+   "F10"
+  ]
+ },
+ {
+  "page": "M5",
+  "id": "B13",
+  "title": "Git as the data bus",
+  "body": "Clone, write only cloud/state/, push, as one shell script with explicit git add. 1,176 of 1,825 commits are cloud runs; 2,297 run shards. Mounted pam_state.sh and relay are sealed: an edit means re-upload, repoint and check_mount_drift --reseal; a stale copy broke reused clones on 20 Nov.",
+  "files": [
+   "README.md Cloud",
+   "scripts/pam_state.sh",
+   "scripts/check_mount_drift.py"
+  ],
+  "bucket": "Qoder + Cloud Agents 30%, Reuse & docs 15%",
+  "links": [
+   "B10",
+   "D2",
+   "F5"
+  ]
+ },
+ {
+  "page": "M6",
+  "id": "M6",
+  "title": "Sizing, approval, switches (C1-C5)",
+  "body": "Size from risk over stop distance; an entry needs fresh, persisted evidence; two kill switches halt the day and latch a drawdown; the blackout and drift collars refuse bad timing. Kill switches are implemented and unit-tested, never tripped.",
+  "files": [
+   "scripts/sizing.py",
+   "scripts/compliance.py",
+   "scripts/test_risk_controls.py",
+   "cloud/state/inputs/event_blackout.csv"
+  ],
+  "bucket": "Strategy & risk 30%",
+  "links": [
+   "C1",
+   "C2",
+   "C3",
+   "C4",
+   "C5"
+  ]
+ },
+ {
+  "page": "M6",
+  "id": "C1",
+  "title": "Sizing R1-R8",
+  "body": "size = floor(risk / abs(entry - stop)); PAM $100, CAT $250 (a derived params file, one row changed); $35,000 per name; open notional \u003c= NAV - $5,000; 5 slots of 25% of NAV per lead; fixed sizing basis $99,935. Peak: $34,918 in one name, about $87k open.",
+  "files": [
+   "CONTEST_PLAN.md s2.1",
+   "scripts/sizing.py",
+   "cloud/state/inputs/pam_params.csv"
+  ],
+  "bucket": "Strategy & risk 30%",
+  "links": [
+   "B6",
+   "C6",
+   "F7"
+  ]
+ },
+ {
+  "page": "M6",
+  "id": "C2",
+  "title": "Fresh-evidence approval",
+  "body": "An entry needs a compliance pass, an immutable hash-named risk observation pushed to git, and an approval valid 480 s (widened from 60 s: retyping answers took 115-164 s); 30 s from approval to order. Missing or corrupt means refuse the entry, never block an exit.",
+  "files": [
+   "scripts/compliance.py",
+   "scripts/risk_state.py"
+  ],
+  "bucket": "Strategy & risk 30%",
+  "links": [
+   "B6",
+   "C3",
+   "F8"
+  ]
+ },
+ {
+  "page": "M6",
+  "id": "C3",
+  "title": "Kill switches",
+  "body": "2% of session-opening NAV halts the day; 5% below peak latches a halt. Implemented, unit-tested, read every tick, never tripped: lowest NAV -0.71%, -0.74% from peak. No limit was breached and the contest was too short for a live trip.",
+  "files": [
+   "cloud/state/inputs/pam_params.csv daily_loss_fraction, portfolio_drawdown_fraction",
+   "scripts/test_risk_controls.py"
+  ],
+  "bucket": "Strategy & risk 30%",
+  "links": [
+   "C1",
+   "C2",
+   "C7"
+  ]
+ },
+ {
+  "page": "M6",
+  "id": "C4",
+  "title": "Event blackout",
+  "body": "A 13:45-14:15 ET macro window and whole earnings-gap sessions refuse entries. 24 Nov refused Agilent, HPE, DLTR, all CAT approvals. No PAM trade was open through its own earnings print.",
+  "files": [
+   "scripts/compliance.py",
+   "cloud/state/inputs/event_blackout.csv"
+  ],
+  "bucket": "Strategy & risk 30%",
+  "links": [
+   "B6",
+   "A5",
+   "F10"
+  ]
+ },
+ {
+  "page": "M6",
+  "id": "C5",
+  "title": "Drift collars",
+  "body": "Refuse an entry drifted more than 0.5 ATR20 from its zone (from 20 Nov); refuse when price has already covered 50% of entry-to-stop (28 Nov, after INTC, META, AMD, CEG, LIN; deployed, unexercised).",
+  "files": [
+   "cloud/state/inputs/pam_params.csv entry_max_drift_atr, entry_max_adverse_stop_fraction"
+  ],
+  "bucket": "Strategy & risk 30%",
+  "links": [
+   "C2",
+   "F7",
+   "F2"
+  ]
+ },
+ {
+  "page": "M7",
+  "id": "M7",
+  "title": "Quotas, control, audit (C6-C11)",
+  "body": "The organiser's 200-order quota, a human override committed on the git bus, an order audit that halts on an orphan, a single-closer guard, CAT's lane caps and the honest residual: agents still hold raw order tools.",
+  "files": [
+   "scripts/p178_override.sh",
+   "scripts/order_audit.py",
+   "scripts/close_guard.py",
+   "cat/scripts/cat_lane.py"
+  ],
+  "bucket": "Strategy & risk 30%",
+  "links": [
+   "C6",
+   "C7",
+   "C8",
+   "C9",
+   "C10",
+   "C11"
+  ]
+ },
+ {
+  "page": "M7",
+  "id": "C6",
+  "title": "Order quota",
+  "body": "200 executed orders per quota day, reset 17:00 SGT, from the organiser calendar and not confirmed in words. Peak 27 on 23 Nov.",
+  "files": [
+   "cloud/state/inputs/pam_params.csv quota_day_reset_sgt",
+   "docs/RISK_LIMITS_USED_VS_ALLOWED.md"
+  ],
+  "bucket": "Strategy & risk 30%",
+  "links": [
+   "C1",
+   "B1"
+  ]
+ },
+ {
+  "page": "M7",
+  "id": "C7",
+  "title": "Human override",
+  "body": "p178_override.sh status | halt | flatten | manual | pause-ticks | resume commits override.json to origin/main, the bus every run reads; it can only make the system more conservative. Never used; drills not run live.",
+  "files": [
+   "scripts/p178_override.sh",
+   "scripts/override_state.py",
+   "docs/taking_control.md"
+  ],
+  "bucket": "Strategy & risk 30%",
+  "links": [
+   "C3",
+   "C8"
+  ]
+ },
+ {
+  "page": "M7",
+  "id": "C8",
+  "title": "Order audit",
+  "body": "order_audit.py matches every broker order to an approval in git and sets halt on an orphan. Test orders are labelled and kept out of the strategy counts.",
+  "files": [
+   "scripts/order_audit.py"
+  ],
+  "bucket": "Strategy & risk 30%",
+  "links": [
+   "B7",
+   "C9"
+  ]
+ },
+ {
+  "page": "M7",
+  "id": "C9",
+  "title": "Close guard",
+  "body": "Refuses a close on a flat book, an oversize or wrong-side close, a close while another is working or filled within 120 s, or a close on a watcher-owned position. 12 tests including the DELL replay; wired into every executor close mode 28 Nov; unexercised. The broker has no reduce-only flag.",
+  "files": [
+   "scripts/close_guard.py",
+   "scripts/test_close_guard.py"
+  ],
+  "bucket": "Strategy & risk 30%",
+  "links": [
+   "B8",
+   "B9",
+   "F4"
+  ]
+ },
+ {
+  "page": "M7",
+  "id": "C10",
+  "title": "CAT lane caps",
+  "body": "capcheck: at most 50% of NAV, at most 5 names, held names skipped. The reviewer fails closed: no cited source, thesis or invalidation, a catalyst older than 24 h, an ambiguous direction or a tool error means no trade.",
+  "files": [
+   "cat/scripts/cat_lane.py"
+  ],
+  "bucket": "Strategy & risk 30%",
+  "links": [
+   "A5",
+   "B12",
+   "F10"
+  ]
+ },
+ {
+  "page": "M7",
+  "id": "C11",
+  "title": "Honest residual",
+  "body": "Agents hold the raw order tools; the guards are code the executor runs plus prompt rules, not a broker-side lock. Disclosed as residual N96; never called unbypassable.",
+  "files": [
+   "docs/RISK_LIMITS_USED_VS_ALLOWED.md intro"
+  ],
+  "bucket": "Strategy & risk 30%",
+  "links": [
+   "B7",
+   "C2"
+  ]
+ },
+ {
+  "page": "M8",
+  "id": "M8",
+  "title": "Logs and results (D1-D5)",
+  "body": "The decision log keeps every reject; run shards carry the per-fire files; across 8.5 trading days and 34 trades, 75 broker fills feed the reconciliation and the backtest-vs-live comparison. NAV $100,000.00 to $99,298.73 = -$701.27.",
+  "files": [
+   "cloud/state/logs/DECISION_LOG.csv",
+   "cloud/state/runs/",
+   "scripts/fills_log.py",
+   "scripts/reconcile_results.py"
+  ],
+  "bucket": "Reuse & docs 15%, Return 25%",
+  "links": [
+   "D1",
+   "D2",
+   "D3",
+   "D4",
+   "D5"
+  ]
+ },
+ {
+  "page": "M8",
+  "id": "D1",
+  "title": "Decision log",
+  "body": "441 rows, one per evaluation, rejects included; schema fixed by the pam-log skill. Examples: WMT 18 Nov target +0.52R; META 19 Nov refused strict_equity_allowlist_required; HPE 24 Nov event_blackout.",
+  "files": [
+   "cloud/state/logs/DECISION_LOG.csv",
+   "docs/DECISION_LOG_SAMPLE.md"
+  ],
+  "bucket": "Reuse & docs 15%, Strategy & risk 30%",
+  "links": [
+   "B10",
+   "D2",
+   "D4"
+  ]
+ },
+ {
+  "page": "M8",
+  "id": "D2",
+  "title": "Run shards",
+  "body": "2,297 files: tick heartbeats, gate plans, executor shards, protection records, watcher exits. Fills land here first; the log folds them at EOD.",
+  "files": [
+   "cloud/state/runs/"
+  ],
+  "bucket": "Reuse & docs 15%",
+  "links": [
+   "B13",
+   "D1",
+   "D3"
+  ]
+ },
+ {
+  "page": "M8",
+  "id": "D3",
+  "title": "Fills log",
+  "body": "75 fills: PAM 60, CAT 6, TEST 9. NEM and PSX entry legs are missing from the retained broker history and carried at log values (-40.60, +3.78).",
+  "files": [
+   "scripts/fills_log.py",
+   "docs/TRADE_FILLS.csv"
+  ],
+  "bucket": "Return 25%, Reuse & docs 15%",
+  "links": [
+   "D4",
+   "A3",
+   "A5"
+  ]
+ },
+ {
+  "page": "M8",
+  "id": "D4",
+  "title": "Results reconciliation",
+  "body": "-$701.27 = PAM -$299.64 + CAT -$253.85 + test orders -$63.74 + fee residual -$84.05 (no broker fee record; measured $1.031 x 75 = $77.3; gap from missing legs). 25 symbols re-derived FIFO to the cent. Lines rounded; residual from unrounded values.",
+  "files": [
+   "scripts/reconcile_results.py",
+   "docs/RESULTS_RECONCILIATION.md"
+  ],
+  "bucket": "Return 25%",
+  "links": [
+   "D3",
+   "D5",
+   "A7"
+  ]
+ },
+ {
+  "page": "M8",
+  "id": "D5",
+  "title": "Backtest vs live",
+  "body": "PAM n=31: E[R] -0.117 (day-cluster 95% interval -0.507 .. +0.220), PF 0.69, win 35.5%, payoff 1.25, Sharpe -0.146. Difference not significant; equivalence at +-0.25R borderline. 81 trades for a 0.25R test, about 612 to tell 0.115R from zero. Seeded, offline.",
+  "files": [
+   "scripts/backtest_vs_live_accuracy.py",
+   "docs/BACKTEST_VS_LIVE.md"
+  ],
+  "bucket": "Return 25%",
+  "links": [
+   "A7",
+   "A8",
+   "D4"
+  ]
+ },
+ {
+  "page": "M9",
+  "id": "M9",
+  "title": "Seeing and reviewing (D6-D10)",
+  "body": "This dashboard, the daily eval, CAT's forward evidence, the after-tick review loop and the judge documents. The review loop and the audits between ticks were run by another AI agent.",
+  "files": [
+   "dashboard_live/collect.py",
+   "scripts/p178_daily_eval.sh",
+   "cat/scripts/cat_evidence.py",
+   "docs/TICK_REVIEW.md"
+  ],
+  "bucket": "Qoder + Cloud Agents 30%, Reuse & docs 15%",
+  "links": [
+   "D6",
+   "D7",
+   "D8",
+   "D9",
+   "D10"
+  ]
+ },
+ {
+  "page": "M9",
+  "id": "D6",
+  "title": "dashboard_live",
+  "body": "Local stdlib server on port 8178 reading its own clone of origin/main. Operations, Readiness and Design tabs; PAM/CAT filter; history dropdown of 198 snapshots rebuilt as of their own git head. Fees split per trade. This tab renders from design_cards.json.",
+  "files": [
+   "dashboard_live/collect.py",
+   "dashboard_live/index.html",
+   "dashboard_live/server.py"
+  ],
+  "bucket": "Qoder + Cloud Agents 30%, Reuse & docs 15%",
+  "links": [
+   "D1",
+   "D3",
+   "D9"
+  ]
+ },
+ {
+  "page": "M9",
+  "id": "D7",
+  "title": "Daily eval",
+  "body": "EOD strict vs loose compare, shadow replay of entry variants (19 Nov: limit fills lost, market won on one day, not a conclusion), and a D4 status check per family.",
+  "files": [
+   "scripts/p178_daily_eval.sh",
+   "scripts/book_compare.py",
+   "scripts/shadow_replay.py",
+   "scripts/d4_check.py"
+  ],
+  "bucket": "Strategy & risk 30%",
+  "links": [
+   "D4",
+   "D8"
+  ]
+ },
+ {
+  "page": "M9",
+  "id": "D8",
+  "title": "CAT evidence",
+  "body": "89 verdicts, 12 approved across 6 name-days, 77 rejected; replayed on daily bars: approved average R -0.59 against shadow -0.64, far below the 20 trades the retire rule needs. Exits tagged; time_flatten is not a thesis win or loss.",
+  "files": [
+   "cat/scripts/cat_evidence.py",
+   "cat/scripts/cat_exits.py",
+   "cat/docs/EVIDENCE.md"
+  ],
+  "bucket": "Strategy & risk 30%",
+  "links": [
+   "A5",
+   "A8",
+   "F10"
+  ]
+ },
+ {
+  "page": "M9",
+  "id": "D9",
+  "title": "Tick review loop",
+  "body": "After every tick, another AI agent read the relay, leads, lp_verify, pushes and API errors; allowed fixes were reversible only (interrupt a stuck lead, re-prime, relay flags), never sizing, entries, stops or gate. Logged in the tick review log.",
+  "files": [
+   "docs/TICK_REVIEW.md",
+   "docs/tick_review_log.md",
+   "cat/docs/TICK_LOG.md"
+  ],
+  "bucket": "Qoder + Cloud Agents 30%",
+  "links": [
+   "D6",
+   "B2",
+   "B10"
+  ]
+ },
+ {
+  "page": "M9",
+  "id": "D10",
+  "title": "Judge docs",
+  "body": "LESSONS, RISK_LIMITS_USED_VS_ALLOWED, INVALIDATION, DEMO_WALKTHROUGH with 5 screenshots, DECISION_LOG_SAMPLE, BACKTEST_VS_LIVE, JUDGING_MAP.",
+  "files": [
+   "docs/*.md",
+   "submission/assets/demo/"
+  ],
+  "bucket": "Reuse & docs 15%",
+  "links": [
+   "D6",
+   "E5",
+   "A8"
+  ]
+ },
+ {
+  "page": "M10",
+  "id": "M10",
+  "title": "Build and reuse (E1-E8)",
+  "body": "Built by Qoder CLI agents in worktrees; templates, skills and tests are code; the runnable package replays the result offline; the deck is Qoder-generated and every claim maps to a file.",
+  "files": [
+   "skills/",
+   "cloud/templates/build_templates.py",
+   "packaging/replay.sh",
+   "dist/PAM_runnable_package_2026-11-29.zip"
+  ],
+  "bucket": "Reuse & docs 15%, Qoder + Cloud Agents 30%",
+  "links": [
+   "E1",
+   "E2",
+   "E3",
+   "E4",
+   "E5",
+   "E6",
+   "E7",
+   "E8"
+  ]
+ },
+ {
+  "page": "M10",
+  "id": "E1",
+  "title": "Qoder CLI agents",
+  "body": "qoder -p agents on Qoder Model Efficient in clean worktrees, each pushing to origin/main; a waiter script restarts an agent that ends its turn on a statement of intent.",
+  "files": [
+   "README.md",
+   "NOTES.md"
+  ],
+  "bucket": "Qoder + Cloud Agents 30%",
+  "links": [
+   "E2",
+   "E6",
+   "B13"
+  ]
+ },
+ {
+  "page": "M10",
+  "id": "E2",
+  "title": "Templates as code",
+  "body": "build_templates.py (7 PAM), build_cat_templates.py (4 CAT), build_schedules.py; --patch --only \u003cname> never posts the model; ids are placeholders in the package.",
+  "files": [
+   "cloud/templates/build_templates.py",
+   "cat/scripts/build_cat_templates.py"
+  ],
+  "bucket": "Reuse & docs 15%, Qoder + Cloud Agents 30%",
+  "links": [
+   "B1",
+   "E3"
+  ]
+ },
+ {
+  "page": "M10",
+  "id": "E3",
+  "title": "Skills",
+  "body": "pam-exe-classify, pam-lp-levels, pam-risk, pam-log, cat-catalyst-lane, a template for any second lane: screen, reader, red-team reviewer, shared gate.",
+  "files": [
+   "skills/",
+   "cat/skills/"
+  ],
+  "bucket": "Qoder + Cloud Agents 30%, Reuse & docs 15%",
+  "links": [
+   "B6",
+   "B12"
+  ]
+ },
+ {
+  "page": "M10",
+  "id": "E4",
+  "title": "Tests",
+  "body": "637 unit tests, all green 28 Nov; 51 risk-control tests and 149 ledger checks ship in the package.",
+  "files": [
+   "scripts/test_*.py",
+   "submission/JUDGING_MAP.md"
+  ],
+  "bucket": "Reuse & docs 15%",
+  "links": [
+   "C8",
+   "C9",
+   "D9"
+  ]
+ },
+ {
+  "page": "M10",
+  "id": "E5",
+  "title": "Runnable package",
+  "body": "python3 stdlib, offline, no credentials: bash replay.sh re-derives -$701.27 and the 75 fills; a fresh extraction ran 21 PASS / 0 FAIL; account number redacted in the .md files; SHA256SUMS.",
+  "files": [
+   "packaging/replay.sh",
+   "dist/PAM_runnable_package_2026-11-29.zip"
+  ],
+  "bucket": "Reuse & docs 15%",
+  "links": [
+   "D3",
+   "D4",
+   "D10"
+  ]
+ },
+ {
+  "page": "M10",
+  "id": "E6",
+  "title": "Qoder-generated deck",
+  "body": "Generated by Qoder CLI from the evidence spec; every claim mapped to a file (DECK_V5_EVIDENCE.md).",
+  "files": [
+   "submission/qoder_build_deck_v5.py",
+   "submission/DECK_V5_EVIDENCE.md"
+  ],
+  "bucket": "Qoder + Cloud Agents 30%, Reuse & docs 15%",
+  "links": [
+   "D10",
+   "E5"
+  ]
+ },
+ {
+  "page": "M10",
+  "id": "E7",
+  "title": "Work ledger",
+  "body": "PENDING.md and NOTES.md: numbered items, dated decisions, closed-not-proven-live labels.",
+  "files": [
+   "PENDING.md",
+   "NOTES.md"
+  ],
+  "bucket": "Reuse & docs 15%",
+  "links": [
+   "D9",
+   "A8"
+  ]
+ },
+ {
+  "page": "M10",
+  "id": "E8",
+  "title": "Telegram bridge",
+  "body": "A notification bridge built 19 Nov; not on the trading path; its live role is not verified.",
+  "files": [
+   "telegram-bridge/"
+  ],
+  "bucket": "Qoder + Cloud Agents 30% (minor)",
+  "links": [
+   "B1"
+  ]
+ },
+ {
+  "page": "M11",
+  "id": "M11",
+  "title": "Scars (F1-F10)",
+  "body": "Ten failures that shaped the design, each with the rule it forced. Two remain open: the lead tail skips ticks, and the CAT contradiction between the gap screen and PAM's blackout.",
+  "files": [
+   "docs/LESSONS.md",
+   "docs/TRADE_FILLS.csv",
+   "cloud/sessions/pam_relay.py",
+   "cat/docs/IMPROVEMENTS.md"
+  ],
+  "bucket": "Strategy & risk 30%, Qoder + Cloud Agents 30%",
+  "links": [
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "F5",
+   "F6",
+   "F7",
+   "F8",
+   "F9",
+   "F10"
+  ]
+ },
+ {
+  "page": "M11",
+  "id": "F1",
+  "title": "19 Nov: 95 decisions, 0 orders",
+  "body": "95 decisions, 0 orders: compliance needed a strict setup and lp_verify produced none; about 4 min per gate candidate, ticks hit 30 min. Fix: the strict book, gate_batch, an empty-tick short path.",
+  "files": [
+   "cloud/state/logs/DECISION_LOG.csv 95 rows dated 19 Nov",
+   "NOTES.md 2026-11-20"
+  ],
+  "bucket": "Strategy & risk 30%",
+  "links": [
+   "A4",
+   "B6"
+  ]
+ },
+ {
+  "page": "M11",
+  "id": "F2",
+  "title": "Limit entries adverse",
+  "body": "29 fills averaged RR 0.985 against 2.81 for the 26 never filled. Fix: market entry plus the 0.5 ATR20 collar.",
+  "files": [
+   "docs/LESSONS.md",
+   "cloud/state/inputs/pam_params.csv entry_order_type=market"
+  ],
+  "bucket": "Strategy & risk 30%",
+  "links": [
+   "C5",
+   "B7"
+  ]
+ },
+ {
+  "page": "M11",
+  "id": "F3",
+  "title": "Executor loop",
+  "body": "13:05, 17 min; retyped JSON lost brackets; decide said only evidence_unavailable. Fix: one-command plan, 240 s guard, PAYLOAD_INVALID, fast path.",
+  "files": [
+   "cloud/state/inputs/pam_params.csv executor_budget_seconds",
+   "docs/LESSONS.md"
+  ],
+  "bucket": "Qoder + Cloud Agents 30%",
+  "links": [
+   "B7",
+   "D9"
+  ]
+ },
+ {
+  "page": "M11",
+  "id": "F4",
+  "title": "DELL double close",
+  "body": "11:26:09 and 11:26:45 ET; short 18 DELL for 36 s; -$4.99. Fix: own reconcile session and watcher ownership the same day; close_guard on 28 Nov.",
+  "files": [
+   "docs/TRADE_FILLS.csv",
+   "STRATEGY.md 16.1"
+  ],
+  "bucket": "Strategy & risk 30%",
+  "links": [
+   "B8",
+   "B9",
+   "C9"
+  ]
+ },
+ {
+  "page": "M11",
+  "id": "F5",
+  "title": "Relay and session defects",
+  "body": "Frozen timestamp started a second lead; /resume was a 404 (the endpoint is /unpause); a stale mount; compaction wiped answers; a lead computed bar 10:45 instead of 11:00. Fixes: real events, wait_bar_close, 45-min rotation, mount seal.",
+  "files": [
+   "docs/tick_review_log.md",
+   "cloud/sessions/pam_relay.py"
+  ],
+  "bucket": "Qoder + Cloud Agents 30%",
+  "links": [
+   "B2",
+   "B3",
+   "B13"
+  ]
+ },
+ {
+  "page": "M11",
+  "id": "F6",
+  "title": "Scale-out rolled back",
+  "body": "8 leads on 478 names: ret_code -11, about 21-28 calls per window. Fix: back to the A/B chain on 120 names; the auto-tuner was removed.",
+  "files": [
+   "NOTES.md 2026-11-23",
+   "scripts/tune_pace.py unused"
+  ],
+  "bucket": "Qoder + Cloud Agents 30%",
+  "links": [
+   "B5",
+   "B3"
+  ]
+ },
+ {
+  "page": "M11",
+  "id": "F7",
+  "title": "Market-entry slippage",
+  "body": "INTC -$195.93 and META -$147.75 against a $100 plan; risk at fill median 0.41x of plan. Fix: adverse-to-stop refusal on 28 Nov.",
+  "files": [
+   "STRATEGY.md 16.1"
+  ],
+  "bucket": "Strategy & risk 30%, Return 25%",
+  "links": [
+   "C5",
+   "C1",
+   "D5"
+  ]
+ },
+ {
+  "page": "M11",
+  "id": "F8",
+  "title": "25 Nov opening-NAV race",
+  "body": "Two leads each saved an opening-NAV baseline; every PAM entry failed closed all day; carried CAT positions had no watcher until 13:10. Fix: race tolerance 0.001 and a watch_guard date check, 28 Nov, unexercised.",
+  "files": [
+   "scripts/risk_state.py opening_nav_race_tolerance",
+   "cloud/sessions/pam_relay.py watch_guard"
+  ],
+  "bucket": "Strategy & risk 30%",
+  "links": [
+   "C2",
+   "B8"
+  ]
+ },
+ {
+  "page": "M11",
+  "id": "F9",
+  "title": "Lead tail skips ticks",
+  "body": "A lead busy 10-18 min made the relay answer SKIPPED_BUSY; about half the bars lost on busy days. Not fixed: letting A cover B's half was a design change, not shipped.",
+  "files": [
+   "docs/DEMO_WALKTHROUGH.md"
+  ],
+  "bucket": "Qoder + Cloud Agents 30%",
+  "links": [
+   "B5",
+   "B2"
+  ]
+ },
+ {
+  "page": "M11",
+  "id": "F10",
+  "title": "CAT strict, then contradictory",
+  "body": "0 of 29 approved in the first CAT ticks, so relaxed 24 Nov; PAM's blackout then refused all three approvals; amendment 2 stopped CAT entries after 24 Nov 12:00. The contradiction stays open in cat/docs/IMPROVEMENTS.md.",
+  "files": [
+   "cat/docs/INVALIDATION.md",
+   "cat/docs/IMPROVEMENTS.md"
+  ],
+  "bucket": "Strategy & risk 30%",
+  "links": [
+   "C4",
+   "C10",
+   "A5"
+  ]
+ }
+]
+</script>
+<script>
+const $=s=>document.querySelector(s),E=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let M=null,LIVEV=-1,viewing=null,flt='all',shown=300;
+const f2=(x,d=2)=>x==null||Number.isNaN(+x)?'—':Number(x).toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const money=x=>x==null?'—':(x<0?'−':'')+'$'+f2(Math.abs(x));
+const signed=x=>x==null?'—':(x>0?'+':x<0?'−':'')+'$'+f2(Math.abs(x));
+const cls=x=>x==null?'':x>0?'up':x<0?'down':'';
+const tms=s=>{const d=Date.parse(/[zZ]|[+-]\d\d:?\d\d$/.test(s)?s:s+'Z');return isNaN(d)?0:d};
+const tfmt=(s,z)=>{const d=tms(s);return d?new Date(d).toLocaleString('en-GB',{timeZone:z,day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:false}).replace(',',''):'—'};
+const LABEL={scanned_no_signal:'Scanned, no signal',signal_not_entered:'Signal, not entered',entered:'Entered'};
+const PILL={scanned_no_signal:'',signal_not_entered:'orange',entered:'green'};
+
+// theme
+const root=document.documentElement;
+try{root.dataset.theme=localStorage.getItem('p178-theme')||''}catch(e){}
+$('#theme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+ root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('p178-theme',root.dataset.theme)}catch(e){}};
+
+// tabs
+let restoreCard=null;
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.tab));
+ location.hash=b.dataset.tab});
+const initial=location.hash.slice(1);
+if(initial)document.querySelector(`.tab[data-tab="${initial}"]`)?.click();
+
+// charts
+function ring(frac,color,label){const r=40,c=2*Math.PI*r,v=Math.max(0,Math.min(1,frac||0));
+ return `<circle cx="50" cy="50" r="${r}" fill="none" stroke="var(--fill)" stroke-width="10"/>${v>0?`<circle cx="50" cy="50" r="${r}" fill="none" stroke="${color}" stroke-width="10" stroke-linecap="round" stroke-dasharray="${c*v} ${c}" transform="rotate(-90 50 50)" style="transition:stroke-dasharray .6s"/>`:''}<text x="50" y="56" text-anchor="middle" font-size="18">${label}</text>`}
+function bars(vals){if(!vals.length)return `<div class="empty">no data yet</div>`;
+ const W=600,H=90,m=Math.max(...vals.map(Math.abs))||1,bw=W/Math.max(vals.length,12);
+ return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" style="width:100%;height:90px;display:block;margin-top:14px"><line x1="0" x2="${W}" y1="${H/2}" y2="${H/2}" stroke="var(--stroke)"/>${vals.map((p,i)=>{const h=Math.abs(p)/m*(H/2-4);return `<rect x="${i*bw+1}" width="${Math.max(1,bw-2)}" rx="1.5" y="${p>=0?H/2-h:H/2}" height="${Math.max(1,h)}" fill="${p>=0?'var(--green)':'var(--red)'}" opacity=".85"/>`}).join('')}</svg>`}
+
+let FEED={error:null,ok:true,checked:null};
+function check(state,name,detail){const ico={ok:'✓',warn:'!',bad:'✕',na:'–'}[state];return {state,html:`<div class="check ${state}"><div class="ico">${ico}</div><div><div class="name">${name}</div><div class="detail">${detail}</div></div></div>`}}
+function etNow(){const p=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',weekday:'short',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+ return {wd:p.weekday,date:`${p.year}-${p.month}-${p.day}`,min:(+p.hour%24)*60+ +p.minute}}
+function renderReady(){
+ const m=M,box=$('#rgrid');if(!m){return}
+ const n=etNow(),wk=!['Sat','Sun'].includes(n.wd),inSess=wk&&n.min>=9*60&&n.min<=15*60+59,afterEod=wk&&n.min>=16*60+45;
+ const st=m.status||{},s=m.stats,navs=m.navs||[];
+ const lastMin=(()=>{const b=m.last_bar_et;if(!b)return null;const[d,t]=b.split(' ');const[h,mi]=t.split(':');return{d,min:+h*60+ +mi}})();
+ const pipe=[],risk=[],book=[],feed=[];
+ // pipeline
+ const ov=st.override_mode||'?';
+ if(st.contest_over)pipe.push(check('na','Contest','ended Fri 27 Nov 13:00 ET · every schedule paused on 28 Nov (nothing will tick)'));
+ else pipe.push(ov==='none'?check('ok','Override','none · trading allowed'):ov==='halt'?check('bad','Override','halt · '+E(st.override_reason||'')):check('warn','Override',E(ov)+' · '+E(st.override_reason||'')));
+ if(!st.contest_over)pipe.push(st.ticks_paused?check(inSess?'bad':'warn','Tick schedules','paused'+(inSess?' during the session':'')):check('ok','Tick schedules','not paused'));
+ if(!lastMin)pipe.push(check('warn','Latest scan','no bar recorded yet'));
+ else if(!inSess)pipe.push(check('na','Latest scan','market closed · last bar '+E(m.last_bar_et)+' ET'));
+ else{const age=lastMin.d===n.date?n.min-lastMin.min:null;pipe.push(age==null?check('bad','Latest scan','no bar today · last '+E(m.last_bar_et)+' ET'):age<=25?check('ok','Latest scan',`last bar ${E(m.last_bar_et)} ET · ${age} min ago`):check('bad','Latest scan',`stale · last bar ${E(m.last_bar_et)} ET · ${age} min ago`))}
+ pipe.push(!afterEod?check('na','EOD report','due 16:30 ET on weekdays'):navs.length&&navs[navs.length-1].date===n.date?check('ok','EOD report','NAV recorded '+E(navs[navs.length-1].at)+' ET'):check('warn','EOD report','no NAV for today yet'));
+ // risk
+ const nav=s.nav,last=navs.length?navs[navs.length-1].nav:null,prev=navs.length>1?navs[navs.length-2].nav:100000;
+ const dchg=last!=null?(last/prev-1)*100:null,peak=Math.max(100000,...navs.map(x=>x.nav)),dd=last!=null?(last/peak-1)*100:null;
+ risk.push(dchg==null?check('na','Daily NAV','no NAV yet'):dchg<=-2?check('bad','Daily NAV',`${f2(dchg)}% · at/below the −2% day halt`):dchg<=-1?check('warn','Daily NAV',`${f2(dchg)}% · −2% halts the day`):check('ok','Daily NAV',`${dchg>0?'+':''}${f2(dchg)}% · −2% halts the day`));
+ risk.push(dd==null?check('na','Drawdown','no NAV yet'):dd<=-5?check('bad','Drawdown',`${f2(dd)}% from peak · 5% latches a halt`):dd<=-3?check('warn','Drawdown',`${f2(dd)}% from peak · 5% latches a halt`):check('ok','Drawdown',`${f2(dd)}% from peak · 5% latches a halt`));
+ // book
+ const openT=m.trades.filter(t=>t.status==='open'||(t.pnl==null&&t.result==null&&t.unreal!=null));
+ book.push(m.positions_open===0?check('ok','Open positions','flat'):afterEod||(wk&&n.min>=16*60)?check('bad','Open positions',`${m.positions_open} still open after the close`):check('ok','Open positions',`${m.positions_open} open`));
+ const nostop=openT.filter(t=>!t.stop);book.push(!openT.length?check('na','Stops on open trades','nothing open'):nostop.length?check('bad','Stops on open trades',`${nostop.length} without a stop: ${nostop.map(t=>E(t.ticker)).join(', ')}`):check('ok','Stops on open trades',`all ${openT.length} have a stop`));
+ book.push(s.open_unreal!=null&&openT.length?check('ok','Open mark',signed(s.open_unreal)):check('na','Open mark','—'));
+ book.push(Math.abs(s.tests||0)>0?check('na','Test orders',`${signed(s.tests)} in the NAV bridge (test / duplicate close)`):check('ok','Test orders','none'));
+ // feed
+ feed.push(m.sync.ok?check('ok','Git sync','origin/main at '+E(m.sync.head)):check('bad','Git sync',E(m.sync.note)||'sync failed'));
+ feed.push(FEED.ok?check('ok','Dashboard server','reachable · '+(FEED.checked?'checked '+E(new Date(FEED.checked).toLocaleTimeString('en-GB')):'')):check('bad','Dashboard server','unreachable'));
+ feed.push(FEED.error?check('bad','Collector',E(FEED.error)):check('ok','Collector','no errors'));
+ feed.push(viewing?check('warn','View','historical snapshot, not live'):check('ok','View','live'));
+ const groups=[['Pipeline',pipe],['Risk limits',risk],['Book',book],['Data feed',feed]],all=groups.flatMap(g=>g[1]);
+ const bad=all.filter(c=>c.state==='bad').length,warn=all.filter(c=>c.state==='warn').length;
+ $('#rsum').innerHTML=bad?`<div class="banner bad">✕ ${bad} problem${bad>1?'s':''} need${bad>1?'':'s'} attention</div>`:warn?`<div class="banner warn">! Ready, with ${warn} warning${warn>1?'s':''}</div>`:`<div class="banner ok">✓ All systems ready</div>`;
+ const rb=$('#rbadge');rb.className='pill badge '+(bad?'red':warn?'orange':'green');rb.textContent=bad||warn||'✓';
+ box.innerHTML=groups.map(([t,cs])=>`<div class="card"><h2>${t}</h2>${cs.map(c=>c.html).join('')}</div>`).join('');
+}
+setInterval(()=>{try{renderReady()}catch(e){}},30000);
+
+// Design tab: rendered from design_cards.json, the single source the deck's M-pages also read.
+const DFAM={A:['Plan and strategy','strategy and evidence plan','var(--blue)'],
+ B:['Cloud agent team','schedules, relay, warm leads, gate, executor, watcher, CAT team, git bus','var(--purple)'],
+ C:['Risk framework','sizing, approval, kill switches, blackout, collars, audit, close guard','var(--red)'],
+ D:['Evidence, reports, dashboard','decision log, shards, fills, reconciliation, backtest vs live, docs','var(--green)'],
+ E:['Build and reuse','Qoder CLI, templates, skills, tests, package, deck, ledger','#8e8e93'],
+ F:['Failures that shaped the design','scars: grey boxes with a red outline and a fix arrow','var(--red)']};
+const dfam=id=>DFAM[id[0]]||['','','var(--text-3)'];
+const dchips=a=>a.map(c=>`<a class="dchip" href="#${c.id}" style="--fam:${dfam(c.id)[2]}">${c.id}</a>`).join('');
+function renderDesign(cards){
+ const root=$('#design-root');if(!root)return;
+ if(!Array.isArray(cards)||!cards.length){root.innerHTML='<div class="empty">design_cards.json not found: start the dashboard server, which serves the cards file from disk.</div>';return}
+ const comp=cards.filter(c=>!c.id.startsWith('M'));
+ const groups=Object.keys(DFAM).map(k=>{const f=DFAM[k],cs=comp.filter(c=>c.id[0]===k);
+  return `<div class="dgroup" style="--fam:${f[2]}"><div class="dg-h"><span class="dfam">${k}</span><h3>${E(f[0])} <span class="muted">· ${cs.length}</span></h3></div><div class="dg-role">${E(f[1])}</div><div class="dchips">${dchips(cs)}</div></div>`}).join('');
+ const chip=id=>`<a class="dchip" href="#${id}" style="--fam:${dfam(id)[2]}">${id}</a>`,arw='<span class="arw">→</span>';
+ const flow=`<div class="dflow"><div><b>Spine</b> ${chip('B1')}${arw}${chip('B2')}${arw}${chip('B3')} / ${chip('B5')}${arw}${chip('B6')}${arw}${chip('B7')}${arw}${chip('B8')} &nbsp;·&nbsp; <b>CAT branch</b> ${chip('B12')}${arw}${chip('B6')}</div>
+  <div><b>C ring</b> around B6-B8 &nbsp;·&nbsp; <b>Evidence</b> ${chip('B7')} ${chip('B8')} ${chip('B10')}${arw}${chip('D1')}${arw}${chip('D4')} &nbsp;·&nbsp; <b>Base</b> E1-E8 under everything &nbsp;·&nbsp; <b>Scars</b> F1-F10 pinned</div></div>`;
+ const pages=cards.filter(c=>c.id.startsWith('M'));
+ const secs=pages.map(pc=>{const cs=cards.filter(c=>c.page===pc.page&&c.id!==pc.id),f=dfam(cs.length?cs[0].id:pc.id);
+  return `<section class="dpage" id="${pc.id}">
+   <div class="dpage-h"><a class="dc-id" href="#${pc.id}" style="--fam:${f[2]}">${pc.id}</a><h2>${E(pc.title)}</h2><a class="backmap" href="#design-map">↑ map</a></div>
+   <p class="dpage-b">${E(pc.body)}</p>
+   <div class="dpage-files">files: ${pc.files.map(x=>`<code>${E(x)}</code>`).join(' ')} · bucket: ${E(pc.bucket)}</div>
+   <div class="dcards">${cs.map(c=>`<article class="dcard" id="${c.id}" style="--fam:${dfam(c.id)[2]}">
+     <div class="dc-head"><a class="dc-id" href="#${c.id}">${c.id}</a><div class="dc-title">${E(c.title)}</div></div>
+     <div class="dc-body">${E(c.body)}</div>
+     <div class="dc-files">${c.files.map(x=>`<code>${E(x)}</code>`).join(' ')}</div>
+     <div class="dc-foot"><span class="bkt">${E(c.bucket)}</span><span class="dc-links">links: ${c.links.map(l=>`<a href="#${l}">${l}</a>`).join('')}</span><a class="backmap" href="#design-map">↑ map</a></div></article>`).join('')}</div></section>`}).join('');
+ root.innerHTML=`<div id="design-map" style="scroll-margin-top:16px"><div class="dmap">${groups}</div>${flow}<div class="dmapnote">S2's whole system on one page: six families; every chip opens its card below. Each card links back here and to its related IDs.</div></div>${secs}`;
+ if(restoreCard){const el=document.getElementById(restoreCard);restoreCard=null;if(el)setTimeout(()=>el.scrollIntoView(),0)}
+}
+// server route first (always current); the inline mirror keeps an older server's tab working
+function inlineDesignCards(){try{return JSON.parse(document.getElementById('design-cards-data').textContent)}catch(e){return null}}
+let trf='all';
+function render(){
+ const m=M;if(!m)return;const s=m.stats;
+ const pf=s.profit_factor!=null?f2(s.profit_factor):(s.closed?'∞':'—');
+ const kpi=(l,v,foot='',c='')=>`<div class="card kpi"><div class="label">${l}</div><div class="value num ${c}">${v}</div>${foot?`<div class="foot num">${foot}</div>`:''}</div>`;
+ const wr=s.win_rate,wrCol=wr==null?'var(--text-3)':wr>=.5?'var(--green)':'var(--orange)';
+ $('#hero').innerHTML=
+  `<div class="card"><div class="label">NAV</div><div class="big num">${s.nav!=null?'$'+f2(s.nav,0):'—'}</div><div class="sub num">from $100,000 · <span class="${cls(s.return_pct)}">${s.return_pct!=null?(s.return_pct>0?'+':s.return_pct<0?'−':'')+f2(Math.abs(s.return_pct),2)+'%':'—'}</span></div></div>`
+  +kpi('Net P&amp;L (after est. fees)',`<span class="${cls(s.net_pnl)}">${signed(s.net_pnl)}</span>`,`${money(s.fees)} est. fees`)
+  +kpi('Trades',`${s.trades}`,`${s.closed} closed · ${s.open} open`)
+  +kpi('Profit factor',pf,s.payoff!=null?`risk : reward 1 : ${f2(s.payoff)}`:(s.avg_r!=null?`avg ${f2(s.avg_r)} R`:''))
+  +`<div class="card"><div class="between"><div><div class="label">Win rate</div><div class="mid num">${wr!=null?f2(wr*100,0)+'%':'—'}</div><div class="sub num">avg win <span class="up">${signed(s.avg_win)}</span> · avg loss <span class="down">${signed(s.avg_loss==null?null:-s.avg_loss)}</span></div></div><svg class="ring" viewBox="0 0 100 100">${ring(wr,wrCol,wr!=null?f2(wr*100,0)+'%':'—')}</svg></div></div>`;
+ $('#sum').innerHTML=
+  kpi('Return (NAV)',s.return_pct!=null?(s.return_pct>0?'+':s.return_pct<0?'−':'')+f2(Math.abs(s.return_pct),2)+'%':'—','',cls(s.return_pct))
+  +kpi('Sharpe (EOD NAV)',s.sharpe!=null?f2(s.sharpe):'n/a',`${s.sharpe_days} daily return${s.sharpe_days==1?'':'s'}`)
+  +kpi('Open positions',`${m.positions_open}`,s.open_unreal?`${signed(s.open_unreal)} open mark`:'')
+  +kpi('Test orders (incl. dup close)',`<span class="${cls(s.tests)}">${signed(s.tests)}</span>`);
+ $('#sumnote').textContent=(s.nav!=null?`Bridge: $100,000 start ${signed(s.net_pnl)} trades (net of ${money(s.fees)} est. fees) ${signed(s.tests)} test orders${s.open_unreal?' '+signed(s.open_unreal)+' open mark':''} = $${f2(s.nav)} NAV. `:'')+`Based on the ${s.closed} closed order(s) actually taken. Sharpe uses ${s.sharpe_days} daily EOD NAV return(s)`+(s.sharpe_days<20?' — too few days to be meaningful.':'.')+' Fees are not in any broker record we have: they are inferred as NAV change − (trade gross + tests) and spread by notional, so treat per-trade fees as estimates.';
+
+ // performance + shape of results
+ const closed=m.trades.filter(t=>t.pnl!=null).slice().sort((a,b)=>tms(a.ts)-tms(b.ts));
+ const pn=closed.map(t=>t.pnl),best=pn.length?Math.max(...pn):null,worst=pn.length?Math.min(...pn):null,wins=pn.filter(x=>x>0).length;
+ const bySetup={};closed.forEach(t=>{const k=t.setup||'—';(bySetup[k]=bySetup[k]||{n:0,p:0}).n++;bySetup[k].p+=t.pnl});
+ $('#perf').innerHTML=
+  `<div class="card"><div class="label">Closed trades, net P&amp;L</div><div class="mid num ${cls(s.net_pnl)}">${signed(s.net_pnl)}</div><div class="sub num">${closed.length} closed · ${wins} wins</div>
+   <div class="stats"><div class="stat"><div class="label">Profit factor</div><div class="v num">${pf}</div></div><div class="stat"><div class="label">Best</div><div class="v num up">${best!=null?signed(best):'—'}</div></div><div class="stat"><div class="label">Worst</div><div class="v num down">${worst!=null?signed(worst):'—'}</div></div><div class="stat"><div class="label">Wins / total</div><div class="v num">${wins} / ${closed.length}</div></div></div>
+   ${bars(pn)}
+   <div style="margin-top:12px">${Object.keys(bySetup).map(k=>`<div class="kv"><span>${E(k)}</span><span class="num">${bySetup[k].n} · <span class="${cls(bySetup[k].p)}">${signed(bySetup[k].p)}</span></span></div>`).join('')}</div></div>`
+  +`<div class="card"><div class="label">Last bar</div><div class="mid num">${E(m.last_bar_et||'—')}</div><div class="sub">ET · latest scanned M15 bar</div>
+   <div style="margin-top:12px"><div class="kv"><span>Override</span><span>${E((m.status||{}).override_mode||'?')}</span></div><div class="kv"><span>Ticks seen</span><span class="num">${m.ticks.length}</span></div><div class="kv"><span>Activity rows</span><span class="num">${m.activity.length}</span></div><div class="kv"><span>Git head</span><span class="num">${E(m.sync.head)}</span></div></div></div>`;
+
+ renderReady();
+ // sidebar pills
+ const st=m.status||{},ov=st.override_mode||'?';
+ $('#chips').innerHTML=`<span class="pill ${ov==='none'?'green':ov==='halt'?'red':'orange'}">override ${E(ov)}</span><span class="pill num">${E(m.last_bar_et||'—')} ET</span><span class="pill gold num">git ${E(m.sync.head)}</span>${m.sync.ok?'':`<span class="pill red">⚠ ${E(m.sync.note)}</span>`}<span class="pill blue">${m.positions_open} open</span>`;
+
+ // results tally + risk limits
+ if(m.tally){const T=m.tally,pf=x=>x==null?'—':f2(x),row=(n,x)=>`<tr><td>${n}</td><td class=n>${x.trades}</td><td class=n>${x.wins} / ${x.losses}</td><td class=n>${pf(x.pf)}</td><td class="n ${cls(x.gross)}">${signed(x.gross)}</td></tr>`;
+  $('#tally').innerHTML=`<tr><th>Part</th><th class=n>Trades</th><th class=n>Wins / losses</th><th class=n>PF (net)</th><th class=n>P&amp;L</th></tr>`
+   +row('PAM (momentum lane)',T.pam)+row('CAT (catalyst lane)',T.cat)
+   +`<tr><td>Non-strategy orders (test / duplicate close)</td><td class=n>-</td><td class=n>-</td><td class=n>-</td><td class="n ${cls(T.non_strategy)}">${signed(T.non_strategy)}</td></tr>`
+   +`<tr><td>Fees (estimated)</td><td class=n>-</td><td class=n>-</td><td class=n>-</td><td class="n ${cls(T.fees)}">${signed(T.fees)}</td></tr>`
+   +`<tr><td><b>NAV change</b></td><td class=n><b>${T.pam.trades+T.cat.trades}</b></td><td class=n>-</td><td class=n>-</td><td class="n ${cls(T.nav_change)}"><b>${signed(T.nav_change)}</b></td></tr>`;}
+ $('#lim').innerHTML=`<tr><th>Limit</th><th class=n>Allowed</th><th class=n>Used (worst)</th><th class=n>% of limit</th><th>State</th></tr>`
+  +(m.limits||[]).map(x=>{const u=x.unit==='$'?'$'+f2(x.used,0):x.unit==='%'?f2(x.used)+' %':f2(x.used,0)+' '+x.unit,a=x.unit==='$'?'$'+f2(x.allowed,0):x.unit==='%'?f2(x.allowed)+' %':f2(x.allowed,0)+' '+x.unit;
+   return `<tr><td>${E(x.name)}</td><td class=n>${a}</td><td class=n>${u}</td><td class=n>${f2(x.pct,0)} %</td><td><span class="pill ${x.state==='ok'?'green':x.state==='near'?'orange':'red'}">${x.state}</span></td></tr>`}).join('');
+ // trades
+ const TRS=m.trades.filter(t=>trf==='all'||(trf==='cat')===(t.setup==='CAT-catalyst'));
+ $('#trf').innerHTML=[['all','All'],['pam','PAM'],['cat','CAT']].map(([k,l])=>`<button class="chip ${trf===k?'on':''}" data-k="${k}">${l} · ${k==='all'?m.trades.length:m.trades.filter(t=>(k==='cat')===(t.setup==='CAT-catalyst')).length}</button>`).join('');
+ document.querySelectorAll('#trf .chip').forEach(b=>b.onclick=()=>{trf=b.dataset.k;render()});
+ $('#trN').textContent=`${TRS.length}`;
+ $('#tr').innerHTML=`<tr><th>Entered (ET)</th><th>Ticker</th><th>Side</th><th>Setup</th><th class=n>Qty</th><th class=n>Entry</th><th class=n>SL</th><th class=n>TP</th><th class=n>Exit</th><th>Exit via</th><th>Result</th><th class=n>Fees (est.)</th><th class=n>P&amp;L (net)</th><th class=n>R</th><th class=n>Plan RR</th><th class=n>RR at fill</th></tr>`+
+  (TRS.length?TRS.slice().sort((a,b)=>tms(b.ts)-tms(a.ts)).map(t=>`<tr><td class=num>${tfmt(t.ts,'America/New_York')}</td><td><b>${E(t.ticker)}</b></td><td>${E(t.side)}</td><td>${E(t.setup)}</td><td class=n>${f2(t.qty,0)}</td><td class=n>${f2(t.entry)}</td><td class=n>${f2(t.stop)}</td><td class=n>${f2(t.target)}</td><td class=n>${f2(t.exit)}</td><td>${E(t.exit_reason)}</td><td>${t.result?`<span class="pill ${t.result=='win'?'green':t.result=='loss'?'red':''}">${E(t.result)}</span>`:'—'}</td><td class="n muted">${t.fee?money(t.fee):'—'}</td><td class="n ${cls(t.pnl??t.unreal)}" title="gross ${money(t.gross)}">${t.pnl!=null?signed(t.pnl):t.unreal!=null?'<i title="unrealised, mark '+f2(t.mark)+'">'+signed(t.unreal)+'</i>':'—'}</td><td class="n ${cls(t.r)}">${f2(t.r)}</td><td class=n>${f2(t.rr_plan)}</td><td class=n>${f2(t.rr_fill)}</td></tr>`).join(''):'<tr><td colspan=16 class=empty>No orders taken yet.</td></tr>');
+
+ // activity
+ const cnt={all:m.activity.length};m.activity.forEach(a=>cnt[a.status]=(cnt[a.status]||0)+1);
+ $('#fs').innerHTML=['all',...Object.keys(LABEL)].map(k=>`<button class="chip ${flt==k?'on':''}" data-k="${k}">${k=='all'?'All':LABEL[k]} · ${cnt[k]||0}</button>`).join('');
+ document.querySelectorAll('#fs .chip').forEach(b=>b.onclick=()=>{flt=b.dataset.k;shown=300;render()});
+ const days=[...new Set(m.activity.map(a=>a.bar_et.slice(0,10)))];const cur=$('#dsel').value||'';
+ $('#dsel').innerHTML='<option value="">All days</option>'+days.map(d=>`<option ${d==cur?'selected':''}>${d}</option>`).join('');
+ const q=$('#q').value.trim().toLowerCase(),d=$('#dsel').value;
+ const rows=m.activity.filter(a=>(flt=='all'||a.status==flt)&&(!d||a.bar_et.startsWith(d))&&(!q||(a.ticker+' '+(a.detail||'')+' '+(a.setup||'')).toLowerCase().includes(q)));
+ $('#acN').textContent=`${m.activity.length} rows across ${m.ticks.length} ticks`;$('#acInfo').textContent=`${rows.length} match`;
+ $('#ac').innerHTML=`<tr><th>Bar (ET)</th><th>Ticker</th><th>Outcome</th><th>Setup</th><th>Book</th><th class=n>Entry</th><th class=n>SL</th><th class=n>TP</th><th class=n>RR</th><th class=n>P&amp;L (net)</th><th>Why / detail</th></tr>`+
+  (rows.length?rows.slice(0,shown).map(a=>`<tr><td class=num>${E(a.bar_et)}</td><td><b>${E(a.ticker)}</b></td><td><span class="pill ${PILL[a.status]||''}">${LABEL[a.status]}${a.trade_status=='open'?' (open)':''}</span></td><td>${E(a.setup)}</td><td>${E(a.book)}</td><td class=n>${f2(a.entry)}</td><td class=n>${f2(a.stop)}</td><td class=n>${f2(a.target)}</td><td class=n>${f2(a.rr)}</td><td class="n ${cls(a.pnl)}">${a.pnl!=null?signed(a.pnl):'—'}</td><td class="reason">${E(a.detail)}</td></tr>`).join(''):'<tr><td colspan=11 class=empty>No activity matches.</td></tr>');
+ $('#more').style.display=rows.length>shown?'':'none';$('#more').onclick=()=>{shown+=300;render()};
+ $('#tk').innerHTML=`<tr><th>Bar (ET)</th><th class=n>Names scanned</th><th class=n>Signals</th><th class=n>Entered</th><th>Note</th></tr>`+m.ticks.map(t=>`<tr><td class=num>${E(t.bar_et)}</td><td class=n>${t.scanned||'—'}</td><td class=n>${t.signals}</td><td class=n>${t.entered}</td><td class="reason">${E(t.note||'')}</td></tr>`).join('');
+}
+$('#q').oninput=()=>{shown=300;render()};$('#dsel').onchange=()=>{shown=300;render()};
+
+function setSync(ok,txt){const el=$('#sync');el.className='pill '+(ok?'green':'red');el.innerHTML=(ok?'<span class="dot live"></span>':'<span class="dot"></span>')+txt}
+async function poll(){
+ try{const r=await (await fetch('/api/state',{cache:'no-store'})).json();
+  if(!viewing&&r.model&&r.version!==LIVEV){LIVEV=r.version;M=r.model;render()}
+  if(!viewing)$('#banner').innerHTML=r.error?`<div class="banner bad">⚠ ${E(r.error)}</div>`:'';
+  $('#liveBtn').title=`checked ${r.last_check||''} · changed ${r.updated||''} · history period ${r.period_min} min`;
+  FEED={error:r.error,ok:true,checked:r.last_check};setSync(true,'Synced '+new Date().toLocaleTimeString('en-GB'));
+ }catch(e){FEED.ok=false;setSync(false,'Unreachable');try{renderReady()}catch(_){}}
+}
+async function hist(){
+ try{const h=await (await fetch('/api/history',{cache:'no-store'})).json();const sel=$('#hist');const v=sel.value;
+  sel.innerHTML='<option value="">Live</option>'+h.map(x=>{const d=new Date(x.slot_utc);return `<option value="${x.id}">${d.toLocaleString('en-GB',{timeZone:'America/New_York',month:'short',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false})} ET · ${x.trades} trades · ${money(x.net_pnl)}</option>`}).join('');sel.value=v}catch(e){}
+}
+$('#hist').onchange=async e=>{const id=e.target.value;if(!id){goLive();return}
+ const s=await (await fetch('/api/snapshot?id='+id,{cache:'no-store'})).json();viewing=id;M=s.model;
+ $('#banner').innerHTML=`<div class="banner warn">⚠ Viewing the past: dashboard as it was at ${new Date(s.slot_utc).toLocaleString('en-GB',{timeZone:'America/New_York'})} ET (period ${s.period_min} min). Not live.</div>`;render()};
+function goLive(){viewing=null;$('#hist').value='';LIVEV=-1;$('#banner').innerHTML='';poll()}
+$('#liveBtn').onclick=goLive;
+
+
+hist();poll();setInterval(poll,20000);setInterval(hist,60000);
+</script></body></html>

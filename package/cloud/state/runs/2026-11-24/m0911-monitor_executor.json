@@ -1,0 +1,118 @@
+{
+ "role": "pam-3-executor",
+ "mode": "MONITOR",
+ "session_id": "pam-monitor-2026-11-24-m0911",
+ "tick_et": "2026-11-24T09:11:36-05:00",
+ "account": "5830214",
+ "market": 100,
+ "verdict": "HOLD",
+ "orders_submitted": 0,
+ "evidence": {
+  "snapshot": "cloud/state/runs/2026-11-24/m0911141239-monitor-snapshot.json",
+  "observation": "cloud/state/risk/risk-1132bee2dd1f169021a783917addb02591132e7288d9dadf0b10e261a9d87f29.json",
+  "observation_sha256": "1132bee2dd1f169021a783917addb02591132e7288d9dadf0b10e261a9d87f29",
+  "captured_at": "2026-11-24T14:11:36+00:00",
+  "valid_until": "2026-11-24T14:19:36+00:00",
+  "attempt": 1,
+  "pushed": "6aa66794ec31a0f6acf13413cc1e163a7ec7e7ba",
+  "fetched": "6aa66794ec31a0f6acf13413cc1e163a7ec7e7ba",
+  "reuse": "order_pages from m0906-monitor-snapshot.json, asserted id-set+status(77 rows, all terminal) against fresh 2-page read"
+ },
+ "book": {
+  "cash_total_asset": "99563.563",
+  "positions": [
+   {
+    "symbol": "US.NVDA",
+    "qty": 11,
+    "cost": "164.715",
+    "cur": "157.12"
+   },
+   {
+    "symbol": "US.CRWD",
+    "qty": -9,
+    "cost": "205.54",
+    "cur": "207"
+   },
+   {
+    "symbol": "US.TSLA",
+    "qty": 7,
+    "cost": "388.46",
+    "cur": "382.41"
+   }
+  ],
+  "resting_orders": 0,
+  "history_rows": 77,
+  "history_complete": true
+ },
+ "drawdown": {
+  "opening_nav": "99562.854",
+  "daily_net_pnl": "0.709",
+  "daily_halted": false,
+  "flatten_required": false,
+  "portfolio_peak_nav": "100055.702",
+  "portfolio_drawdown_fraction": "0.00491865",
+  "portfolio_halted": false,
+  "observation_persisted": true,
+  "pass": true,
+  "close_order_slots": 200
+ },
+ "clock": {
+  "entries_allowed": false,
+  "reason": "outside_entry_window",
+  "close_out_et": "1545",
+  "flatten_due": false,
+  "hold_overnight": true,
+  "blackout_status": "open",
+  "blackout_entries_blocked": false
+ },
+ "protection": [
+  {
+   "symbol": "US.NVDA",
+   "direction": "long",
+   "qty": 11,
+   "stop_trigger": "142.63",
+   "target_price": "212.92",
+   "quote_last": "165.05",
+   "quote_pre_market": "157.18",
+   "breached": false,
+   "distance_to_stop_pct": "9.26",
+   "target_order_id": null,
+   "stop_mechanism": "watch_session",
+   "record": "cloud/state/protection/US_NVDA.json",
+   "opened_session_date": "2026-11-23"
+  },
+  {
+   "symbol": "US.CRWD",
+   "direction": "short",
+   "qty": -9,
+   "stop_trigger": "232.2",
+   "target_price": "156.95",
+   "quote_last": "208.97",
+   "quote_pre_market": "207",
+   "breached": false,
+   "distance_to_stop_pct": "12.17",
+   "target_order_id": null,
+   "stop_mechanism": "watch_session",
+   "record": "cloud/state/protection/US_CRWD.json",
+   "opened_session_date": "2026-11-23"
+  },
+  {
+   "symbol": "US.TSLA",
+   "direction": "long",
+   "qty": 7,
+   "stop_trigger": "354.97",
+   "target_price": "454.33",
+   "quote_last": "385.46",
+   "quote_pre_market": "382.02",
+   "breached": false,
+   "distance_to_stop_pct": "7.13",
+   "target_order_id": null,
+   "stop_mechanism": "watch_session",
+   "record": "cloud/state/protection/US_TSLA.json",
+   "opened_session_date": "2026-11-23"
+  }
+ ],
+ "pre_market_note": "09:11 ET, before 0930: no MARKET order is accepted outside the regular session, so nothing was sent. No level was breached on these quotes anyway; carried-overnight positions are managed, not flattened (N126). All three records carry target_order_id null, so there is no target leg to re-arm (step 3b).",
+ "exit_reason": null,
+ "reject": null
+}

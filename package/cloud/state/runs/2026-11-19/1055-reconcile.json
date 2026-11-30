@@ -1,0 +1,105 @@
+{
+  "role": "pam-3-executor",
+  "mode": "RECONCILE",
+  "tick": "2026-11-19 M15 ~10:55 ET",
+  "evidence_captured_at": "2026-11-19T16:02:55+00:00",
+  "book_final_check_et": "2026-11-19T11:03:45-05:00",
+  "account_id": "5830214",
+  "market": 100,
+  "verdict": "CLEAN",
+  "open_positions": 0,
+  "open_symbols": [],
+  "pending_orders": 0,
+  "resting_orders_detail": "all 20 history rows in the 2026-11-17T00:00:00-05:00 -> now window are status 4 (filled) or 5 (cancelled); no status 1/2/3 rows, so nothing is resting on the book",
+  "nav": "100041.536",
+  "balance": "100041.536",
+  "initial_capital": "100000",
+  "account_net_change_since_start": "41.536",
+  "account_return_since_start_pct": "0.04153600",
+  "daily_net_pnl": "0.000",
+  "opening_nav": "100041.536",
+  "daily_halted": false,
+  "daily_loss_fraction": "0",
+  "daily_loss_limit": "0.02",
+  "daily_trip": null,
+  "portfolio_halted": false,
+  "portfolio_peak_nav": "100041.536",
+  "portfolio_drawdown_fraction": "0",
+  "portfolio_drawdown_limit": "0.05",
+  "portfolio_trip": null,
+  "flatten_required": false,
+  "baseline_eligible": true,
+  "observation_persisted": true,
+  "observation_sha256": "76da4a41f8707e9f3b88a172f6e19a79af51f8fa82e2d056783a977fb95dbe2c",
+  "snapshot_sha256": "c47505976f94f7866f6c2068d6dfdb1b25bd5b67769cd5d21ee8cfa9c5489440",
+  "book_pass": true,
+  "book_exit_code": 0,
+  "valid_until": "2026-11-19T16:03:55+00:00",
+  "reject_reasons": [],
+  "drawdown_reject_reasons": [],
+  "quota": {
+    "executed_orders_lookback": 4,
+    "close_order_slots": 196,
+    "contest_max_orders": 200,
+    "quota_basis": "unique filled order IDs updated in conservative rolling lookback; partial cancellations count once",
+    "quota_lookback_hours": 24
+  },
+  "liquidity": {
+    "liquidity_alert": false,
+    "maintenance_requirement_estimate": "0.00",
+    "maintenance_headroom_estimate": "100041.536",
+    "initial_margin_requirement_estimate": "0.00",
+    "broker_remaining_liquidity": null
+  },
+  "clock": {
+    "session_date_et": "2026-11-19",
+    "entries_allowed": true,
+    "entries_stop_et": "1530",
+    "close_out_et": "1545",
+    "flatten_due": false,
+    "reason": "entry_window"
+  },
+  "snapshot_path": "cloud/state/runs/2026-11-19/160255-reconcile-snapshot.json",
+  "snapshot_stage_path": "/data/out/cloud/state/runs/2026-11-19/160255-reconcile-snapshot.json",
+  "risk_observation_push": {
+    "commit": "2176f961222535166ccbd72404930a61258c59a0",
+    "result": "PUSHED",
+    "head_equals_remote": true,
+    "journal_records_after_realignment": 52,
+    "risk_record_committed": "cloud/state/risk/risk-76da4a41f8707e9f3b88a172f6e19a79af51f8fa82e2d056783a977fb95dbe2c.json (obs sha; filename prefix per push log ...07e9f3b88a172f6e19a79af51f8fa82e2d056783a977fb95dbe2c.json)"
+  },
+  "actions_taken": {
+    "orders_placed": 0,
+    "orders_cancelled": 0,
+    "entries": 0,
+    "targets": 0,
+    "closes": 0,
+    "new_watchers_started": 0,
+    "reason": "flat book, no unprotected position, no stop breach; pam-monitor minute clock owns all stop watching"
+  },
+  "verification_read_after_push": {
+    "positions": "0 rows (re-read 2026-11-19T16:04:08Z, post-push)",
+    "cash": "unchanged in evidence batch"
+  },
+  "transport_anomalies": [
+    {
+      "id": "unrelated-histories-on-first-fetch",
+      "detail": "First `sh /data/workspace/pam_state.sh --fetch-only` exited nonzero: `* 07e7896...d853cef main -> origin/main (forced update)` then `fatal: refusing to merge unrelated histories` at the `git merge --ff-only` step, so FETCHED SHA was NOT equal to remote SHA. Clone local HEAD was 07e7896 (pre-rewrite root 756091b), remote d853cef (rewritten root dce7539).",
+      "resolution": "Did not reset or re-clone by hand. Verified first that no local-only risk record existed (46 local vs 49 remote records, zero local-only), then let the mounted transport realign itself via its own push path, which ran `git reset --hard origin/main` and landed 2176f96. Subsequent states: HEAD == origin/main == 2176f96.",
+      "evidence_lost": "none in cloud/state/risk; the pre-existing local modification to cloud/state/runs/2026-11-19/scan_slice_2026-11-19.csv (lead/gate-owned, not a risk record) was overwritten by the transport's own reset, and the staged copy remains at /data/out"
+    },
+    {
+      "id": "dirty-clone-fetch-fail",
+      "detail": "Second `--fetch-only` printed `Already up to date.` then `FAIL clone has local changes or unpublished risk records; no entry permitted` (exit 1). Cause is staged non-risk files copied over the reset tree: modified scan_slice_2026-11-19.csv plus untracked 1015-gate.json, 1038-gate-mu-entry-snapshot.json, 154451-gate-mu-entry-snapshot.json. No untracked files remain under cloud/state/risk.",
+      "classification": "reported as instructed: NOT a halt, no evidence deleted, no manual reset --hard and no force-push"
+    },
+    {
+      "id": "remote-force-updated-mid-run",
+      "detail": "During the successful push the transport logged `+ 346290f...ec17072 main -> origin/main (forced update)` - origin/main was rewritten again between my two fires; my commit 2176f96 was pushed on top of ec17072 and verified equal to ls-remote."
+    },
+    {
+      "id": "two-stale-evidence-attempts",
+      "detail": "Attempts 1 and 2 (captured_at 15:58:16 and 15:55 batch) reached the checker at 106s and >60s age and were rejected as `incomplete_or_invalid_evidence: stale or future broker snapshot`, so no observation was derived; their raw snapshots are retained (105816-reconcile-snapshot.json was committed by the transport). Attempt 3 (parallel batch at 16:02:55) checked at 50s age and persisted. Three complete attempts is the ceiling, so this decision consumed all of them."
+    }
+  ]
+}

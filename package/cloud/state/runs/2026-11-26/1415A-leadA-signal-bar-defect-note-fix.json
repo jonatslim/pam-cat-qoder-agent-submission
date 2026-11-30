@@ -1,0 +1,11 @@
+{
+  "role": "pam-2-lead",
+  "half": "A",
+  "date_et": "2026-11-26",
+  "amends": "1415A-leadA-signal-bar-defect-note.json (commit 1d243d7) - one clause was wrong; the defect analysis itself stands unchanged",
+  "ts_utc": "2026-11-26T19:19:30Z",
+  "wrong_clause": "my note said 'My heartbeat command produced a row that is BYTE-IDENTICAL to the committed one, so git status is clean'. That is false. What actually happened: tick_heartbeat.py wrote MY row (ts 2026-11-26T19:15:18Z, signal_bar 1795720500 - the correct label-time epoch) into the working tree, then the --fetch-only that was chained in the SAME shell invocation reported 'STATUS ALIGNED 9b4cfc5 kept=0' and reset the working tree to the remote tip, which already carried the sibling's 1415A_heartbeat.csv row (ts 19:16:30Z, signal_bar 1795721700). The diff I then ran compared the sibling's file against itself, so 'IDENTICAL' proved nothing about my write; my row was silently discarded before any push.",
+  "consequence": "No row of mine for bar 1415 exists on the branch. The committed 1415A heartbeat keeps the defective +1200 s off-boundary epoch 1795721700 (= 14:35 EST) that my note documents, and the correct value 1795720500 appears nowhere for that bar. This is a second mechanism by which an ALIGNED fetch destroys concurrent work in this shared-sandbox multi-fire setup - worth knowing before any fire chains a heartbeat write and a fetch in one shell command: run the step-1 'already evaluated?' check BEFORE writing, never after.",
+  "unchanged": "label-time convention evidence (scan_shard signal_bar_time_key_ms = label; venue time_key = bar END; 11-25 heartbeats match scans), the per-row defect table, and the recommendation all stand. No committed row edited or deleted by this session.",
+  "tick_state": "closed session, entries blocked (clock exit 2), no scan/lp/gate/executor/report/reconcile, nothing placed, no risk observation, book flat per the newest sibling read."
+}

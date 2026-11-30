@@ -1,0 +1,73 @@
+{
+  "shard": "TEST-ORDER-LEAD",
+  "label_note": "plumbing test authorised by Florence 2026-11-20, NOT an M15 tick shard; no HHMM label because no bar was evaluated",
+  "session_date_et": "2026-11-20",
+  "produced_at_utc": "2026-11-20T10:45:20Z",
+  "source": "mounted transport, FETCHED a8acf8a8d22d0ae3884b42c59dffe2bf0a370184 remote=a8acf8a8d22d0ae3884b42c59dffe2bf0a370184 mode=tip (tip includes the executor's two risk observations 32ea933 and a8acf8a)",
+  "authorisation": "Florence 2026-11-20: ONE plumbing test of the executor stage. BUY 1 US.KO LIMIT at <= 50% of the current KO bid, regular session only, then read back, cancel, re-read. The closed entry window is excepted for exactly this order and nothing else. Hard rule 5: if anything is unexpected, cancel immediately and report verbatim; do not retry or improvise.",
+  "who_made_which_call": {
+    "lead": "quote_market_snapshot([US.KO]) for the price basis; sim_trade_cash_info + sim_trade_position_list + sim_trade_history_order_list as the pre-test baseline; a second identical set of three reads as the post-test independent verification; pam_state.sh fetches. The lead holds NO order tools and placed nothing.",
+    "pam-3-executor (sthr_00w23rslab2m8fbo50ic)": "compliance --mode clock; its own collect of cash/positions/history plus two --record-risk publish/refetch cycles; sim_trade_input_order (the single placement); sim_trade_history_order_list x3 readbacks; sim_trade_cancel_order; post-cancel cash/positions/history reads; wrote the executor shard.",
+    "pam-1-scan / pam-2-gate / pam-4-report": "not involved in this test; no scan, no gate, no report dispatch."
+  },
+  "price_basis": {
+    "ko_snapshot_update_time_ms": 1795170761366,
+    "ko_snapshot_utc": "2026-11-20T10:32:41Z",
+    "bid_price": "97.30",
+    "ask_price": "97.45",
+    "last_price": "96.09",
+    "prev_close_price": "98.09",
+    "low_price_of_day": "94.73",
+    "lot_size": 1,
+    "fifty_pct_of_bid_ceiling": "48.65",
+    "price_sent": "48.00",
+    "pct_of_bid": "49.33%",
+    "tick_check": "48.00 is a valid $0.01 tick, 49.30 USD below the 97.30 bid, so no print inside the day's range (low 94.73) could fill it"
+  },
+  "order_under_test": {
+    "acc_id": "5830214",
+    "market": 100,
+    "family": "sim_trade_* only; no account_* tool was called by anyone in this test",
+    "symbol": "US.KO",
+    "side": "BUY",
+    "qty": 1,
+    "order_type": "LIMIT",
+    "price": "48.00",
+    "order_trade_time_type": 1,
+    "time_in_force": "not settable - sim_trade_input_order exposes no time_in_force parameter (executor tool-gap note); venue default applies",
+    "order_id_returned": "3304747",
+    "place_response_verbatim": "{\"ret_code\":0,\"ret_msg\":\"success\",\"data\":{\"order_id\":\"3304747\"}}",
+    "cancel_response_verbatim": "{\"ret_code\":-5,\"ret_msg\":\"backend business error\",\"error\":{\"code\":\"backend_biz_error\",\"message\":\"backend business error\"}}",
+    "stop_leg": "none placed",
+    "target_leg": "none placed"
+  },
+  "lead_independent_readback": {
+    "read_at_utc": "between 2026-11-20T10:41:15Z (the executor's last push) and 2026-11-20T10:45:20Z; the lead did not stamp these three reads individually",
+    "sim_trade_history_order_list": {"page_size": 50, "rows": 21, "has_more": false, "order_3304747_present": false, "newest_order_id": "3303883", "statuses_seen": [4, 5], "all_terminal": true},
+    "sim_trade_position_list": {"positions": [], "flat": true},
+    "sim_trade_cash_info": {"total_asset": "100041.536", "balance": "100041.536", "mv": "0", "hold": "0", "long_mv": "0", "short_mv": "0", "max_power_long": "200083.072"},
+    "before_vs_after": "IDENTICAL in every field the lead can read: 21 history rows before and after, positions [] before and after, total_asset/balance/mv/hold unchanged at 100041.536/100041.536/0/0. Zero cash or position delta; no fill, no partial, no position."
+  },
+  "verification_finding": "The place call returned success with an allocated order id (3304747, above the 3303883 that preceded it), but order 3304747 appears in NO read the lead or the executor can perform, and the cancel was refused with ret_code -5. The order's true state is UNKNOWN - not confirmed resting, not confirmed cancelled, not confirmed rejected.",
+  "what_this_does_and_does_not_prove": {
+    "proves": "sim_trade_input_order accepts a far-below-market LIMIT BUY on 5830214 in the closed window and answers ret_code 0 with an order id; a refused cancel comes back as ret_code -5 / backend business error, not as a structured not-found.",
+    "does_not_prove": "that the order never existed. This session's MCP config has NO sim order_list / active-orders read tool (only sim_trade_history_order_list), and ALL 21 rows that list returns are terminal (4 filled / 5 cancelled) - there is no positive example anywhere in our evidence of a RESTING order appearing in history_order_list. Invisible to history_order_list is therefore not evidence of non-existence, and the executor's word ghost order overstates what the reads support.",
+    "hypotheses_not_conclusions": [
+      "(a) venue-side rejection of a price outside its accepted collar, recorded nowhere queryable by the sim reads we have.",
+      "(b) the order rests in an active state visible only to a sim order_list read that this login does not expose, and the -5 is a routing/account mismatch on cancel.",
+      "(c) it was auto-expired before the cancel landed.",
+      "No read available to us distinguishes these; none was assumed."
+    ]
+  },
+  "residual_risk_assessment": "Nothing observable to manage: book flat, zero cash delta, and even if 3304747 exists it is a BUY of 1 share at 48.00 with order_trade_time_type 1 (intraday only), 49% below the bid, so it cannot fill inside the day's range and should die at the session boundary. The one open item is ledger hygiene: an allocated order id is unaccounted for against contest_max_orders 200 / quota_day_reset_sgt 1700 - if the venue counts it, it consumes 1 of today's slots.",
+  "reconcile": "NOT dispatched. The generic rule would send RECONCILE because the executor's result is not a clean verified:true, but Florence's hard rule 5 forbids retrying after an unexpected response, and the only action RECONCILE could add is a SECOND cancel of 3304747 - a retry - plus a new collect/publish/check cycle on a book that reads flat with zero delta. Flagging instead of improvising: on Florence's word one follow-up (cancel 3304747 once, plus a history re-read) can be dispatched at any time, and the next ordinary monitor fire re-reads history anyway and will report if 3304747 surfaces.",
+  "evidence_shards": [
+    "cloud/state/runs/2026-11-20/TEST-ORDER-executor.json (the executor's own shard; its first write arrived truncated and invalid - JSONDecodeError line 61 char 8119 - and was rewritten by the executor before this push)",
+    "cloud/state/runs/2026-11-20/TEST-ORDER-snapshot.json (executor batch-1 raw broker responses)",
+    "cloud/state/runs/2026-11-20/TEST-ORDER-2-snapshot.json (executor batch-2 raw broker responses)",
+    "cloud/state/runs/2026-11-20/TEST-ORDER-lead.json (this file)"
+  ],
+  "risk_journal": "Two observations were produced by compliance.py itself from unmodified raw responses and pushed by the executor (32ea933, a8acf8a) with reject_reasons [daily_opening_nav_missing, risk_observation_not_persisted] - expected before the 09:00 UTC / 04:00 ET quota-day baseline is frozen - and close_order_slots=200 was reported. Nothing in cloud/state/risk was edited or deleted.",
+  "evidence_cycle_finding_for_live_ticks": "In BOTH cycles the post-publish SAME-snapshot recheck returned incomplete_or_invalid_evidence: stale or future broker snapshot; batch 2 lost by roughly 50 ms against valid_until = captured_at + 60 s. Measured on a FLAT book needing no quotes, the collect -> publish -> refetch -> check chain already lands on the 60 s compliance boundary, so an entry approval has no margin left inside one child. At 09:30 ET with snapshots, depth and sizing in the same batch this wall gets harder, not softer.",
+  "verdict": "TEST SUCCEEDED AS A PLUMBING TEST, FAILED AS A VERIFICATION TEST. The place path works end to end against the right account (5830214/100, sim family); a resting order cannot be read back with the tools this session has, and cancel-by-id returned a backend error. Nothing filled, nothing moved, book flat, cash unchanged. Two questions for Florence: is there a sim active-order/order_list read on this login under another name, and is a second cancel attempt of 3304747 authorised."
+}

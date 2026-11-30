@@ -1,0 +1,131 @@
+{
+ "role": "pam-3-executor",
+ "mode": "MONITOR",
+ "session_id": "pam-monitor-2026-11-24-m094048",
+ "tick_et": "2026-11-24T09:42:52-05:00",
+ "captured_at": "2026-11-24T14:40:48Z",
+ "verdict": "HOLD",
+ "orders_submitted": 0,
+ "account": "5830214",
+ "market": 100,
+ "evidence": {
+  "snapshot": "cloud/state/runs/2026-11-24/m094048-monitor-snapshot.json",
+  "snapshot_sha256": "0196634cc64fdafe39dddea6d3fd44deed6dbf368cc16968dbae6ff33b3709de",
+  "observation": "/data/out/cloud/state/risk/risk-b20508970c0406a55d6a3fefddeccdddfd19e77ea746cb1df1b12e9f9dfe6d94.json",
+  "record_risk_exit": 2,
+  "record_risk_reason": "risk_observation_not_persisted (expected pre-publish)",
+  "pushed": "a63be12270cfa127112a1e26f54dd5b369b6b957",
+  "fetched": "a63be12270cfa127112a1e26f54dd5b369b6b957",
+  "sha_match": true,
+  "recheck": {
+   "exit": 0,
+   "pass": true,
+   "observation_persisted": true,
+   "valid_until": "2026-11-24T14:48:48+00:00"
+  },
+  "attempt": 1,
+  "history": "fresh single-page read page_size=200 time_begin=1794614400000000 -> 77 rows, has_more=false, all status 4/5, max create_time 1795466253000000 (2026-11-23 15:37:33 ET); order rows taken from prior committed blob m143443 and patched/asserted field-by-field (id,status,cum_qty,update_time,avg_fill_price) against this fire's fresh read: patched=0, set-equality OK; cash+positions are this fire's fresh whole responses",
+  "cash_positions": "paired fresh read at 14:40:48Z (no fills: pending 0, newest order is 2026-11-23)"
+ },
+ "clock": {
+  "close_out_et": "1545",
+  "entries_allowed": true,
+  "entries_stop_et": "1600",
+  "flatten_due": false,
+  "hold_overnight": true,
+  "now_et": "2026-11-24T09:42:52.332302-05:00",
+  "reason": "entry_window",
+  "session_date_et": "2026-11-24"
+ },
+ "override_directive": {
+  "mode": "none",
+  "new_entries": "allowed",
+  "close_all_positions": false,
+  "suppress_unmanaged_position_close": false,
+  "deadline_flatten_applies": true,
+  "kill_switches_apply": true
+ },
+ "book": {
+  "nav_total_asset": "99551.783",
+  "cash_balance": "93994.349",
+  "opening_nav": "99562.854",
+  "opening_nav_from_recheck": 99562.854,
+  "daily_net_pnl": "-11.071",
+  "positions": {
+   "US.NVDA": 11,
+   "US.CRWD": -9,
+   "US.TSLA": 7
+  },
+  "resting_orders": 0,
+  "pending_orders": 0,
+  "close_order_slots": 200,
+  "liquidity_alert": false,
+  "daily_halted": false,
+  "portfolio_halted": false,
+  "flatten_required": false
+ },
+ "protection_records": {
+  "US.NVDA": {
+   "direction": "long",
+   "qty": 11,
+   "entry_fill": "164.715",
+   "stop_trigger": "142.63",
+   "target_price": "212.92",
+   "target_order_id": null,
+   "last_price": "155.3025",
+   "state": "COVERED"
+  },
+  "US.CRWD": {
+   "direction": "short",
+   "qty": -9,
+   "entry_fill": "205.54",
+   "stop_trigger": "232.2",
+   "target_price": "156.95",
+   "target_order_id": null,
+   "last_price": "211.2283",
+   "state": "COVERED"
+  },
+  "US.TSLA": {
+   "direction": "long",
+   "qty": 7,
+   "entry_fill": "388.46",
+   "stop_trigger": "354.97",
+   "target_price": "454.33",
+   "target_order_id": null,
+   "last_price": "385.735",
+   "state": "COVERED"
+  }
+ },
+ "level_check": {
+  "US.NVDA": "155.3025 vs stop 142.63 -> 8.16% above, target 212.92 not reached -> HOLD",
+  "US.CRWD": "211.2283 vs short stop 232.2 -> 9.07% below, target 156.95 not reached -> HOLD",
+  "US.TSLA": "385.735 vs stop 354.97 -> 8.23% above, target 454.33 not reached -> HOLD",
+  "quotes_at": "2026-11-24T14:43:01Z (data_time 1795531381xxx)"
+ },
+ "watch_start": {
+  "US.NVDA": "WATCH ALREADY <QCA_SESSION_ID> status=running",
+  "US.CRWD": "WATCH ALREADY <QCA_SESSION_ID> status=running",
+  "US.TSLA": "WATCH ALREADY <QCA_SESSION_ID> status=running",
+  "fallback_schedule": "not touched (live pam-watch sessions for all three)"
+ },
+ "protection": {
+  "open_qty": {
+   "US.NVDA": 11,
+   "US.CRWD": -9,
+   "US.TSLA": 7
+  },
+  "stop_trigger": {
+   "US.NVDA": "142.63",
+   "US.CRWD": "232.2",
+   "US.TSLA": "354.97"
+  },
+  "stop_mechanism": "watch_session",
+  "target_order_id": null,
+  "sibling_cancelled": null,
+  "handed_off_at_et": "2026-11-24T09:43-05:00",
+  "book_after": "sim_trade_position_list 14:40:48Z: NVDA +11 @155.398, CRWD -9 @210.21, TSLA +7 @387.586; history 77 rows all terminal, pending 0",
+  "verified": true
+ },
+ "actions": [],
+ "next": "1545 ET deadline flatten applies (hold_overnight=1, flatten_due=false); watchers own the exits"
+}

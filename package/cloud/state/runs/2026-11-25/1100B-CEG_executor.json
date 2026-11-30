@@ -1,0 +1,58 @@
+{
+  "role": "pam-3-executor",
+  "session": "2026-11-25",
+  "tick_label": "1100B",
+  "shard_label": "1100B-CEG",
+  "symbol": "US.CEG",
+  "mode": "entry (FAST PATH)",
+  "verdict": "REFUSE",
+  "order_placed": false,
+  "reasons": ["stop_on_wrong_side_of_entry"],
+  "fast_command": "cd /data/clone && python3 scripts/exec_fast.py --handoff /data/out/cloud/state/runs/2026-11-25/1100B-handoff.json --plan /data/out/cloud/state/runs/2026-11-25/1100B-plan.json --symbol US.CEG --label 1100B-CEG --position-qty 0 --resting-orders 0 --ref-price 232.03 --max-qty 338",
+  "fast_stdout": {"verdict": "REFUSE", "reasons": ["stop_on_wrong_side_of_entry"], "drift": 1.1275, "collar_atr20": 1.14615},
+  "fast_exit": 2,
+  "drift_collar_status": "inside collar (drift 1.1275 ATR < collar 1.14615 ATR) - the drift collar was NOT the blocker",
+  "runtime_arguments_from_live_reads": {
+    "position_qty": 0,
+    "resting_orders_ceg": 0,
+    "ref_price_live_best_ask": 232.03,
+    "max_cash_buy_qty_round_lot": 338
+  },
+  "evidence_as_of_utc": "2026-11-25T16:13:47+00:00",
+  "fetch": "FETCHED 6424eefa2c90a970d8e560551fb45e0d544e0feb remote=6424eefa2c90a970d8e560551fb45e0d544e0feb",
+  "handoff_vs_executor": {
+    "gate_pre_screen": "PASS approved_order US.CEG long x106 MARKET, captured_at 2026-11-25T16:10:10.771143+00:00, valid_until 2026-11-25T16:18:10.771143+00:00 (not lapsed at verdict time), reference_price 232.21, planned_entry 233.1575, stop 232.145, target 234.945, RR 1.765, setup_class FS-reversal, book strict, lp_verified true (daily LP 231.3, 0.9794 ATR), order_trade_time_type 1",
+    "executor_fast_verdict": "REFUSE stop_on_wrong_side_of_entry",
+    "agreement": "DISAGREE - gate approval was valid on the clock but not on the live tape; fast-path REFUSE is final (F2), so nothing was placed and the full rule-15 recheck was NOT run",
+    "why": "The stop was sized above a market that has since fallen through it. At the verdict the live best ask was 232.03 (NASDAQ and ARCA both 232.03) and the consolidated quote read last 232.08 with a session low of 231.71, i.e. already BELOW the recorded long stop 232.145. A market buy at 232.0x opens the position underneath its own protection level, so the R-multiple is undefined and the watcher would fire a stop close on the very next read. There is no priced stop leg on this API to repair it with, and re-pricing the stop or resizing away from sizing.size would change the trade rather than validate it."
+  },
+  "other_reject_context": "Not the cause of this refusal, recorded so the tick reads correctly: the 14:55:35Z report-leg row already pushed today states this session's opening NAV is conflicting (risk_state_unavailable: conflicting persisted opening NAV), which independently forbids new entries until resolved. This executor never reached a compliance book check, so it neither confirms nor restates that finding; it cites the pushed row as of its own ts.",
+  "book_read_this_tick": {
+    "acc_id": "5830214",
+    "market": 100,
+    "broker_nav_total_asset": "99326.916",
+    "balance": "94165.944",
+    "mv": "2300.7",
+    "long_mv": "4088.37",
+    "short_mv": "-1787.67",
+    "open_positions": ["NVDA +11", "CRWD -9", "TSLA +7"],
+    "ceg_position": 0,
+    "history_page1": "all rows terminal (status 4/5); 0 non-terminal orders for US.CEG; has_more=true not followed because no order was placed and no leg of mine is resting",
+    "note": "The three open positions are pre-existing carried names owned by their own pam-watch sessions, not by this executor; this role holds only US.CEG and opened nothing."
+  },
+  "protection": {
+    "open_qty": 0,
+    "stop_trigger": null,
+    "stop_mechanism": "none",
+    "target_order_id": null,
+    "sibling_cancelled": null,
+    "handed_off_at_et": null,
+    "book_after": "unchanged - NVDA +11, CRWD -9, TSLA +7, no US.CEG position, no US.CEG resting order",
+    "verified": true
+  },
+  "watch_start": "not run - no position was opened, so there is nothing for a pam-watch session to protect",
+  "actions_taken": ["sim_trade_position_list", "sim_trade_cash_info", "sim_trade_history_order_list page 1", "quote_order_book US.CEG num=1", "sim_trade_max_buy_sell order_type 3", "exec_fast.py (verdict REFUSE)", "quote_stock_quote US.CEG (confirmation)"],
+  "actions_not_taken": ["sim_trade_input_order - nothing placed", "no cancel", "no modify", "no protection.py put", "no watch-start", "no full rule-15 entry recheck (forbidden after a fast-path REFUSE)"],
+  "halt_or_flatten_flag": "none reported to this role by the fast path; early_flatten applies today (entries_stop 1300 ET, close_out 1345 ET) and it did not bind at 11:13 ET",
+  "recheck": "not_run (fast-path REFUSE is final for this tick)"
+}

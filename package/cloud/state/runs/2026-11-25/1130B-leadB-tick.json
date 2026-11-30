@@ -1,0 +1,258 @@
+{
+  "book": {
+    "acc_id": "5830214",
+    "flat": false,
+    "market": 100,
+    "note": "none of the three is a half-B name; each position already owns its pam-watch session, which holds its stop",
+    "positions": [
+      {
+        "cost": 205.54,
+        "cur": 197.4,
+        "qty": -9,
+        "symbol": "US.CRWD"
+      },
+      {
+        "cost": 388.46,
+        "cur": 363.12,
+        "qty": 7,
+        "symbol": "US.TSLA"
+      },
+      {
+        "cost": 164.715,
+        "cur": 141.66,
+        "qty": 11,
+        "symbol": "US.NVDA"
+      }
+    ],
+    "resting_orders": "none - sim_trade_history_order_list read in full (page 1 -> next_key 3305471, page 2 has_more=false) and every row carries a terminal status (4 or 5)"
+  },
+  "clock": {
+    "blackout": "status=open",
+    "close_out_et": "1345",
+    "cmd": "python3 scripts/compliance.py --mode clock (from the fetched clone, no --now)",
+    "entries_allowed": true,
+    "entries_stop_et": "1300",
+    "exit": 0,
+    "flatten_due": false,
+    "now_et": "2026-11-25T11:35:39 ET",
+    "reason": "entry_window",
+    "session_date_et": "2026-11-25"
+  },
+  "et_session_date": "2026-11-25",
+  "executor": {
+    "dispatched": false,
+    "why": "no dispatch_ready - nothing passed the gate"
+  },
+  "gate": {
+    "dispatched": false,
+    "why": "books_allowed=strict and lp_verify returned 0 strict candidates, so the gateable list is empty - the gate cannot approve what is not on the list; per the N113 rule the 7 loose names are recorded here (with book=loose and lp_verified=false) and are NEVER gated: an absent HTF LP confluence downgrades the label, it does not veto the trade, and the veto is the classify rule's own statement, not mine"
+  },
+  "generated_at_utc": "2026-11-25T16:45:30Z",
+  "half": "B",
+  "heartbeat": "/data/out/cloud/state/runs/2026-11-25/1130B_heartbeat.csv (scripts/tick_heartbeat.py row, plus an appended correction row - the script's reason text is template and says '0 signals'/'flat book', which is not this tick)",
+  "kind": "tick",
+  "label_source": "scripts/wait_bar_close.py --half B printed NOWAIT (the latest bar closed more than 30 s ago) and LABEL 1130B; no hand-derived label, no hand-written sleep",
+  "lp_verify": {
+    "cmd": "python3 scripts/lp_verify.py --candidates /data/out/cloud/state/runs/2026-11-25/1130B-candidates.json --params /data/clone/cloud/state/inputs/pam_params.csv --out /data/out/cloud/state/runs/2026-11-25/1130B-candidates-lp.json",
+    "conclusion": "real 0-strict tape, not a blanked tape: every candidate was tested against a full daily and H1 series",
+    "files": {
+      "candidates_in": 7,
+      "codes_with_series": [
+        "US.CMI",
+        "US.DE",
+        "US.DIS",
+        "US.GLW",
+        "US.REGN",
+        "US.RTX",
+        "US.TTWO"
+      ],
+      "deferred_not_gated": [
+        "US.DIS",
+        "US.TTWO",
+        "US.DE",
+        "US.REGN",
+        "US.GLW",
+        "US.RTX",
+        "US.CMI"
+      ],
+      "loose_gateable": 0,
+      "notes_field_verbatim": "mcp_022d7219cd840b64c21e72f9.txt holds no kline rows - inspected: that file is this tick's quote_market_snapshot answer, not a kline frame, so the note is a glob artifact and not a data gap; codes_with_series lists all 7, and the lp output lists no untested name",
+      "strict": 0,
+      "verdicts": {
+        "CMI": "loose",
+        "DE": "loose",
+        "DIS": "loose",
+        "GLW": "loose",
+        "REGN": "loose",
+        "RTX": "loose",
+        "TTWO": "loose"
+      },
+      "why": "no live unbreached HTF swing (daily/H1 3-bar pivot, unbreached including the forming bar, signal range intersects or close within 1 x ATR20) for any of the 7 - longs had no live unbreached low swing, REGN/RTX shorts no live unbreached high swing"
+    },
+    "htf_pulls": "ONE turn of quote_cur_kline only - daily (ktype 2, num 250, autype 1) and H1 (ktype 9, num 370, autype 1) for each of the 7 candidate names, no start/end; 4 of the 14 (RTX daily/H1, CMI daily/H1) came back ret_code:-11 inline with no payload file, lp_verify then reported them bars=0/not-tested, and after confirming the answer files a single retry round issued those 4 exactly once and they returned 0",
+    "printed": "wrote .../1130B-candidates-lp.json: 0 strict / 7 loose of 7; strict-only: 0 go to the gate, 7 dropped or deferred"
+  },
+  "params": {
+    "books_allowed": "strict",
+    "compliance_max_age_seconds": 480,
+    "entry_order_type": "market",
+    "gate_max_candidates": 5,
+    "lp_pool_size": 12,
+    "market": 100,
+    "pipeline_slots": 5,
+    "scan_kline_num": 370,
+    "sim_account_id": "5830214",
+    "slot_pct_nav": 25,
+    "source": "cloud/state/inputs/pam_params.csv"
+  },
+  "push": "sh /data/workspace/pam_state.sh 2026-11-25 1130B ... -> PUSHED 0feab7d334c1deb6d16eea535f5570eff30112ea (STATUS PUSHED); files carried: 1130B-scan.json, 1130B-candidates.json, 1130B-candidates-lp.json, 1130B_heartbeat.csv, this tick shard",
+  "reconcile": "not dispatched - no order placed or amended this tick, nothing was gated, so there is no readback to audit; the per-position pam-watch sessions own the three open stops",
+  "report": "not dispatched, empty-tick short path (0 gateable candidates, nothing placed, no halt raised by a stage this tick); heartbeat row folded by the next report stage via pam_ledger.py --fold (N52). Flag for that stage, not for this tick: the account-wide opening-NAV conflict above.",
+  "risk_state": {
+    "lead_book_snapshot": "not taken on this tick: nothing was being approved (0 strict candidates, gate never invoked, no broker batch was collected or published by any stage), and a 15th duplicate baseline would widen the account-wide NAV conflict without authorizing anything. Convention today was the same at 1045B/1115B (no book snapshot when 0 strict names), and 1100B (which gated a strict candidate) ran its own rule-15 batch.",
+    "queried": "read-only census of the fetched clone's cloud/state/risk journal: 543 risk-*.json records",
+    "same_day_baseline_eligible_records_for_2026-11-25": [
+      {
+        "captured_at_utc": "14:36:08",
+        "nav": 99303.696
+      },
+      {
+        "captured_at_utc": "14:53:28",
+        "nav": 99299.026
+      },
+      {
+        "captured_at_utc": "14:57:26",
+        "nav": 99317.611
+      },
+      {
+        "captured_at_utc": "14:59:05",
+        "nav": 99338.37
+      },
+      {
+        "captured_at_utc": "15:05:51",
+        "nav": 99355.024
+      },
+      {
+        "captured_at_utc": "15:06:10",
+        "nav": 99359.876
+      },
+      {
+        "captured_at_utc": "15:19:52",
+        "nav": 99383.661
+      },
+      {
+        "captured_at_utc": "15:27:54",
+        "nav": 99374.721
+      },
+      {
+        "captured_at_utc": "15:36:18",
+        "nav": 99390.276
+      },
+      {
+        "captured_at_utc": "15:55:38",
+        "nav": 99369.088,
+        "note": "two distinct hashes for this instant: risk-076f063b10189... and risk-b0cfd23ec46ac..."
+      },
+      {
+        "captured_at_utc": "16:06:16",
+        "nav": 99344.266
+      },
+      {
+        "captured_at_utc": "16:10:10",
+        "nav": 99344.056
+      },
+      {
+        "captured_at_utc": "16:21:05",
+        "nav": 99336.776
+      }
+    ],
+    "state": "risk_state_unavailable: conflicting persisted opening NAV - the day now carries ~14 distinct same-day baselines (the memory logged 9 at 10:31 ET), so the checker fails closed and entries are blocked account-wide regardless of this tick's signal. This is NOT a healthy/CLEAN book state. The journal is immutable and review is not reset authority, so nothing here was 'fixed'; only noted."
+  },
+  "role": "pam-2-lead B",
+  "scan": {
+    "candidate_count": 7,
+    "candidates": [
+      {
+        "entry": 122.14,
+        "risk_intended_usd": 81.6,
+        "side": "long",
+        "size": 204,
+        "stop": 121.74,
+        "symbol": "US.DIS",
+        "target": 123.2
+      },
+      {
+        "entry": 221.1225,
+        "risk_intended_usd": 96.88,
+        "side": "long",
+        "size": 112,
+        "stop": 220.265,
+        "symbol": "US.TTWO",
+        "target": 223.675
+      },
+      {
+        "entry": 629.825,
+        "risk_intended_usd": 95.7,
+        "side": "long",
+        "size": 30,
+        "stop": 626.64,
+        "symbol": "US.DE",
+        "target": 637.39
+      },
+      {
+        "entry": 973.35,
+        "risk_intended_usd": 30.5,
+        "side": "short",
+        "size": 25,
+        "stop": 974.57,
+        "symbol": "US.REGN",
+        "target": 971.11
+      },
+      {
+        "entry": 93.885,
+        "risk_intended_usd": 96.75,
+        "side": "long",
+        "size": 129,
+        "stop": 93.14,
+        "symbol": "US.GLW",
+        "target": 95.31
+      },
+      {
+        "entry": 194.91,
+        "risk_intended_usd": 45.44,
+        "side": "short",
+        "size": 128,
+        "stop": 195.265,
+        "symbol": "US.RTX",
+        "target": 194.135
+      },
+      {
+        "entry": 404.325,
+        "risk_intended_usd": 87.84,
+        "side": "long",
+        "size": 61,
+        "stop": 402.89,
+        "symbol": "US.CMI",
+        "target": 407.65
+      }
+    ],
+    "candidates_file": "/data/out/cloud/state/runs/2026-11-25/1130B-candidates.json",
+    "cmd": "python3 scripts/scan_slice.py --tick 1130B-scan --date 2026-11-25 --half B --slice-file /data/clone/cloud/state/runs/2026-11-25/scan_slice_2026-11-25.csv --out /data/out/cloud/state/runs/2026-11-25/1130B-scan.json --candidates-out /data/out/cloud/state/runs/2026-11-25/1130B-candidates.json",
+    "printed": "signal_bar=1795624200000 (2026-11-25 11:30:00 ET) scanned=60 missing=0 signals=7 rejected_names=53",
+    "shard": "/data/out/cloud/state/runs/2026-11-25/1130B-scan.json",
+    "throttle_repair": "30 of the 60 M15 kline calls (CEG..HPQ block) returned ret_code:-11 rate_limit_exceeded; repaired in two retry rounds of 10 calls with a 38 s wait between them, reaching missing=0. No short scan was ever called a clean tape."
+  },
+  "stage_skips": [],
+  "tick_label": "1130B",
+  "transport": {
+    "fetch": "sh /data/workspace/pam_state.sh --fetch-only -> FETCHED 5df48318dea881604a029c8851965dc048e1a3d5 remote=5df48318dea881604a029c8851965dc048e1a3d5 mode=deepened (re-used session, no fresh clone)",
+    "note": "push status recorded in the push field"
+  },
+  "universe": {
+    "coverage": "screened 60 / not screened 418 of 478 orderable names",
+    "half": "B",
+    "names": 60,
+    "names_source": "scan_slice.py --half B --print-names (one command)",
+    "slice_file": "cloud/state/runs/2026-11-25/scan_slice_2026-11-25.csv (frozen, used as-is)"
+  }
+}

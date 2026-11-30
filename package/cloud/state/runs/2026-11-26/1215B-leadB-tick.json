@@ -1,0 +1,78 @@
+{
+  "role": "pam-2-lead",
+  "half": "B",
+  "date_et": "2026-11-26",
+  "label": "1215B",
+  "ts_utc": "2026-11-26T17:15:57Z",
+  "source": "mounted pam_state.sh",
+  "transport": {
+    "script_sha256": "161b56be5fee6fdf359d88fba99675380f970a43a26fc31a21893f93b4437c05",
+    "fetched": "af2cb726e072e674529dd27c4c2a8fc530e19f3e",
+    "remote": "af2cb726e072e674529dd27c4c2a8fc530e19f3e",
+    "mode": "tip",
+    "match": true,
+    "note": "tip unchanged since the 1200B push (lead A pushed nothing in between); params/closed_dates/event_blackout re-read from this fetch"
+  },
+  "clock": {
+    "checked_at_et": "2026-11-26T12:15:43.901573-05:00",
+    "entries_allowed": false,
+    "reason": "closed_or_unknown_session",
+    "session_date_et": "2026-11-26",
+    "flatten_due": true,
+    "blackout_status": "open",
+    "blackout_entries_blocked": false,
+    "blackout_events": []
+  },
+  "closed_dates_row": "2026-11-26,market_closed,,,Thanksgiving; no US session",
+  "tick_path": "clock forbids entries on a closed date -> heartbeat row with --entry-window CLOSED and end; no HTF/M15 klines pulled, no scan, no lp_verify, no gate, no executor",
+  "label_source": "scripts/wait_bar_close.py --half B -> 'NOWAIT the latest bar closed more than 30 s ago' then 'LABEL 1215B'; no sleep run, no hand-derived label",
+  "duplicate_fire_check": "no 1215B artifact existed at the fetched tip before this shard; B labels 0915B..1200B already pushed",
+  "params_read": {
+    "books_allowed": "strict",
+    "gate_max_candidates": 5,
+    "lp_pool_size": 12,
+    "scan_slice_size": 120,
+    "pipeline_slots": 5,
+    "slot_pct_nav": 25,
+    "entry_order_type": "market",
+    "hold_overnight": 1,
+    "compliance_max_age_seconds": 480,
+    "sim_account_id": "5830214",
+    "market_id": 100
+  },
+  "slice": {
+    "file": "cloud/state/runs/2026-11-26/scan_slice_2026-11-26.csv",
+    "rows": 120,
+    "half_b_names": 60,
+    "note": "not scanned this tick (entry window CLOSED); block re-derived from scan_slice.py --half B --print-names"
+  },
+  "book": {
+    "acc_id": "5830214",
+    "market": 100,
+    "positions": "sim_trade_position_list -> {\"ret_code\":0,\"ret_msg\":\"success\",\"data\":{\"positions\":[]}}",
+    "history_orders_24h": [
+      {"order_id": "3313044", "symbol": "NVDA", "side": 2, "status": 4, "cum_qty": "11", "create_time": "1795632327000000"},
+      {"order_id": "3313032", "symbol": "TSLA", "side": 2, "status": 4, "cum_qty": "7", "create_time": "1795632046000000"},
+      {"order_id": "3313026", "symbol": "CRWD", "side": 1, "status": 4, "cum_qty": "9", "create_time": "1795631911000000"}
+    ],
+    "pagination": {"has_more": false, "next_key": "0"},
+    "verdict": "FLAT - positions empty, only page returned, every row terminal (status 4); identical set to the 1200B read, no new order since"
+  },
+  "halt_flags": {
+    "daily_halt": "not evaluated - no compliance book/entry batch run (entries forbidden on a closed session, nothing to approve)",
+    "portfolio_halt": "not reported",
+    "flatten_due_note": "clock still prints flatten_due=true on a market_closed day with hold_overnight=1; no live flatten obligation because this tick's fresh read is a flat book (no position, no resting order), so rule 16 required no action. Discrepancy carried to pam-4-report along with the 1200B one."
+  },
+  "stages": {
+    "scan": "skipped by rule (entries_allowed=false, closed date) - NOT a clean-tape claim",
+    "gate": "not dispatched - no candidates, entry window CLOSED",
+    "executor": "not dispatched - nothing approved, no order placed or amended this tick",
+    "report": "not dispatched, empty tick, heartbeat row folded by the next report stage",
+    "reconcile": "not dispatched - no order sent, flat book verified by this session's own read"
+  },
+  "next_session": "2026-11-27 half_day: entries_stop 1245 ET, close_out 1245 ET, contest_last_session",
+  "writes": [
+    "cloud/state/runs/2026-11-26/1215B_heartbeat.csv",
+    "cloud/state/runs/2026-11-26/1215B-leadB-tick.json"
+  ]
+}

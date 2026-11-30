@@ -1,0 +1,132 @@
+{
+  "kind": "pam-2-lead tick shard",
+  "schema": 1,
+  "lead": "A",
+  "half": "A",
+  "chain": "AB",
+  "tick_label": "1045A",
+  "et_session_date": "2026-11-27",
+  "signal_bar_time_key_ms": 1795794300000,
+  "signal_bar_et": "2026-11-27 10:45:00 ET",
+  "generated_at_utc": "2026-11-27T16:02:30Z",
+  "transport": {
+    "fetch_1": "FETCHED b25d64893bb00f6540f605fc51343286d5fade93 remote=b25d64893bb00f6540f605fc51343286d5fade93 mode=tip kept=0",
+    "fetch_2": "FETCHED a57c8f565f6c7cb6624695adf86b4b090c16b8e7 remote=a57c8f565f6c7cb6624695adf86b4b090c16b8e7 mode=ff kept=0",
+    "risk_push": "PUSHED b56f0b6986c92aa2a3ec6d4bf330abfab532ddc7 run 2026-11-27 1045A-leadA-risk: risk observation + 1045A-leadA-book-snapshot.json",
+    "refetch_after_risk": "FETCHED b56f0b6986c92aa2a3ec6d4bf330abfab532ddc7 remote=b56f0b6986c92aa2a3ec6d4bf330abfab532ddc7 mode=tip kept=0"
+  },
+  "clock": {
+    "mode": "compliance.py --mode clock",
+    "entries_allowed": true,
+    "entry_window": "OPEN",
+    "close_out_et": "1245",
+    "market_closes_early_et": "1300",
+    "blackout": "open (no active blackout event)",
+    "note": "half day, contest last session 2026-11-27"
+  },
+  "scan": {
+    "tool": "scripts/scan_slice.py (inline, lead A block of the frozen slice)",
+    "slice_file": "cloud/state/runs/2026-11-27/scan_slice_2026-11-27.csv",
+    "slice_size": 120,
+    "half_block_names": 60,
+    "names_scanned": 60,
+    "missing_bars": 0,
+    "coverage": "screened 60 of 60 in half A; not screened 418 of 478 orderable names (other halves' blocks)",
+    "signals": 7,
+    "rejected_names": 54,
+    "candidate_count": 6,
+    "deferred_by_gate_cap": [
+      {"symbol": "US.BAC", "direction": "long", "rank": 44, "setup_class": "DR", "note": "scan named BAC as the deferred 7th signal, yet BAC also appears in the candidates file and in lp_verify codes_with_series; recorded as a scan/candidates-file disagreement, script output kept authoritative and unedited"}
+    ],
+    "throttle": "moomoo -11 rate limit exceeded hit 28 of 60 M15 kline calls (ranks 33-60) and one 14-call repair burst; repaired with paced rounds of <=6 calls and 35-75 s backoffs; all 60 names eventually persisted",
+    "ko_repair": "first scan run exited 3 MISSING BARS US.KO (screened 59/missing 1) because the KO answer came back inline under 100 KB and was never written to /tmp/tool-outputs; re-pulled quote_cur_kline(US.KO), reran the same command with --payload/--snapshot-payload globs, got screened 60 / missing=0",
+    "shards": [
+      "cloud/state/runs/2026-11-27/1045A-scan.json",
+      "cloud/state/runs/2026-11-27/1045A-candidates.json"
+    ]
+  },
+  "lp_verify": {
+    "tool": "scripts/lp_verify.py",
+    "out": "cloud/state/runs/2026-11-27/1045A-candidates-lp.json",
+    "strict": 0,
+    "loose": 6,
+    "of": 6,
+    "strict_only": true,
+    "codes_with_series": ["US.BAC", "US.CSCO", "US.GOOG", "US.GOOGL", "US.NFLX", "US.UNH"],
+    "verdicts": {"BAC": "loose", "CSCO": "loose", "GOOG": "loose", "GOOGL": "loose", "NFLX": "loose", "UNH": "loose"},
+    "dropped": [
+      {"symbol": "US.GOOGL", "book": "loose", "lp_verified": false, "setup_class": "DR"},
+      {"symbol": "US.GOOG", "book": "loose", "lp_verified": false, "setup_class": "DR"},
+      {"symbol": "US.NFLX", "book": "loose", "lp_verified": false, "setup_class": "FS-continuation"},
+      {"symbol": "US.UNH", "book": "loose", "lp_verified": false, "setup_class": "FS-continuation"},
+      {"symbol": "US.BAC", "book": "loose", "lp_verified": false, "setup_class": "FS-continuation"},
+      {"symbol": "US.CSCO", "book": "loose", "lp_verified": false, "setup_class": "DR"}
+    ],
+    "notes": ["mcp_7fbbcbf1a11fe6c9ce03a6b9.txt holds no kline rows (that persisted payload is the market snapshot, not a kline frame; lp_verify still reported codes_with_series=6, so all six names were tested on both HTF frames)"],
+    "rule": "3-bar pivots, unbreached including the forming bar, signal range intersects or close within 1 x ATR20(M15); daily and H1 both tested, ties to the higher frame",
+    "htf_frames": "6 names x 2 frames = 12 quote_cur_kline calls (daily ktype 2 num 250 autype 1; H1 ktype 9 num 370 autype 1), no start/end, no -12 quota hits"
+  },
+  "disagreement_for_report": "All six candidates were dropped solely for absent HTF liquidity-pool confluence. Under the classify rule an absent LP downgrades the label (book=loose), it is not a trade veto; the drop here is the consequence of params books_allowed=strict (strict_only pool), not of a classify veto. Recorded with each candidate's book and lp_verified value for pam-4-report per N113.",
+  "gate": {
+    "dispatched": false,
+    "reason": "strict_only cut: lp_verify returned 0 strict candidates, so there is nothing to gate (empty-tick short path). gate_batch.py was not run for 1045A."
+  },
+  "executor": {
+    "dispatched": false,
+    "reason": "no gate hand-off, no approved candidate; no order placed or amended this tick."
+  },
+  "relay": {
+    "call": "python3 /data/workspace/pam_relay.py tick --half B --chain AB --tick-file /data/workspace/tick_prompt.txt",
+    "result": "RELAY SENT <QCA_SESSION_ID> HTTP 200 age_m=17",
+    "timing": "fired immediately after lp_verify returned, before the heartbeat, book snapshot and this shard; once, not retried"
+  },
+  "book": {
+    "flat": false,
+    "positions": [
+      {"symbol": "US.NFLX", "qty": -179, "cost": "60.466", "cur": "60.834", "mv": "-10889.286"},
+      {"symbol": "US.KO", "qty": 255, "cost": "97.167", "cur": "97.375"},
+      {"symbol": "US.NEM", "qty": -200, "cost": "105.352", "cur": "105.21"}
+    ],
+    "closed_rows": ["US.JPM qty 0", "US.STX qty 0"],
+    "resting_orders": 0,
+    "resting_orders_evidence": "pending_orders=0 from compliance --mode book over all 91 history rows (statuses 4/5 terminal only)",
+    "nav_usd": "99389.727",
+    "balance_usd": "55400.3304",
+    "max_power_long": "135631.2858",
+    "snapshot": "cloud/state/runs/2026-11-27/1045A-leadA-book-snapshot.json",
+    "captured_at": "2026-11-27T15:54:30+00:00"
+  },
+  "risk_evidence_cycle": {
+    "first_attempt": "compliance.py --mode book returned pass=false reject_reasons=[incomplete_or_invalid_evidence: 'account_id'] - the snapshot wrapper used the key acc_id; the raw broker fields were untouched when the wrapper was rebuilt to the documented schema (account_id, market, captured_at, history_start, cash, positions, order_pages)",
+    "second_attempt": "pass=false reject_reasons=[risk_observation_not_persisted], risk_record_path=/data/out/cloud/state/risk/risk-14137eb61c32803ba82aea240896157964368e77c707144ced98d68946058a22.json (observation written, not yet published)",
+    "publish": "sh /data/workspace/pam_state.sh 2026-11-27 1045A-leadA-risk \"risk observation\" cloud/state/risk cloud/state/runs/2026-11-27/1045A-leadA-book-snapshot.json -> PUSHED b56f0b6986c92aa2a3ec6d4bf330abfab532ddc7",
+    "refetch": "FETCHED b56f0b6986c92aa2a3ec6d4bf330abfab532ddc7 remote=same (journal contains observation 14137eb6... and its raw snapshot)",
+    "recheck_same_snapshot_from_clone": {
+      "pass": true,
+      "reject_reasons": [],
+      "observation_persisted": true,
+      "observation_sha256": "14137eb61c32803ba82aea240896157964368e77c707144ced98d68946058a22",
+      "snapshot_sha256": "0877924847fc2bdb4fbe1e4ad57c265a0cd6dd43155fb0328dd6568386006e3b",
+      "valid_until": "2026-11-27T16:02:30+00:00",
+      "daily_halted": false,
+      "daily_loss_fraction": "0.0006121430834935594408902791491",
+      "daily_net_pnl": "-60.878",
+      "portfolio_halted": false,
+      "flatten_required": false,
+      "open_positions": 3,
+      "open_symbols": ["US.KO", "US.NEM", "US.NFLX"],
+      "executed_orders_lookback": 6,
+      "pending_orders": 0,
+      "close_order_slots": 194,
+      "maintenance_headroom_estimate": "73491.83400",
+      "liquidity_alert": false
+    },
+    "attempts": 3,
+    "used_for": "lead book evidence only; no entry was approved or placed this tick, so the 480 s window expiring after this shard has no effect"
+  },
+  "reconcile": "not dispatched, no order placed this tick, watchers own stops (NFLX/KO/NEM position watchers from earlier ticks own the stop legs; sim API cannot rest a native stop)",
+  "report": "not dispatched, empty-after-cut tick; heartbeat row folded by the next report stage via pam_ledger.py --fold",
+  "heartbeat_correction": "The 1045A_heartbeat.csv reason text is script boilerplate and is inaccurate for this tick: it reads 'scan signals 0 of 60 names' and 'flat book'. The truth for 1045A is scan signals=7, candidate_count=6, lp_verify strict=0/loose=6 (strict-only cut, gate not dispatched) and the book is NOT flat (US.NFLX -179, US.KO +255, US.NEM -200, 0 resting orders). The heartbeat row was not edited; this shard is the correction (per journal immutability, appends only).",
+  "bar_1030A": "already evaluated at the fetched tip (1030A-scan.json, -candidates-lp.json, _heartbeat.csv, -leadA-tick.json present), so nothing was written or pushed for that bar; this tick ran on the fresh label 1045A from wait_bar_close.py --half A",
+  "stages_skipped_or_failed": ["gate (not dispatched by strict-only cut)", "executor (no hand-off)", "report (empty-tick path)", "pam-scan child (not needed, inline scan reached 60/60)"]
+}

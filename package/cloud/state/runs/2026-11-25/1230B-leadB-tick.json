@@ -1,0 +1,144 @@
+{
+  "role": "lead B tick shard",
+  "tick_label": "1230B",
+  "half": "B",
+  "et_session_date": "2026-11-25",
+  "signal_bar_time_key_ms": 1795627800000,
+  "signal_bar_et": "2026-11-25 12:30:00 ET",
+  "produced_at_utc": "2026-11-25T17:44:06Z",
+
+  "already_evaluated_check": "cloud/state/runs/2026-11-25/1230B-scan.json did not exist in the clone before this tick, so the 12:30 bar had not been evaluated by any lead.",
+
+  "transport": {
+    "cmd": "sh /data/workspace/pam_state.sh --fetch-only",
+    "result": "FETCHED b45b900d9ec47969e9fce81de58d96a003f87669 remote=b45b900d9ec47969e9fce81de58d96a003f87669 mode=deepened kept=0 files=closed_dates.csv event_blackout.csv fileprobe.csv pam_params.csv",
+    "fetched_sha_equals_remote": true
+  },
+
+  "tool_names_note": "This session's registered broker tools are the mcp__moomoo-mcp__* definitions in my own tool list (the MCP config changed for this session per the session reminder); every call below used those registered names and every quote call returned ret_code 0 after repair. No bare-name call was attempted, and no account_* tool was called.",
+
+  "params_source": "cloud/state/inputs/pam_params.csv in the fetched clone",
+  "params_used": {
+    "books_allowed": "strict",
+    "entry_order_type": "market",
+    "lp_pool_size": 12,
+    "gate_max_candidates": 5,
+    "pipeline_slots": 5,
+    "slot_pct_nav": 25,
+    "scan_slice_size": 120,
+    "scan_kline_num": 370,
+    "scan_bars_keep": 60,
+    "risk_per_bullet": "100 USD",
+    "per_ticker_notional_cap": 35000,
+    "cash_floor": 5000,
+    "entry_max_drift_atr": 0.5,
+    "compliance_max_age_seconds": 480,
+    "executor_budget_seconds": 240,
+    "exec_fast_path": 1,
+    "hold_overnight": 1,
+    "sim_account_id": 5830214
+  },
+
+  "clock": {
+    "cmd": "python3 scripts/compliance.py --mode clock (run with the fetch step, before any scan; no --now)",
+    "exit": 0,
+    "now_et": "2026-11-25T12:35:17-05:00",
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "blackout_status": "open",
+    "blackout_events": [],
+    "blackout_at_signal_bar": false,
+    "entries_stop_et": "1300",
+    "close_out_et": "1345",
+    "flatten_due": false,
+    "session_note": "2026-11-25 is the early_flatten special session: hold_overnight=1 does NOT extend it. The three open names must be closed by 13:45 ET; that duty belongs to the pam-watch session owning each position, not to a tick that places nothing. 1230B is inside the entry window, so the absence of an entry below is a candidate/policy outcome, not a clock refusal."
+  },
+
+  "label": "1230B from ONE call: python3 scripts/wait_bar_close.py --half B -> 'NOWAIT the latest bar closed more than 30 s ago' + 'LABEL 1230B'. No hand-derived label, no hand-written sleep.",
+
+  "slice": {
+    "file": "cloud/state/runs/2026-11-25/scan_slice_2026-11-25.csv",
+    "rows": 120,
+    "half_B_names": 60,
+    "names_command": "python3 scripts/scan_slice.py --slice-file cloud/state/runs/2026-11-25/scan_slice_2026-11-25.csv --half B --print-names",
+    "note": "Frozen slice used as-is, unpiped (the 1200B truncation defect was caused by piping --print-names through tail, so it was not piped here). pam-scan was not dispatched."
+  },
+
+  "book": {
+    "acc_id": "5830214",
+    "market": 100,
+    "flat": false,
+    "positions": [
+      {"symbol": "US.NVDA", "qty": 11, "cost": 164.715, "cur_price": 144.251, "unrealized": -225.104},
+      {"symbol": "US.CRWD", "qty": -9, "cost": 205.54, "cur_price": 200.54, "unrealized": 45.0},
+      {"symbol": "US.TSLA", "qty": 7, "cost": 388.46, "cur_price": 367.955, "unrealized": -143.535}
+    ],
+    "resting_orders": "none - sim_trade_history_order_list read to the end (page 1 has_more=true next_key 3305471, page 2 has_more=false next_key 0); every row on both pages is terminal (status 4 or 5); newest row create_time 1795553254000000 is yesterday's DASH close, so no order of any kind is live in this book",
+    "evidence": "This step-3 read is the flatness evidence required by the procedure.",
+    "half_B_slot_use": "0 of 5 - none of NVDA/CRWD/TSLA is a half-B slice name (they sit in half A and in older sessions), so the gate would have counted 0 held names against my slots; had a gate run I would have passed --held US.NVDA,US.CRWD,US.TSLA per the ALL-halves rule.",
+    "watchers": "each open position already owns its pam-watch session, which holds its stop and carries the 13:45 ET close-out"
+  },
+
+  "data_calls": {
+    "m15_turn": "ONE turn: quote_cur_kline (ktype 7, num 370, autype 1) per half-B name, one quote_market_snapshot for the 60-name block, sim_trade_position_list and sim_trade_history_order_list for acc_id 5830214 market 100.",
+    "throttle": "The first turn returned ret_code 0 for 30 of 60 kline calls (MCD..HOOD) and ret_code -11 rate_limited for the other 30 (CEG..HPQ) with 'retry after 37-43s' - the known shared-login quote throttle, not an outage. Repaired in three rounds after 42-45 s backoffs: 12 names (CEG..EOG) all ret_code 0, 12 names (PFE..CVS) all ret_code 0, 6 names (ACN..HPQ) all ret_code 0. Every one of the 60 names therefore has a real M15 answer on disk; nothing was left unscanned.",
+    "snapshot": "quote_market_snapshot for the block returned ret_code 0 (163 KB, /tmp/tool-outputs/mcp_20629ea7d6bf96288474862e.txt).",
+    "history_page2": "ret_code 0, has_more false.",
+    "frame_hygiene": "Before the scan, /tmp/m15 was rebuilt as one symlink per code to the NEWEST payload whose median time_key spacing is exactly 900000 ms, then verified: 60 of 60 names linked, 0 skipped as non-M15, and every one of the 60 payloads' newest time_key = 1795627800000 (12:30:00 ET). This is the guard against the 1200B HTF-displacement contamination and against scanning the previous bar from stale payloads."
+  },
+
+  "scan": {
+    "cmd": "python3 scripts/scan_slice.py --tick 1230B-scan --date 2026-11-25 --half B --slice-file ... --out /data/out/.../1230B-scan.json --candidates-out /data/out/.../1230B-candidates.json --payload '/tmp/m15/*.txt' --snapshot-payload '/tmp/tool-outputs/mcp_20629ea7d6bf96288474862e.txt'",
+    "exit": 0,
+    "result": "screened 60 / not screened 418 of 478 orderable names; signal_bar=1795627800000 (2026-11-25 12:30:00 ET) scanned=60 missing=0 signals=1 rejected_names=59; names_missing_bars=[]; errors_and_notes=[]",
+    "reject_breakdown": {"current_bar_is_not_an_EXE_sign": 11, "no_setup_pattern_completed": 48},
+    "frame_proof": "Re-checked in the shard itself: 0 of 60 per_name records have newest_bar_time_key_ms != 1795627800000. This is a full 60-name scan of the 12:30 bar, not a short or stale tape.",
+    "shard": "/data/out/cloud/state/runs/2026-11-25/1230B-scan.json"
+  },
+
+  "candidates": {
+    "count": 1,
+    "file": "/data/out/cloud/state/runs/2026-11-25/1230B-candidates.json",
+    "deferred_by_lp_pool": "none - 1 signal is below lp_pool_size=12, so it went to HTF testing",
+    "levels": [
+      {"symbol": "US.VZ", "setup_class": "FS-continuation", "side": "long", "entry": 47.785, "zone": [47.785, 47.925], "stop": 47.645, "target": 48.125, "qty": 522, "risk": 75.69, "notional": 24946.38, "atr20": 0.1805, "net_target_reward_after_friction": 171.813348, "net_reward_risk": 2.18184955977557, "estimated_fees": 3.056652, "book": "loose", "flags": ["preliminary_sizing", "degraded_bullet"], "pass": true}
+    ]
+  },
+
+  "lp_verify": {
+    "cmd": "python3 scripts/lp_verify.py --candidates /data/out/cloud/state/runs/2026-11-25/1230B-candidates.json --params /data/clone/cloud/state/inputs/pam_params.csv --out /data/out/cloud/state/runs/2026-11-25/1230B-candidates-lp.json",
+    "exit": 0,
+    "result": "0 strict / 1 loose of 1; strict_only=true -> 0 go to the gate, 1 dropped or deferred",
+    "codes_with_series": ["US.VZ"],
+    "bars_zero_names": "none - VZ was tested on real daily (250 bars) and H1 (370 bars) quote_cur_kline answers, both pulled in ONE turn holding only those two calls, with lp_verify in the NEXT turn. The single note is that the market-snapshot payload holds no kline rows, which is expected. So this is a genuine loose tape, not a data gap.",
+    "reason": "VZ long-loose: 'no live unbreached low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it'",
+    "file": "/data/out/cloud/state/runs/2026-11-25/1230B-candidates-lp.json"
+  },
+
+  "gate": "not dispatched - lp_verify returned 0 strict candidates, so the gateable list is empty and VZ sits in deferred_not_gated, which is never gated. No gate_batch plan/decide call was made, so no broker payload was hand-saved this tick and no rule-15 entry batch was collected (there was no entry decision to evidence).",
+
+  "n113_disagreement_note": "The single candidate US.VZ (book=loose, lp_verified=false) was dropped only for absent HTF liquidity-pool confluence. The classify rule says an absent LP downgrades the label and does not veto the trade; it is books_allowed=strict in pam_params.csv that turns the downgrade into a veto, so this is recorded as a policy consequence for pam-4-report, not as a per-name reject to re-litigate. VZ was otherwise a pass=true candidate with positive net target reward after friction (171.81 USD, RR 2.18) and preliminary size 522 at risk 75.69.",
+
+  "session_entry_blocker": {
+    "status": "entries blocked account-wide for 2026-11-25, independent of LP",
+    "evidence_by_my_own_read": "cloud/state/risk in the fetched clone holds 547 records; 17 of them mention 2026-11-25, and the nav/baseline-named field across those same-day records takes 12 distinct values (99303.696 x7, then 99299.026, 99317.611, 99338.37, 99355.024, 99359.876, 99369.088, 99374.721, 99383.661, 99390.276, 99355.024-family singles). That multiplicity is the conflicting-persisted-opening-NAV condition compliance reports as risk_state_unavailable; the field was matched by key-name substring in my read, not by a schema guarantee, so quote it as an observed count rather than a per-record schema claim.",
+    "action_taken": "NONE that writes to the journal. I deliberately did not run --mode book with a new lead snapshot this tick: a further same-day opening-NAV record adds a 13th value and deepens the conflict rather than resolving it, and there was no entry decision pending. Trend: 1200B recorded 15 same-day records, my read finds 17 - the conflict is still being fed by other batches, which is a bookkeeper/reviewer matter, not something a tick may reset (rule 14: no automatic reset, no editing or deleting journal records).",
+    "carried_from": "0945B on-record verdict: compliance --mode book exit=2 pass=false reject_reasons=risk_state_unavailable: conflicting persisted opening NAV"
+  },
+
+  "executor": "not dispatched - no gateable candidate and no hand-off.",
+
+  "reconcile": "not dispatched, no order was placed or amended this tick, no stage reported a halt, a flatten flag, an unconfirmed readback or a persistence failure, and no stage errored after an order could have been sent; the pam-watch sessions own the three open stops and the 13:45 ET close-out.",
+
+  "report": "not dispatched. The empty-tick short path in its literal form was NOT satisfied (the scan produced 1 candidate and the book is not flat), so this sentence states why no downstream child had work: the gateable list after lp_verify is empty under books_allowed=strict, there is no entry decision to evidence, nothing was placed, and a report child costs ~10 minutes to restate the shards. Heartbeat row 1230B_heartbeat.csv (plus a correction row, because the tick_heartbeat template hardcodes 'scan signals 0 of 60 names' and 'flat book', both wrong here - 1 signal and three open positions) is the evidence; the next report stage and the EOD report fold this shard into DECISION_LOG.csv with the idempotent pam_ledger.py --fold (N52).",
+
+  "stage_skipped_or_errored": "none - scan and lp_verify completed with exit 0 on a full 60-name tape; the quote throttle was repaired inside this tick and left no unscanned name; gate/executor/reconcile/report had no input to act on.",
+
+  "artifacts_pushed": [
+    "cloud/state/runs/2026-11-25/1230B-scan.json",
+    "cloud/state/runs/2026-11-25/1230B-candidates.json",
+    "cloud/state/runs/2026-11-25/1230B-candidates-lp.json",
+    "cloud/state/runs/2026-11-25/1230B_heartbeat.csv",
+    "cloud/state/runs/2026-11-25/1230B-leadB-tick.json"
+  ]
+}

@@ -1,0 +1,45 @@
+{
+ "mode": "watch",
+ "symbol": "US.GOOGL",
+ "session_id": "pam-watch-2026-11-23-GOOGL",
+ "date_et": "2026-11-23",
+ "record": {"direction": "short", "open_qty": "-22", "entry_fill": "281.839", "stop_trigger": "281.82", "target_price": "279.32", "target_order_id": null},
+ "breach": {
+  "first_quote_at_or_through_trigger": {"et": "2026-11-23 10:24:43", "last_price": 281.97, "trigger": "281.82", "band_pct_from_trigger": 0.053},
+  "confirmation": {"position_cur_price": "282.27", "position_qty": "-22", "history": "complete 2 pages, no GOOGL close pending (statuses all 4/5), no sibling target leg"},
+  "cycle_reads_et": "10:24:41-10:25:57"
+ },
+ "pre_close_chain": {
+  "snapshot": "cloud/state/runs/2026-11-23/googl-watch-close-snapshot.json",
+  "captured_at": "2026-11-23T15:24:41+00:00",
+  "book_first_pass": false,
+  "risk_record": "cloud/state/risk/risk-ab33c17ce03d239adabd00cd0c77fe6a478d2148f8acb54ece94f9f2fa7296f1.json",
+  "publish": "PUSHED 00188d1ea249acc2e51f59d5956fc6853558f872",
+  "refetch": "FETCHED 00188d1ea249acc2e51f59d5956fc6853558f872",
+  "recheck_pass": true,
+  "close_order_slots": 198,
+  "observation_persisted": true,
+  "valid_until": "2026-11-23T15:32:41+00:00"
+ },
+ "action": {
+  "type": "close",
+  "exit_reason": "stop",
+  "order_id": "3308861",
+  "order": "BUY 22 MARKET order_trade_time_type=1 acc 5830214",
+  "placed_at_et": "2026-11-23 10:27:5x",
+  "fill": {"status": 4, "cum_qty": "22", "avg_fill_price": "282.74"},
+  "slippage": "fill 282.74 vs trigger 281.82 = +0.92/sh vs entry fill 281.839 = +0.901/sh on a 22-share short",
+  "mechanism_note": "monitor-fired market close; no close-side limit ever filed (N84 avoided)"
+ },
+ "protection": {"open_qty": "-22", "stop_trigger": "281.82", "stop_mechanism": "watch_session", "target_order_id": null, "sibling_cancelled": null, "handed_off_at_et": null, "book_after": "GOOGL qty 0 (readback 15:27:52Z)", "verified": true},
+ "post_exit": {
+  "record_close": "CLOSED /data/out/cloud/state/protection/US_GOOGL.json (stop)",
+  "cash_total_asset": "99442.28",
+  "positions_flat": true,
+  "realized_pnl_from_position_row": "-19.822",
+  "snapshot": "cloud/state/runs/2026-11-23/googl-watch-postexit-snapshot.json",
+  "captured_at": "2026-11-23T15:27:52+00:00",
+  "account_note": "GOOG close 3308860 was its own watcher (pam-watch-2026-11-23-GOOG), not this session"
+ },
+ "watch_done": "stop"
+}

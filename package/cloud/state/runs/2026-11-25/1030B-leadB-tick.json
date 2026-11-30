@@ -1,0 +1,123 @@
+{
+  "produced_by": "pam-2-lead (HALF=B), inline scan + inline gate, no pam-scan/pam-gate children",
+  "tick_label": "1030B",
+  "half": "B",
+  "session_date_et": "2026-11-25",
+  "label_source": "scripts/wait_bar_close.py --half B printed LABEL 1030B (bar ending 10:30:00 ET; D3 wait ran inside the 30-60 s window, label never hand-derived)",
+  "signal_bar_time_key_ms": 1795620600000,
+  "signal_bar_epoch_s": 1795620600,
+  "signal_bar_et": "2026-11-25 10:30:00 ET",
+  "duplicate_guard": "no 1030B-* shard existed in the clone or on the fetched tip at tick start, so this bar was not already evaluated",
+  "transport": {
+    "fetch_at_tick_start": "sh /data/workspace/pam_state.sh --fetch-only -> FETCHED 6dbc593a171afa344fe7cdd47ba4e4e348b985b7 (re-used session: fetch, not a fresh clone; FETCHED sha = remote sha)",
+    "staging": "all shards written under /data/out/cloud/state/runs/2026-11-25/ (PAM_STAGE), never into /data/clone"
+  },
+  "clock": {
+    "command": "python3 scripts/compliance.py --mode clock (run from the fetched clone, no --now)",
+    "exit": 0,
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "now_et": "2026-11-25T10:40:16.953155-05:00",
+    "session_date_et": "2026-11-25",
+    "special_session": "2026-11-25 early_flatten: entries_stop_et 1300, close_out_et 1345",
+    "flatten_due": false,
+    "blackout": {"status": "open", "entries_blocked": false, "events": [], "window_minutes": 15, "min_stars": 3}
+  },
+  "params_of_record": {
+    "source": "/data/clone/cloud/state/inputs/pam_params.csv (md5 d36d49ba...), rule 5 - the clone copy governs",
+    "books_allowed": "strict",
+    "gate_max_candidates": "5",
+    "lp_pool_size": "12",
+    "pipeline_slots": "5",
+    "slot_pct_nav": "25",
+    "scan_slice_size": "120 (frozen slice today = 120 names; half B block = 60)",
+    "scan_kline_num": "370",
+    "scan_bars_keep": "60",
+    "entry_order_type": "market",
+    "entry_max_drift_atr": "0.5",
+    "exec_fast_path": "1",
+    "executor_budget_seconds": "240",
+    "compliance_max_age_seconds": "480",
+    "cash_floor": "5000",
+    "per_ticker_notional_cap": "35000",
+    "risk_per_bullet": "100",
+    "hold_overnight": "1, but 2026-11-25 is a special session: entries stop 1300 ET, close-out 1345 ET",
+    "sim_account_id": "5830214",
+    "divergence_recorded": "the mounted /data/workspace/pam_params.csv (md5 cde3b066..., NEWER than the clone copy) disagrees: scan_slice_size=480, gate_max_candidates=2, lp_pool_size=20, pipeline_slots=2, slot_pct_nav=6, plus an added row pipeline_leads,8. I did NOT adopt those values silently and did NOT change the frozen 120-name slice that lead A's 0930 tick already published for today; the divergence is unresolved and is recorded here and in the tick shard for pam-4-report / the operator to reconcile in the repo."
+  },
+  "data_calls": {
+    "m15_frame_params": {"ktype": 7, "num": 370, "autype": 1},
+    "m15_frames": 60,
+    "first_pass": "quote_cur_kline for 60 half-B names in one turn + one quote_market_snapshot for the block + sim_trade_position_list + sim_trade_history_order_list (page 1 has_more=true next_key 3305471, page 2 read to has_more=false, so ALL pages)",
+    "throttle": "30 of the 60 M15 calls returned ret_code -11 (rate limit exceeded, retry after ~38 s) on the first pass - shared-login quote throttle, expected",
+    "repair": "4 backoff rounds (sleep 35, sleep 35, sleep 33 between rounds; 7-10 names per round). Round A re-throttled BA, FCX and RTX; they succeeded in round B. Every name ended ret_code 0; no name retried more than twice.",
+    "snapshot_payload": "quote_market_snapshot (60 codes) answered as a /tmp/tool-outputs file; never transcribed",
+    "htf_pulls": "8 calls for the 4 candidate names: quote_cur_kline daily (ktype 2, num 250, autype 1) and quote_cur_kline H1 (ktype 9, num 370, autype 1) per name, no start/end (quote_history_kline is not used: its per-target -12 quota blanked new names on 2026-11-24). All 8 returned ret_code 0. In the NEXT turn (never the same turn) lp_verify read them.",
+    "tool_name_note": "this session exposes the broker tools under their mcp__moomoo-mcp__* registered names; those calls succeeded, so the bare-name instruction was satisfied by using the names actually present in the tool list."
+  },
+  "scan": {
+    "command": "python3 scripts/scan_slice.py --tick 1030B-scan --date 2026-11-25 --half B --slice-file /data/clone/cloud/state/runs/2026-11-25/scan_slice_2026-11-25.csv --out /data/out/cloud/state/runs/2026-11-25/1030B-scan.json --candidates-out /data/out/cloud/state/runs/2026-11-25/1030B-candidates.json",
+    "printed": "signal_bar=1795620600000 (2026-11-25 10:30:00 ET) scanned=60 missing=0 signals=4 rejected_names=56",
+    "coverage": "screened 60 / not screened 418 of 478 orderable names; names_missing_bars empty - no MISSING BARS, no rerun needed, no pam-scan fallback",
+    "signal_bar_matches_label": true,
+    "reject_breakdown": {"current_bar_is_not_an_EXE_sign": 21, "no_setup_pattern_completed": 35},
+    "totals": {"candidate_count": 4, "gross_notional_usd": 99512.29, "gross_risk_realized_usd": 272.21, "nav_usd": 99935},
+    "candidates_in_scan_order": [
+      {"symbol": "US.GE", "setup_class": "DR", "direction": "long", "book": "loose"},
+      {"symbol": "US.WFC", "setup_class": "FS-continuation", "direction": "short", "book": "loose"},
+      {"symbol": "US.EOG", "setup_class": "UR", "direction": "short", "book": "loose"},
+      {"symbol": "US.COP", "setup_class": "UR", "direction": "short", "book": "loose"}
+    ]
+  },
+  "lp_verify": {
+    "command": "python3 scripts/lp_verify.py --candidates /data/out/cloud/state/runs/2026-11-25/1030B-candidates.json --params /data/clone/cloud/state/inputs/pam_params.csv --out /data/out/cloud/state/runs/2026-11-25/1030B-candidates-lp.json",
+    "printed": "0 strict / 4 loose of 4; strict-only: 0 go to the gate, 4 dropped or deferred",
+    "strict_only": true,
+    "codes_with_series": ["US.COP", "US.EOG", "US.GE", "US.WFC"],
+    "deferred_not_gated": ["US.GE", "US.WFC", "US.EOG", "US.COP"],
+    "no_data_gap": "all four names have real daily (250-bar) and H1 (370-bar) series, so this is a genuine clean-tape-for-strict result, not a -12 quota blanking a candidate",
+    "note_verbatim": "mcp_82c1f46fcd5b21ffb681a5b7.txt holds no kline rows - inspected: that payload is the quote_market_snapshot answer (data.snapshot_list, ret_code 0), which lp_verify globs alongside the kline files and skips; no kline frame reported bars=0, so the single rerun clause does not apply and lp_verify was run once.",
+    "shard": "/data/out/cloud/state/runs/2026-11-25/1030B-candidates-lp.json (candidates: [])"
+  },
+  "gate": {
+    "dispatched": false,
+    "reason": "the lp file holds 0 strict candidates and books_allowed=strict, so there is nothing to gate: gate_batch.py was not run for this tick (empty-candidate path - plan would print 0 broker calls). The four loose names (GE, WFC, EOG, COP) sit in deferred_not_gated and are never gated under strict-only, per the standing constraint."
+  },
+  "executor": {
+    "dispatched": false,
+    "reason": "dispatch_ready cannot exist with an empty lp file; no hand-off path, no approved order, nothing to place."
+  },
+  "book": {
+    "acc_id": "5830214",
+    "market": 100,
+    "read_with": "sim_trade_position_list + sim_trade_history_order_list (both pages) in the step-3 turn; sim_trade_* family only, no account_* call was made at any point",
+    "flat": false,
+    "positions": [
+      {"symbol": "US.NVDA", "qty": "+11"},
+      {"symbol": "US.CRWD", "qty": "-9"},
+      {"symbol": "US.TSLA", "qty": "+7"}
+    ],
+    "half_b_overlap": "none of the three carried positions is a half-B name; half B holds no slot of its own",
+    "resting_orders": 0,
+    "history": "every history row terminal (status 4/5), so nothing is live or unconfirmed",
+    "cash_note": "NAV total_asset 99358.801 USD, long_mv 4120.39, short_mv -1787.805 at this tick's read"
+  },
+  "risk_journal": {
+    "observations_in_clone_journal": 540,
+    "daily_halt_line": "2% below the session-opening broker NAV: with today's baselines around 99288-99304 that is roughly 97314; live NAV 99358.801 is ABOVE it, so no daily halt is tripped",
+    "portfolio_halt_line": "5% drawdown from the maximum observed broker NAV (peak seeded by initial capital ~100000) -> about 95000; live NAV 99358.801 is above it, so the portfolio halt is not latched",
+    "override": "cloud/state/inputs/override.json mode=none, ticks_paused=false",
+    "entries_blocked_instead_by": "the fail-closed book-check answer risk_state_unavailable: conflicting persisted opening NAV, already logged today by the 0930B / 0945A / 0945B legs (nine same-day opening-NAV baselines, one per rule-15 batch). Entries are blocked account-wide for this session regardless of LP, so even a strict candidate could not have been approved.",
+    "no_new_baseline_minted": "I deliberately did NOT run a fresh collect/publish/check batch this tick: it would have added a tenth duplicate same-day opening-NAV baseline and deepened the conflict, and rule 15 only requires the book evidence cycle when a decision is being made. The read-only position/history/cash reads above are this tick's flatness and halt evidence."
+  },
+  "reconcile": {
+    "dispatched": false,
+    "reason": "reconcile: not dispatched, no order placed or amended this tick; the three carried positions (NVDA, CRWD, TSLA) each keep their own pam-watch session which owns their stops, and no stage reported a halt trip, a flatten flag, an unconfirmed readback or a persistence failure"
+  },
+  "report": {
+    "dispatched": false,
+    "reason": "report: not dispatched, empty tick, heartbeat row folded by the next report stage. Evidence persisted as 1030B-scan.json, 1030B-candidates.json, 1030B-candidates-lp.json, 1030B_heartbeat.csv (plus the correction row) and this shard; the EOD report folds every shard with pam_ledger.py --fold."
+  },
+  "heartbeat_boilerplate_correction": "tick_heartbeat.py templates two clauses that are false for this tick and the correction row in 1030B_heartbeat.csv fixes them: (1) 'scan signals 0 of 60 names' - the scan actually printed signals=4 (all four loose); (2) 'empty candidate file, flat book' - the candidate file held 4 names and the book is NOT flat (NVDA +11, CRWD -9, TSLA +7). The conclusion is unchanged: 0 strict candidates means nothing reaches the gate.",
+  "verdict": "1030B half B: 60 of 60 names scanned with complete coverage despite 30 initial -11 throttles (repaired in 4 backoff rounds), 4 setups fired (GE DR long, WFC FS-continuation short, EOG UR short, COP UR short) and lp_verify judged all four loose against real daily+H1 series -> 0 strict candidates under books_allowed=strict, so nothing was gated, no executor, no reconcile, no report child, and no order touched the account. Independently, entries are already blocked for this session by the fail-closed conflicting-opening-NAV book state. Book unchanged at NVDA +11 / CRWD -9 / TSLA +7, NAV 99358.801, zero resting orders, both halt thresholds clear."
+}

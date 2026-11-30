@@ -1,0 +1,108 @@
+{
+  "role": "pam-2-lead",
+  "tick_label": "1115",
+  "session_date_et": "2026-11-20",
+  "signal_bar_time_key_ms": 1795191300000,
+  "signal_bar_et": "2026-11-20 11:15:00 ET",
+  "mode": "inline-scan-and-gate",
+  "transport": {
+    "fetched_sha": "9f526f515ebcbb81febfa44cbe8974364de6b5a0",
+    "remote_at_fetch": "9f526f515ebcbb81febfa44cbe8974364de6b5a0",
+    "gate_risk_push": "NO_LOCAL_CHANGES HEAD=41f20d276ae6de213950c2835d522aed2c6ed663 remote_verified=41f20d276ae6de213950c2835d522aed2c6ed663",
+    "lead_shard_push": "PUSHED fc143c820d3b8127ea86b8bc745913ea05a148b8",
+    "executor_shard_head": "f9a445b2222d64154d96f5c9b4cf5ea63f007c10"
+  },
+  "clock": {
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "now_et": "2026-11-20T11:28:23.061405-05:00",
+    "blackout_status": "open",
+    "flatten_due": false,
+    "hold_overnight": true
+  },
+  "scan": {
+    "driver": "scripts/scan_slice.py",
+    "scan_slice_size": 60,
+    "names_scanned": 60,
+    "screened_of_orderable": "60 / 478",
+    "missing_bars": 0,
+    "signals": 9,
+    "rejected_names": 51,
+    "gate_cap": 5,
+    "deferred_by_gate_cap": ["US.LRCX", "US.MA", "US.OKTA", "US.PEP"],
+    "shard": "cloud/state/runs/2026-11-20/1115-scan.json",
+    "candidates": "cloud/state/runs/2026-11-20/1115-candidates.json"
+  },
+  "lp_verify": {
+    "shard": "cloud/state/runs/2026-11-20/1115-candidates-lp.json",
+    "strict": 2,
+    "loose": 3,
+    "bars_zero": "none reported",
+    "detail": {
+      "US.GOOGL": "loose  no live unbreached low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+      "US.TSLA": "loose  no live unbreached low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+      "US.META": "strict lp=575.745617323 dist=0.0",
+      "US.COHR": "strict lp=196.12 dist=0.9159",
+      "US.XOM": "loose  no live unbreached high swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it"
+    }
+  },
+  "gate": {
+    "driver": "scripts/gate_batch.py --phase plan/decide",
+    "plan": "cloud/state/runs/2026-11-20/1115-plan.json",
+    "plan_sha256": "17782ac4e6709103e0094acb1d553075b4cc518711933daa853d351ad9cf2188",
+    "shard": "cloud/state/runs/2026-11-20/1115.json",
+    "csv": "cloud/state/runs/2026-11-20/1115-gate.csv",
+    "handoff": "cloud/state/runs/2026-11-20/1115-handoff.json",
+    "captured_at": "2026-11-20T16:30:08.799024+00:00",
+    "broker_calls": 14,
+    "evidence_not_persisted": 0,
+    "expired_at_check": 0,
+    "orders_placed_by_gate": 0,
+    "dispatch_ready": true,
+    "verdicts": {
+      "US.GOOGL": "PASS long x49 ref 277.25 book=loose lp_verified=false valid_until 2026-11-20T16:34:08.799024+00:00",
+      "US.META": "PASS long x34 ref 573.90 book=strict lp_verified=true valid_until 2026-11-20T16:34:08.799024+00:00",
+      "US.TSLA": "REJECT R1 + entry_drift_beyond_collar",
+      "US.COHR": "REJECT R1 + entry_drift_beyond_collar",
+      "US.XOM": "REJECT entry_drift_beyond_collar"
+    }
+  },
+  "book_at_tick_start": {
+    "flat": true,
+    "evidence": "sim_trade_position_list V qty 0 mv 0, DELL qty 0 mv 0; sim_trade_history_order_list pagination.has_more=false with every row status 4 or 5; no order placed or amended by the lead this tick",
+    "nav": "99940.896"
+  },
+  "executor": {
+    "thread": "sthr_00w2zq6lr4b289h380bj",
+    "dispatched_with": "advisory hand-off path cloud/state/runs/2026-11-20/1115-handoff.json; serial entries GOOGL then META; own fresh rule-15 cycle authoritative",
+    "result": "verified=true",
+    "shard": "cloud/state/runs/2026-11-20/1115-executor.json",
+    "entries": {
+      "US.GOOGL": "MARKET buy 61 = order 3305471, placed 16:34:07Z, FILLED 61 @ 276.705 (status 4, no remainder); target SELL limit 61 @ 281.60 = 3305481 live status 2; stop trigger 275.40 recorded place=never; own cycle size 61, valid_until 2026-11-20T16:37:20.541007+00:00, snapshot googl-a2-snapshot.json sha256 993a247cc8dae2b1c65c40586ca7fa727d1d7a8ce518d4d0f356494ac0c82921, fill vs reference 276.90 = -0.195 favourable",
+      "US.META": "MARKET buy 50 = order 3305491, placed 16:36:35Z, FILLED 50 @ 574.385 (status 4, no remainder); target SELL limit 50 @ 582.60 = 3305495 live status 2; stop trigger 571.60 recorded place=never; own cycle size 50, captured_at 16:35:50.284876Z, valid_until 16:39:50.284876Z, snapshot meta-a4-snapshot.json sha256 fe58a38d6e6cb1699d9cd7aabfd2cf6b3f7badc9f3905df770743bf6ef6f4160, fill vs reference 573.41 = +0.975 adverse = 0.153 x atr20 6.3668, inside the 0.5 ATR collar"
+    },
+    "post_entry_risk_cycles": {
+      "US.GOOGL": "exec-GOOGL-postentry-snapshot.json sha256 46bb5f51309b06c352e9f47fa8663e2291590efac12ab866eca1dd41c9103449 -> PUSHED b6d2b97, refetch matched, rerun pass=true, slots 193, NAV 99939.296, observation acd02a27",
+      "US.META": "exec-META-postentry-snapshot.json sha256 4336bccfad8ff032959e776033eb450977fe9d88975a993108dcb64e26ad3d05 -> PUSHED 9df0976, refetch matched, rerun pass=true, slots 191, NAV 99968.511, observation 7c0a46a4"
+    },
+    "halts": "no daily halt, no portfolio halt, flatten_required false, entry_allowed true throughout",
+    "protection": "cloud/state/protection/US_GOOGL.json (b3213d7) and US_META.json (00aec32) written and PUSHED; watchers WATCH STARTED <QCA_SESSION_ID> (GOOGL) and <QCA_SESSION_ID> (META), both HTTP 200; stop_mechanism watch_session for both; pam-monitor fallback schedule <QCA_SCHEDULE_ID> left paused because both watchers started cleanly",
+    "book_at_close_of_tick": {
+      "positions": "US.META 50 (qty_avbl 0, locked by target 3305495), US.GOOGL 61 (qty_avbl 0, locked by 3305481), US.V 0, US.DELL 0",
+      "live_orders": "2 target limits (3305481, 3305495), no stop orders (none exist on this API)",
+      "cash": "54339.661",
+      "total_asset": "99968.511",
+      "history": "complete (has_more=false), no other live legs"
+    }
+  },
+  "reconcile": "not dispatched, executor verified, watcher owns stops - executor returned verified: true with both market entries status 4 and no remainder, both target legs read back live status 2, both post-entry risk cycles refetch-matched, so per policy the two pam-watch sessions own the stop triggers",
+  "report": "not dispatched, no halt, no flatten flag, no unconfirmed readback and no persistence failure reported by any stage; heartbeat/gate/executor rows fold into DECISION_LOG.csv at the next pam-4-report run via pam_ledger.py --fold",
+  "notes": [
+    "no stage cited an absent HTF LP confluence as a veto, so no books_allowed disagreement to record; GOOGL passed on the loose book with lp_verified=false as the N113 D3 amendment allows",
+    "label 1115 came from scripts/wait_bar_close.py (NOWAIT path), not hand-derived",
+    "SIZE DISAGREEMENT RECORDED (not resolved silently): gate approved_order sizes were GOOGL x49 and META x34; the executor's own fresh gate_batch cycles returned sizing.size 61 and 50 and it traded those, per dispatch authority. Both numbers come from the same script at different evidence timestamps; the executor's is the later full snapshot and was not resized after PASS, so the fill sizes 61/50 stand as the book. The pre-screen plan rows in the same pipeline printed 54 and 30.",
+    "DISCLOSURE FROM EXECUTOR: on the META cycle it added US.GOOGL to the quote_market_snapshot code_list printed by its own plan (the raw snapshot contract requires a quote row for every held/pending name and GOOGL was then long with a live target). Response stored unmodified - recorded here as a deviation from the plan's literal call list, not as a fabrication.",
+    "the sim API cannot rest a stop order (STRATEGY.md 11.1); stop triggers 275.40 (GOOGL) and 571.60 (META) are enforced by the watch sessions, not by the venue",
+    "TSLA/COHR/XOM were not re-litigated this tick; they were gate rejects on drift collar / R1 and displaced_queue was unchanged (displaced=0)"
+  ]
+}

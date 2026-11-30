@@ -1,0 +1,89 @@
+{
+  "tick": "1000A",
+  "lead": "A",
+  "session_date_et": "2026-11-23",
+  "signal_bar_epoch": 1795446000000,
+  "signal_bar_et": "2026-11-23 10:00:00 ET",
+  "status": "COMPLETE_GATE_REJECT",
+  "entry_window": "OPEN",
+  "clock_entries_allowed": true,
+  "clock": {
+    "reason": "entry_window",
+    "blackout": "open, 0 events",
+    "flatten_due": false,
+    "hold_overnight": true,
+    "checked_at_et": "2026-11-23T10:10:57-05:00 (compliance.py --mode clock, exit 0)"
+  },
+  "coverage": {
+    "block_size": 60,
+    "names_scanned": 60,
+    "names_missing_bars": 0,
+    "other_blocks_not_mine": 418,
+    "cause_of_earlier_throttle": "ret_code -11 rate_limited on the first 60-call kline burst; harvested in batches over several turns, all 60 names persisted, scan ran once with missing=0"
+  },
+  "scan_result": {
+    "signals_found": 30,
+    "signals_rejected": 30,
+    "reject_breakdown": {
+      "current_bar_is_not_an_EXE_sign": 18,
+      "no_setup_pattern_completed": 12
+    },
+    "candidates_handed_to_lp_verify": 20,
+    "deferred_by_pool_cap": ["US.WDC","US.CSCO","US.STX","US.LITE","US.CAT","US.ANET","US.NXPI","US.AMGN","US.MPWR","US.VRT"],
+    "shards": [
+      "cloud/state/runs/2026-11-23/1000A-scan.json",
+      "cloud/state/runs/2026-11-23/1000A-candidates.json"
+    ]
+  },
+  "lp_verify": {
+    "strict": 1,
+    "loose": 19,
+    "books_allowed": "strict",
+    "lp_pool_size": 20,
+    "strict_candidates": ["US.UNH long DR entry 328.28 stop 326.05 target 334.44 lp_level 328.5 lp_source H1 lp_distance_atr 0.0"],
+    "bars_zero_frames": "none",
+    "shard": "cloud/state/runs/2026-11-23/1000A-candidates-lp.json"
+  },
+  "gate": {
+    "dispatched": true,
+    "mode": "inline (gate_batch.py --phase plan then --phase decide), no pam-gate child",
+    "attempt": 1,
+    "complete_cycles": 1,
+    "captured_at": "2026-11-23T15:10:57.539640+00:00",
+    "checked_at": "2026-11-23T15:11:30.106142+00:00",
+    "evidence_age_seconds": 33,
+    "action": "no_entry",
+    "verdict": {
+      "US.UNH": {
+        "pass": false,
+        "dispatchable": false,
+        "rule_ref": "entry_drift_beyond_collar + R1",
+        "reason_if_rejected": "entry_drift_beyond_collar | fee_aware_sizing_or_book_limit",
+        "compliance": "F",
+        "fee_aware_sizing": "F",
+        "basket": "P",
+        "book": "P (strict)",
+        "observed_last_at_evidence": 334.275,
+        "candidate_entry": 328.28,
+        "atr20": 3.9476,
+        "entry_max_drift_atr": 0.5
+      }
+    },
+    "raw_quote_rows_at_evidence": "broker last 334.275 sits 1.51 x ATR20 above the 328.28 signal-bar entry, outside the 0.5 x ATR20 N125 drift collar; sizing was then refused for want of a fresh in-collar entry price, so no size/notional/risk was logged",
+    "shards": [
+      "cloud/state/runs/2026-11-23/1000A-plan.json",
+      "cloud/state/runs/2026-11-23/1000A.json",
+      "cloud/state/runs/2026-11-23/1000A-gate.csv",
+      "cloud/state/runs/2026-11-23/unh-a1-snapshot.json",
+      "cloud/state/risk/risk-30b412e6ca681828b3781e1d23f31fc80772e566f2f30326343d6276a34f6f76.json"
+    ]
+  },
+  "executor": "not dispatched (dispatch_ready=false, no candidate passed the gate)",
+  "book": "FLAT: 0 positions, 0 resting or in-flight orders, executed_orders_lookback 0, every history row terminal; broker NAV 99486.762 at captured_at",
+  "orders_this_tick": "none placed, none amended",
+  "report": "not dispatched, no halt / flatten / readback / persistence failure; the gate CSV reject row and this tick shard are the evidence and the EOD fold appends them to DECISION_LOG",
+  "reconcile": "not dispatched, no order was placed and the book is flat",
+  "interruption_note": "the operator cancelled the first gate turn at 15:08:28Z, after its plan stamped captured_at 15:08:06Z but before its 6 broker answers were saved. Per the evidence rules that attempt was discarded rather than half-saved: clock was rerun (exit 0, entries_allowed=true), a fresh plan stamped captured_at 15:10:57Z, all 6 calls were issued in one turn and all 6 answers were saved verbatim to /tmp/gate before decide. No rescan was run and the 10:00 signal bar was not re-evaluated.",
+  "params": "read from cloud/state/inputs/pam_params.csv in the fetched clone (books_allowed=strict, gate_max_candidates=2, lp_pool_size=20, entry_order_type=market, entry_max_drift_atr=0.5, compliance_max_age_seconds=480)",
+  "follow_up": "the risk observation and unh-a1-snapshot.json were produced by the gate script and staged for push; after PUSHED this lead refetches and requires the observation and its raw snapshot to be present in the clone journal."
+}

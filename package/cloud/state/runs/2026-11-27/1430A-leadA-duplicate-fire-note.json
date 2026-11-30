@@ -1,0 +1,54 @@
+{
+  "kind": "duplicate_fire_note",
+  "date_et": "2026-11-27",
+  "label": "1430A",
+  "half": "A",
+  "written_by": "pam-2-lead (the later of the two lead-A runs on this bar)",
+  "written_utc": "2026-11-27T19:33:30Z",
+  "sibling_commit": "6b917fc",
+  "my_commits": [
+    "a373662020aeea146e0503200c085f22ce9a75f7",
+    "11e716cc0c1380792cc1034a7819b4d78b30fd09"
+  ],
+  "common_fetched_sha": "ad2f6ee685fc0060d6395f4fa956094199dcd623",
+  "sibling_tick_utc": "2026-11-27T19:30:39Z",
+  "my_tick_utc": "2026-11-27T19:31:30Z",
+  "collided_files": [
+    "cloud/state/runs/2026-11-27/1430A-tick.json",
+    "cloud/state/runs/2026-11-27/1430A_heartbeat.csv"
+  ],
+  "detector": "push diffstat showed '1430A-tick.json | 13 ++++++++-----' and '1430A_heartbeat.csv | 2 +-' on a label I believed new; git log then showed 6b917fc ahead of my push",
+  "verdicts_agree": true,
+  "agreement": "both fires: compliance clock ~14:30 ET on 2026-11-27 entries_allowed=false reason=outside_entry_window, entries stop 1245 ET, early close 13:00 ET, calendar flatten_due (not a halt), entry-window CLOSED heartbeat row with signal_bar 1795807800 (19:30:00Z bar END), no klines, no scan, no gate, no executor, no report, no reconcile, flat book, no order placed or amended by either run, no risk record created",
+  "heartbeat_rows_on_tip": 1,
+  "no_immutable_content_touched": "no cloud/state/risk record was read, written, edited or deleted by either fire; nothing in the risk journal is affected",
+  "sibling_shard_verbatim": {
+    "role": "pam-2-lead",
+    "half": "A",
+    "date_et": "2026-11-27",
+    "label": "1430A",
+    "tick_utc": "2026-11-27T19:30:39Z",
+    "fetched_sha": "ad2f6ee685fc0060d6395f4fa956094199dcd623",
+    "compliance_clock": {
+      "checked_at_et": "2026-11-27T14:30:10.703538-05:00",
+      "entries_allowed": false,
+      "reason": "outside_entry_window",
+      "entries_stop_et": "1245",
+      "close_out_et": "1245",
+      "flatten_due": true,
+      "blackout_status": "open",
+      "session_date_et": "2026-11-27"
+    },
+    "action": "no-scan closed-window tick: entries not allowed, kline pull and scan skipped per procedure",
+    "signal_bar": 1795807800,
+    "signal_bar_utc": "2026-11-27T19:30:00Z",
+    "heartbeat": "cloud/state/runs/2026-11-27/1430A_heartbeat.csv",
+    "relay_B": "RELAY SENT <QCA_SESSION_ID> HTTP 200 age_m=14 (fired once, before the heartbeat; no scan/lp_verify stage ran this tick because the clock closed entries)",
+    "gate": "not dispatched, no candidates (entry window closed)",
+    "executor": "not dispatched",
+    "report": "not dispatched, empty tick, heartbeat row folded by the next report stage",
+    "reconcile": "not dispatched, executor verified, watcher owns stops - no order sent this tick and no order path reachable",
+    "book_state": "FLAT on this tick's own read (sim_trade_position_list acc 5830214 market 100 at 2026-11-27T19:30:39Z): same 7 residual rows KO/JPM/STX/COST/NFLX/LIN/NEM, all qty=0 mv=0 qty_avbl=0, sum of today_turnover -134.894 USD, identical quantities and day turnovers to the 1415A read (no fills between ticks); order history NOT re-read this tick - no entry or exit decision depended on it and nothing was placed or amended by this lead",
+    "notes": "14:30:10 ET, 105 min past the 1245 ET entry cutoff on the early-close (13:00 ET) final contest session; calendar flatten_due is not a halt and the book is already flat, so there was nothing to flatten. 1430A absent on the fetched tip ad2f6ee before this run. Carried forward from 1415A for the next pam-4-report: the 1400A heartbeat row still carries signal_bar 1798480800 = 2026-12-28T18:00:00Z (a month off, breaks the 900 s bar-END series 1415A 1795806900 -> 1430A 1795807800); correct it in a new row, never by editing the log. Tool-name note for dispatches: this session registers broker tools only as mcp__moomoo-mcp__*; bare names are rejected."
+  }
+}

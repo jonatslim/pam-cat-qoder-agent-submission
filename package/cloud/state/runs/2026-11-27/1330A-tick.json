@@ -1,0 +1,27 @@
+{
+  "role": "pam-2-lead",
+  "half": "A",
+  "date_et": "2026-11-27",
+  "label": "1330A",
+  "tick_utc": "2026-11-27T18:30:53Z",
+  "fetched_sha": "a9a82f73f3fe0401bf95b97ccd4d5deca68e31ca",
+  "compliance_clock": {
+    "checked_at_et": "2026-11-27T13:30:24.929391-05:00",
+    "entries_allowed": false,
+    "reason": "outside_entry_window",
+    "entries_stop_et": "1245",
+    "close_out_et": "1245",
+    "flatten_due": true,
+    "blackout_status": "open",
+    "session_date_et": "2026-11-27"
+  },
+  "action": "no-scan closed-window tick: entries not allowed, kline pull and scan skipped per procedure",
+  "heartbeat": "cloud/state/runs/2026-11-27/1330A_heartbeat.csv",
+  "relay_B": "RELAY SKIPPED_BUSY <QCA_SESSION_ID> status=running age_m=15 (one call, not retried; lead B missed this chain wake)",
+  "gate": "not dispatched, no candidates (entry window closed)",
+  "executor": "not dispatched",
+  "report": "not dispatched, empty tick, heartbeat row folded by the next report stage",
+  "reconcile": "not dispatched, no order sent this tick",
+  "notes": "13:30:24 ET is past the 1245 ET entry cutoff on the early-close day (market_closes_early_et=1300); flatten_due=true is the calendar cutoff flag; per memory, calendar flatten_due is not a halt. Book state not re-read this tick because no order path was reachable; the per-trade pam-watch sessions own any open stops.",
+  "race_note": "duplicate 1330A firing: remote commit 1354d81 (label 1330A, 'book flat') landed mid-push; rebase conflict resolved to THIS run's files (final 89adc3a). The other run's 'book flat' claim is not evidenced by any read in this session; this shard makes no flatness claim. Heartbeat row count for 1330A on the final remote = 1 (no duplicate DECISION_LOG row)."
+}

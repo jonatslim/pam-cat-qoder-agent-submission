@@ -1,0 +1,145 @@
+{
+  "schema": "pam-lead-tick-shard-v1",
+  "role": "pam-lead",
+  "tick_label": "1230",
+  "session_date_et": "2026-11-19",
+  "fire_utc": "2026-11-19T17:30:06Z",
+  "fire_et": "2026-11-19T12:30:06-05:00",
+  "shard_written_utc": "2026-11-19T17:37:30Z",
+  "transport": {
+    "rule": 1,
+    "command": "sh /data/workspace/pam_state.sh --fetch-only",
+    "result": "FETCHED e05f65d590a5ca405e70e9f343ffe4b1ffc13427 remote=e05f65d590a5ca405e70e9f343ffe4b1ffc13427 files=closed_dates.csv event_blackout.csv fileprobe.csv pam_params.csv",
+    "fetched_equals_remote": true,
+    "source": "clone",
+    "note": "fresh sandbox; /data/clone created by this fetch, no reset performed"
+  },
+  "params_authority": {
+    "authoritative_file": "/data/clone/cloud/state/inputs/pam_params.csv",
+    "mounted_copy_stale": true,
+    "mounted_copy_delta": "/data/workspace/pam_params.csv is missing the six rows the clone carries: scan_slice_size 60, scan_bars_keep 60, scan_kline_num 370, scan_calls_per_turn 20, scan_readback_turns 2, books_allowed strict|loose (N113 / Florence 2026-11-20 D3 amendment). The clone copy was used everywhere on this tick.",
+    "books_allowed": "strict|loose",
+    "key_limits": {
+      "risk_per_bullet_usd": 100,
+      "per_ticker_notional_cap_usd": 35000,
+      "cash_floor_usd": 5000,
+      "daily_loss_fraction": 0.02,
+      "portfolio_drawdown_fraction": 0.05,
+      "compliance_max_age_seconds": 60,
+      "entry_window_et": "0930-1530",
+      "close_out_et": "1545",
+      "sim_account_id": "5830214",
+      "market": 100
+    }
+  },
+  "clock": {
+    "rule": 12,
+    "command": "python3 scripts/compliance.py --mode clock",
+    "cwd": "/data/clone",
+    "exit": 0,
+    "answer": {
+      "entries_allowed": true,
+      "reason": "entry_window",
+      "now_et": "2026-11-19T12:30:24.855544-05:00",
+      "session_date_et": "2026-11-19",
+      "entries_stop_et": "1530",
+      "close_out_et": "1545",
+      "flatten_due": false,
+      "blackout": {
+        "status": "open",
+        "entries_blocked": false,
+        "events": [],
+        "min_stars": 3,
+        "window_minutes": 15,
+        "checked_at_et": "2026-11-19T12:30:24.855544-05:00",
+        "error": null
+      }
+    },
+    "verdict": "new entry PERMITTED this tick (regular session, inside 0930-1530 ET, no blackout, 2026-11-19 is a normal full session in closed_dates.csv and inside the 2026-11-17..2026-11-27 contest window)"
+  },
+  "stage_chain": {
+    "pam_1_scan": {
+      "dispatched": true,
+      "thread": "sthr_00vzkm0kjg4xsb2wizpz",
+      "exit": 0,
+      "shard": "cloud/state/runs/2026-11-19/scan-1230.json",
+      "candidate_file": "cloud/state/runs/2026-11-19/m15-1230-candidates.json",
+      "candidates_count": 0,
+      "coverage": "screened 60 / not screened 418 of 478 orderable names, missing bars 0, data errors none",
+      "signal_bar": "time_key 1795109400000 = 2026-11-19 12:30:00 ET (the bar that closed at this tick)",
+      "reject_breakdown_verbatim": {
+        "no_setup_pattern_completed": 53,
+        "current_bar_is_not_an_EXE_sign": 7,
+        "exe_sign_reject_names": [
+          "UNH",
+          "CVX",
+          "KO",
+          "XOM",
+          "PG",
+          "PEP",
+          "TJX"
+        ]
+      },
+      "exe_sign_tally": {
+        "bullish": 53,
+        "neutral": 7
+      },
+      "sizing_status": "PRELIMINARY - fee+spread estimate only, NOT approval; signal_count 0 so nothing was sized; nav field 99935 is static_nav_basis, NOT a broker NAV and NOT initial capital"
+    },
+    "pam_2_gate": {
+      "dispatched": false,
+      "reason": "STOP AT THE EMPTY STAGE - the scan returned zero candidates, so the gate had nothing to consume. No gate PASS, no gate reject, no entry evidence cycle was run and none was needed. No rank cut was applied by me: all 0 candidates from the scan file would have been handed to the gate in scan order."
+    },
+    "pam_3_executor_entry": {
+      "dispatched": false,
+      "reason": "no gate-approved candidate exists"
+    },
+    "pam_3_executor_reconcile": {
+      "dispatched": false,
+      "sentence": "reconcile: not dispatched, book flat, no orders this tick, monitor owns stops",
+      "basis": [
+        "no order was placed, amended or cancelled by any role on this tick (scan is tool-less, gate and executor-entry never ran)",
+        "the newest pam-monitor shard in origin at fetch time, 20261119-172629-m11_monitor_executor.json (read at 17:26:29Z / 12:26:29 ET), reported open_qty 0, positions [], pending_orders 0, all history statuses terminal, NAV 100041.536, CLEAN with drawdown.observation_persisted true",
+        "pam-monitor fires every minute and owns every stop (N12/W-speed); a tick-end RECONCILE audit would have started a second watcher over nothing"
+      ],
+      "post_tick_confirmation": "pam-4-report performs its own fresh cash/positions/ALL-history collect, publish, refetch and check this tick, so the flat-book claim is re-evidenced by the reporter's snapshot rather than resting on the 12:26 ET monitor shard"
+    },
+    "pam_4_report": {
+      "dispatched": true,
+      "reason": "a no-signal tick is a complete outcome but still owes its decision-log row (N52) and its persistence"
+    }
+  },
+  "no_entry_this_tick": {
+    "verdict": "NO ENTRY, NO ORDER",
+    "why": "the tape produced no qualifying setup on the 12:30 ET bar - 0 signals from 60 names with 0 missing bars and 0 data errors, so the absence is a real no-signal tick, not a failed screen",
+    "entries_still_permitted_after_this_tick": true,
+    "next_ticks": "12:45, 13:00, 13:15, 13:30, 13:45, 14:00, 14:15, 14:30, 14:45, 15:00, 15:15 ET; entries hard-stop 15:30 ET, flatten 15:45 ET"
+  },
+  "disagreements_to_log": {
+    "gate_vs_classify_absent_lp": "NONE this tick - no candidate was rejected and no gate or executor verdict exists, so there is no absent-HTF-LP-confluence rejection to record against skills/pam-exe-classify. The N113 books_allowed=strict|loose row means a loose-book candidate is admissible by the checker itself; the only LP note is that scripts/lp_verify.py is absent in this build, so no candidate can be labelled strict from verified evidence and none needs to be.",
+    "script_defects_for_the_mac_owner_reported_not_patched": [
+      "scan_slice.py snapshots(): `rows = doc.get(\"data\")` then iterates, but quote_market_snapshot answers {\"data\": {\"snapshot_list\": [...]}}, so iterating a dict yields string keys, no row passes the isinstance(row, dict) test, 0 snapshot rows are consumed and sizing ships spread_source='no snapshot payload given'. Confirmed again on this tick: the snapshot answer held all 60 rows (~145 KB) and was still consumed as empty. Compounding: snapshot rows carry top-level bid_price/ask_price with no bid_list/ask_list, so _book_price() cannot derive top-of-book even if the shape is fixed. CONSEQUENCE: every scan size is an UPPER BOUND pending the gate's live book read; a scan-side PASS can never authorize an entry on its own.",
+      "the harness externalised this fire's 61 tool answers to /tmp/tool-outputs/mcp_*.txt, which is not in scan_slice.py HARVEST_DIRS (qoder-mcp-outputs). The default off-disk harvest found nothing, so the driver had to be handed --payload/--snapshot-payload explicitly. If any dispatch relies on the no-payload path, the driver silently scans 0 names and reports a clean flat tape - this is indistinguishable from a real no-signal tick unless coverage is checked, and it was checked here (names_scanned 60).",
+      "join-key artifact: the reject breakdown derives ticker = code.split('.')[-1], so US.BRK.B appears as 'B'. The candidate symbol field stays the full US.BRK.B, so a bare_upper join to a sim readback would mis-key BRK.B the day it fires. Cosmetic on a zero-candidate tick.",
+      "rule 9 / rule 6: I changed nothing under scripts/. These are reports for the repo owner, not fixes applied in this sandbox."
+    ]
+  },
+  "account_calls_by_lead": "none - I hold no order tools and made no sim_trade_* call this tick; NAV/positions evidence is the reporter's own fresh batch",
+  "numbers_policy": "no number in this shard is invented: every value is quoted from the transport output, the compliance clock JSON, the scan shard, or the committed monitor shard named above",
+  "lead_addendum_utc_18_10": {
+    "why": "recorded, not silently resolved: this shard was written at 17:37Z against fetch HEAD e05f65d; origin/main moved under the tick while the chain ran",
+    "head_at_report_time": "0989749 (merge of 72a2a8d 'N113 - scripts/lp_verify.py writes book=strict, scripts/book_compare.py weighs it' + 912f953 the reporter's own risk-observation commit)",
+    "corrections": [
+      "STALE NOW, was true at e05f65d: the 'scripts/lp_verify.py is absent in this build' claim inherited from pam-1-scan. At HEAD 0989749 scripts/lp_verify.py and scripts/book_compare.py both exist WITH tests (test_lp_verify.py, test_book_compare.py). A book=strict label is therefore producible from verified LP evidence from the next fire; the books_allowed=strict|loose rollback knob stays as written. Nothing to undo this tick - 0 candidates were evaluated.",
+      "CONSEQUENCE FOR LEAD SHARD'S disagreements_to_log.gate_vs_classify_absent_lp: unchanged in substance (no gate or executor verdict exists this tick), but the reason shifts from 'no LP producer exists' to 'a producer now exists and was not exercised because the tape produced no candidate'."
+    ],
+    "evidence_integrity_caveats_for_the_user": [
+      "the reporter's 18:01:23 reporting-leg snapshot carried its ~6 KB history-page ENVELOPE from the 17:47:32 batch; its own machine identity proof compared the array with itself after a shallow copy and therefore proves nothing. cash and positions in that file are verbatim 18:01:23 responses and the reporter re-read the 20 history rows line by line as unchanged (has_more=false, max update_time 1795098376000000), but per the raw-snapshot contract this is a disclosed deviation, not a clean batch. Pushed as-is, with the caveat inside the decision-log row.",
+      "both mandated reporting legs returned pass=false: leg 1 on the SAME published snapshot is stale by construction (16 min old vs compliance_max_age_seconds 60), leg 2 fresh-at-36s returned risk_observation_not_persisted because the reporter deliberately did not push a second observation (a further risk push would have swept lead-owned staged shards into a commit that role is not authorised to make). Neither is a halt: daily_halted false, portfolio_halted false, flatten_required false.",
+      "THEREFORE: this book is FLAT and NOT HALTED, but it is NOT labelled CLEAN by me - the post-publish report leg never came back with drawdown.observation_persisted=true. The persisted-and-verified observation for this tick is risk-b748c829 (book mode, captured_at 17:44:35, published at 912f953, present in the 0989749 tree, journal 94 records, attested by recomputed content hash because the clone is depth 5).",
+      "transport friction kept on the record, not masked: three exit-128 'fatal: refusing to merge unrelated histories' after origin/main was force-moved off e05f65d, recovered via the transport's own push path; and the post-push --fetch-only prints FAIL 'clone has local changes or unpublished risk records' purely because cp -a leaves this fire's staged shards in the clone working tree.",
+      "money views stay distinct: broker NAV 100041.536 (+41.536, +0.041536% since the 100000 start) vs static_nav_basis 99935 (a parameter, not NAV, not account return); 24h gross fill P&L +110.16 vs log pf_contrib +65.36 leaves a -44.80 residual and NAV-vs-gross leaves -68.624 UNEXPLAINED - verified_fees, verified_interest and corporate_action_adjustments are all null, so the residual is NOT to be called fees."
+    ],
+    "reconcile_dispatch_reaffirmed": "reconcile: not dispatched, book flat, no orders this tick, monitor owns stops"
+  }
+}

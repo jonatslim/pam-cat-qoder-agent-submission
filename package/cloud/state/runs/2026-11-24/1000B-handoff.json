@@ -1,0 +1,80 @@
+{
+ "captured_at": "2026-11-24T15:21:06.023148+00:00",
+ "dispatch_ready": true,
+ "executor_commands": {
+  "per_symbol": {
+   "US.DHR": {
+    "decide": "cd /data/clone && python3 scripts/gate_batch.py --phase decide --plan /data/out/cloud/state/runs/2026-11-24/exec-1000B-DHR-plan.json --payload '/tmp/exec/1000B-DHR/*.json' --stage /data/out --clone /data/clone --day 2026-11-24 --label exec-1000B-DHR --exec-guard /data/out/2026-11-24/exec-1000B-DHR.guard.json --queue cloud/state/runs/2026-11-24/displaced_queue.csv",
+    "fast": "cd /data/clone && python3 scripts/exec_fast.py --handoff /data/out/cloud/state/runs/2026-11-24/1000B-handoff.json --plan /data/out/cloud/state/runs/2026-11-24/1000B-plan.json --symbol US.DHR --label 1000B-DHR --position-qty <signed qty you hold in US.DHR now, 0 if none> --resting-orders <count of non-terminal orders for US.DHR> --ref-price <live ask for a long / bid for a short> --max-qty <max_cash_buy_qty_round_lot for a long / max_sell_short_qty for a short>",
+    "guard": "/data/out/2026-11-24/exec-1000B-DHR.guard.json",
+    "plan": "cd /data/clone && python3 scripts/gate_batch.py --phase plan --candidates /data/out/cloud/state/runs/2026-11-24/1000B-plan.json --only US.DHR --held <OTHER open/resting symbols from your book read, or drop --held when flat> --exec-guard /data/out/2026-11-24/exec-1000B-DHR.guard.json --out /data/out/cloud/state/runs/2026-11-24/exec-1000B-DHR-plan.json",
+    "tmp_dir": "/tmp/exec/1000B-DHR"
+   },
+   "US.RTX": {
+    "decide": "cd /data/clone && python3 scripts/gate_batch.py --phase decide --plan /data/out/cloud/state/runs/2026-11-24/exec-1000B-RTX-plan.json --payload '/tmp/exec/1000B-RTX/*.json' --stage /data/out --clone /data/clone --day 2026-11-24 --label exec-1000B-RTX --exec-guard /data/out/2026-11-24/exec-1000B-RTX.guard.json --queue cloud/state/runs/2026-11-24/displaced_queue.csv",
+    "fast": "cd /data/clone && python3 scripts/exec_fast.py --handoff /data/out/cloud/state/runs/2026-11-24/1000B-handoff.json --plan /data/out/cloud/state/runs/2026-11-24/1000B-plan.json --symbol US.RTX --label 1000B-RTX --position-qty <signed qty you hold in US.RTX now, 0 if none> --resting-orders <count of non-terminal orders for US.RTX> --ref-price <live ask for a long / bid for a short> --max-qty <max_cash_buy_qty_round_lot for a long / max_sell_short_qty for a short>",
+    "guard": "/data/out/2026-11-24/exec-1000B-RTX.guard.json",
+    "plan": "cd /data/clone && python3 scripts/gate_batch.py --phase plan --candidates /data/out/cloud/state/runs/2026-11-24/1000B-plan.json --only US.RTX --held <OTHER open/resting symbols from your book read, or drop --held when flat> --exec-guard /data/out/2026-11-24/exec-1000B-RTX.guard.json --out /data/out/cloud/state/runs/2026-11-24/exec-1000B-RTX-plan.json",
+    "tmp_dir": "/tmp/exec/1000B-RTX"
+   }
+  },
+  "rules": "You own ONE symbol; use only its commands and its /tmp/exec/<tag> directory (other executors run at the same time in this sandbox). Never write a candidate file. Exit 4 = place nothing, end. Exit 3 = rewrite only the named files verbatim. Do the protection record + watch-start BEFORE any post-entry write-up.",
+  "run_verbatim": true
+ },
+ "not_dispatched": [],
+ "note": "the executor repeats the whole rule-15 cycle on its own evidence; a gate PASS is not reusable (skills/pam-risk:126)",
+ "orders": [
+  {
+   "account_id": "5830214",
+   "book": "strict",
+   "direction": "short",
+   "entry": "229.8501",
+   "estimated_fill": "229.14",
+   "lp_distance_atr": 0.8068,
+   "lp_level": 230.78,
+   "lp_source": "H1",
+   "lp_verified": true,
+   "market": 100,
+   "order_trade_time_type": 1,
+   "order_type": 3,
+   "planned_entry": "229.8501",
+   "price": null,
+   "quantity": "64",
+   "reference_price": "229.14",
+   "setup_class": "UR",
+   "snapshot_path": "/data/clone/cloud/state/runs/2026-11-24/dhr-a1-snapshot.json",
+   "snapshot_sha256": "3bb1c0b6420a9714734e41500697baa8703ff22aed77d534db67e5e26f45053a",
+   "stop": "230.52",
+   "symbol": "US.DHR",
+   "target": "228.65",
+   "valid_until": "2026-11-24T15:29:06.023148+00:00"
+  },
+  {
+   "account_id": "5830214",
+   "book": "strict",
+   "direction": "short",
+   "entry": "196.7767",
+   "estimated_fill": "196.42",
+   "lp_distance_atr": 0.0,
+   "lp_level": 196.78,
+   "lp_source": "H1",
+   "lp_verified": true,
+   "market": 100,
+   "order_trade_time_type": 1,
+   "order_type": 3,
+   "planned_entry": "196.7767",
+   "price": null,
+   "quantity": "95",
+   "reference_price": "196.42",
+   "setup_class": "FS-reversal",
+   "snapshot_path": "/data/clone/cloud/state/runs/2026-11-24/rtx-a1-snapshot.json",
+   "snapshot_sha256": "e4f272e95b9dd53dcc0170b20d440637dd7e79999014076161a3a7232399aaf3",
+   "stop": "197.2733",
+   "symbol": "US.RTX",
+   "target": "195.6267",
+   "valid_until": "2026-11-24T15:29:06.023148+00:00"
+  }
+ ],
+ "produced_by": "gate_batch",
+ "tick_label": "1000B"
+}

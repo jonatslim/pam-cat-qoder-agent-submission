@@ -1,0 +1,152 @@
+{
+ "role": "pam-4-report",
+ "half": "B",
+ "tick_label": "0930B",
+ "et_session_date": "2026-11-25",
+ "produced_by": "bookkeeper fold + risk-skill report leg",
+ "transport": {
+  "fetch_sha": "e0ac7ab31da4f8c74af7489d89257cbd40a0565b",
+  "fetch_equals_remote": true
+ },
+ "params_source": "cloud/state/inputs/pam_params.csv (books_allowed=strict, pipeline_slots=5, slot_pct_nav=25, sim_account_id=5830214, market 100, entry_window 0930-1530, market_closes_early_et=1300, close_out_et=1545, compliance_max_age_seconds=480)",
+ "log_before": {
+  "data_rows": 232,
+  "lines": 233,
+  "cr_bytes": 0
+ },
+ "log_after": {
+  "data_rows": 234,
+  "lines": 235,
+  "cr_bytes": 0
+ },
+ "append_only_proof": "new file starts with the exact bytes of the fetched remote log (prefix check true, +4639 bytes); all rows 23 columns; no existing row edited, deleted or reordered",
+ "line_ending_note": "the pushed DECISION_LOG.csv is LF-only in the remote tree (0 CR bytes at HEAD e0ac7ab); rows were appended in that same convention rather than converting the file to CRLF - the earlier CRLF convention does not match the current remote bytes",
+ "rows_added": [
+  {
+   "ts": "2026-11-25T14:39:37Z",
+   "ticker": "TTWO",
+   "book": "loose",
+   "signal_bar": "1795554000",
+   "size": "(blank - reject)",
+   "R_realized": "(blank - not executed)",
+   "pf_contrib": "(blank)",
+   "reason_class": "lp_deferred_not_gated / entries blocked by risk_state_unavailable"
+  },
+  {
+   "ts": "2026-11-25T14:42:12Z",
+   "ticker": "NONE",
+   "book": "loose",
+   "signal_bar": "1795554000",
+   "reason_class": "tick_note (writer-corrected heartbeat boilerplate; book NOT flat)"
+  }
+ ],
+ "fold_outputs_verbatim": {
+  "dry_run_against_pre_fold_log": "no conflicts\n\nAPPEND (1 row(s)):\n2026-11-25T14:42:12Z,NONE,M15,,loose,1795554000,,,,,,,,,R1 n-e|R2 n-e|R3 n-e|R4 n-e|R6 n-e|R7 n-e|R8 n-e|entry_window OPEN,,,,,,,\"NO CANDIDATES THIS TICK - M15 tick 0930B ET on 2026-11-25: scan signals 0 of 60 names (slice 120; rejects rejected_names=59; signals=1; lp_verify strict=0 loose_dropped=1 (US.TTWO book=loose lp_verified=false deferred_not_gated); gated=0; dispatched=0); gate, executor and reconcile not dispatched (empty candidate file, flat book, nothing placed; the minute monitor owns stops)\",no_candidates\n",
+  "write_run": "APPEND (2 row(s)) then 'WROTE 2 row(s) to /data/out/cloud/state/logs/DECISION_LOG.csv'; header line 'no conflicts'",
+  "heartbeat_shard_refold_warning": "re-running --fold against cloud/state/runs/2026-11-25/0930B_heartbeat.csv now prints LEDGER CONFLICT on key 2026-11-25T14:42:12Z / NONE / / loose for reason_if_rejected and rule_ref, resolved 'report wins (ownership)', and would still emit an APPEND row carrying a 'LEDGER CORRECTION (N89)' suffix. The heartbeat fragment is template text (it claims signals 0 of 60 and a flat book, both false this tick) and its row is already in the log in corrected form - do NOT --write that fold again; skip 0930B_heartbeat.csv in any future --shard-dir fold of this date."
+ },
+ "report_leg": {
+  "command": "python3 scripts/compliance.py --mode report --snapshot /data/out/cloud/state/runs/2026-11-25/0930B-book-snapshot.json (run from /data/clone)",
+  "exit": 2,
+  "pass": false,
+  "reject_reasons": [
+   "risk_state_unavailable: conflicting persisted opening NAV"
+  ],
+  "stale_by_construction": true,
+  "not_a_halt": "the report leg failing on an expired/same-snapshot rerun is not a halt; it is also NOT evidence of a healthy or CLEAN book",
+  "output_verbatim": "{\n  \"account_id\": \"5830214\",\n  \"account_net_change_since_start\": \"-711.254\",\n  \"account_return_since_start_pct\": \"-0.71125400\",\n  \"blackout\": {\n    \"checked_at_et\": \"2026-11-25T09:47:12.429349-05:00\",\n    \"entries_blocked\": false,\n    \"error\": null,\n    \"events\": [],\n    \"min_stars\": 3,\n    \"status\": \"open\",\n    \"window_minutes\": 15\n  },\n  \"broker_remaining_liquidity\": null,\n  \"captured_at\": \"2026-11-25T14:40:39+00:00\",\n  \"clock\": {\n    \"close_out_et\": \"1345\",\n    \"entries_allowed\": true,\n    \"entries_stop_et\": \"1300\",\n    \"flatten_due\": false,\n    \"now_et\": \"2026-11-25T09:47:12.429349-05:00\",\n    \"reason\": \"entry_window\",\n    \"session_date_et\": \"2026-11-25\"\n  },\n  \"close_order_slots\": 200,\n  \"corporate_action_adjustments\": null,\n  \"daily_net_pnl\": null,\n  \"executed_orders_lookback\": 0,\n  \"initial_capital\": \"100000\",\n  \"initial_margin_requirement_estimate\": \"3145.3210\",\n  \"liquidity_alert\": false,\n  \"maintenance_headroom_estimate\": \"96735.8700\",\n  \"maintenance_requirement_estimate\": \"2552.8760\",\n  \"mode\": \"report\",\n  \"nav\": \"99288.746\",\n  \"open_positions\": 3,\n  \"open_symbols\": [\n    \"US.CRWD\",\n    \"US.NVDA\",\n    \"US.TSLA\"\n  ],\n  \"pass\": false,\n  \"pending_orders\": 0,\n  \"quota_basis\": \"unique filled order IDs executed in the quota day that resets 17:00 SGT = 04:00 ET; partial fills of one ID count once, unfilled cancels and amendments do not\",\n  \"quota_day\": \"2026-11-25\",\n  \"reject_reasons\": [\n    \"risk_state_unavailable: conflicting persisted opening NAV\"\n  ],\n  \"risk_observation\": {\n    \"account_id\": \"5830214\",\n    \"baseline_eligible\": true,\n    \"captured_at\": \"2026-11-25T14:40:39+00:00\",\n    \"kind\": \"observation\",\n    \"nav\": \"99288.746\",\n    \"schema\": 1,\n    \"snapshot_sha256\": \"eeecd7f1ca6b42e0d665ecb53b1477003e2b6ba6d6a0d3d83e4efe18bf0992df\"\n  },\n  \"snapshot_sha256\": \"eeecd7f1ca6b42e0d665ecb53b1477003e2b6ba6d6a0d3d83e4efe18bf0992df\",\n  \"valid_until\": \"2026-11-25T14:48:39+00:00\",\n  \"verified_fees\": null,\n  \"verified_interest\": null\n}\n"
+ },
+ "conflict": {
+  "records": [
+   {
+    "id": "risk-802c1848f15eeea47341bf294dee629525b04022592e9b36a7e2bd2da7a0ac46",
+    "captured_at": "2026-11-25T14:36:08+00:00",
+    "nav": "99303.696",
+    "opening_nav": "99303.696",
+    "baseline_eligible": true,
+    "attributed": "parallel lead (half A) on the same account"
+   },
+   {
+    "id": "risk-fb4ca30f4e9890acd0b3c3764d38ad5a39d9a918f519c1262154d7afbba400bb",
+    "captured_at": "2026-11-25T14:40:39+00:00",
+    "nav": "99288.746",
+    "opening_nav": "99288.746",
+    "baseline_eligible": true,
+    "attributed": "lead B snapshot eeecd7f1ca6b42e0d665ecb53b1477003e2b6ba6d6a0d3d83e4efe18bf0992df"
+   }
+  ],
+  "delta_opening_nav": "14.950 USD (99303.696 - 99288.746) between two same-day baselines 271 s apart on account 5830214 market 100",
+  "verified_in": "the fetched clone cloud/state/risk/ (both records read directly, not inferred from the dispatch text)",
+  "rule": "pam-risk: the first persisted qualifying baseline is frozen and conflicting persisted baselines fail closed; the checker therefore serves no risk state",
+  "consequence": "NO NEW ENTRY for half B for the rest of the 2026-11-25 session until human review; book is not healthy-claimable and must not be called CLEAN; close_order_slots=200 so risk-reducing management remains available; daily_halt=false, portfolio_halt=false, flatten_required=false on this snapshot",
+  "integrity": "no journal record was edited, deleted or re-bootstrapped; the bookkeeper has no order tools and placed/amended/cancelled nothing",
+  "unresolved": "OPEN - needs the organiser/human to decide which baseline is authoritative (leading candidate by rule: 802c1848f15 at 14:36:08Z, 99303.696, first persisted)"
+ },
+ "session_book": {
+  "positions_at_snapshot": [
+   {
+    "symbol": "US.NVDA",
+    "qty": 11,
+    "cost": "164.715",
+    "cur": "141.99"
+   },
+   {
+    "symbol": "US.CRWD",
+    "qty": -9,
+    "cost": "205.54",
+    "cur": "203.7"
+   },
+   {
+    "symbol": "US.TSLA",
+    "qty": 7,
+    "cost": "388.46",
+    "cur": "361.78"
+   }
+  ],
+  "pending_orders": 0,
+  "orders_this_tick": {
+   "placed": 0,
+   "amended": 0,
+   "cancelled": 0
+  },
+  "initial_capital": "100000",
+  "broker_nav_at_snapshot": "99288.746",
+  "account_net_change_since_start": "-711.254",
+  "account_return_since_start_pct": "-0.71125400",
+  "attribution": "the -711.254 move is the BROKER account's, spread across all positions on the shared account (both parallel leads + the 2026-11-23 overnight carries); it is NOT this strategy's or this tick's P&L. Strategy/log P&L for 2026-11-25: 0 realized, no fills. Gross fill P&L: none this tick.",
+  "verified_fees": "null (unknown - not evidenced)",
+  "verified_interest": "null (unknown - not evidenced)",
+  "corporate_action_adjustments": "null (unknown)",
+  "broker_remaining_liquidity": "null",
+  "residual_note": "initial_margin_requirement_estimate 3145.3210 and maintenance_headroom_estimate 96735.8700 are the script's estimates from raw positions, not verified fees; a spread/slippage scenario is not an empirical guarantee",
+  "drawdown": {
+   "observation_persisted": "the 14:40:39Z observation IS persisted in the remote journal (pushed 7ec644a0c677a91dbbdcb8439ec4dfa9308a76d6), but no risk STATE is served because two opening-NAV baselines conflict",
+   "frozen_daily_opening_nav": "ambiguous - two competing values, see conflict",
+   "maximum_observed_nav": "unknown (no served risk state; unobserved historical peaks remain unknown)",
+   "drawdown_fraction": "unknown",
+   "daily_halt": false,
+   "portfolio_halt": false,
+   "trip_evidence": null,
+   "note": "portfolio halt has no automatic reset; the current failure is a fail-closed state-service refusal, not a drawdown trip"
+  },
+  "quota": {
+   "quota_day": "2026-11-25 (resets 17:00 SGT = 04:00 ET)",
+   "executed_unique_order_ids": "0 per the 14:40:39Z snapshot readback; the parallel lead's own activity on the same account is outside this tick's evidence",
+   "half_B_pipeline_slots_used": "0 of 5",
+   "this_tick_new_orders": 0
+  }
+ },
+ "session_stats_2026_11_25": {
+  "rows": 2,
+  "closed_trades": 0,
+  "R_realized_usd": "0.00",
+  "profit_factor": "n/a - no closed trade this session",
+  "gross_profit_usd": "0.00",
+  "gross_loss_usd": "0.00",
+  "reject_mix": "1 gated-stage reject (US.TTWO, lp_deferred_not_gated, book=loose under books_allowed=strict) + 1 tick note; the reject carries no known REASON_CODE, so book_compare counts it under 'rejects with no known code' rather than dropping it",
+  "conclusiveness": "0 closed trades vs dashboard.INCONCLUSIVE_N=30 -> INCONCLUSIVE; profit factor here is a sample placeholder, not a result"
+ },
+ "book_comparison_as_printed": "{\n  \"books\": {\n    \"loose\": {\n      \"avg_R\": 0.345,\n      \"closed_trades\": 2,\n      \"dispositions\": {\n        \"awaiting_gate\": 6,\n        \"closed\": 2,\n        \"no_reason\": 0,\n        \"open\": 2,\n        \"passed_no_order\": 9,\n        \"rejected\": 74,\n        \"tick_note\": 89\n      },\n      \"gross_loss_usd\": 0.0,\n      \"gross_profit_usd\": 65.36,\n      \"pf_conclusive\": false,\n      \"profit_factor\": null,\n      \"rejects\": 74,\n      \"rejects_by_reason\": [\n        [\n          \"strict_equity_allowlist_required\",\n          48\n        ],\n        [\n          \"outside_shortlist_cut\",\n          25\n        ],\n        [\n          \"stale_or_breached_signal\",\n          13\n        ],\n        [\n          \"gate_attempt_budget_exhausted\",\n          7\n        ],\n        [\n          \"evidence-validity-window\",\n          4\n        ],\n        [\n          \"degraded_bullet\",\n          3\n        ],\n        [\n          \"broker_cash_buffer\",\n          1\n        ],\n        [\n          \"duplicate_exposure\",\n          1\n        ],\n        [\n          \"entry_above_market\",\n          1\n        ],\n        [\n          \"fee_aware_sizing_or_book_limit\",\n          1\n        ],\n        [\n          \"incomplete_or_invalid_evidence\",\n          1\n        ],\n        [\n          \"lp_breached\",\n          1\n        ],\n        [\n          \"risk-observation-not-persisted-remote\",\n          1\n        ]\n      ],\n      \"rejects_without_known_code\": 2,\n      \"rows\": 182,\n      \"total_R\": 0.69,\n      \"total_pf_contrib_usd\": 65.36,\n      \"win_rate_pct\": 100.0,\n      \"wins\": 2\n    },\n    \"strict\": {\n      \"avg_R\": -0.198,\n      \"closed_trades\": 16,\n      \"dispositions\": {\n        \"awaiting_gate\": 0,\n        \"closed\": 16,\n        \"no_reason\": 0,\n        \"open\": 10,\n        \"passed_no_order\": 0,\n        \"rejected\": 21,\n        \"tick_note\": 2\n      },\n      \"gross_loss_usd\": 330.98,\n      \"gross_profit_usd\": 393.77,\n      \"pf_conclusive\": false,\n      \"profit_factor\": 1.19,\n      \"rejects\": 21,\n      \"rejects_by_reason\": [\n        [\n          \"event_blackout\",\n          9\n        ],\n        [\n          \"entry_drift_beyond_collar\",\n          4\n        ],\n        [\n          \"incomplete_or_invalid_evidence\",\n          3\n        ],\n        [\n          \"broker_untradeable\",\n          2\n        ],\n        [\n          \"not_an_eligible_stock\",\n          2\n        ],\n        [\n          \"fee_aware_sizing_or_book_limit\",\n          1\n        ],\n        [\n          \"risk-observation-not-persisted-remote\",\n          1\n        ],\n        [\n          \"risk_observation_not_persisted\",\n          1\n        ],\n        [\n          \"stop_inside_tick\",\n          1\n        ],\n        [\n          \"stop_on_wrong_side_of_entry\",\n          1\n        ]\n      ],\n      \"rejects_without_known_code\": 7,\n      \"rows\": 49,\n      \"total_R\": -3.17,\n      \"total_pf_contrib_usd\": 62.79,\n      \"win_rate_pct\": 37.5,\n      \"wins\": 6\n    }\n  },\n  \"comparison\": {\n    \"avg_R_loose_minus_strict\": 0.543,\n    \"loose_conclusive\": false,\n    \"profit_factor_loose_minus_strict\": -1.19,\n    \"strict_conclusive\": false,\n    \"win_rate_pct_loose_minus_strict\": 62.5\n  },\n  \"inconclusive_below\": 30,\n  \"kind\": \"book_compare\",\n  \"log\": \"/data/clone/cloud/state/logs/DECISION_LOG.csv\",\n  \"notes\": [],\n  \"rows\": 231,\n  \"schema\": 1,\n  \"since\": null\n}\n",
+ "environment_deviation_verbatim": "this session's tool registry exposes the broker tools ONLY under mcp__moomoo-mcp__* names; the bare names (quote_cur_kline, sim_trade_cash_info, ...) were rejected with \"Tool 'quote_cur_kline' does not exist in this session's tool set\", which contradicts the TICK TOOL NAMES header. Recorded as a deviation; not fixed.",
+ "eod_daily_eval": "not run at this fire - N127 is the post-push end-of-day leg and this is the 0930 tick of the 2026-11-25 session; the day's log is not complete, so a shadow replay now would report a partial session. It belongs to the final fire of the day."
+}

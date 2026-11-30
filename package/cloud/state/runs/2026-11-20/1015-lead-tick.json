@@ -1,0 +1,82 @@
+{
+ "book_at_tick": {
+  "evidence": "lead step-3 sim_trade_position_list = [] and sim_trade_history_order_list empty over 90 days and over the plan lookback; gate read back 3 terminal rows (status 5) only",
+  "flat": true,
+  "nav": "100041.536",
+  "pending_orders": 0,
+  "positions": 0
+ },
+ "books_disagreement_note": "Both rejections cite the drift collar (N125) and R6 concentration, NOT an absent HTF LP; both books were loose with books_allowed=strict|loose, so the classify rule (absent LP downgrades the label, it does not veto) was not contradicted. Nothing to record against pam-4-report.",
+ "clock": {
+  "blackout_status": "open",
+  "entries_allowed": true,
+  "entries_stop_et": "1600",
+  "flatten_due": false,
+  "hold_overnight": true,
+  "reason": "entry_window"
+ },
+ "et_session_date": "2026-11-20",
+ "executor": "not dispatched: dispatch_ready=false, no candidate cleared the gate",
+ "gate": {
+  "action": "no_entry",
+  "attempts_used": 1,
+  "captured_at": "2026-11-20T15:19:59.313486+00:00",
+  "csv": "cloud/state/runs/2026-11-20/1015-gate.csv",
+  "dispatch_ready": false,
+  "evidence_persisted": true,
+  "orders_placed_by_gate": 0,
+  "plan": "cloud/state/runs/2026-11-20/1015-plan.json",
+  "refetch_verified_sha": "54f78d541242f1d83beba4d5c9d41de7e868c8e9",
+  "results": [
+   {
+    "book": "loose",
+    "detail": "market entry (entry_order_type=market): live best ask 106.49 / last 106.6605 vs logged zone top 108.045, entry_vs_last_pct 1.298, atr20 1.4329 -> off-zone beyond entry_max_drift_atr 0.5; gate diagnostic size 36, notional 3831.48, friction net_reward_risk 0.3419, net_target_reward 33.384024 (positive)",
+    "dispatchable": false,
+    "lp_verified": false,
+    "rule_ref": "entry_drift_beyond_collar",
+    "symbol": "US.ORCL"
+   },
+   {
+    "book": "loose",
+    "detail": "compliance concentration_both_denominators at the resized notional 34998.0 on NAV 100041.536 (size 380, degraded_bullet, risk_realized 72.2); entry drift fine (entry_vs_last_pct 0.426)",
+    "dispatchable": false,
+    "lp_verified": false,
+    "rule_ref": "R6",
+    "symbol": "US.NOW"
+   }
+  ],
+  "shard": "cloud/state/runs/2026-11-20/1015.json",
+  "valid_until": "2026-11-20T15:23:59.313486+00:00"
+ },
+ "inline_execution": "scan and gate run inline by lead (Florence 2026-11-20); no pam-scan/pam-gate children",
+ "kind": "tick_shard",
+ "lp_verify": {
+  "bars_per_frame": "daily 250 / H1 441 both candidates, no bars=0",
+  "loose": 2,
+  "of": 2,
+  "strict": 0
+ },
+ "next": "no entry this tick",
+ "reconcile": "not dispatched: no order placed or amended this tick, book flat on lead's own read, no halt, no flatten flag, no unconfirmed readback, no persistence failure",
+ "report": "not dispatched, no stage halt/flatten/persistence failure and no bookkeeper judgement needed; gate CSV rows ORCL/NOW are the reject evidence and are folded by the next report stage / EOD pam_ledger.py --fold (N52)",
+ "role": "pam-2-lead",
+ "scan": {
+  "candidates": "cloud/state/runs/2026-11-20/1015-candidates.json",
+  "candidates_lp": "cloud/state/runs/2026-11-20/1015-candidates-lp.json",
+  "rejected_names": 58,
+  "rejects": "58 names no-setup at signal bar; 2 signals: ORCL FS-continuation short, NOW DR long",
+  "shard": "cloud/state/runs/2026-11-20/1015-scan.json",
+  "signals": 2
+ },
+ "signal_bar_time_key_ms": 1795187700000,
+ "slice": {
+  "coverage": "screened 60 / not screened 418 of 478 orderable names",
+  "file": "cloud/state/runs/2026-11-20/scan_slice_2026-11-20.csv",
+  "missing_bars": 0,
+  "names_scanned": 60,
+  "scan_slice_size": 60
+ },
+ "stages_skipped_or_failed": [],
+ "tick_label": "1015",
+ "ts": "2026-11-20T15:22:00Z"
+}

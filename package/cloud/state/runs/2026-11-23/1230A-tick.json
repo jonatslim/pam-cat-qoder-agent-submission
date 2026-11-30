@@ -1,0 +1,80 @@
+{
+ "schema": 1,
+ "produced_by": "pam-2-lead",
+ "tick_label": "1230A",
+ "half": "A",
+ "et_session_date": "2026-11-23",
+ "ts_utc": "2026-11-23T17:36:05.502Z",
+ "signal_bar_time_key_ms": 1795455000000,
+ "scan": {
+  "coverage": "60/60",
+  "missing_bars": 0,
+  "signals": 4,
+  "rejected": 56,
+  "note": "quote_cur_kline throttle ret_code -11 in three waves (30 names -> 23 recovered -> 7 recovered) using printed 44s/47s windows; final coverage complete",
+  "candidates": [
+   "US.AMZN long FS-continuation",
+   "US.TSLA short FS-reversal",
+   "US.COHR short FS-reversal",
+   "US.BAC short FS-reversal"
+  ]
+ },
+ "lp_verify": {
+  "strict": 1,
+  "loose": 3,
+  "gated": [
+   "US.TSLA (strict, H1 LP 393.598, dist 0.9175 ATR)"
+  ],
+  "deferred_not_gated": [
+   "US.AMZN",
+   "US.COHR",
+   "US.BAC (loose: no live unbreached swing confluence)"
+  ]
+ },
+ "book_at_tick": {
+  "positions": {
+   "US.V": "short -24 @410.11 open (1215A fill, watcher <QCA_SESSION_ID>)",
+   "XOM/NVDA/GOOG/GOOGL": "qty 0 closed"
+  },
+  "flat": false,
+  "half_A_slots": "1 of 5 spent (US.V)"
+ },
+ "gate": {
+  "plan_sha256": "7355d0fc3dc26167354ab4a6cd3eb283de247133e4a801b8c86f50bd2d8d5dae",
+  "captured_at": "2026-11-23T17:34:42.426664+00:00",
+  "verdict": "US.TSLA PASS dispatchable, approved_order short x25 @389.86 MARKET, stop 391.83, target 387.31, valid_until 17:42:42.426664Z",
+  "payload_integrity": "01-06 saved verbatim; pre-decide key-set/structure diff ran inside the same bash; one transcription defect (03 history row 3309316 missing order_id/market) caught BEFORE any decide or risk record and re-saved verbatim; no persisted record was affected; snapshot rows 106 fields each, identical key sets"
+ },
+ "executor": "pam-3-executor dispatched for US.TSLA (thread sthr_00wdury2vnegw8n5tgab), fast path per hand-off executor_commands.per_symbol",
+ "reconcile": "not dispatched, executor verified, watcher owns stops",
+ "report": "not dispatched, empty of trigger conditions; tick+executor shards fold at EOD via pam_ledger --fold",
+ "shards": [
+  "1230A-scan.json",
+  "1230A-candidates.json",
+  "1230A-candidates-lp.json",
+  "1230A-plan.json",
+  "1230A-gate.csv",
+  "1230A-handoff.json",
+  "1230A.json",
+  "1230A-tick.json"
+ ],
+ "ts_utc_final": "2026-11-23T17:40:56.125Z",
+ "executor_result": {
+  "thread": "sthr_00wdury2vnegw8n5tgab",
+  "symbol": "US.TSLA",
+  "verified": true,
+  "order": "3309330 SELL x25 MARKET (no price, tts 1), create 17:36:18Z",
+  "fill": "25/25 @389.423, status 4; vs reference 389.86 = -0.437/sh market cost; planned_entry 390.645",
+  "protection": "cloud/state/protection/US_TSLA.json sha 08d2bcfe894fba2444d2e3f2609394693407e656b34d50f4a553821e1c9eb0cf (short -25, stop 391.83, target 387.31)",
+  "watcher": "<QCA_SESSION_ID> running; no native stop legs",
+  "recheck": "F4 post-fill R6+R1 flag-only (sees own -25 as already-open), all else clean; no cancel/reduce/retry",
+  "evidence": "obs e8427c7a\u2026 + tsla-a2-snapshot.json ae0f0465\u2026; executor disclosed its own first 04-snapshot save dropped update_time keys and re-issued the call before decide \u2014 no persisted record affected",
+  "shards": "1230A-TSLA_exec.json/csv pushed e0b3359, update a39a156; fold APPEND 2 rows",
+  "nav": "99501.321 vs frozen opening 99486.762; no halts; close_order_slots 188"
+ },
+ "book_at_tick_final": {
+  "US.V": "short -24 @410.11 (watcher <QCA_SESSION_ID>)",
+  "US.TSLA": "short -25 @389.423 (watcher <QCA_SESSION_ID>)",
+  "half_A_slots": "2 of 5 spent"
+ }
+}

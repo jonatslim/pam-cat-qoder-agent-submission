@@ -1,0 +1,95 @@
+{
+  "role": "pam-2-lead",
+  "half": "B",
+  "tick_label": "1400B",
+  "session_date_et": "2026-11-23",
+  "signal_bar_time_key_ms": 1795460400000,
+  "signal_bar_et": "2026-11-23 14:00:00 ET",
+  "evaluated_at_utc": "2026-11-23T19:12:14Z",
+  "fetched_sha": "11be1fec0a5cf3c84bb6457450dacd0364fc1ca7",
+  "status": "no_entry_history_quota_data_gap",
+  "clock": {
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "now_et": "2026-11-23T14:05:00.200532-05:00",
+    "blackout_status": "open",
+    "blackout_events": [],
+    "entries_stop_et": "1600",
+    "close_out_et": "1545",
+    "hold_overnight": true,
+    "flatten_due": false
+  },
+  "params_used": {
+    "books_allowed": "strict",
+    "lp_pool_size": 20,
+    "gate_max_candidates": 5,
+    "scan_slice_size": 120,
+    "scan_kline_num": 370,
+    "pipeline_slots": 5,
+    "slot_pct_nav": 25,
+    "entry_order_type": "market",
+    "entry_max_drift_atr": 0.5,
+    "exec_fast_path": 1,
+    "compliance_max_age_seconds": 480,
+    "capacity_hold_bars": 3,
+    "sim_account_id": "5830214",
+    "market_id": 100
+  },
+  "coverage": "screened 60 / not screened 418 of 478 orderable names; scanned=60 missing=0",
+  "scan_result": {
+    "names_scanned": 60,
+    "signals": 1,
+    "candidate_count": 1,
+    "candidate": "US.COP short FS-continuation entry=133.065 zone=[132.84,133.065] stop=133.29 target=132.48 qty=187 risk=43.01 pass=True (scan-side sizing only, NOT approvable from the scan shard)",
+    "reject_breakdown": {
+      "current_bar_is_not_an_EXE_sign": 17,
+      "no_setup_pattern_completed": 42
+    },
+    "first_pass_note": "first inline scan run exited 3 with scanned=30 missing=30 because 30 of the 60 quote_cur_kline calls returned ret_code -12 rate limit exceeded (retry after 44 s) on the shared login; the 30 missing names were re-pulled successfully and the same scan_slice command re-run with --payload/--snapshot-payload gave scanned=60 missing=0"
+  },
+  "lp_verify": {
+    "command": "scripts/lp_verify.py --candidates 1400B-candidates.json --params pam_params.csv --out 1400B-candidates-lp.json",
+    "strict": 0,
+    "loose": 1,
+    "deferred_not_gated": ["US.COP"],
+    "detail": "COP short loose: daily bars=0, H1 bars=0, below the 60-bar floor: not tested",
+    "root_cause_verbatim": "quote_history_kline returned {\"ret_code\":-12,\"ret_msg\":\"history quota exceeded\",\"error\":{\"code\":\"history_quota_exceeded\",\"message\":\"no quota for a new historical target\"}} for both the daily pull (ktype 2, num 250, autype 1, end 2026-11-23, no start) and the H1 pull (ktype 9, num 370, autype 1, end 2026-11-23, start 2026-08-25), three separate attempts at ~14:07, ~14:09 (after a 45 s cooldown) and ~14:12 ET",
+    "classification": "DATA GAP, not a clean tape and not a confluence reject. lp_verify's inline-answer hint does not apply here: no answer file was ever produced because both calls errored. Under books_allowed=strict an untested candidate cannot be claimed strict, so nothing reached the gate this tick; COP stays deferred and is NOT recorded as a pattern reject."
+  },
+  "gate": "not dispatched: lp_verify produced 0 strict candidates (gate input empty). No compliance/sizing/capacity evidence was collected or published this tick, so no entry approval exists.",
+  "executor": "not dispatched: no dispatch_ready, no approval.",
+  "report": "not dispatched, empty-of-gate tick; heartbeat row 1400B_heartbeat.csv is folded by the next report stage / EOD via pam_ledger.py --fold. WARNING for the bookkeeper: the heartbeat reason text is the script template ('scan signals 0 of 60', 'flat book'); both are false for this tick - scan signals=1 (COP) and the book held MRNA/CRWD/TSLA at read time.",
+  "reconcile": "not dispatched: no order was sent or amended this tick and no stage reported a halt, flatten flag, unconfirmed readback or persistence failure; the minute watcher owns the existing stops.",
+  "book": {
+    "read_at_et": "2026-11-23 ~14:05 (sim_trade_position_list + sim_trade_history_order_list pages 1-2, acc_id 5830214, market 100)",
+    "flat": false,
+    "open_positions": [
+      {"symbol": "MRNA", "qty": -61, "cost_price": 211.083, "cur_price": 211.763, "mv": -12917.543, "half_owner": "B (1345B-MRNA market entry short)"},
+      {"symbol": "CRWD", "qty": -9, "cost_price": 205.54, "cur_price": 205.04, "mv": -1845.36, "half_owner": "cat1300 (other lead)"},
+      {"symbol": "TSLA", "qty": 7, "cost_price": 388.46, "cur_price": 388.0, "mv": 2716.0, "half_owner": "cat1300 (other lead)"}
+    ],
+    "zero_qty_rows": ["XOM", "NVDA", "V", "GOOGL", "LOW", "GOOG"],
+    "resting_orders": "none - every returned history row is terminal (status 4 filled or 5 cancelled/expired), both pages read",
+    "half_B_slots_used_estimate": "1 of 5 (MRNA only)"
+  },
+  "disagreement_for_report": [
+    "TOOL NAMES: this session's procedure block says call broker/quote tools by bare names (quote_cur_kline ...) and that mcp__moomoo-mcp__* does not exist. Measured the opposite at 14:00B: 63 bare-named calls all returned \"Tool 'moomoo-mcp__quote_cur_kline' does not exist in this session's tool set\", and the same calls under the registered names mcp__moomoo-mcp__* succeeded. The prompt rule is stale for this session; the fix is in the procedure text, not in any shard number.",
+    "STRICT vs classify rule: no gate/executor rejection cited an absent HTF LP this tick, so N113 is not in conflict; COP was never gated because its HTF frames could not be read at all (ret_code -12).",
+    "scan_slice_size=120 vs the frozen 2026-11-23 slice of 120 names split two-ways: lead B worked its 60-name block (block 2, first US.PEP). pipeline_slots=5 / slot_pct_nav=25 in the fetched params, i.e. two leads, not the 8 leads / 2 slots / 6.25 percent quoted in the procedure block; the fetched params file was used as the authority."
+  ],
+  "tools": {
+    "quote_cur_kline": "60 calls at 14:05 ET (ktype 7, num 370, autype 1); 30 succeeded, 30 returned ret_code -11 rate limit exceeded (retry after 44 s); the 30 were re-pulled 14:08 ET, all succeeded",
+    "quote_market_snapshot": "1 call, 60 codes, ret_code 0, payload /tmp/tool-outputs/mcp_2a8bb83237b8e51ce78b59bd.txt (scan noted it carries no kline_list - expected, it is the snapshot file)",
+    "quote_history_kline": "6 calls for US.COP (2 per attempt x 3 attempts), all ret_code -12 history quota exceeded",
+    "sim_trade_position_list": "acc_id 5830214 market 100, ret_code 0",
+    "sim_trade_history_order_list": "acc_id 5830214 market 100, page 1 (50 rows, has_more) + page 2 next_key 3304077 (22 rows, has_more false), all terminal",
+    "order_tools": "none available to this session; nothing was placed"
+  },
+  "shards": [
+    "cloud/state/runs/2026-11-23/1400B-scan.json",
+    "cloud/state/runs/2026-11-23/1400B-candidates.json",
+    "cloud/state/runs/2026-11-23/1400B-candidates-lp.json",
+    "cloud/state/runs/2026-11-23/1400B_heartbeat.csv",
+    "cloud/state/runs/2026-11-23/1400B-tick.json"
+  ]
+}

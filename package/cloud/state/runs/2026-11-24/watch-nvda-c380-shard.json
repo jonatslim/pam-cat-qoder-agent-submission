@@ -1,0 +1,44 @@
+{
+  "role": "pam-3-executor/WATCH",
+  "session_id": "<QCA_SESSION_ID>",
+  "symbol": "US.NVDA",
+  "date_et": "2026-11-24",
+  "cycle": 380,
+  "written_at_et": "1600",
+  "protection": {
+    "open_qty": 11,
+    "stop_trigger": "142.63",
+    "stop_mechanism": "watch_session",
+    "target_order_id": null,
+    "sibling_cancelled": null,
+    "handed_off_at_et": null,
+    "book_after": "sim_trade_position_list 15:55 ET: NVDA long 11 @164.715 (qty_avbl 11, cur 155.205); CRWD short 9; TSLA long 7; TTWO qty 0; DASH qty 0",
+    "verified": true,
+    "target_price": "212.92"
+  },
+  "session_close": {
+    "regular_last": "155.38",
+    "after_hours_first": "154.90",
+    "min_price_session": 150.5,
+    "min_distance_to_stop_pct": 6.57,
+    "breach": false,
+    "target_reached": false,
+    "orders_placed": []
+  },
+  "checks": {
+    "clock": "compliance.py --mode clock 15:39/15:44/15:46 ET: close_out_et 1545, hold_overnight True, flatten_due False (still False after the 15:45 boundary, so NVDA is carried, not flattened)",
+    "directive": "override_state.py directive 15:27 ET: mode none, close_all_positions False",
+    "journal": "fetch HEAD 044276417e7fea3e2fe1ef983fb7e05c7704013f; newest committed observation watch-crwd-c280-snapshot.json captured_at 2026-11-24T20:42:45Z -> --mode book pass True, close_order_slots 197, observation_persisted True, daily_halted False, portfolio_halted False, flatten_required False",
+    "protection_match": "US_NVDA.json COVERED long qty 11 = broker qty 11, stop_trigger 142.63, target_price 212.92, target_order_id null",
+    "history": "complete at 14:47 ET, all terminal; no NVDA leg rests on the book after the close",
+    "own_published_observation": "w101057-nvda-watch remains this watcher's own last published chain; sibling tick/watcher observations kept the journal fresh all session (verified repeatedly by --mode book on the newest committed snapshot)"
+  },
+  "actions": [
+    "no order placed all session: price never entered the <=143.058 proximity band and never reached 212.92",
+    "carried into 2026-11-25: position stays protected by this watch session and by cloud/state/protection/US_NVDA.json",
+    "outside the regular session now: cycles are sleep 540 with no book reads; a pre-market gap through 142.63 is reported BREACHED-PREMARKET with nothing sent (MARKET orders are refused outside the regular session), and the first fire at or after 0930 ET closes at market",
+    "fallback pam-monitor schedule NOT paused by this watcher: sibling CRWD/TSLA positions remain open",
+    "housekeeping for pam-monitor/pam-reconcile: protection records GOOG/LOW/PSX/DELL/NXPI/WMT are stale against the broker list; DASH opened and closed within the session by its own watcher"
+  ],
+  "next": "0930 ET next session: refetch clone, full MONITOR step-1 chain on fresh reads, then continue 60s cycles vs stop 142.63 / target 212.92; before any close read history, verify close_order_slots>=1, market-close only the residual 11, protection.py close --session-id <QCA_SESSION_ID>, publish post-exit NAV, then watch=DONE <reason>"
+}

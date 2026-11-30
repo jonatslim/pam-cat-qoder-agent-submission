@@ -1,0 +1,86 @@
+{
+  "role": "pam-lead",
+  "mode": "inline_tick",
+  "tick_label": "1515",
+  "et_session_date": "2026-11-19",
+  "ts_utc": "2026-11-19T20:18:53Z",
+  "signal_bar_time_key_ms": 1795119300000,
+  "signal_bar_et": "2026-11-19 15:15:00 ET",
+  "transport": {
+    "cmd": "sh /data/workspace/pam_state.sh --fetch-only",
+    "fetched_sha": "60fb2bf465c9d7dbd6f598143daab0c604f3fc3a",
+    "remote_sha": "60fb2bf465c9d7dbd6f598143daab0c604f3fc3a",
+    "match": true
+  },
+  "compliance_clock": {
+    "cmd": "python3 scripts/compliance.py --mode clock (no --now), run from the fetched clone",
+    "exit": 0,
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "now_et": "2026-11-19T15:15:12-05:00",
+    "entries_stop_et": "1530",
+    "close_out_et": "1545",
+    "flatten_due": false,
+    "blackout_status": "open",
+    "blackout_entries_blocked": false,
+    "blackout_events": []
+  },
+  "slice": {
+    "file": "cloud/state/runs/2026-11-19/scan_slice_2026-11-19.csv",
+    "pre_frozen": true,
+    "size": 15,
+    "symbols": ["US.NVDA", "US.MU", "US.AMD", "US.AAPL", "US.SNDK", "US.MSFT", "US.GOOGL", "US.AMZN", "US.AVGO", "US.GOOG", "US.TSLA", "US.PANW", "US.META", "US.INTC", "US.WMT"],
+    "note": "slice for this ET date already existed in the fetched clone, so pam-1-scan was not dispatched; the scan was run inline per the INLINE TICK block."
+  },
+  "data_calls": {
+    "quote_cur_kline": "15 calls in one turn, ktype 7 (15-min), num 370 (scan_kline_num), autype 1; payloads externalised by the harness to /tmp/tool-outputs, never transcribed",
+    "quote_market_snapshot": "1 call, the 15 slice names"
+  },
+  "scan": {
+    "cmd": "python3 scripts/scan_slice.py --tick 1515-scan --date 2026-11-19 --slice-file cloud/state/runs/2026-11-19/scan_slice_2026-11-19.csv --out 1515-scan.json --candidates-out 1515-candidates.json",
+    "first_attempt": "FAILED COVERAGE - exit 0 but printed 'MISSING BARS - a data-call failure, NOT a clean scan' for all 15 names; scanned=0. Cause was local staging, not the broker: the harness writes each answer as /tmp/tool-outputs/mcp_<hash>.txt while scripts/scan_slice.py harvests /tmp/pam_bars/<SYMBOL>.json. The 15 untouched broker payloads were copied to that path (no bar was typed, edited or re-derived) and the same command was rerun.",
+    "second_attempt_coverage": "screened 15 / not screened 463 of 478 orderable names; scanned=15 missing=0 signals=0 rejected_names=15",
+    "clean": true,
+    "candidate_count": 0,
+    "reject_breakdown": {
+      "current_bar_is_not_an_EXE_sign": ["AAPL", "SNDK", "AMZN", "AVGO", "TSLA", "PANW", "INTC"],
+      "no_setup_pattern_completed": ["NVDA", "MU", "AMD", "MSFT", "GOOGL", "GOOG", "META", "WMT"]
+    },
+    "sizing_status": "PRELIMINARY, signal_count 0; spread_source reported 'no snapshot payload given: spread unknown' - moot with zero signals",
+    "shard": "cloud/state/runs/2026-11-19/1515-scan.json",
+    "candidates_file": "cloud/state/runs/2026-11-19/1515-candidates.json"
+  },
+  "book": {
+    "declared_flat_from": "latest committed monitor evidence for this account (acc_id 5830214, market 100); the lead issued no account or order call this tick",
+    "newest_monitor_shard": "cloud/state/runs/2026-11-19/m1920_monitor_executor.json (captured_at 2026-11-19T19:20:12+00:00 = 14:20 ET): open 0, resting 0, positions [], pending_orders 0, nav 100041.536, balance 100041.536, mv 0, hold 0, history has_more false all_terminal true, monitor CLEAN",
+    "newest_raw_book_snapshots_after_that": ["cloud/state/runs/2026-11-19/m200216-book-snapshot.json (captured_at 2026-11-19T20:02:16+00:00)", "cloud/state/runs/2026-11-19/m200636-snapshot.json (captured_at 2026-11-19T20:06:36+00:00): positions [], cash total_asset 100041.536, mv 0, every history order terminal"],
+    "flat": true,
+    "open_positions": 0,
+    "resting_orders": 0
+  },
+  "dispatches": {
+    "pam-1-scan": "not dispatched - slice already frozen; scan run inline",
+    "pam-2-gate": "not dispatched - candidate_count 0 (empty-tick short path)",
+    "pam-3-executor": "not dispatched - no candidate passed any gate (none existed); nothing placed or amended",
+    "reconcile": "not dispatched, book flat, no orders this tick, monitor owns stops",
+    "pam-4-report": "not dispatched, empty tick, heartbeat row folded by the next report stage"
+  },
+  "heartbeat": {
+    "cmd": "python3 scripts/tick_heartbeat.py --date 2026-11-19 --label 1515 --signal-bar-epoch 1795119300000 --ts 2026-11-19T20:18:53Z --entry-window OPEN --slice-size 15 --names-scanned 15 --rejects '<scan reject counts>' --out-dir cloud/state/runs/2026-11-19",
+    "exit": 0,
+    "row": "cloud/state/runs/2026-11-19/1515_heartbeat.csv",
+    "note": "N52 holds: this evaluation still gets its DECISION_LOG row via the next pam-4-report / EOD fold with pam_ledger.py --fold (idempotent)."
+  },
+  "halts_and_flags": {
+    "daily_halt": false,
+    "portfolio_halt": false,
+    "flatten_required": false,
+    "unconfirmed_readback": false,
+    "persistence_failure_at_write_time": false,
+    "risk_journal_write_this_tick": false,
+    "note": "No collect/publish/refetch/check cycle was run this tick: with zero candidates there is no entry to approve and no book to manage, so no --mode book risk observation was produced. The last monitor observations are committed in cloud/state/risk."
+  },
+  "disagreements_recorded": [],
+  "orders_placed": 0,
+  "orders_cancelled": 0
+}

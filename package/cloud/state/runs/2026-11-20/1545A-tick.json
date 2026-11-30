@@ -1,0 +1,116 @@
+{
+  "role": "pam-2-lead (half A)",
+  "kind": "tick",
+  "tick_label": "1545A",
+  "et_session_date": "2026-11-20",
+  "signal_bar_et": "2026-11-20 15:45:00 ET",
+  "signal_bar_time_key_ms": 1795207500000,
+  "written_utc": "2026-11-20T20:52:21Z",
+  "fetched_sha": "08c87d3d09a55ec4411c47435d159a84c10a633b",
+  "compliance_clock": {
+    "mode": "clock",
+    "exit": 0,
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "now_et": "2026-11-20T15:50:10.903730-05:00",
+    "blackout_status": "open",
+    "blackout_events": [],
+    "entries_stop_et": "1600",
+    "close_out_et": "1545",
+    "flatten_due": false,
+    "hold_overnight": true,
+    "note": "hold_overnight=1 in params; clock reports entries_allowed true at 15:50 ET"
+  },
+  "half": "A",
+  "slice_file": "cloud/state/runs/2026-11-20/scan_slice_2026-11-20.csv",
+  "params_slice_size": 120,
+  "names_scanned": 60,
+  "coverage": "screened 60 / not screened 418 of 478 orderable names",
+  "scan": {
+    "signals": 2,
+    "reject_breakdown": {
+      "current_bar_is_not_an_EXE_sign": 12,
+      "no_setup_pattern_completed": 46
+    },
+    "shard": "/data/out/cloud/state/runs/2026-11-20/1545A-scan.json",
+    "candidates_file": "/data/out/cloud/state/runs/2026-11-20/1545A-candidates.json"
+  },
+  "candidates": [
+    {
+      "symbol": "US.INTU",
+      "setup": "FS-continuation",
+      "direction": "short",
+      "entry": 276.89,
+      "zone": [
+        275.79,
+        276.89
+      ],
+      "stop": 277.99,
+      "target": 275.01,
+      "qty": 36,
+      "risk": 39.6,
+      "book": "loose",
+      "lp_verified": false
+    },
+    {
+      "symbol": "US.XOM",
+      "setup": "FS-reversal",
+      "direction": "short",
+      "entry": 160.71,
+      "zone": [
+        160.35,
+        160.71
+      ],
+      "stop": 161.07,
+      "target": 159.65,
+      "qty": 62,
+      "risk": 22.32,
+      "book": "loose",
+      "lp_verified": false
+    }
+  ],
+  "lp_verify": {
+    "file": "/data/out/cloud/state/runs/2026-11-20/1545A-candidates-lp.json",
+    "strict": 0,
+    "loose": 2,
+    "of": 2,
+    "strict_only": true,
+    "deferred_not_gated": [
+      "US.INTU",
+      "US.XOM"
+    ],
+    "reason": "no live unbreached high swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+    "bars_zero_reported": false
+  },
+  "gate": "not dispatched - lp_verify admitted 0 strict candidates and books_allowed=strict (N113/Florence 2026-11-21 strict-only); loose names are never gated",
+  "executor": "not dispatched - no gate candidate",
+  "dispatch_ready": false,
+  "order_activity": "none placed, amended or cancelled this tick",
+  "book_evidence": {
+    "source": "sim read at step 3, acc_id 5830214 market 100",
+    "positions": "9 rows, every qty=0 and qty_avbl=0 (NXPI, AAPL, V, GOOGL, DELL, META, INTC, WMT, SNPS) - flat",
+    "history_order_pages": 2,
+    "history_page1_rows": 50,
+    "history_page2_rows": 0,
+    "history_all_terminal": true,
+    "terminal_statuses": "4 filled / 5 cancelled; no status 1,2,3",
+    "has_more": false,
+    "flat": true
+  },
+  "risk_journal": "no new observation this tick - no order, no book change; heartbeat row carries the evaluation",
+  "halts": {
+    "daily": "not tripped by this tick (no NAV read taken; none required for a no-order tick)",
+    "portfolio": "unknown from this tick"
+  },
+  "reconcile": "not dispatched, no order sent this tick; flat book read directly by the lead",
+  "report": "not dispatched, empty tick, heartbeat row folded by the next report stage",
+  "shards_pushed": [
+    "cloud/state/runs/2026-11-20/1545A-scan.json",
+    "cloud/state/runs/2026-11-20/1545A-candidates.json",
+    "cloud/state/runs/2026-11-20/1545A-candidates-lp.json",
+    "cloud/state/runs/2026-11-20/1545A_heartbeat.csv",
+    "cloud/state/runs/2026-11-20/1545A-tick.json"
+  ],
+  "notes": "books_allowed=strict is the selector: the 2 signals classify loose, so per N113 the gate receives an empty list rather than the loose book. Not recorded as a stage disagreement - lp_verify strict filter is the deployed strict-only path, and no gate/executor rejection cited an absent HTF LP confluence.",
+  "heartbeat_note": "tick_heartbeat.py wrote the fixed no_candidates row (ts 2026-11-20T20:52:10Z) with the wording 'scan signals 0 of 60 names'; the scan itself produced 2 signals (US.INTU, US.XOM), both classified loose and dropped by lp_verify under books_allowed=strict, so 0 candidates reached the gate. Recorded here as a wording discrepancy, not corrected in the published heartbeat (scripts own their rows)."
+}

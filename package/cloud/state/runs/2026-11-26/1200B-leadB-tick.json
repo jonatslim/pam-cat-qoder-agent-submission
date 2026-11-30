@@ -1,0 +1,79 @@
+{
+  "role": "pam-2-lead",
+  "half": "B",
+  "date_et": "2026-11-26",
+  "label": "1200B",
+  "ts_utc": "2026-11-26T17:01:24Z",
+  "source": "mounted pam_state.sh",
+  "transport": {
+    "script_sha256": "161b56be5fee6fdf359d88fba99675380f970a43a26fc31a21893f93b4437c05",
+    "fetched": "18e2b7681fb77a3ce10cebc6ab791e206c9ffa07",
+    "remote": "18e2b7681fb77a3ce10cebc6ab791e206c9ffa07",
+    "mode": "ff",
+    "match": true
+  },
+  "clock": {
+    "checked_at_et": "2026-11-26T12:00:46.541086-05:00",
+    "entries_allowed": false,
+    "reason": "closed_or_unknown_session",
+    "session_date_et": "2026-11-26",
+    "flatten_due": true,
+    "blackout_status": "open",
+    "blackout_entries_blocked": false,
+    "raw": "scripts/compliance.py --mode clock output reproduced in this shard; verbatim fields above"
+  },
+  "closed_dates_row": "2026-11-26,market_closed,,,Thanksgiving; no US session; SGT cron mask 2-6 already skips Fri 22:30 Sat 04:45",
+  "tick_path": "clock says entries not allowed (closed date) -> heartbeat row with --entry-window CLOSED and end; no klines pulled, no scan run, no lp_verify, no gate, no executor",
+  "label_source": "scripts/wait_bar_close.py --half B -> printed 'NOWAIT the latest bar closed more than 30 s ago' and 'LABEL 1200B'; no sleep, no hand-derived label",
+  "duplicate_fire_check": "no 1200B or 1200A scan/heartbeat artifact existed in the fetched clone before this shard; prior B labels 0915B..1130B already pushed",
+  "params_read": {
+    "books_allowed": "strict",
+    "gate_max_candidates": 5,
+    "lp_pool_size": 12,
+    "scan_slice_size": 120,
+    "pipeline_slots": 5,
+    "slot_pct_nav": 25,
+    "entry_order_type": "market",
+    "entry_max_drift_atr": 0.5,
+    "exec_fast_path": 1,
+    "hold_overnight": 1,
+    "compliance_max_age_seconds": 480,
+    "sim_account_id": "5830214",
+    "market_id": 100
+  },
+  "slice": {
+    "file": "cloud/state/runs/2026-11-26/scan_slice_2026-11-26.csv",
+    "rows": 120,
+    "half_b_names": 60,
+    "note": "not scanned this tick (entry window closed); block re-derivable via scan_slice.py --half B --print-names"
+  },
+  "book": {
+    "acc_id": "5830214",
+    "market": 100,
+    "positions": "sim_trade_position_list -> {\"ret_code\":0,\"ret_msg\":\"success\",\"data\":{\"positions\":[]}}",
+    "history_orders_24h": [
+      {"order_id": "3313044", "symbol": "NVDA", "side": 2, "status": 4, "cum_qty": "11", "create_time": "1795632327000000"},
+      {"order_id": "3313032", "symbol": "TSLA", "side": 2, "status": 4, "cum_qty": "7", "create_time": "1795632046000000"},
+      {"order_id": "3313026", "symbol": "CRWD", "side": 1, "status": 4, "cum_qty": "9", "create_time": "1795631911000000"}
+    ],
+    "pagination": {"has_more": false, "next_key": "0"},
+    "verdict": "FLAT - positions empty and every history row terminal (status 4); this read is the flatness evidence, no monitor shard relied on"
+  },
+  "halt_flags": {
+    "daily_halt": "not reported this tick - no compliance book/entry check run (entries forbidden on a closed session, so no approval was sought)",
+    "portfolio_halt": "not reported",
+    "flatten_due_note": "clock prints flatten_due=true while closed_dates.csv marks 2026-11-26 market_closed and pam_params hold_overnight=1; treated as a closed-day artifact of the early_flatten 2026-11-25 row, not a live flatten obligation, because the fresh step-3 book read above is FLAT (no position, no resting order). Nothing to reduce, so rule 16 required no action. Carried to pam-4-report as a discrepancy between the clock field and the closed-date row."
+  },
+  "stages": {
+    "scan": "skipped by rule (entries_allowed=false, closed date) - NOT a clean tape claim",
+    "gate": "not dispatched - no candidates, entry window CLOSED",
+    "executor": "not dispatched - nothing approved, no order placed or amended this tick",
+    "report": "not dispatched, empty tick, heartbeat row folded by the next report stage",
+    "reconcile": "not dispatched - no order was sent, book independently verified flat by this session's own read; the EOD report folds the day"
+  },
+  "next_session": "2026-11-27 half_day: entries_stop 1245 ET, close_out 1245 ET, contest_last_session; expect live ticks from the first bar of that session",
+  "writes": [
+    "cloud/state/runs/2026-11-26/1200B_heartbeat.csv",
+    "cloud/state/runs/2026-11-26/1200B-leadB-tick.json"
+  ]
+}

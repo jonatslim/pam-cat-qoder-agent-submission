@@ -1,0 +1,54 @@
+{
+ "role": "pam-2-lead",
+ "tick_label": "1100",
+ "et_session_date": "2026-11-20",
+ "signal_bar_time_key_ms": 1795190400000,
+ "signal_bar_et": "2026-11-20 11:00:00 ET",
+ "produced_at_utc": "2026-11-20T16:09:45Z",
+ "source": "fetched clone 597cb78f8edcc2c2e03c53a14f35b1f98564730f (FETCHED=remote)",
+ "clock": {
+  "entries_allowed": true,
+  "reason": "entry_window",
+  "blackout": "open",
+  "close_out_et": "1545",
+  "hold_overnight": true
+ },
+ "mode": "inline-tick (scan+gate run by lead per Florence 2026-11-20; no pam-scan/pam-gate children)",
+ "coverage": {
+  "screened": 60,
+  "not_screened": 418,
+  "orderable": 478,
+  "missing_bars": 0,
+  "slice_file": "cloud/state/runs/2026-11-20/scan_slice_2026-11-20.csv"
+ },
+ "book_at_tick_start": "FLAT - sim_trade_position_list positions=[], sim_trade_history_order_list all rows terminal (3304077, 3303883 status=5), has_more=false",
+ "scan": {
+  "signals": 4,
+  "rejected_names": 56,
+  "shard": "cloud/state/runs/2026-11-20/1100-scan.json",
+  "candidates": "cloud/state/runs/2026-11-20/1100-candidates.json"
+ },
+ "lp_verify": {
+  "out": "2026-11-20/1100-candidates-lp.json (staged; pushed alongside)",
+  "strict": 0,
+  "loose": 4,
+  "note": "no live unbreached HTF swing LP for any of 4; per classify rule absent LP downgrades label to loose, it is NOT a veto; books_allowed=strict|loose so all 4 gated"
+ },
+ "gate": {
+  "plan": "cloud/state/runs/2026-11-20/1100-plan.json",
+  "plan_sha256": "3a8f536b80cd59b95c84f04a99f457b5976c12ef358dc6450dc2baa1aebd787b",
+  "shard": "cloud/state/runs/2026-11-20/1100.json",
+  "csv": "cloud/state/runs/2026-11-20/1100-gate.csv",
+  "handoff": "cloud/state/runs/2026-11-20/1100-handoff.json",
+  "verdicts": {
+   "US.CRWD": "pass=false entry_drift_beyond_collar (ask 234.18 vs zone 232.058-234.185 / atr20 3.7472, 0.5-ATR collar)",
+   "US.DELL": "PASS x27 @287.24 ref, valid_until 16:11:47Z",
+   "US.V": "PASS x62 @407.32 ref, valid_until 16:11:47Z",
+   "US.LRCX": "PASS x44 @187.68 ref, valid_until 16:11:47Z"
+  }
+ },
+ "executor": "dispatched sthr_00w2xqj817w8ws732abk with handoff path; re-runs own rule-15 entry cycle; serial entries",
+ "report": "not dispatched - normal tick path; shards are the evidence, EOD pam_ledger.py --fold folds them into DECISION_LOG.csv",
+ "reconcile": "pending executor result",
+ "disagreements": []
+}

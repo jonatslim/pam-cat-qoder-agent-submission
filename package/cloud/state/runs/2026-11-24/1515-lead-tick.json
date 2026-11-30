@@ -1,0 +1,49 @@
+{
+  "role": "pam-2-lead",
+  "kind": "tick_shard",
+  "et_session_date": "2026-11-24",
+  "tick_label": "1515",
+  "signal_bar_time_key_ms": 1795551300000,
+  "signal_bar_et": "2026-11-24 15:15:00 ET",
+  "mode": "inline scan + inline gate (no pam-scan / pam-gate children)",
+  "stages": {
+    "transport": "FETCHED 92c666dce1e798bfa496ebaf7dfa3875ec66fef9 remote=92c666dce1e798bfa496ebaf7dfa3875ec66fef9 kept=0 (fetched sha = remote sha)",
+    "clock": "compliance.py --mode clock: entries_allowed=true, reason=entry_window, now_et 2026-11-24T15:21:05, close_out_et 1545, entries_stop_et 1600, flatten_due=false, hold_overnight=true",
+    "bar_label": "wait_bar_close.py printed NOWAIT + LABEL 1515; cloud/state/runs/2026-11-24/1515-scan.json did not exist before this tick",
+    "slice": "frozen slice cloud/state/runs/2026-11-24/scan_slice_2026-11-24.csv, 120 names, worked in full (no HALF= in the tick message)",
+    "scan": "scan_slice.py: screened 120, missing 0, signals 9, rejected_names 111; reject_breakdown 19 current_bar_is_not_an_EXE_sign / 92 no_setup_pattern_completed; signal_bar 1795551300000 matches the label bar (stale-payload trap checked)",
+    "lp_verify": "lp_verify.py: 1 strict / 8 loose of 9; codes_with_series all 9, min_bars satisfied (no bars=0 frame); strict_only=true so only US.DASH went to the gate, the 8 loose names are in deferred_not_gated and were never gated",
+    "gate_plan": "gate_batch.py --phase plan: 1 candidate, 6 broker calls, captured_at 2026-11-24T20:29:07.124119+00:00, history_start 2026-11-23T19:29:07Z, plan_sha256 79e51ccda4efff9792ddf2e79f0c8f4d83aa09e8294d9ffea682132b491e778d, held_symbols US.CRWD/US.NVDA/US.TSLA",
+    "gate_evidence": "all 6 plan calls issued in one turn; answers saved under /tmp/gate (01..06). The 4-code snapshot is too small for the harness to persist, so the snapshot row set was re-issued as a 60-code call and copied verbatim from /tmp/tool-outputs/mcp_e9fcddb49530fd06f7573bc6.txt rather than hand-transcribed; the 4 needed codes carry fresh update_time 1795552196776-1795552197311 (20:29:56-57Z)",
+    "gate_decide": "gate_batch.py --phase decide: dispatch_ready=true, candidates 1, compliance_pass 1, dispatchable 1, displaced 0, expired_at_check 0, orders_placed_by_gate 0 - PASS approved_order US.DASH x155 at 159.97, valid_until 2026-11-24T20:37:07Z",
+    "executor": "one pam-3-executor (sthr_00whuuddpfthc24kldma) for US.DASH only, fast path: pre-order check then place, full compliance re-check after the order, flag disagreements",
+    "executor_result": "verified=true. order_id 3311366 US.DASH BUY market x155, order_trade_time_type 1, no price sent, status 4, avg fill 159.95 (fill vs reference 159.97 = -0.02), create 20:31:34Z, approval-to-order 14 s. Executor's own pre-order reads captured_at 20:31:17Z (DASH qty 0, 0 resting DASH orders, live ask 160.13, max cash buy 489, drift 0.2586 vs collar_atr20 0.4289 -> PLACE). Post-entry book DASH long 155 @159.95 (pstn 726635); NAV total_asset 99547.632, balance 69285.1734, mv 27233.289. Protection record cloud/state/protection/US_DASH.json (stop_trigger 159.52, target_price 160.50), no target leg filed, watcher <QCA_SESSION_ID> started. Recheck F4 attempt 3: pass=true, valid_until 20:39:17Z, no rule rejected",
+    "reconcile": "not dispatched, executor verified, watcher owns stops",
+    "report": "not dispatched, per tick procedure; shards fold into DECISION_LOG.csv with pam_ledger.py --fold at the next report stage / EOD"
+  },
+  "book_after_tick": {
+    "flat": false,
+    "open": [
+      {"symbol": "US.DASH", "qty": 155, "cost": "159.95"},
+      {"symbol": "US.NVDA", "qty": 11, "cost": "164.715"},
+      {"symbol": "US.CRWD", "qty": -9, "cost": "205.54"},
+      {"symbol": "US.TSLA", "qty": 7, "cost": "388.46"}
+    ],
+    "resting_orders": "none - history page 1 has_more=false, every row terminal (status 4 or 5)",
+    "nav_at_gate": "99569.693 total_asset at 20:29:26Z (cash balance 94074.943)"
+  },
+  "flags_and_disagreements": [
+    "TOOL NAMES: the tick procedure's first rule (bare names only, prefixed names do not exist) is wrong in this session - all 40 initial bare quote_cur_kline calls returned \"Tool 'quote_cur_kline' does not exist in this session's tool set\"; only mcp__moomoo-mcp__* worked. The executor independently reports the same prefixed family in its own session. No broker data was lost, but the instruction needs correcting at source.",
+    "SHARED-LOGIN THROTTLE: ret_code -11 rate limit exceeded removed roughly 330 of 478 quote targets in the early rounds (scan: screened 120 of the frozen slice with missing 0, 358 of 478 orderable names not screened); repaired in 10-15 call rounds with 30-35 s backoff.",
+    "SCAN SIZING SPREAD: scan sizing printed spread_source 'no snapshot payload given: spread unknown, sizing is preliminary and an upper bound' even though a 120-code market snapshot had been captured earlier in the tick, so every scan size was an upper bound; the gate's re-sized decide output was the authority used.",
+    "PROCEDURE DEVIATION: the daily HTF frame was pulled with num 370 instead of the prescribed num 250 (same autype 1 basis, a superset of bars; lp_verify reported no bars=0 frame).",
+    "EXECUTOR RECHECK DISAGREEMENT (flagged, not acted on): the post-order F4 recheck sized x123 against the x155 already filled because its cash read followed the fill that consumed the buying power. Nothing cancelled or reduced, levels not re-anchored - recorded for pam-4-report.",
+    "EXECUTOR EVIDENCE DEFECT (self-repaired): its first hand-saved sim_trade_cash_info dropped total_asset/short_mv, so F4 attempts 1-2 returned evidence_unavailable; fixed by re-issuing the call, not by patching the file.",
+    "lp_verify note: 3 payload files 'hold no kline rows' are old snapshot payloads, not HTF frames - all 9 candidates had both frames tested."
+  ],
+  "persistence": {
+    "lead_shards": "PUSHED 14368a8e02e85c247d9bcd24c5cb5699747c02ed - 1515-scan.json, 1515-candidates.json, 1515-candidates-lp.json, 1515-plan.json, 1515-gate.csv, 1515.json, 1515-handoff.json",
+    "gate_risk_evidence": "commit 48eb076 run 2026-11-24 1515: gate batch: 1 observations + snapshots (dash-a1-snapshot.json + hash-named journal record)",
+    "executor": "PUSHED 4c7a825 - 1515_exec.json, 1515-exec.csv, exec-1515-DASH plan/decide/handoff/gate.csv, protection record, risk observations; remote head later moved to f41611f by another role (shared branch)"
+  }
+}

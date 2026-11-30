@@ -1,0 +1,107 @@
+{
+  "kind": "pam-lead-tick",
+  "role": "pam-2-lead",
+  "half": "C",
+  "label": "0930C",
+  "tick_label_scan_shard": "0930C-scan",
+  "et_session_date": "2026-11-23",
+  "signal_bar_time_key_ms": 1795208400000,
+  "signal_bar_et": "2026-11-20 16:00:00 ET",
+  "written_at_utc": "2026-11-23T14:53:11Z",
+  "transport": {
+    "fetched_sha": "0dc9d3128db369febd2c8c6787d1cdf6fd762b52",
+    "remote_sha": "0dc9d3128db369febd2c8c6787d1cdf6fd762b52",
+    "pam_state_script_sha256": "161b56be5fee6fdf359d88fba99675380f970a43a26fc31a21893f93b4437c05",
+    "match": true
+  },
+  "clock": {
+    "first_call_et": "2026-11-23T09:30:35-05:00",
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "blackout_status": "open",
+    "flatten_due": false,
+    "hold_overnight": true,
+    "exit": 0,
+    "note": "setup-time call at 09:17:21 ET returned entries_allowed=false reason=outside_entry_window (pre-open); the tick call at 09:30:35 ET returned entries_allowed=true"
+  },
+  "book": {
+    "acc_id": "5830214",
+    "market": 100,
+    "positions": [],
+    "history_orders_page1": {"orders": [], "has_more": false, "next_key": "0"},
+    "flat": true,
+    "evidence": "sim_trade_position_list data.positions == [] AND sim_trade_history_order_list data.orders == [] with pagination.has_more == false, read this tick; that read is the flatness evidence, no monitor shard used"
+  },
+  "params_used": {
+    "books_allowed": "strict",
+    "gate_max_candidates": 2,
+    "lp_pool_size": 20,
+    "scan_kline_num": 370,
+    "entry_order_type": "market",
+    "entry_max_drift_atr": 0.5,
+    "hold_overnight": 1,
+    "pipeline_leads": 8,
+    "pipeline_slots": 2,
+    "slot_pct_nav": 6.25,
+    "compliance_max_age_seconds": 480,
+    "capacity_hold_bars": 3,
+    "source": "/data/clone/cloud/state/inputs/pam_params.csv"
+  },
+  "scan": {
+    "inline_attempts": 2,
+    "inline_exit": 3,
+    "fallback_child": "pam-scan (created once, per the inline-scan failure rule)",
+    "child_rounds": 12,
+    "child_note": "stopped at the 12 batch-round cap set in its dispatch; closed 23 of the 51 outstanding names, 28 never returned ret_code 0",
+    "coverage": "screened 32 / not screened 446 of 478 orderable names (no bars returned for: US.LMT, US.ADP, US.SHW, US.CME, US.RCL, US.URI, US.CDNS, US.REGN, US.MAR, US.ELV)",
+    "scanned": 32,
+    "missing": 28,
+    "names_missing_bars": ["US.LMT","US.ADP","US.SHW","US.CME","US.RCL","US.URI","US.CDNS","US.REGN","US.MAR","US.ELV","US.BNY","US.MDLZ","US.PGR","US.WELL","US.BX","US.UAL","US.HCA","US.BMY","US.SYK","US.DUK","US.XEL","US.MNST","US.ORLY","US.KKR","US.UPS","US.CI","US.EOG","US.HON"],
+    "rejected_names": 30,
+    "candidate_count": 2,
+    "driver_exit": "EXIT 3: scan incomplete (scanned=32 missing=28) - NOT a clean scan, do not treat as an empty tick",
+    "data_failure": "broker quote API throttled the shared login across the 8 parallel leads; every failure response verbatim: {\"ret_code\":-11,\"ret_msg\":\"rate limit exceeded\",\"error\":{\"code\":\"rate_limited\",\"message\":\"too many requests, retry after Ns\"}} with N observed 1..37",
+    "sizing": {"all_pass": true, "nav": 99935, "open_names_at_check": [], "spread_source": "quote_market_snapshot bid/ask from the saved payload", "signal_count": 2},
+    "totals": {"candidate_count": 2, "gross_notional_usd": 12388.06, "gross_risk_realized_usd": 153.87, "nav_usd": 99935},
+    "shard": "cloud/state/runs/2026-11-23/0930C-scan.json",
+    "candidates_file": "cloud/state/runs/2026-11-23/0930C-candidates.json",
+    "status": "INCOMPLETE - not a clean tape and not an empty tick"
+  },
+  "lp_verify": {
+    "command": "scripts/lp_verify.py --candidates /data/out/cloud/state/runs/2026-11-23/0930C-candidates.json --params /data/clone/cloud/state/inputs/pam_params.csv --out /data/out/cloud/state/runs/2026-11-23/0930C-candidates-lp.json",
+    "exit": 0,
+    "summary": "wrote 0930C-candidates-lp.json: 0 strict / 2 loose of 2; strict-only: 0 go to the gate, 2 dropped or deferred",
+    "generated_at": "2026-11-23T14:52:33.614673+00:00",
+    "strict_only": true,
+    "candidates_in": 2,
+    "codes_with_series": ["US.GPN", "US.ON"],
+    "strict": 0,
+    "min_bars": {"H1": 60, "M15": 20, "daily": 60},
+    "tolerance_atr": 1.0,
+    "rule": "3-bar pivots, unbreached including the forming bar, signal range intersects or close within 1 x ATR20(M15); daily and H1 both tested, ties go to the higher frame",
+    "verdicts": {
+      "US.ON":  {"book": "loose", "lp_verified": null, "why": "loose", "detail": "no live unbreached low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it"},
+      "US.GPN": {"book": "loose", "lp_verified": null, "why": "loose", "detail": "no live unbreached high swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it"}
+    },
+    "deferred_not_gated": [{"symbol": "US.ON", "book": "loose", "why": "loose"}, {"symbol": "US.GPN", "book": "loose", "why": "loose"}],
+    "history_pulls": "daily ktype 2 num 250 autype 1 end 2026-11-23 with NO start, and H1 ktype 9 num 370 autype 1 end 2026-11-23 start 2026-08-25, for both names; all four arrived as persisted payload files and codes_with_series confirms both frames were read (no bars=0)",
+    "out": "cloud/state/runs/2026-11-23/0930C-candidates-lp.json"
+  },
+  "gate": {
+    "dispatched": false,
+    "reason": "gate_max_candidates from the lp file = 0 under books_allowed=strict; the two deferred names are loose and must never be gated, so gate_batch plan/decide was not run",
+    "attempted": 0
+  },
+  "executor": {"dispatched": false, "reason": "dispatch_ready=false; no strict candidate reached the gate, so there is no approved order to place"},
+  "report_child": {"dispatched": false, "reason": "pam-4-report is not part of the tick; shards are the evidence for the EOD fold"},
+  "reconcile": {"dispatched": false, "reason": "no order was placed or amended this tick and no stage reported a halt, flatten flag or unconfirmed readback; nothing for a watcher to own"},
+  "halt_or_flatten": false,
+  "persistence_failure": false,
+  "stage_error_or_skip": "pam-scan stage: inline scan failed twice (EXIT 3) on broker rate limiting; fallback raised coverage to 32/60 and stayed incomplete",
+  "heartbeat": {
+    "written": false,
+    "reason": "tick_heartbeat.py is the empty-tick SHORT PATH only (requires candidate_count 0 and a clean scan); this tick had candidate_count 2 and scan_exit 3 with 28 unscanned names, so this shard is the row of record instead. NOTE for the next report stage: 28 C-block names were NEVER screened on the 1795208400000 bar - coverage is partial, do not fold this tick as a clean tape or an empty tick."
+  },
+  "book_notes": "No rejection here contradicts the classify rule: lp_verify graded both names loose on the HTF frames, and books_allowed=strict (not a discretionary LP veto) is what kept them out of the gate. Both carry book=loose and lp_verified=null as recorded above.",
+  "orders_placed": []
+}

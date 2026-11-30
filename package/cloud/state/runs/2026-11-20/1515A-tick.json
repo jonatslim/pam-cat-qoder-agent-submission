@@ -1,0 +1,84 @@
+{
+  "kind": "lead_tick_shard",
+  "role": "pam-2-lead half A (inline tick)",
+  "tick_label": "1515A",
+  "half": "A",
+  "et_session_date": "2026-11-20",
+  "signal_bar_time_key_ms": 1795205700000,
+  "signal_bar_et": "2026-11-20 15:15:00 ET",
+  "produced_at_utc": "2026-11-20T20:19:40Z",
+  "fetched_sha": "2770c5162e45e9844120c9390f878a208a4a633d",
+  "label_source": "scripts/wait_bar_close.py --half A (printed WAIT 12.8 s for the 1515 bar + 30 s, LABEL 1515A)",
+  "compliance_clock": {
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "now_et": "2026-11-20T15:15:13-05:00",
+    "blackout_status": "open",
+    "blackout_events": [],
+    "close_out_et": "1545",
+    "entries_stop_et": "1600",
+    "flatten_due": false,
+    "hold_overnight": true
+  },
+  "dedup": "cloud/state/runs/2026-11-20/1515A-scan.json absent in the fetched clone - bar not previously evaluated",
+  "slice": {
+    "file": "cloud/state/runs/2026-11-20/scan_slice_2026-11-20.csv",
+    "slice_frozen_rows": 120,
+    "half_a_ranks": "1-60",
+    "names_scanned": 60,
+    "coverage": "screened 60 / not screened 418 of 478 orderable names",
+    "missing_bars": 0,
+    "scan_kline": "ktype 7, num 370, autype 1, one quote_cur_kline per name plus one quote_market_snapshot for the half"
+  },
+  "scan": {
+    "produced_by": "scripts/scan_slice.py inline (no pam-scan child)",
+    "candidate_count": 2,
+    "shard": "cloud/state/runs/2026-11-20/1515A-scan.json",
+    "candidates_file": "cloud/state/runs/2026-11-20/1515A-candidates.json",
+    "signals": [
+      {"symbol": "US.COST", "setup_class": "FS-continuation", "side": "long", "entry": 1106.7325, "zone": [1106.7325, 1108.235], "stop": 1105.23, "target": 1111.22, "qty": 9, "risk": 13.59, "pass": true},
+      {"symbol": "US.ANET", "setup_class": "FS-reversal", "side": "long", "entry": 167.18, "zone": [167.18, 167.85], "stop": 166.51, "target": 168.6, "qty": 59, "risk": 39.53, "pass": true}
+    ],
+    "totals": {"candidate_count": 2, "gross_notional_usd": 19824.28, "gross_risk_realized_usd": 53.12, "nav_usd": 99935},
+    "rejected_names": 58,
+    "reject_breakdown": {"current_bar_is_not_an_EXE_sign": 16, "no_setup_pattern_completed": 42}
+  },
+  "lp_verify": {
+    "file": "cloud/state/runs/2026-11-20/1515A-candidates-lp.json",
+    "strict": 0,
+    "loose": 2,
+    "candidates_to_gate": 0,
+    "deferred_not_gated": ["US.COST", "US.ANET"],
+    "books_allowed": "strict",
+    "history_pulls": "per candidate one daily (ktype 2, num 250, autype 1, end 2026-11-20, no start) and one H1 (ktype 9, num 370, autype 1, start 2026-08-22, end 2026-11-20); all four answers persisted as files, lp_verify run in a later turn - no bars=0 reported for any frame",
+    "codes_with_series": ["US.COST", "US.ANET"],
+    "verdicts": {
+      "US.COST": "loose - no live unbreached low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+      "US.ANET": "loose - no live unbreached low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it"
+    }
+  },
+  "gate": {
+    "dispatched": false,
+    "reason": "books_allowed=strict and lp_verify returned 0 strict of 2, so 0 candidates reach the gate; the two loose names are deferred_not_gated and are never gated (inline tick step 5). No gate_batch plan/decide call was made, so no approval, no hand-off and no risk observation exists for this tick."
+  },
+  "executor": {
+    "dispatched": false,
+    "reason": "no candidate ready - gate not run"
+  },
+  "book_at_step3": {
+    "flat": false,
+    "open_positions": [
+      {"symbol": "INTC", "qty": "326", "qty_avbl": "326", "buy_avg_price": "52.861", "cur_price": "52.89", "mv": "17242.14", "profit": "9.454", "pstn_type": 0}
+    ],
+    "zero_qty_history_rows": ["DELL", "META", "NXPI", "AAPL", "WMT", "V", "GOOGL"],
+    "resting_orders": [],
+    "history_order_list": "acc_id 5830214 market 100, window 1795119400000000-1795206600000000 us (24h bound), one page, pagination.has_more=false; every row terminal (status 4 filled or 5 cancelled). INTC long 326 filled at 14:55:36 ET under order 3306610 (PAM 1445 exec-INTC market entry long). That broker read is this tick's flatness evidence.",
+    "slot_count_note": "half A open-or-resting names = 1 (INTC) against pipeline_slots=5; nothing to displace because 0 strict candidates reached the gate"
+  },
+  "reconcile": "not dispatched - no order was placed or amended this tick, no stage reported a halt, flatten flag, unconfirmed readback or persistence failure, and no stage errored after an order might have been sent; the pam-watch session for INTC owns that stop",
+  "report": "not dispatched, empty tick, heartbeat row folded by the next report stage",
+  "heartbeat": "cloud/state/runs/2026-11-20/1515A_heartbeat.csv (scripts/tick_heartbeat.py, ts 2026-11-20T20:19:05Z, signal_bar 1795205700, entry-window OPEN, slice-size 60, names-scanned 60)",
+  "deviation_from_empty_tick_short_path": "the short path is written for a flat book; this book holds INTC 326, so this shard does NOT claim flatness. Step 5 still forbids gating the loose names, so gate/executor were skipped for the candidate reason, and the non-flat book is recorded here instead of being papered over.",
+  "books_note": "no strict-blocker disagreement to log: the classify rule was not used as a veto - lp_verify downgraded both signals to loose, and books_allowed=strict (Florence 2026-11-21) is the sole selector that keeps the loose book out of the gate.",
+  "stages_run": ["transport fetch", "compliance clock", "wait_bar_close", "kline+snapshot+book reads", "scan_slice inline", "lp_verify", "tick_heartbeat", "tick shard push"]
+}

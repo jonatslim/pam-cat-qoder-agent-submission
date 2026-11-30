@@ -1,0 +1,125 @@
+{
+ "tick_label": "1000A",
+ "role": "pam-3-executor",
+ "session_id": "pam-exec-2026-11-27-1000A-KO",
+ "day_et": "2026-11-27",
+ "account": {"acc_id": "5830214", "market": 100, "account_type": "paper (sim_trade_*)"},
+ "symbol": "US.KO",
+ "path": "fast (exec_fast_path=1)",
+ "fast_verdict": {
+  "tool": "scripts/exec_fast.py",
+  "verdict": "PLACE",
+  "label": "1000A-KO",
+  "drift": 0.03,
+  "collar_atr20": 0.1605,
+  "approved_valid_until": "2026-11-27T15:18:55.339458+00:00",
+  "f1_inputs": {
+   "position_qty": 0,
+   "resting_orders": 0,
+   "ref_price_best_ask": 97.19,
+   "max_cash_buy_qty_round_lot": 745,
+   "f1_quote_exchange_time_ms": 1795792359250
+  },
+  "gate_prescreen": {
+   "batch_captured_at": "2026-11-27T15:10:55.339458+00:00",
+   "valid_until": "2026-11-27T15:18:55.339458+00:00",
+   "snapshot_sha256": "3e7b0c534fa3875929b378809dd89ae7b55f1caad2b95b3af8f7c533d89d64ff",
+   "book": "strict",
+   "lp_verified": true,
+   "lp_level": 97.46,
+   "lp_source": "H1",
+   "attempt": "a2"
+  }
+ },
+ "order": {
+  "order_id": "3315177",
+  "symbol": "US.KO",
+  "side": "buy (long)",
+  "order_type": 3,
+  "order_trade_time_type": 1,
+  "price_sent": null,
+  "qty": "255",
+  "text": "PAM 1000A-KO fast-KO market entry long x255",
+  "ret_code": 0,
+  "create_time_us": 1795792372000000,
+  "approval_to_order_seconds": 12.75,
+  "status": 4,
+  "cum_qty": "255",
+  "avg_fill_price": "97.167",
+  "unfilled_remainder": 0,
+  "remainder_cancel_needed": false
+ },
+ "entry_basis": {
+  "mode": "market",
+  "planned_entry": "97.16",
+  "reference_price": "97.27",
+  "estimated_fill": "97.27",
+  "fill_minus_reference": -0.103,
+  "fill_minus_planned": 0.007,
+  "drift_atr_note": "compliance entry_basis.drift_atr checked at gate; exec_fast drift 0.03 against collar 0.1605"
+ },
+ "friction_estimate_scenario": {
+  "per_side": "3 x 0.99 + min(255 x 0.000166, 8.30) = 3.01",
+  "round_trip": 6.02,
+  "one_full_spread_entry": "0.02 x 255 = 5.10",
+  "note": "scenario only; verified_fees null; gap losses can exceed 100"
+ },
+ "recheck": {
+  "stage": "post-order independent rule-15 cycle",
+  "plan_captured_at": "2026-11-27T15:13:54.968971+00:00",
+  "plan_sha256": "b795ca173dccf8be52770b8d5ada22a490d5cd153ce9ed41f8c53d697a3d23e6",
+  "guard": "/data/out/2026-11-27/exec-1000A-KO.guard.json",
+  "attempts": [1, 2, 3],
+  "verdict": "recheck_disagreement",
+  "action": "refetch_quotes",
+  "reason_codes": ["evidence_unavailable"],
+  "detail": "decide requires a quote row for every open symbol; US.JPM and US.STX filled after this cycle's quote batch, so the round could not close. Exit code 0 each time (no EXEC_BUDGET_EXHAUSTED). It never reached the R6/R1 already-open verdict that a completed post-fill rerun returns.",
+  "handling": "FLAG ONLY - no cancel, no close, no retry; entry stands on the fast-path PLACE plus the published healthy post-entry book observation"
+ },
+ "protection": {
+  "open_qty": 255,
+  "stop_trigger": "97.0",
+  "stop_mechanism": "watch_session",
+  "target_order_id": null,
+  "sibling_cancelled": null,
+  "target_price": "97.45",
+  "canonical_record": "cloud/state/protection/US_KO.json",
+  "canonical_pushed": "85c3bc0",
+  "watch_start_line": "WATCH STARTED <QCA_SESSION_ID> first message HTTP 200",
+  "handed_off_at_et": "2026-11-27T10:14:30-05:00",
+  "book_after": "sim_trade_position_list 15:16:02Z: KO 255 @ cost 97.167 (pstn_type 0), NEM -200, NFLX -179, JPM -77, STX -11; history: 0 orders in status 1/2/3",
+  "verified": true
+ },
+ "post_entry_observation": {
+  "captured_at": "2026-11-27T15:16:01+00:00",
+  "snapshot": "cloud/state/runs/2026-11-27/exec-1000A-KO-postentry-snapshot.json",
+  "snapshot_sha256": "2578c54c09dcfa9a11048c69ba4c3905a41264983edad49520057b1c5d16a136",
+  "risk_record": "cloud/state/risk/risk-5b453809e599cd1235806e9363f1af890831bc268fff1c3ca6b25c5a4454012f.json",
+  "published": "PUSHED 40ea980fcfeecc9439f9c8e742766f1385998060",
+  "refetched": "FETCHED b79fe4eb72f12f35fd6a8d428511007bdda375c2 (== remote, kept=0, snapshot present in clone)",
+  "rerun_from_clone_same_snapshot": {
+   "mode": "book",
+   "pass": true,
+   "reject_reasons": [],
+   "observation_persisted": true,
+   "nav": "99500.038",
+   "opening_nav": "99450.605",
+   "daily_net_pnl": "49.433",
+   "daily_halted": false,
+   "portfolio_halted": false,
+   "flatten_required": false,
+   "portfolio_drawdown_fraction": "0.005553546563493203016055996489",
+   "close_order_slots": 196,
+   "pending_orders": 0,
+   "open_positions": 5
+  }
+ },
+ "clock": {
+  "session_date_et": "2026-11-27",
+  "note": "entries-stop/flatten deadline for 2026-11-27 is 12:45 ET per closed_dates.csv; the watcher owns that exit",
+  "blackout": "not re-run at executor on the fast path; gate attempt a2 evidence carried no blackout block denial; event_blackout.csv mounted and read by compliance on every --mode entry"
+ },
+ "decision_log_row": "cloud/state/runs/2026-11-27/1000A_KO-entry.csv",
+ "verified": true,
+ "summary": "US.KO long 255 filled at 97.167 (order 3315177, market, status 4, no remainder). Protected at stop_trigger 97.0 / target 97.45 with no resting exit leg; canonical record pushed, per-trade watcher running. Book healthy on published post-entry observation."
+}

@@ -1,0 +1,209 @@
+{
+  "role": "pam-2-gate",
+  "tick_et": "2026-11-18T14:30",
+  "tick_label": "1430",
+  "signal_bar": 1795030200000,
+  "signal_bar_label_et": "14:30 ET bar-END label (covers 14:15->14:30), matching pam-1-scan",
+  "run_fired_et": "2026-11-18T14:30:00-05:00 / 19:30:00Z",
+  "gate_read_utc": "2026-11-18T19:37:38Z",
+  "gate_read_et": "2026-11-18T14:37:38-05:00",
+  "transport": "Not run by this role (per tick instructions). /data/clone already present at sha c5d9326 (verified with git rev-parse --short HEAD). No pam_state.sh invocation, no write into /data/clone.",
+  "params_file": "/data/clone/cloud/state/inputs/pam_params.csv",
+  "params_used": {
+    "risk_per_bullet": "100 USD (R1)",
+    "per_ticker_notional_cap": "35000 USD (R1+R6)",
+    "atr_clamp_threshold": "0.29 pct_of_close (R2, clamp not filter)",
+    "max_open_notional_pct_nav": "100 pct (R3)",
+    "cash_floor": "5000 USD (R8)",
+    "min_tickers_above": "70000 USD_of_open_notional, min_tickers_required 3 (R7)",
+    "min_quantity": "1 share (R4)",
+    "static_nav_basis": "99935 USD (not used for sizing; live NAV used instead)",
+    "sim_account_id": "5830214 (market 100, account_type 2 paper)",
+    "entry_window_start_et": "0930",
+    "entry_window_end_et": "1530",
+    "close_out_et": "1545",
+    "scan_tf": "M15"
+  },
+  "nav_basis_used": {
+    "value": 99935.37,
+    "source": "live sim_trade_cash_info.total_asset on acc_id 5830214, read at 2026-11-18T19:37Z",
+    "why": "R3 is measured at entry time on live NAV; static_nav_basis 99935 is only the fallback when the live read fails. Live read succeeded, so the live number was passed to sizing.py. Delta vs static is +0.37 USD and changes no cap state."
+  },
+  "account_reads": {
+    "family": "sim_trade_* ONLY, acc_id 5830214, market 100. No account_* tool was called. No sim_trade_input_order / _cancel_order / _modify_order was called (this role does not trade).",
+    "sim_trade_cash_info_5830214": {
+      "ret_code": 0,
+      "ret_msg": "success",
+      "data": {
+        "balance": "99935.37",
+        "hold": "0",
+        "long_mv": "0",
+        "max_power_long": "199870.74",
+        "mv": "0",
+        "realized_profit": null,
+        "short_mv": "0",
+        "total_asset": "99935.37",
+        "unrealized_profit": null
+      }
+    },
+    "sim_trade_position_list_5830214_market100": {
+      "ret_code": 0,
+      "ret_msg": "success",
+      "data": {
+        "positions": []
+      }
+    },
+    "sim_trade_history_order_list_5830214_market100": {
+      "window_us": [1794873600000000, 1795046400000000],
+      "page_size": 50,
+      "ret_code": 0,
+      "ret_msg": "success",
+      "pagination": {
+        "has_more": false,
+        "next_key": "0"
+      },
+      "data": {
+        "orders": [
+          {"order_id": "3298466", "symbol": "SPY", "stock_name": "SPDR S&P 500 ETF", "text": "PAM probe true ETF", "side": 1, "qty": "1", "price": "5", "status": 5, "cum_qty": "0", "avg_fill_price": "0", "create_time": "1795007408000000", "update_time": "1795007420000000"},
+          {"order_id": "3298465", "symbol": "KHC", "stock_name": "The Kraft Heinz", "text": "PAM probe control STOCK far price", "side": 1, "qty": "1", "price": "5", "status": 5, "cum_qty": "0", "avg_fill_price": "0", "create_time": "1795007407000000", "update_time": "1795007420000000"},
+          {"order_id": "3298464", "symbol": "AAPL", "stock_name": "Apple", "text": "PAM GTC-TEST-B tts1 intraday-only", "side": 1, "qty": "1", "price": "300", "status": 5, "cum_qty": "0", "avg_fill_price": "0", "create_time": "1795007342000000", "update_time": "1795025915000000"},
+          {"order_id": "3298462", "symbol": "NVDA", "stock_name": "NVIDIA", "text": "PAM tradability probe NVDA", "side": 1, "qty": "1", "price": "130", "status": 5, "cum_qty": "0", "avg_fill_price": "0", "create_time": "1795007330000000", "update_time": "1795007341000000"},
+          {"order_id": "3298461", "symbol": "KHC", "stock_name": "The Kraft Heinz", "text": "PAM tradability probe KHC", "side": 1, "qty": "1", "price": "20", "status": 5, "cum_qty": "0", "avg_fill_price": "0", "create_time": "1795007330000000", "update_time": "1795007341000000"},
+          {"order_id": "3298460", "symbol": "AAPL", "stock_name": "Apple", "text": "PAM control recheck", "side": 1, "qty": "1", "price": "300", "status": 5, "cum_qty": "0", "avg_fill_price": "0", "create_time": "1795007295000000", "update_time": "1795025916000000"},
+          {"order_id": "3298448", "symbol": "AAPL", "stock_name": "Apple", "text": "PAM R4 smoke test decimal-format probe", "side": 1, "qty": "1", "price": "300", "status": 5, "cum_qty": "0", "avg_fill_price": "0", "create_time": "1795006514000000", "update_time": "1795006520000000"},
+          {"order_id": "3298446", "symbol": "AAPL", "stock_name": "Apple", "text": "PAM R4 smoke test integer control", "side": 1, "qty": "1", "price": "300", "status": 5, "cum_qty": "0", "avg_fill_price": "0", "create_time": "1795006495000000", "update_time": "1795006514000000"},
+          {"order_id": "3296379", "symbol": "SPXW261117C7460000", "stock_name": "SPXW CALL", "text": "qca-forward-mech-20261117-01", "side": 1, "qty": "1", "price": "0.05", "status": 5, "cum_qty": "0", "avg_fill_price": "0", "create_time": "1794927876000000", "update_time": "1794927883000000"},
+          {"order_id": "3296313", "symbol": "SPXW261117C7460000", "stock_name": "SPXW CALL", "text": "closeout mech2 floor 5.50", "side": 2, "qty": "1", "price": "5.5", "status": 4, "cum_qty": "1", "avg_fill_price": "5.5", "create_time": "1794926931000000", "update_time": "1794927009000000"},
+          {"order_id": "3296302", "symbol": "SPXW261117C7460000", "stock_name": "SPXW CALL", "text": "closeout mech2 position", "side": 2, "qty": "1", "price": "6.6", "status": 5, "cum_qty": "0", "avg_fill_price": "0", "create_time": "1794926837000000", "update_time": "1794926929000000"},
+          {"order_id": "3296247", "symbol": "SPXW261117C7450000", "stock_name": "SPXW CALL", "text": "", "side": 1, "qty": "1", "price": "11", "status": 5, "cum_qty": "0", "avg_fill_price": "0", "create_time": "1794926411000000", "update_time": "1794926415000000"},
+          {"order_id": "3296221", "symbol": "SPXW261117C7460000", "stock_name": "SPXW CALL", "text": "test-20261117-mech2 flatten", "side": 2, "qty": "1", "price": "6.6", "status": 5, "cum_qty": "0", "avg_fill_price": "0", "create_time": "1794926120000000", "update_time": "1794926833000000"},
+          {"order_id": "3296204", "symbol": "SPXW261117C7460000", "stock_name": "SPXW CALL", "text": "test-20261117-mech2 pipeline test", "side": 1, "qty": "1", "price": "8", "status": 4, "cum_qty": "1", "avg_fill_price": "6.1", "create_time": "1794926032000000", "update_time": "1794926040000000"}
+        ]
+      },
+      "status_semantics_established_from_the_rows": "status 5 rows all carry cum_qty 0 and avg_fill_price 0 -> CANCELLED (matches the 2026-11-18 smoke-test record). status 4 rows (3296313, 3296204) carry cum_qty = qty = 1 and a non-zero avg_fill_price -> FILLED. No row is status 1/2/New/PartiallyFilled: ZERO working/resting orders at this read.",
+      "gate_reading": "Every order in the 2026-11-17..2026-11-19 window is terminal (5=cancelled or 4=filled). The two PAM-labelled AAPL probe orders were cancelled at 1795025915000000/1795025916000000 = 13:18:35/36 ET. Nothing rests on the book, so WMT would be a first entry."
+    },
+    "sim_trade_max_buy_sell_WMT": {
+      "request": {"acc_id": "5830214", "market": 100, "symbol": "US.WMT", "order_type": 1, "price": "127.15"},
+      "ret_code": 0,
+      "ret_msg": "success",
+      "data": {
+        "max_buy_back_qty": "0",
+        "max_cash_buy_qty_round_lot": "785",
+        "max_margin_buy_qty_round_lot": "1571",
+        "max_sell_qty_round_lot": "0",
+        "max_sell_short_qty": "1306",
+        "required_im_long": null,
+        "required_im_short": null
+      },
+      "gate_reading": "Broker capacity does not bind: short 158 shares <= max_sell_short_qty 1306. max_sell_qty_round_lot 0 and max_buy_back_qty 0 are consistent with a flat book (nothing to sell long, nothing to buy back). A long cover of 158 would be inside max_margin_buy_qty_round_lot 1571."
+    }
+  },
+  "live_book": {
+    "nav": 99935.37,
+    "cash": 99935.37,
+    "buying_power_long_max": 199870.74,
+    "open_notional": 0.0,
+    "open_positions": [],
+    "resting_orders": [],
+    "filled_today": []
+  },
+  "scan_input_verification": {
+    "file": "/data/out/cloud/state/runs/2026-11-18/1430_scan.json",
+    "checked": {
+      "ticker": "WMT",
+      "class": "FS-continuation",
+      "direction": "bear/short",
+      "entry": 127.15,
+      "stop": 127.78,
+      "stop_mode": "bar (stop_candidates bar 127.78, atr 127.8043, swing null)",
+      "target": 126.82,
+      "target_rr": 2.0,
+      "atr20_exp": 0.5043,
+      "close": 127.3,
+      "signal_bar": 1795030200000,
+      "scan_sizing": {"size": 158, "notional": 20089.7, "risk_realized": 99.54, "RR": 0.524, "flags": [], "pass": true}
+    },
+    "result": "All values in the task summary match the scan file. 19 of 20 names rejected with no signals; exactly one signal (WMT). scan sized against static nav 99935 and an empty book."
+  },
+  "verdicts": [
+    {
+      "ticker": "WMT",
+      "moomoo_symbol": "US.WMT",
+      "setup_class": "FS-continuation",
+      "direction": "bear (short)",
+      "decision": "PASS",
+      "size_shares": 158,
+      "notional_usd": 20089.7,
+      "risk_usd": 99.54,
+      "rules": {
+        "R1": "PASS — risk_realized 99.54 USD <= risk_per_bullet 100 USD (stop_distance 0.63, qty_for_risk 158.7302 floored to 158).",
+        "R2": "CLAMP OFF (not a filter) — atr20_pct_of_close 0.3962 >= atr_clamp_threshold 0.29, so the risk budget sets the size and the $35,000 cap does not clamp it. flags [] (no below_atr_floor, no degraded_bullet).",
+        "R3": "PASS — book is empty, so projected_open_notional 20,089.70 <= book_cap 99,935.37 (100% of live NAV). spendable_before_this 94,935.37 >= notional 20,089.70.",
+        "R4": "PASS — size 158 >= min_quantity 1 share (floor shortfall 0.46%). No ret_code -5 risk from a fractional size.",
+        "R6": "PASS — per_name_cap_remaining 35,000.00 (live book holds no WMT); notional 20,089.70 <= 35,000; one bullet in the name. Broker short capacity 1306 >= 158.",
+        "R7": "DOES NOT BIND — rule as recorded at 1315 (CONTEST_PLAN line 295): reject an entry that creates a <=2-name book with sigma open > $70,000. Projected 1-name book is 20,089.70, far below 70,000. State fact: the '>=3 tickers above $70,000 each' condition is not met and cannot be met under R1/R6 (3 x 35,000 cap = 105,000 > NAV, and a $100-risk bullet at ~0.5% stop is ~20k), so R7 remains latent, not a veto on this entry.",
+        "R8": "PASS — cash 99,935.37 - 20,089.70 = 79,845.67 after the fill, floor 5,000 intact; script spendable_by_cash 94,935.37 > notional.",
+        "blackout": "PASS — gate read 14:37:38 ET. event_blackout.csv row 2026-11-18T14:00 macro star 5 fomc_october_minutes_blackout_1345_1415 covers 13:45-14:15 ET and has ALREADY PASSED at this fire; it forbids new entries, and a 14:37 ET entry is 22 minutes past its end. The next row is 2026-11-18T16:00 macro star 1 tbond_foreign_buying_after_hours_no_entries_anyway, which is after entries_stop_et 1530 so it cannot affect an entry. No blackout blocks a 14:37-15:30 ET entry.",
+        "entry_window": "OPEN — closed_dates.csv 2026-11-18 = normal, entries_stop_et 1530, close_out_et 1545. At the 14:37 ET read there are 53 minutes of entry window left; a 14:37 ET fill is inside 09:30-15:30 ET and before the 15:45 ET flatten."
+      },
+      "sizing_json_verbatim": {
+        "RR": 0.524,
+        "atr20_pct_of_close": 0.3962,
+        "book": {
+          "book_cap": 99935.37,
+          "cash_floor": 5000.0,
+          "nav": 99935.37,
+          "open_names": [],
+          "open_notional": 0,
+          "projected_names": 1,
+          "projected_open_notional": 20089.7,
+          "spendable_before_this": 94935.37
+        },
+        "direction": "short",
+        "entry": 127.15,
+        "flags": [],
+        "moomoo_symbol": "US.WMT",
+        "notional": 20089.7,
+        "pass": true,
+        "per_name_cap_remaining": 35000.0,
+        "qty_floor_shortfall_pct": 0.46,
+        "qty_raw": 158.7302,
+        "reject_reasons": [],
+        "risk_intended": 100.0,
+        "risk_realized": 99.54,
+        "risk_realized_pct_of_intended": 99.54,
+        "rule_ref": "\u00a72.1 R1-R8",
+        "size": 158,
+        "stop": 127.78,
+        "stop_distance": 0.63,
+        "target": 126.82,
+        "ticker": "WMT"
+      },
+      "command": "cd /data/clone && python3 scripts/sizing.py --params cloud/state/inputs/pam_params.csv --ticker WMT --entry 127.15 --stop 127.78 --target 126.82 --atr20 0.5043 --close 127.30 --nav 99935.37 --direction short",
+      "exit_code": 0,
+      "open_name_args": "none — the live book holds no position in any name, so --open-name was not used",
+      "conditions_on_the_pass": [
+        "Short entry at 127.15 is a limit sell short of 158 shares; stop 127.78 and target 126.82 travel with it. Executor must resolve or cancel unfilled remainder by entries_stop_et 15:30 ET (no blackout forces an earlier cancel at this tick).",
+        "R5 (log realized, not intended): carry risk_usd 99.54, not 100, on the DECISION_LOG row."
+      ]
+    }
+  ],
+  "script_vs_scan_disagreements": [
+    "No arithmetic disagreement: re-running sizing.py against the LIVE flat book returns size 158 / notional 20,089.70 / risk_realized 99.54 / RR 0.524 / flags [] / pass true — identical to pam-1-scan's sizing_json_verbatim.",
+    "NAV basis only: pam-scan sized on static_nav_basis 99,935; this gate used live total_asset 99,935.37 (R3 measured at entry). book_cap 99,935.37 vs 99,935.00. No cap changes state; notional is size*entry and is unaffected."
+  ],
+  "risk_facts_not_blockers": [
+    "Delivered-vs-nominal RR gap: delivered rr 0.524 against target_rr 2.0 (entry 127.15, stop 127.78 => dist 0.63; target 126.82 => 0.33 reward). This is pam-scan's stop/target convention (bar stop, fixed 2R-nominal target that the FS level did not allow), recorded here and never smoothed. No rule in R1-R8 vetoes it; it is a quality fact for the log, not a sizing breach.",
+    "R7 remains unachievable at this book shape: the contest wants >=3 names each above $70,000 open notional, but R1 ($100 risk) plus a ~0.5%-of-price stop yields ~$20k per bullet and R6 caps a name at $35k, so 3x70k is out of reach without lowering risk discipline. Recorded as a standing fact, not a rejection.",
+    "Timing: gate read 14:37:38 ET, 53 minutes to entries_stop 1530 and 68 to close_out 1545. Prior ticks show scan+gate consumes ~24 minutes; this one already fired at 14:30 and read at 14:37, so the executor still has most of the window but not all of it.",
+    "Session is a normal full session (closed_dates.csv 2026-11-18 normal). No early-close adjustment applies today."
+  ],
+  "selftest": "python3 scripts/sizing.py --params cloud/state/inputs/pam_params.csv --selftest -> 12 checks, 0 failed (exit 0)",
+  "errors": [],
+  "out_files": [
+    "/data/out/cloud/state/runs/2026-11-18/1430_gate.json",
+    "/data/out/cloud/state/runs/2026-11-18/1430_gate.md"
+  ],
+  "constraints_observed": "Read-only role: no sim_trade_input_order / _cancel_order / _modify_order, no account_* call. Only sim_trade_cash_info / sim_trade_position_list / sim_trade_history_order_list / sim_trade_max_buy_sell on acc_id 5830214 market 100. Wrote only under /data/out; /data/clone untouched; pam_state.sh not run (lead owns the push)."
+}

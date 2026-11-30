@@ -1,0 +1,109 @@
+{
+ "role": "pam-3-executor",
+ "mode": "MONITOR",
+ "label": "m1030",
+ "session_id": "<QCA_SESSION_ID>",
+ "tick_et": "2026-11-24T10:28-05:00",
+ "account_id": 5830214,
+ "market": 100,
+ "verdict": "HOLD",
+ "orders_placed": [],
+ "orders_cancelled": [],
+ "actions": [
+  "watcher-aliveness-check"
+ ],
+ "evidence": {
+  "snapshot": "cloud/state/runs/2026-11-24/m1030_monitor-snapshot.json",
+  "snapshot_sha256": "57ac2a9af435eff8fbf53f21b28f97e76a9c8acc55fa5460c39acc7e682d61fc",
+  "captured_at": "2026-11-24T15:28:09+00:00",
+  "valid_until": "2026-11-24T15:36:09+00:00",
+  "risk_observation_sha256": "6c41011764b6994a0b419267b512d9e9ddbd76417c66775f71f043f58626cd64",
+  "publish": "PUSHED 6a9c0a4a6bf458ae9a2f4453d1d1680f4e479b85",
+  "refetch": "FETCHED 2469a13c26a02d694b1d09d5604b9e40c2919e0f remote=2469a13c26a02d694b1d09d5604b9e40c2919e0f",
+  "post_refetch_book": "pass=true rejects=[] observation_persisted=true close_order_slots=200",
+  "history_complete": true,
+  "history_pages": 2,
+  "all_terminal": true
+ },
+ "clock": {
+  "entries_allowed": true,
+  "reason": "entry_window",
+  "close_out_et": "1545",
+  "flatten_due": false,
+  "hold_overnight": true,
+  "blackout": {
+   "status": "open",
+   "entries_blocked": false,
+   "events": []
+  }
+ },
+ "drawdown": {
+  "daily_halted": false,
+  "portfolio_halted": false,
+  "flatten_required": false,
+  "daily_loss_fraction": "0.00106",
+  "daily_loss_limit": "0.02",
+  "portfolio_drawdown_fraction": "0.00598",
+  "portfolio_drawdown_limit": "0.05",
+  "opening_nav": "99562.854",
+  "peak_nav": "100055.702",
+  "nav": "99457.293"
+ },
+ "override_directive": {
+  "mode": "none",
+  "new_entries": "allowed",
+  "close_all_positions": false,
+  "suppress_unmanaged_position_close": false,
+  "deadline_flatten_applies": true,
+  "kill_switches_apply": true,
+  "exits_never_blocked": true
+ },
+ "positions": [
+  {
+   "symbol": "US.NVDA",
+   "signed_qty": 11,
+   "quote": 151.94,
+   "stop_trigger": "142.63",
+   "target_price": "212.92",
+   "dist_to_stop_pct": "6.11",
+   "status": "HOLD",
+   "watch": "WATCH ALREADY <QCA_SESSION_ID> status=running",
+   "protection": "canonical cloud/state/protection/US_NVDA.json status=open matches broker qty"
+  },
+  {
+   "symbol": "US.CRWD",
+   "signed_qty": -9,
+   "quote": 208.25,
+   "stop_trigger": "232.2",
+   "target_price": "156.95",
+   "dist_to_stop_pct": "11.48",
+   "status": "HOLD",
+   "watch": "WATCH ALREADY <QCA_SESSION_ID> status=running",
+   "protection": "canonical cloud/state/protection/US_CRWD.json status=open matches broker qty"
+  },
+  {
+   "symbol": "US.TSLA",
+   "signed_qty": 7,
+   "quote": 377.14,
+   "stop_trigger": "354.97",
+   "target_price": "454.33",
+   "dist_to_stop_pct": "5.88",
+   "status": "HOLD",
+   "watch": "WATCH ALREADY <QCA_SESSION_ID> status=running",
+   "protection": "canonical cloud/state/protection/US_TSLA.json status=open matches broker qty"
+  }
+ ],
+ "protection": {
+  "open_qty": {
+   "US.NVDA": 11,
+   "US.CRWD": -9,
+   "US.TSLA": 7
+  },
+  "stop_mechanism": "watch_session",
+  "target_order_id": null,
+  "sibling_cancelled": null,
+  "book_after": "NVDA +11 / CRWD -9 / TSLA +7, 0 resting orders",
+  "verified": true
+ },
+ "notes": "No stop or target level breached; no halt; no flatten due (15:45 ET deadline). No orders placed or cancelled this tick. History pages reused verbatim from committed snapshot watch-crwd-c40 after asserting the order-id list of both pages is identical to this fire fresh reads (no new orders since 15:25:36Z); cash and positions are this fire reads."
+}

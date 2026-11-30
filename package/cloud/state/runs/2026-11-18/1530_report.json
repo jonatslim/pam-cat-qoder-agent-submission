@@ -1,0 +1,74 @@
+{
+  "role": "pam-4-report",
+  "et_session_date": "2026-11-18",
+  "tick_label": "1530",
+  "tick_et": "2026-11-18T15:30",
+  "run_fired_et": "2026-11-18T15:30:29-05:00",
+  "action": "EMPTY_SIGNAL_REPORT",
+  "session_gate": {
+    "et_session_date": "2026-11-18",
+    "kind": "normal",
+    "entries_stop_et": "1530",
+    "close_out_et": "1545",
+    "note": "full session",
+    "entries_open_at_tick": false,
+    "reason": "entries_stop_et 1530 ET has passed at fire time"
+  },
+  "book_at_gate": {
+    "book_flat": true,
+    "account": "5830214",
+    "market": 100,
+    "positions": [
+      {
+        "ticker": "WMT",
+        "qty": 0,
+        "mv": 0,
+        "today_turnover": 97.17
+      },
+      {
+        "ticker": "META",
+        "qty": 0,
+        "mv": 0,
+        "today_turnover": 12.992
+      }
+    ],
+    "working_orders": [],
+    "cash": 100041.536,
+    "total_asset": 100041.536
+  },
+  "pipeline": {
+    "scan": null,
+    "gate": null,
+    "sizing": null,
+    "orders": null,
+    "reason": "Entry window closed at entries_stop_et; no pipeline step executed"
+  },
+  "decision_log": {
+    "new_rows": 0,
+    "source_shards": [],
+    "rows_appended_to_decision_log": []
+  },
+  "session_stats": {
+    "et_session_date": "2026-11-18",
+    "ticks_observed": 1,
+    "entry_ticks": 0,
+    "empty_ticks": 1,
+    "closed_gate_ticks": 1,
+    "cumulative_R_realized": null,
+    "cumulative_profit_factor": null,
+    "reject_mix": null,
+    "note": "Empty-signal tick; no scan means no R/PF/reject mix to update"
+  },
+  "coverage_gap": "No scan was run for the 1530 tick because entries_stop_et 1530 ET has passed. Coverage is intentionally blank; there are no setups to evaluate, reject, or trade.",
+  "executor_discrepancies": [
+    "DECISION_LOG.csv at repo head lacks the executed WMT round-trip row (orders 3299772/3299774) present in staged 1430_exec_log.csv.",
+    "The 1430 and 1445 run artifacts are staged under /data/out but absent from origin head (fetched SHA 142485be561f29393a07a3937e9dea37675a575e).",
+    "1500_reconcile.md predates the 1445 META round trip; the live book now reflects META orders 3299822/3299828/3299829 per 1445_executor.json.",
+    "Cash increased +11.002 since the 1500 snapshot (100,030.534 -> 100,041.536) vs META gross P&L +12.992, implying ~1.99 in unitemized fees/commission."
+  ],
+  "errors": [],
+  "out_files": [
+    "/data/out/cloud/state/runs/2026-11-18/1530_report.json",
+    "/data/out/cloud/state/runs/2026-11-18/1530_report.md"
+  ]
+}

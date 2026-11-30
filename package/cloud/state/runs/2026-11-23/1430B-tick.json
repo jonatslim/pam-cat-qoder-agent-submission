@@ -1,0 +1,157 @@
+{
+  "tick": "1430B",
+  "label_source": "scripts/wait_bar_close.py --half B -> 'NOWAIT the latest bar closed more than 30 s ago; LABEL 1430B'",
+  "session_date_et": "2026-11-23",
+  "signal_bar_epoch_ms": 1795462200000,
+  "signal_bar_et": "2026-11-23 14:30:00 ET",
+  "generated_at_utc": "2026-11-23T19:55:30Z",
+  "half": "B",
+  "block_size": 60,
+  "fetched_sha": "d171caeee4ffa59965325cb0e2fefa134c99f2ef (FETCHED == remote, mode=deepened, kept=0)",
+  "stage": "inline (lead ran scan + gate itself; no pam-scan / pam-gate children)",
+
+  "clock": {
+    "cmd": "python3 scripts/compliance.py --mode clock",
+    "exit": 0,
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "now_et": "2026-11-23T14:34:52-05:00",
+    "blackout_status": "open",
+    "blackout_at_signal_bar": false,
+    "close_out_et": "1545",
+    "entries_stop_et": "1600",
+    "hold_overnight": true,
+    "flatten_due": false
+  },
+
+  "params_read": "books_allowed=strict, scan_slice_size=120, pipeline_slots=5, slot_pct_nav=25, lp_pool_size=20, gate_max_candidates=5, entry_order_type=market, entry_max_drift_atr=0.5, exec_fast_path=1, compliance_max_age_seconds=480, per_ticker_notional_cap=35000, cash_floor=5000, static_nav_basis=99935, risk_per_bullet=100, hold_overnight=1 (cloud/state/inputs/pam_params.csv at tick start; nothing remembered)",
+
+  "scan": {
+    "cmd": "python3 scripts/scan_slice.py --tick 1430B-scan --date 2026-11-23 --half B --slice-file /data/clone/cloud/state/runs/2026-11-23/scan_slice_2026-11-23.csv --out /data/out/cloud/state/runs/2026-11-23/1430B-scan.json --candidates-out /data/out/cloud/state/runs/2026-11-23/1430B-candidates.json",
+    "coverage": "screened 60 / not screened 418 of 478 orderable names",
+    "scanned": 60,
+    "missing": 0,
+    "signals": 7,
+    "rejected_names": 53,
+    "payload_flags_used": false,
+    "verbatim": "signal_bar=1795462200000 (2026-11-23 14:30:00 ET) scanned=60 missing=0 signals=7 rejected_names=53; clock: exit=0 entries_allowed=True reason=entry_window | blackout_at_signal_bar=False (open)",
+    "shard": "cloud/state/runs/2026-11-23/1430B-scan.json",
+    "candidates_shard": "cloud/state/runs/2026-11-23/1430B-candidates.json",
+    "totals": {
+      "candidate_count": 7,
+      "gross_notional_usd": 174066.15,
+      "gross_risk_realized_usd": 300.64,
+      "nav_usd": 99935,
+      "deferred_by_gate_cap": [],
+      "strict_only_pool": true
+    }
+  },
+
+  "candidates_from_scan": [
+    {"symbol": "US.MRNA", "setup_class": "FS-reversal", "side": "short", "entry": 211.335, "stop": 211.94, "target": 210.17, "qty": 118, "risk_usd": 71.98},
+    {"symbol": "US.NOW", "setup_class": "FS-continuation", "side": "long", "entry": 91.985, "stop": 91.83, "target": 92.34, "qty": 271, "risk_usd": 43.36},
+    {"symbol": "US.PSX", "setup_class": "FS-reversal", "side": "long", "entry": 238.0275, "stop": 237.69, "target": 238.97, "qty": 104, "risk_usd": 35.36},
+    {"symbol": "US.NEM", "setup_class": "FS-reversal", "side": "short", "entry": 101.215, "stop": 101.36, "target": 100.86, "qty": 246, "risk_usd": 36.90},
+    {"symbol": "US.TGT", "setup_class": "FS-reversal", "side": "short", "entry": 169.4225, "stop": 169.66, "target": 168.86, "qty": 147, "risk_usd": 35.28},
+    {"symbol": "US.BKNG", "setup_class": "FS-reversal", "side": "short", "entry": 146.085, "stop": 146.34, "target": 145.44, "qty": 171, "risk_usd": 44.46},
+    {"symbol": "US.VLO", "setup_class": "FS-reversal", "side": "long", "entry": 333.28, "stop": 332.83, "target": 334.61, "qty": 74, "risk_usd": 33.30}
+  ],
+
+  "htf_history": {
+    "pulls": "14 calls in one turn (daily ktype 2 num 250 autype 1 end 2026-11-23 with NO start; H1 ktype 9 num 370 autype 1 end 2026-11-23 start 2026-08-25) for the 7 candidate names, after a 25 s pre-backoff; lp_verify ran only in the NEXT turn",
+    "ret_code_12": "none this tick - all 14 landed as payload files"
+  },
+
+  "lp_verify": {
+    "cmd": "python3 scripts/lp_verify.py --candidates /data/out/cloud/state/runs/2026-11-23/1430B-candidates.json --params /data/clone/cloud/state/inputs/pam_params.csv --out /data/out/cloud/state/runs/2026-11-23/1430B-candidates-lp.json",
+    "exit": 0,
+    "verbatim": "wrote cloud/state/runs/2026-11-23/1430B-candidates-lp.json: 2 strict / 5 loose of 7; strict-only: 2 go to the gate, 5 dropped or deferred",
+    "shard": "cloud/state/runs/2026-11-23/1430B-candidates-lp.json",
+    "strict": {
+      "US.MRNA": "short, lp 210.0, distance 0.5044 x ATR20, source H1",
+      "US.PSX": "long, lp 237.496785792, distance 0.7827 x ATR20, source H1"
+    },
+    "loose_deferred_not_gated": ["US.NOW", "US.NEM", "US.TGT", "US.BKNG", "US.VLO"],
+    "loose_reason": "no live unbreached low/high swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it"
+  },
+
+  "gate": {
+    "dispatched": false,
+    "mode": "inline (gate_batch.py, two phases, by the lead)",
+    "plan_cmd": "python3 scripts/gate_batch.py --phase plan --candidates /data/out/cloud/state/runs/2026-11-23/1430B-candidates-lp.json --half B --slice-file /data/clone/cloud/state/runs/2026-11-23/scan_slice_2026-11-23.csv --held US.CRWD,US.MRNA,US.TSLA --out /data/out/cloud/state/runs/2026-11-23/1430B-plan.json",
+    "plan_shard": "cloud/state/runs/2026-11-23/1430B-plan.json",
+    "plan_sha256": "cbf874fdb11bd408e03777deff5dca0d5c6131c7e4c564e199092f5bafeae95a",
+    "captured_at": "2026-11-23T19:42:18.503878+00:00",
+    "broker_calls": 8,
+    "collect_rounds": 2,
+    "collect_round_note": "round 1 issued all 8 printed calls at ~19:43Z (all ret_code 0); those answers were never hand-saved before the session compacted them, so round 2 re-issued the SAME 8 plan calls verbatim at 19:45Z and saved each answer to /tmp/gate/NN_<tool>[_<TICKER>].json unedited. Per project_pam_hand_saved_payload_defects the fix for a lost payload is to re-issue the call, never to retype or patch it. Two of the three allowed complete attempts for this decision were used; all 8 files parsed, nothing touched or re-timed, and decide still ran inside the 480 s window from the round-1 captured_at.",
+    "decide_cmd": "python3 scripts/gate_batch.py --phase decide --plan /data/out/cloud/state/runs/2026-11-23/1430B-plan.json --stage /data/out --clone /data/clone --day 2026-11-23 --label 1430B --queue cloud/state/runs/2026-11-23/displaced_queue.csv --payload '/tmp/gate/*.json'",
+    "decide_exit": 0,
+    "decide_verdicts": {
+      "US.MRNA": "dispatchable=false, pass=false, rule_ref='entry_drift_beyond_collar + R1' - logged short entry 211.33 vs live ask 208.89 at decide: drift 2.44 = ~1.17 x ATR20 (2.0916) against a 0.5-ATR collar. Strategy reject, not a data gap.",
+      "US.PSX": "dispatchable=true, pass=true - 'PASS approved_order US.PSX x104 at 237.86, valid_until 2026-11-23T19:50:18.503878+00:00; the gate places nothing'"
+    },
+    "summary": {"candidates": 2, "compliance_pass": 1, "dispatchable": 1, "displaced": 0, "evidence_not_persisted": 0, "expired_at_check": 0, "orders_placed_by_gate": 0, "refusal_code": null},
+    "gate_shard": "cloud/state/runs/2026-11-23/1430B.json",
+    "gate_csv": "cloud/state/runs/2026-11-23/1430B-gate.csv",
+    "handoff": "cloud/state/runs/2026-11-23/1430B-handoff.json"
+  },
+
+  "executor": {
+    "dispatched": true,
+    "children": 1,
+    "per_symbol": {
+      "US.PSX": {
+        "thread": "sthr_00we6lymhgt1c1na2z1u",
+        "mode": "fast path (short pre-order check, order first, full independent compliance recheck AFTER the fill, disagreement flagged not unwound)",
+        "pre_order": "from the executor's own live reads: PSX position 0, non-terminal PSX orders 0, ask 237.80, max_cash_buy_qty_round_lot 335 -> exec_fast.py PLACE (drift 0.2275 vs collar 0.5323, approval valid_until 19:50:18.503878Z)",
+        "order": "3309522 US.PSX BUY market (order_type 3, no price), order_trade_time_type 1, requested 104, text 'PAM 1430B-PSX fast-PSX market entry long x104', created 2026-11-23T19:49:06Z",
+        "fill": "60 @ 237.762 (pstn_id 726133). The venue sliced the market order: a 44-share residual appeared (status 2, cum_qty 0) and the executor cancelled it and confirmed terminal (status 5, update_time 1795463363000000); no further fill during cancellation. Partial fill, less notional than sized, nothing unmanaged.",
+        "protection": "cloud/state/protection/US_PSX.json - long 60, entry fill 237.762, stop_trigger 237.69, target 238.97 (planned levels, not re-anchored); WATCH STARTED <QCA_SESSION_ID>",
+        "post_order_recheck": "decide exit 2 -> action=no_entry, pass=false, rule_ref R6 (already open from this tick's own fill); known fast-path F4 answer (project_pam_fast_path_recheck_after_fill), flagged only, nothing retried or unwound",
+        "post_entry_nav": "total_asset 99646.785, balance 81574.085, long_mv 16972.45, short_mv -1833.75; open PSX +60, TSLA +7, CRWD -9",
+        "verified": true,
+        "shards": "cloud/state/runs/2026-11-23/1430B-PSX_exec.json, 1430B-PSX-executor.csv, exec-1430B-PSX-plan.json",
+        "executor_pushed_sha": "23072d6 (refetched SHA == remote SHA)"
+      }
+    },
+    "not_dispatched": {"US.MRNA": "gate strategy reject entry_drift_beyond_collar + R1 - no executor, order not sent"}
+  },
+
+  "book_at_tick": {
+    "acc_id": 5830214,
+    "market": 100,
+    "flat": false,
+    "step3_read_1436_et": "MRNA -61, CRWD -9, TSLA +7 open; history page 1 all terminal (status 4/5), has_more true",
+    "gate_read_1945z": "MRNA qty 0 (cur 208.69), CRWD -9 @205.54, TSLA +7 @388.46; sim_trade_history_order_list has_more=false next_key '0' and every row status 4, so NO resting orders",
+    "mid_tick_change": "the 1345B MRNA short x61 was bought back at 209.16 by order 3309499 ('PAM watch-MRNA target', create_time 1795462882 = 14:41:22 ET) AFTER I had already passed --held US.CRWD,US.MRNA,US.TSLA to the plan. The plan's held list was therefore one name stale; the gate's own position/history read (MRNA qty 0) is authoritative and is what decide used. Recorded, not silently corrected.",
+    "after_this_tick": "PSX +60 @237.762 (this tick), TSLA +7, CRWD -9"
+  },
+
+  "quote_quota_log": {
+    "tool": "quote_cur_kline (ktype 7, num 370, autype 1)",
+    "ret_code_11_waves": [
+      {"round": 1, "result": "30 of 60 landed, 30 failed with 'rate limit exceeded, retry after 45-49s'"},
+      {"round": "2 (after sleep 52)", "result": "10/10 landed (ROST HWM GILD UNP WFC ACN MPC PWR T ADBE)"},
+      {"round": "3 (after sleep 22)", "result": "10/10 landed (TER NEE TGT RTX COP SBUX BKNG ISRG LOW NKE)"},
+      {"round": "4 (after sleep 22)", "result": "10/10 landed (SMCI AXP SCHW PFE VLO MMM TMUS HLT SNPS VST); coverage 60/60, missing=0"},
+      {"round": "5", "result": "25 s pre-backoff, then the 14 HTF history calls in one turn - all landed, no -11 and no -12"}
+    ],
+    "repair_method": "7-12 name rounds with backoff per project_pam_shared_login_quote_throttle; deliberately did NOT rerun scan_slice.py with --payload/--snapshot-payload globs, which would have harvested other leads' stale files"
+  },
+
+  "disagreements_recorded": [
+    "TOOL NAMES: this tick's instruction block says every broker/quote tool must be called by its bare name and that moomoo-mcp__ / mcp__moomoo-mcp__ forms 'do not exist in this session'. Measured here, the opposite is true: bare names (and the moomoo-mcp__ partial form) returned 'Tool ... does not exist in this session's tool set' - a whole 63-call burst failed - while the registered mcp__moomoo-mcp__<tool> names returned ret_code 0. I therefore used the registered prefixed names for every call in this tick and told the executor to use its bare names exactly as the procedure requires. The live registry, not the remembered rule, decided this; flagged for the rule owner rather than resolved silently.",
+    "MRNA reject vs classify rule: the reject cites the drift collar (price has moved ~1.17 x ATR past the logged entry), not an absent HTF LP confluence - LP was verified strict for MRNA - so it does not contradict the classify rule and needs no bookkeeper dispute."
+  ],
+
+  "reconcile": {
+    "dispatched": false,
+    "reason": "not dispatched - the PSX executor returned verified: true with an order id, fill price/qty and terminal-state readback on the cancelled 44-share residual, published its own evidence and refetched SHA == remote SHA. The per-position pam-watch session <QCA_SESSION_ID> owns the PSX stop and target, and the F4 R6 answer is a flag, not an unconfirmed readback."
+  },
+  "report": {
+    "dispatched": false,
+    "reason": "not dispatched - no halt, no flatten flag, no unconfirmed readback and no persistence failure. The scan, candidates, lp, plan, gate shard/CSV, hand-off, tick shard and the executor's shards are the evidence; the EOD pam_ledger.py --fold writes every evaluation row, including the MRNA and 5 loose-name rejects (N52)."
+  },
+  "watch_item": "executor reports PSX last 237.87 sits ~0.08% above stop_trigger 237.69, and commit b0825c6 already shows a watcher risk observation for a stop breach (19:51-19:53Z low 237.58). Expected behaviour of the watcher, not an error in this tick; the next tick's book read is where it becomes visible."
+}

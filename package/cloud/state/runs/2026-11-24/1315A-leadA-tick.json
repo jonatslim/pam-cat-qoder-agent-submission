@@ -1,0 +1,380 @@
+{
+ "kind": "tick_shard",
+ "role": "lead",
+ "half": "A",
+ "leads": "AB",
+ "label": "1315A",
+ "tf": "M15",
+ "et_session_date": "2026-11-24",
+ "signal_bar": "2026-11-24 13:15:00 ET",
+ "signal_bar_time_key_ms": 1795544100000,
+ "produced_at_utc": "2026-11-24T18:29:30+00:00",
+ "tick_label_source": "scripts/wait_bar_close.py --half A printed LABEL 1315A (bar ending 13:15 ET); same call ran the D3 wait",
+ "transport": "fetch-only FETCHED 56eb11ee67974a1bbc3cd2fb220208e9f1130980 remote=56eb11ee... mode=deepened at tick start; risk publish PUSHED b099082afeccb4c67aace3d1269385738332acb6; refetch FETCHED b099082... remote=b099082... mode=tip kept=1, journal record and raw snapshot present in clone",
+ "params_read_from": "cloud/state/inputs/pam_params.csv (clone, FETCHED b099082 tree)",
+ "params_load_bearing": {
+  "books_allowed": "strict",
+  "scan_slice_size": 120,
+  "scan_kline_num": 370,
+  "scan_bars_keep": 60,
+  "lp_pool_size": 12,
+  "gate_max_candidates": 5,
+  "pipeline_slots": 5,
+  "slot_pct_nav": 25,
+  "entry_order_type": "market",
+  "compliance_max_age_seconds": 480,
+  "per_ticker_notional_cap": 35000,
+  "cash_floor": 5000,
+  "risk_per_bullet": 100,
+  "sim_account_id": "5830214",
+  "hold_overnight": 1,
+  "close_out_et": 1545,
+  "static_nav_basis": 99935
+ },
+ "compliance_clock": {
+  "cmd": "/usr/bin/python3 /data/clone/scripts/compliance.py --mode clock",
+  "exit": 0,
+  "output": {
+   "blackout": {
+    "checked_at_et": "2026-11-24T13:18:51.369938-05:00",
+    "entries_blocked": false,
+    "error": null,
+    "events": [],
+    "min_stars": 3,
+    "status": "open",
+    "window_minutes": 15
+   },
+   "close_out_et": "1545",
+   "entries_allowed": true,
+   "entries_stop_et": "1600",
+   "flatten_due": false,
+   "hold_overnight": true,
+   "now_et": "2026-11-24T13:18:51.369938-05:00",
+   "reason": "entry_window",
+   "session_date_et": "2026-11-24"
+  }
+ },
+ "slice": "cloud/state/runs/2026-11-24/scan_slice_2026-11-24.csv (frozen, unchanged this session)",
+ "data_calls": {
+  "m15_klines": "59 quote_cur_kline(ktype 7, num 370, autype 1) for the half-A block; 29 of 59 returned ret_code -11 rate limit exceeded on the first turn; repaired after a 44 s sleep in three rounds of 10 -> 59/59 present, names_missing_bars=[]",
+  "snapshot": "one quote_market_snapshot for the half-A block",
+  "book_read_step3": "sim_trade_position_list + sim_trade_history_order_list (acc_id 5830214, market 100): 3 positions, every history row status 4 or 5 -> no resting orders",
+  "htf_klines": "16 quote_cur_kline calls for the 8 candidates (daily ktype 2 num 250 autype 1; H1 ktype 9 num 370 autype 1), no start/end; 6 returned ret_code -11, one sleep 27 s + one retry each -> all 8 names covered on both frames, lp_verify reported no bars=0",
+  "history_quota": "quote_cur_kline used instead of quote_history_kline per 2026-11-24 procedure; no ret_code -12 encountered"
+ },
+ "scan": {
+  "produced_by": "scripts/scan_slice.py (scan.py and sizing.py output verbatim; see its docstring)",
+  "tick_label": "1315-scan",
+  "coverage": "screened 60 / not screened 418 of 478 orderable names",
+  "names_scanned": 60,
+  "names_missing_bars": [],
+  "signals": 8,
+  "rejects": 52,
+  "reject_breakdown_counts": {
+   "current_bar_is_not_an_EXE_sign": 25,
+   "no_setup_pattern_completed": 27
+  },
+  "candidate_count": 8,
+  "totals": {
+   "candidate_count": 8,
+   "gross_notional_usd": 178398.9,
+   "gross_risk_realized_usd": 535.83,
+   "nav_usd": 99935
+  },
+  "args": "--stop-mode bar --target-rr 2.0 --tick 0.01, bars trimmed to 60"
+ },
+ "candidates": {
+  "file": "cloud/state/runs/2026-11-24/1315A-candidates.json",
+  "count": 8,
+  "setups": [
+   {
+    "symbol": "US.LRCX",
+    "direction": "short",
+    "setup_class": "FS-continuation",
+    "book": "loose",
+    "entry": 195.8902,
+    "stop": 196.5299,
+    "target": 194.7101,
+    "quantity": "127",
+    "risk_intended": 100.0,
+    "net_target_reward": 146.856218,
+    "estimated_fees": 2.991082,
+    "pass": true,
+    "flags": [
+     "preliminary_sizing",
+     "degraded_bullet"
+    ]
+   },
+   {
+    "symbol": "US.ADI",
+    "direction": "short",
+    "setup_class": "FS-continuation",
+    "book": "loose",
+    "entry": 315.895,
+    "stop": 318.07,
+    "target": 310.16,
+    "quantity": "44",
+    "risk_intended": 100.0,
+    "net_target_reward": 249.142696,
+    "estimated_fees": 2.977304,
+    "pass": true,
+    "flags": [
+     "preliminary_sizing"
+    ]
+   },
+   {
+    "symbol": "US.LITE",
+    "direction": "short",
+    "setup_class": "FS-continuation",
+    "book": "loose",
+    "entry": 488.8275,
+    "stop": 491.765,
+    "target": 483.155,
+    "quantity": "32",
+    "risk_intended": 100.0,
+    "net_target_reward": 178.304688,
+    "estimated_fees": 2.975312,
+    "pass": true,
+    "flags": [
+     "preliminary_sizing"
+    ]
+   },
+   {
+    "symbol": "US.GEV",
+    "direction": "short",
+    "setup_class": "FS-continuation",
+    "book": "loose",
+    "entry": 717.675,
+    "stop": 719.7299,
+    "target": 712.2823,
+    "quantity": "34",
+    "risk_intended": 100.0,
+    "net_target_reward": 180.206156,
+    "estimated_fees": 2.975644,
+    "pass": true,
+    "flags": [
+     "preliminary_sizing",
+     "degraded_bullet"
+    ]
+   },
+   {
+    "symbol": "US.NFLX",
+    "direction": "short",
+    "setup_class": "FS-reversal",
+    "book": "loose",
+    "entry": 59.215,
+    "stop": 59.36,
+    "target": 58.84,
+    "quantity": "421",
+    "risk_intended": 100.0,
+    "net_target_reward": 152.730114,
+    "estimated_fees": 3.039886,
+    "pass": true,
+    "flags": [
+     "preliminary_sizing",
+     "degraded_bullet"
+    ]
+   },
+   {
+    "symbol": "US.JPM",
+    "direction": "short",
+    "setup_class": "FS-reversal",
+    "book": "loose",
+    "entry": 317.7539,
+    "stop": 318.2077,
+    "target": 316.6923,
+    "quantity": "78",
+    "risk_intended": 100.0,
+    "net_target_reward": 79.517652,
+    "estimated_fees": 2.982948,
+    "pass": true,
+    "flags": [
+     "preliminary_sizing",
+     "degraded_bullet"
+    ]
+   },
+   {
+    "symbol": "US.ANET",
+    "direction": "short",
+    "setup_class": "FS-continuation",
+    "book": "loose",
+    "entry": 167.28,
+    "stop": 167.68,
+    "target": 166.24,
+    "quantity": "149",
+    "risk_intended": 100.0,
+    "net_target_reward": 151.965266,
+    "estimated_fees": 2.994734,
+    "pass": true,
+    "flags": [
+     "preliminary_sizing",
+     "degraded_bullet"
+    ]
+   },
+   {
+    "symbol": "US.BAC",
+    "direction": "short",
+    "setup_class": "FS-reversal",
+    "book": "loose",
+    "entry": 48.6225,
+    "stop": 48.69,
+    "target": 48.4718,
+    "quantity": "513",
+    "risk_intended": 100.0,
+    "net_target_reward": 72.971442,
+    "estimated_fees": 3.055158,
+    "pass": true,
+    "flags": [
+     "preliminary_sizing",
+     "degraded_bullet"
+    ]
+   }
+  ],
+  "note": "all 8 are short setups; the scan labelled every one book=loose on its own"
+ },
+ "lp_verify": {
+  "file": "cloud/state/runs/2026-11-24/1315A-candidates-lp.json",
+  "printed": "0 strict / 8 loose of 8; strict-only: 0 go to the gate, 8 dropped or deferred",
+  "strict": 0,
+  "candidates_in": 8,
+  "verdicts": {
+   "ADI": "loose",
+   "ANET": "loose",
+   "BAC": "loose",
+   "GEV": "loose",
+   "JPM": "loose",
+   "LITE": "loose",
+   "LRCX": "loose",
+   "NFLX": "loose"
+  },
+  "deferred_not_gated": [
+   "US.LRCX",
+   "US.ADI",
+   "US.LITE",
+   "US.GEV",
+   "US.NFLX",
+   "US.JPM",
+   "US.ANET",
+   "US.BAC"
+  ],
+  "strict_only": true,
+  "rule": "3-bar pivots, unbreached including the forming bar, signal range intersects or close within 1 x ATR20(M15); daily and H1 both tested, ties go to the higher frame",
+  "tolerance_atr": 1.0,
+  "wing": 3,
+  "min_bars": {
+   "H1": 60,
+   "M15": 20,
+   "daily": 60
+  },
+  "codes_with_series": [
+   "US.ADI",
+   "US.ANET",
+   "US.BAC",
+   "US.GEV",
+   "US.JPM",
+   "US.LITE",
+   "US.LRCX",
+   "US.NFLX"
+  ],
+  "notes_verbatim": [
+   "mcp_586eba463d379f23896a29fa.txt holds no kline rows"
+  ],
+  "field_reading": "lp key 'loose' printed 0 while all 8 verdicts are loose and appear in deferred_not_gated; the script's printed line and its verdict map both give 0 strict, and the script's answer is authoritative - recorded, not reconciled by me"
+ },
+ "gate": {
+  "dispatched": false,
+  "why": "books_allowed=strict and lp_verify returned 0 strict candidates; procedure routes deferred_not_gated/loose names to the empty-tick path, never to the gate",
+  "commands_run": "none - no gate_batch.py plan, no broker payload batch, no decide"
+ },
+ "executor": {
+  "dispatched": false,
+  "why": "no gate hand-off and no dispatch_ready"
+ },
+ "book_evidence": {
+  "snapshot": "cloud/state/runs/2026-11-24/1315A-book-snapshot.json",
+  "captured_at": "2026-11-24T18:22:30.699700+00:00",
+  "history_start": "2026-11-23T18:22:30.699700+00:00",
+  "nav_usd": "99468.893",
+  "balance": "93942.365",
+  "max_power_long": "192256.63",
+  "positions": [
+   {
+    "symbol": "US.NVDA",
+    "qty": "11",
+    "side": "long",
+    "buy_avg": "164.715",
+    "cur": "153.115",
+    "mv": "1684.265"
+   },
+   {
+    "symbol": "US.CRWD",
+    "qty": "-9",
+    "side": "short",
+    "buy_avg": "205.54",
+    "cur": "213.82",
+    "mv": "-1924.38"
+   },
+   {
+    "symbol": "US.TSLA",
+    "qty": "7",
+    "side": "long",
+    "buy_avg": "388.46",
+    "cur": "383.94",
+    "mv": "2687.58"
+   }
+  ],
+  "pending_orders": 0,
+  "book_flat": false,
+  "half_A_slots_used": "3 of 5 pipeline_slots (NVDA, CRWD, TSLA are all half-A names carried from the 1300 ET tick; nothing added, amended or closed this tick)"
+ },
+ "risk_journal": {
+  "record": "cloud/state/risk/risk-e13a0cc1e7c2ca7b7ee69c00f0f8aa036215c4b635fd80927d4959695b05572a.json",
+  "observation_sha256": "e13a0cc1e7c2ca7b7ee69c00f0f8aa036215c4b635fd80927d4959695b05572a",
+  "snapshot_sha256": "ea5ae42136a225229fb31c911d1689955bff7249233a737383c98e0b122c6de0",
+  "first_check": {
+   "exit": 2,
+   "pass": false,
+   "reject_reasons": [
+    "risk_observation_not_persisted"
+   ]
+  },
+  "rerun_from_clone_journal": {
+   "exit": 0,
+   "pass": true,
+   "entry_allowed": true,
+   "observation_persisted": true,
+   "valid_until": "2026-11-24T18:30:30.699700+00:00",
+   "daily_halted": false,
+   "portfolio_halted": false,
+   "flatten_required": false,
+   "daily_loss_fraction": "0.0009437355",
+   "daily_loss_limit": "0.02",
+   "portfolio_drawdown_fraction": "0.0058648232",
+   "portfolio_drawdown_limit": "0.05",
+   "opening_nav": "99562.854",
+   "portfolio_peak_nav": "100055.702",
+   "daily_net_pnl": "-93.961",
+   "reject_reasons": []
+  },
+  "halt_state": "no halt, no flatten flag, no trip; both limits far from firing",
+  "attempts": "1 complete collect/publish/refetch/check cycle; no resize, no re-collection needed"
+ },
+ "relay": "SERIAL CHAIN AB fired once, immediately after lp_verify returned and before heartbeat/shard/gate: RELAY PREWARMED <QCA_SESSION_ID> HTTP 200 age_m=29; replacement <QCA_SESSION_ID> setup message HTTP 200",
+ "heartbeat": {
+  "file": "cloud/state/runs/2026-11-24/1315A_heartbeat.csv",
+  "rule_ref": "no_candidates",
+  "signal_bar": 1795544100,
+  "defect_recorded_not_repaired": "tick_heartbeat.py writes fixed boilerplate - 'scan signals 0 of 60 names' (this tick's scan reported 8 signals) and 'flat book' (the book holds NVDA L11 / CRWD S9 / TSLA L7, 0 resting orders). The --rejects value is embedded INSIDE that sentence, so a corrected string only produces a self-contradicting row (tested, discarded, not pushed); no flag carries a reason or book state. The pushed row keeps the plain template and rule_ref=no_candidates; the accurate numbers are in this shard and in 1315A-scan.json / 1315A-candidates-lp.json. Same template on all 19 heartbeat rows of 2026-11-24."
+ },
+ "reconcile": "not dispatched - no order sent this tick, no halt, no flatten flag, no unconfirmed readback, no persistence failure, no stage skipped or errored; pam-watch sessions own the stops on NVDA, CRWD and TSLA",
+ "report": "not dispatched, empty tick (0 strict candidates after lp_verify), heartbeat row folded by the next report stage via pam_ledger.py --fold",
+ "files_this_tick": [
+  "cloud/state/runs/2026-11-24/1315A-scan.json",
+  "cloud/state/runs/2026-11-24/1315A-candidates.json",
+  "cloud/state/runs/2026-11-24/1315A-candidates-lp.json",
+  "cloud/state/runs/2026-11-24/1315A-book-snapshot.json",
+  "cloud/state/risk/risk-e13a0cc1e7c2ca7b7ee69c00f0f8aa036215c4b635fd80927d4959695b05572a.json",
+  "cloud/state/runs/2026-11-24/1315A_heartbeat.csv",
+  "cloud/state/runs/2026-11-24/1315A-leadA-tick.json"
+ ]
+}

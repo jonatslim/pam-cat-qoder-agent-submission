@@ -1,0 +1,63 @@
+{
+  "role": "pam-3-executor",
+  "session": "2026-11-27",
+  "tick_label": "1000B",
+  "shard_label": "1000B-C",
+  "symbol": "US.C",
+  "mode": "entry (FAST PATH, exec_fast_path=1)",
+  "verdict": "REFUSE",
+  "order_placed": false,
+  "order_id": null,
+  "reasons": ["entry_drift_beyond_collar"],
+  "fast_command": "cd /data/clone && python3 scripts/exec_fast.py --handoff /data/out/cloud/state/runs/2026-11-27/1000B-handoff.json --plan /data/out/cloud/state/runs/2026-11-27/1000B-plan.json --symbol US.C --label 1000B-C --position-qty 0 --resting-orders 0 --ref-price 115.14 --max-qty 1439",
+  "fast_stdout": {"verdict": "REFUSE", "reasons": ["entry_drift_beyond_collar"], "drift": 0.425, "collar_atr20": 0.38005},
+  "fast_exit": 2,
+  "drift_collar_status": "BREACHED - the drift collar is the blocker. drift 0.425 = planned_entry 115.565 - live best bid 115.14 (short entry reference); collar = entry_max_drift_atr 0.5 x ATR20 0.7601 = 0.38005. 0.425 > 0.38005, so the market moved about 0.56 ATR20 past the planned short entry between the gate's evidence (captured_at 2026-11-27T15:09:57.788353+00:00) and this tick. A confirmation quote_stock_quote read last 115.11 (drift 0.455 from planned_entry), so the refusal is not a single-book artifact.",
+  "runtime_arguments_from_live_reads": {
+    "position_qty_us_c": 0,
+    "resting_orders_us_c": 0,
+    "ref_price_live_best_bid_for_short": 115.14,
+    "order_book_detail": "quote_order_book num=1: NASDAQ bid 115.14 x106 / ask 115.21 x26; ARCA bid 115.10 x128 / ask 115.21 x20; best bid 115.14",
+    "max_sell_short_qty": 1439,
+    "approved_qty_159_within_capacity": true,
+    "source": "all four values read live in this tick, none retyped from the dispatch"
+  },
+  "evidence_as_of_utc": "2026-11-27T15:12:22+00:00",
+  "fetch": "clone HEAD e9393e08b5dd128c4a8f0822ab2265e78cbe863a (fast path ran against the existing /data/clone; no order was placed so no entry-cycle refetch was performed)",
+  "handoff_vs_executor": {
+    "gate_pre_screen": "PASS approved_order US.C short x159 MARKET (order_type 3, price null, order_trade_time_type 1), captured_at 2026-11-27T15:09:57.788353+00:00, valid_until 2026-11-27T15:17:57.788353+00:00 (NOT lapsed at verdict time ~15:11Z), planned_entry 115.565, reference_price/estimated_fill 115.37, stop 115.92, target 114.57, atr20 0.7601, setup_class UR, book strict, lp_verified true (lp_level 115.37, lp_source H1, lp_distance_atr 0.0), snapshot_sha256 c20f18b11870db83dc7cf38cb15cd4f006448231b696866b97b5728e22123933",
+    "executor_fast_verdict": "REFUSE entry_drift_beyond_collar",
+    "agreement": "DISAGREE - the gate approval was still unexpired on the clock, but on the live tape US.C had fallen 0.425 below the planned short entry, beyond the 0.38005 collar. Per F2 a fast-path REFUSE is final for this tick: nothing was placed, no cancel/modify was issued, and the full rule-15 independent recheck was deliberately NOT run.",
+    "why": "Selling at market into 115.1x instead of the sized 115.565 shortens the reward leg toward target 114.57 while the stop 115.92 stays fixed, so the approved R-multiple no longer holds. The entry is a MARKET order with no price to correct, and re-anchoring the stop or target on the new tape would change the trade rather than validate it. No native stop order exists on this API, so the only fix would be a fresh candidate and a fresh approval, which is the next tick's job, not a repair inside this one."
+  },
+  "book_read_this_tick": {
+    "acc_id": "5830214",
+    "market": 100,
+    "broker_nav_total_asset": "99483.982",
+    "balance": "86862.382",
+    "mv": "-21036",
+    "long_mv": "0",
+    "short_mv": "-21036",
+    "first_position_read": "positions: [] (empty) at 15:11Z",
+    "confirmation_position_read": "positions: [NEM qty -200 @ buy_avg 105.352, mv -21039, cur 105.195] at 15:12Z - the sibling executor's US.NEM short entry landing (the known 7-11 s sim readback gap), NOT a position of this role",
+    "us_c_position": 0,
+    "history_page1": "all 50 rows terminal (status 4 or 5); 0 non-terminal orders for US.C; oldest row on page 1 created 2026-11-20, so any order created today would have appeared; has_more=true not followed because nothing was placed and no leg of mine is resting",
+    "note": "The book was flat at dispatch and is no longer flat at report time because of the NEM executor's fill on its own symbol; this role holds nothing in US.C and opened nothing."
+  },
+  "protection": {
+    "open_qty": 0,
+    "stop_trigger": null,
+    "stop_mechanism": "none",
+    "target_order_id": null,
+    "sibling_cancelled": null,
+    "handed_off_at_et": null,
+    "book_after": "no US.C position, no US.C resting order; NEM -200 belongs to its own executor/watch session",
+    "verified": true
+  },
+  "watch_start": "not run - no position was opened by this role, so there is nothing for a pam-watch session to protect; the pre-existing NEM short is owned by the 1000B-NEM executor",
+  "actions_taken": ["sim_trade_position_list", "sim_trade_history_order_list page 1", "quote_order_book US.C num=1", "sim_trade_max_buy_sell order_type 3 US.C", "exec_fast.py (verdict REFUSE, exit 2)", "quote_stock_quote US.C (tape confirmation)", "sim_trade_cash_info", "sim_trade_position_list (confirmation)"],
+  "actions_not_taken": ["sim_trade_input_order - nothing placed", "no cancel", "no modify", "no protection.py put", "no watch-start", "no full rule-15 entry recheck (forbidden after a fast-path REFUSE)"],
+  "halt_or_flatten_flag": "no halt or flatten reported to this role; note the session controls today: half day, entries stop 1245 ET, and the verdict was at 10:12 ET, so the early-entries cutoff did not bind",
+  "recheck": "not_run (fast-path REFUSE is final for this tick)",
+  "decision_log": "not written here - pam-4-report owns DECISION_LOG; this row is the reject to fold: ts 2026-11-27T15:11Z ET 1011, symbol US.C, action entry, verdict REJECT, rule_ref entry_drift_beyond_collar, size blank (no order), reason_if_rejected 'fast-path REFUSE entry_drift_beyond_collar drift 0.425 > collar 0.38005 (0.5 x ATR20 0.7601); planned_entry 115.565 vs live best bid 115.14', book strict, gate_prescreen PASS valid_until 2026-11-27T15:17:57.788353+00:00"
+}

@@ -1,0 +1,53 @@
+{
+  "produced_by": "pam-2-lead",
+  "schema": 1,
+  "tick_label": "1200B",
+  "half": "B",
+  "et_session_date": "2026-11-23",
+  "signal_bar_time_key_ms": 1795453200000,
+  "signal_bar_et": "12:00:00",
+  "written_at_utc": "2026-11-23T17:16:30Z",
+  "clock": "compliance.py --mode clock exit=0 entries_allowed=true reason=entry_window blackout.status=open flatten_due=false; wait_bar_close.py --half B printed NOWAIT LABEL 1200B",
+  "scan": {
+    "mode": "inline (no pam-scan child)",
+    "names_scanned": 60,
+    "missing": 0,
+    "signals": 14,
+    "rejected_names": 46,
+    "shard": "cloud/state/runs/2026-11-23/1200B-scan.json",
+    "candidates": "cloud/state/runs/2026-11-23/1200B-candidates.json",
+    "note": "first kline turn returned ret_code -11 rate limit exceeded on all 60 names (8 leads share one quote quota); re-pulled in paced bursts with ~40 s backoffs to 60/60 coverage, so the pam-scan fallback was not needed"
+  },
+  "lp_verify": {
+    "shard": "cloud/state/runs/2026-11-23/1200B-candidates-lp.json",
+    "strict": ["US.PSX", "US.MPC"],
+    "loose_dropped_or_deferred": 12,
+    "deferred_not_gated": ["US.MCHP", "US.BA", "US.TMO", "US.GLW", "US.COIN", "US.NEM", "US.CEG", "US.ACN", "US.ADBE", "US.BKNG", "US.PFE", "US.VLO"],
+    "note": "books_allowed=strict: the 12 loose names are never gated (N113)"
+  },
+  "book_before_gate": "FLAT at step 3 (positions = 4 zero-qty closed rows for V/GOOGL/NVDA/GOOG, history empty); became NON-FLAT mid-round - lead A's executor filled US.XOM long 62 @158.27 (order 3309271, status 4) at 17:05:20Z",
+  "gate": {
+    "mode": "inline (no pam-gate child)",
+    "plan_stale": "first plan captured_at 2026-11-23T17:09:19.751092+00:00, held_symbols=[]; the XOM fill landed inside that round, so plan was re-run with --held US.XOM before any decide (no broker answer from the stale round was used); stale plan file overwritten by plan_sha256 87f56c1d",
+    "plan": "cloud/state/runs/2026-11-23/1200B-plan.json",
+    "plan_sha256": "87f56c1d503ebd2b17a3f5dfa3ff795f2e4ac55283a7d2645fa4f1d2d7230fb3",
+    "captured_at": "2026-11-23T17:11:56.409577+00:00",
+    "decide": "cloud/state/runs/2026-11-23/1200B.json",
+    "gate_csv": "cloud/state/runs/2026-11-23/1200B-gate.csv",
+    "decide_exit": 2,
+    "action": "no_entry",
+    "dispatch_ready": false,
+    "summary": {"candidates": 2, "compliance_pass": 0, "dispatchable": 0, "displaced": 0, "expired_at_check": 0, "orders_placed_by_gate": 0, "refusal_code": null},
+    "verdicts": [
+      {"symbol": "US.PSX", "pass": false, "dispatchable": false, "rule_ref": "entry_drift_beyond_collar", "book": "strict", "lp_verified": true, "setup_class": "FS-reversal", "sizing_pass": true, "size": 41, "risk_intended": 100.0, "risk_realized": 83.02, "reference_entry": "238.46", "quote_bid_ask": "239.46/239.66", "drift_over_collar": "1.20/0.79 ATR", "atr20": "1.5796"},
+      {"symbol": "US.MPC", "pass": false, "dispatchable": false, "rule_ref": "entry_drift_beyond_collar", "book": "strict", "lp_verified": true, "setup_class": "FS-reversal", "sizing_pass": true, "size": 27, "risk_intended": 100.0, "risk_realized": 80.73, "reference_entry": "359.715", "quote_bid_ask": "361.18/361.48", "drift_over_collar": "1.71/1.46 ATR", "atr20": "2.9194"}
+    ],
+    "risk": "compliance reject_reasons=['entry_drift_beyond_collar'] on both, nav 99540.778, open_positions=1 (US.XOM), close_order_slots=191, daily_halted=false, flatten_required=false; observations + raw snapshots psx-a1-snapshot.json / mpc-a1-snapshot.json PUSHED by gate_batch at b1ee3719abc275a13fafa6f82b9a302d7979999d (ground rule 15 satisfied by the script's own publish)",
+    "basket": {"nav": "99540.778", "budget": "94540.778", "spent": "0", "tickers": [], "per_ticker_cap": "9954.0778"}
+  },
+  "executor": {"dispatched": [], "why": "dispatch_ready=false; no candidate passed compliance, so no executor and no order this tick"},
+  "reconcile": "not dispatched - no order was placed or amended by this tick, no stage halted, no flatten flag, no persistence failure, no unconfirmed readback",
+  "report": "not dispatched, no candidate cleared the gate and no order was placed; heartbeat/gate rows of this tick folded by the next report stage / EOD pam_ledger.py --fold",
+  "evidence_defect_disclosure": "hand-saving defect, DISCLOSED not patched silently: in the first write of /tmp/gate/03_sim_trade_history_order_list.json the text field of order 3309163 was mistyped as 'sess pam-watch-2026-2026-11-23-V'; it was re-typed once, before any decide run, to the broker's actual string 'sess pam-watch-2026-11-23-V'. All price, quantity, status, id and timestamp fields were never touched, and the file is the un-truncated order list. The round that failed (captured_at 17:09:19Z) was never fed to decide because the XOM fill had changed held_symbols.",
+  "notes": ["collar arithmetic quoted for disclosure only, computed as |last-reference|/atr20 against the printed collar entry_max_drift_atr=0.5; the gate's own rule_ref is the authority", "no resize, no re-anchor: rejected candidates were never re-submitted, evidence round 1 of a possible 3 was used and the reject is a price-drift fact, not a stale-evidence failure"]
+}

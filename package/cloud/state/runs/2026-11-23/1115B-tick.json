@@ -1,0 +1,132 @@
+{
+  "role": "pam-2-lead",
+  "tick_label": "1115B",
+  "half": "B",
+  "et_session_date": "2026-11-23",
+  "produced_at_utc": "2026-11-23T16:22:16Z",
+  "transport": {
+    "fetched_sha": "c37ee16fc7019aabff80f3300877769d3663d786",
+    "remote_sha": "c37ee16fc7019aabff80f3300877769d3663d786",
+    "match": true
+  },
+  "clock": {
+    "cmd": "python3 scripts/compliance.py --mode clock",
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "blackout_status": "open",
+    "blackout_entries_blocked": false,
+    "flatten_due": false,
+    "hold_overnight": true,
+    "now_et": "2026-11-23T11:17:19.675461-05:00"
+  },
+  "label_source": "scripts/wait_bar_close.py --half B -> LABEL 1115B (NOWAIT, latest bar closed more than 30 s ago)",
+  "already_evaluated": false,
+  "scan": {
+    "path": "cloud/state/runs/2026-11-23/1115B-scan.json",
+    "timeframe": "M15",
+    "signal_bar_time_key_ms": 1795450500000,
+    "signal_bar_et": "2026-11-23 11:15:00 ET",
+    "coverage": "screened 30 / not screened 448 of 478 orderable names",
+    "names_scanned": 30,
+    "names_missing_bars": 0,
+    "signals": 1,
+    "reject_breakdown": {
+      "current_bar_is_not_an_EXE_sign": 13,
+      "no_setup_pattern_completed": 16
+    },
+    "totals": {
+      "candidate_count": 1,
+      "gross_notional_usd": 6213.3,
+      "gross_risk_realized_usd": 7.5,
+      "nav_usd": 99935
+    },
+    "sizing_status": "PRELIMINARY - fee+spread estimate only, NOT approval (no snapshot payload given to scan_slice; spread unknown)"
+  },
+  "data_defect_disclosed": {
+    "what": "the first quote_cur_kline turn for my 30 names was sent WITHOUT ktype, so the broker default (2 = day) returned DAILY bars; scan_slice then classified that frame and printed signal_bar=1795410000000 (2026-11-23 00:00:00 ET) with one candidate (US.INTU, DR long, entry 276.705 stop 272.25 target 287.75 qty 21 risk 93.66). That first-pass result was not a valid M15 evaluation.",
+    "fix": "deleted ONLY the 30 wrong-frame payload files this lead created this tick (/tmp/tool-outputs/mcp_*.txt listed in the transcript), re-pulled all 30 names with ktype=7 num=370 autype=1, and re-ran scan_slice on the same paths; the rerun printed signal_bar=1795450500000 (2026-11-23 11:15:00 ET), scanned=30 missing=0. No bar text passed through the model in either pass.",
+    "effect": "the INTU row is withdrawn; it was never gated, never lp-verified and never offered to an executor. No order was placed or amended on the bad frame."
+  },
+  "lp_verify": {
+    "path": "cloud/state/runs/2026-11-23/1115B-candidates-lp.json",
+    "candidates_in": 1,
+    "strict": 0,
+    "loose": 0,
+    "verdicts": {
+      "CVX": "loose"
+    },
+    "deferred_not_gated": [
+      {
+        "symbol": "US.CVX",
+        "book": "loose",
+        "lp_verified": false,
+        "why": "no live unbreached low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it"
+      }
+    ],
+    "strict_only": true,
+    "frames_pulled": {
+      "daily": "US.CVX ktype 2 num 250 autype 1 end 2026-11-23 (no start)",
+      "H1": "US.CVX ktype 9 num 370 autype 1 start 2026-08-25 end 2026-11-23"
+    }
+  },
+  "gate": "not dispatched - lp_verify printed 0 strict with books_allowed=strict, so there was nothing to gate; the deferred loose name is never gated",
+  "executor": "not dispatched - no gate-approved candidate",
+  "report": "not dispatched, empty tick, heartbeat row folded by the next report stage (pam_ledger.py --fold)",
+  "reconcile": "not dispatched - no order placed or amended this tick, no stage reported a halt/flatten/persistence failure; watcher owns stops",
+  "book_from_own_step3_read": {
+    "flat": false,
+    "positions": [
+      {
+        "symbol": "US.V",
+        "qty": -15,
+        "cost_price": 410.503,
+        "cur_price": 410.45
+      },
+      {
+        "symbol": "US.NVDA",
+        "qty": -36,
+        "cost_price": 168.67,
+        "cur_price": 166.46
+      },
+      {
+        "symbol": "US.GOOG",
+        "qty": 0
+      },
+      {
+        "symbol": "US.GOOGL",
+        "qty": 0
+      }
+    ],
+    "resting_orders": [],
+    "history_pages": 2,
+    "history_terminal": "every row status 4 (filled) or 5 (cancelled); pagination has_more=false on page 2",
+    "note": "US.V is in lead B's block; its stop/target are owned by the pam-watch session opened at the 1045B entry, not by this tick. No new slot consumed this tick."
+  },
+  "params_snapshot_used": {
+    "books_allowed": "strict",
+    "gate_max_candidates": 2,
+    "lp_pool_size": 20,
+    "pipeline_slots": 2,
+    "slot_pct_nav": 6.25,
+    "scan_calls_per_turn": 20,
+    "scan_batch_gap_s": 10,
+    "entry_order_type": "market",
+    "hold_overnight": 1,
+    "compliance_max_age_seconds": 480
+  },
+  "relay": "python3 /data/workspace/pam_relay.py tick --half C --chain ABCDEFGH -> RELAY CHAIN_END - chain ends: active_leads=2",
+  "policy_note_for_report": "books_allowed=strict (Florence 2026-11-21) dropped US.CVX on absent HTF LP confluence. Under pam-exe-classify an absent LP downgrades the label rather than vetoing the trade, so this is the operator's strict-only selector doing the veto, not a classify rule. Recorded with book=loose and lp_verified=false for the EOD report; not resolved silently.",
+  "shard_files": [
+    "cloud/state/runs/2026-11-23/1115B-scan.json",
+    "cloud/state/runs/2026-11-23/1115B-candidates.json",
+    "cloud/state/runs/2026-11-23/1115B-candidates-lp.json",
+    "cloud/state/runs/2026-11-23/1115B_heartbeat.csv",
+    "cloud/state/runs/2026-11-23/1115B-tick.json"
+  ],
+  "heartbeat_disagreement": {
+    "file": "cloud/state/runs/2026-11-23/1115B_heartbeat.csv",
+    "script_text": "NO CANDIDATES THIS TICK ... scan signals 0 of 30 names ... gate, executor and reconcile not dispatched (empty candidate file, flat book, nothing placed; the minute monitor owns stops)",
+    "observed": "the scan shard reported 1 signal (US.CVX), dropped by lp_verify as loose under books_allowed=strict; and the book is NOT flat (US.V short 15, US.NVDA short 36). tick_heartbeat.py writes this reason from its own fixed template, not from the inputs.",
+    "resolution": "script answer kept as the durable row; disagreement recorded here instead of editing the row, per the ground rule that stage disagreements are recorded, not silently resolved. reject counts passed verbatim: current_bar_is_not_an_EXE_sign=13, no_setup_pattern_completed=16"
+  }
+}

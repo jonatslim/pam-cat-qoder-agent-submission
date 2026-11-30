@@ -1,0 +1,54 @@
+{
+ "kind": "lead_tick",
+ "tick_label": "0945A",
+ "half": "A",
+ "et_session_date": "2026-11-25",
+ "ts_utc": "2026-11-25T14:56:28+00:00",
+ "serial_chain": "AB (lead A ran this tick inline; relay to lead B fired exactly once the instant lp_verify returned, before heartbeat/gate/shard/push)",
+ "relay": "python3 /data/workspace/pam_relay.py tick --half B --chain AB --tick-file /data/workspace/tick_prompt.txt -> 'RELAY PREWARMED <QCA_SESSION_ID> HTTP 200 age_m=35; replacement <QCA_SESSION_ID> setup message HTTP 200' (one call, never retried; tee'd to /tmp/ticknotes_0945A_relay.txt)",
+ "transport": "step1 'sh /data/workspace/pam_state.sh --fetch-only' -> FETCHED e0ac7ab31da4f8c74af7489d89257cbd40a0565b remote=e0ac7ab31da4f8c74af7489d89257cbd40a0565b mode=ff (re-used session, fetch not fresh clone); risk publish -> PUSHED f48955dc4fcc8c748f89a2dbf9c7b9274cfd7bc8; refetch -> FETCHED f48955dc4fcc8c748f89a2dbf9c7b9274cfd7bc8 remote=f48955dc... (equal, journal includes this observation and its raw snapshot); tick shards -> see the final push line in this shard's push field",
+ "label_source": "python3 scripts/wait_bar_close.py --half A -> 'WAIT 13.4 s for the 0945 bar + 30 s (now 09:45:16 ET)' / LABEL 0945A (same call is the D3 wait; no hand-computed sleep, no hand-derived label)",
+ "compliance_clock": "python3 scripts/compliance.py --mode clock -> entries_allowed=true, reason=entry_window, session_date_et=2026-11-25, entries_stop_et=1300, close_out_et=1345 (Nov-25 early-flatten special session), blackout status=open with 0 events at the signal bar 09:45 ET; contest_last_session=2026-11-27",
+ "params": "clone cloud/state/inputs/pam_params.csv: books_allowed=strict, scan_slice_size=120, scan_bars_keep=60, scan_kline_num=370, scan_calls_per_turn=20, lp_pool_size=12, gate_max_candidates=5, pipeline_slots=5, slot_pct_nav=25, entry_order_type=market, entry_max_drift_atr=0.5, hold_overnight=1, exec_fast_path=1, executor_budget_seconds=240, compliance_max_age_seconds=480, capacity_hold_bars=3, risk_per_bullet=100, per_ticker_notional_cap=35000, max_open_notional_pct_nav=100, cash_floor=5000, sim_account_id=5830214, market_closes_early_et=1300, contest_last_session=2026-11-27, quota_day_reset_sgt=1700. Mounted /data/workspace copy still stale (scan_slice_size 480, gate_max_candidates 2, lp_pool_size 20) - the clone governs.",
+ "slice": "cloud/state/runs/2026-11-25/scan_slice_2026-11-25.csv (frozen, 120 names, unchanged today); half A block = 60 names via 'python3 scripts/scan_slice.py --slice-file ... --half A --print-names' (NVDA MU AMD AAPL MSFT TSLA GOOGL AVGO AMZN SNDK INTC META GOOG DELL LLY ADI MRVL CRWD TXN PLTR WMT COST UNH LRCX AMAT GEV V LITE GS BRK.B ORCL JPM QCOM WDC CSCO BE NFLX KLAC MRNA PANW KO MRK JNJ MDT HPE XOM CAT BAC ABBV HD MA STX GILD APP CRM MPWR MS AMGN PG CVX), saved /tmp/ticknames_0945A.txt",
+ "data_calls": "one turn: 60 quote_cur_kline (ktype 7, num 370, autype 1) + 1 quote_market_snapshot (60 codes) + sim_trade_position_list + sim_trade_history_order_list (pages to has_more=false). ret_code -11 'too many requests' hit 33 of the 60 M15 calls (LITE..CVX); repaired in three 11-name rounds with 33/34/34 s backoff, final scan scanned=60 missing=0. HTF for the 12 lp-pool names: 24 quote_cur_kline calls (daily ktype 2 num 250 autype 1; H1 ktype 9 num 370 autype 1, no start/end); -11 hit 13, one sleep 35 + one repair round returned ret_code 0 for all 13, so every candidate has both frames tested (no untested drop).",
+ "scan": "python3 scripts/scan_slice.py --tick 0945A-scan --date 2026-11-25 --half A --slice-file .../scan_slice_2026-11-25.csv --out /data/out/.../0945A-scan.json --candidates-out /data/out/.../0945A-candidates.json -> signal_bar 1795617900000 (2026-11-25 09:45:00 ET), scanned=60 missing=0, signals=29 (all SHORT, on a large gap-down open), rejected_names=31 (no_setup_pattern_completed 25, current_bar_is_not_an_EXE_sign 6), coverage 'screened 60 / not screened 418 of 478 orderable names', sizing status PRELIMINARY (no snapshot payload: spread unknown), gross_notional 242783.96, gross risk_realized 2748.04, scan nav 99935 (NOT the broker NAV 99299.026); 12 carried to the candidates file (lp_pool_size), 17 deferred (CRWD PLTR COST LRCX AMAT GEV LITE ORCL WDC BE KLAC MRNA PANW CAT HD APP CRM). Cosmetic: the driver printed 'gate cap gate_max_candidates=12', which is lp_pool_size, not a params change.",
+ "lp_verify": "python3 scripts/lp_verify.py --candidates /data/out/.../0945A-candidates.json --params .../pam_params.csv --out /data/out/.../0945A-candidates-lp.json -> '0 strict / 12 loose of 12; strict-only: 0 go to the gate, 12 dropped or deferred'; every name 'no live unbreached high swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it' (the gap-down cleared the prior highs). No bars=0 frame, so no rerun. deferred_not_gated holds all 12 (book loose, lp_verified loose).",
+ "gate": "python3 scripts/gate_batch.py --phase plan --candidates /data/out/.../0945A-candidates-lp.json --half A --slice-file .../scan_slice_2026-11-25.csv --held US.NVDA,US.CRWD,US.TSLA --out /data/out/.../0945A-plan.json -> 'gate_batch plan: 0 candidates, 0 broker calls, captured_at 2026-11-25T14:53:06.498863+00:00', plan_sha256 9f5216e224711e9547d189dfe37aa26e2445e70ad021a44e36f68b8484af5796. --phase decide SKIPPED because the plan issued 0 broker calls (nothing to gate); the lead's own book evidence cycle below stands in for its raw batch.",
+ "dispatch_ready": "none - 0 strict candidates reached the gate",
+ "executor": "not dispatched (no gate hand-off, nothing placed or amended this tick)",
+ "book_evidence": {
+  "snapshot": "cloud/state/runs/2026-11-25/0945A-book-snapshot.json",
+  "snapshot_sha256": "b65740651a0128259482a8b13467c242a8c5ac559da7d5e6523919aabaff7028",
+  "captured_at": "2026-11-25T14:53:28+00:00",
+  "history_start": "2026-11-24T14:00:00+00:00",
+  "broker_nav": "99299.026",
+  "balance": "94130.808",
+  "positions": [
+   {
+    "US.NVDA": "+11 @164.715 cur 142.87 mv 1571.57 pnl -240.295"
+   },
+   {
+    "US.CRWD": "-9 @205.54 cur 201.19 mv -1810.71 pnl +39.15"
+   },
+   {
+    "US.TSLA": "+7 @388.46 cur 359.175 mv 2514.225 pnl -204.995"
+   }
+  ],
+  "resting_orders": 0,
+  "book": "NOT flat",
+  "observation": "cloud/state/risk/risk-eceaf457258f5decb7074fab62bcb55f280b7255cf853116501c4666ff67b2ee.json",
+  "pre_publish_check": "pass=false reject=risk_state_unavailable: conflicting persisted opening NAV; close_order_slots=200; flatten_due=false; valid_until=2026-11-25T15:01:28+00:00; risk_record_path returned and published",
+  "post_publish_rerun_same_snapshot_from_refetched_clone": "pass=false, same reject reason; daily_halt not tripped (NAV 99299.026 vs first persisted 2026-11-25 opening 99303.696 = -0.0047%); portfolio drawdown from peak 100055.702 = 0.7565%, no 5% latch; liquidity_alert=false"
+ },
+ "reconcile": "not dispatched - no order was placed or amended this tick and the book is unchanged from the 0930A reads (3 positions, 0 resting orders); the per-position pam-watch sessions own the stops (sim API cannot rest a stop order). Entries remain blocked independently by the book-check failure below.",
+ "report": "DISPATCHED 0945A - the risk book check failed with 'risk_state_unavailable: conflicting persisted opening NAV' on both the pre-publish and the post-publish refetch (two baseline-eligible observations for session 2026-11-25 were persisted by parallel leads: 99303.696 at 2026-11-25T14:36:08Z (0930A, lead A) and 99288.746 at 2026-11-25T14:40:39Z (0930B, lead B)); per pam-risk conflicting persisted baselines fail closed, so a bookkeeper's judgement is needed on which baseline governs. No role may edit, delete or rebootstrap the journal.",
+ "disagreements": [
+  "books_allowed=strict turns an absent HTF LP confluence into a trade veto for all 12 candidates (NVDA MU AMD MSFT TSLA GOOGL AVGO AMZN SNDK INTC META GOOG - every one book=loose, lp_verified=loose). The classify rule says an absent LP downgrades the label, it does not veto the trade; recorded per N113, not overridden by me.",
+  "the risk journal holds two conflicting session-opening NAVs for 2026-11-25 (99303.696 first, then 99288.746); the first persisted qualifying baseline should freeze, the checker fails closed instead. Lead B recorded the identical reject in its 0930B tick shard.",
+  "scan sizing nav 99935 differs from broker NAV 99299.026 (the scan ran with no snapshot payload, so its sizing is PRELIMINARY and an upper bound).",
+  "shared-login quote throttle -11 cost 33 of 60 M15 calls and 13 of 24 HTF calls; repaired with backoff rounds, no data gap left, no candidate left untested.",
+  "mounted /data/workspace/pam_params.csv is stale vs the clone (480/2/20 vs 120/5/12); the clone copy governs."
+ ],
+ "heartbeat": "cloud/state/runs/2026-11-25/0945A_heartbeat.csv (1 row, signal_bar 1795617900, entry_window OPEN, slice 120, names_scanned 60); fold by pam-4-report via pam_ledger.py --fold"
+}

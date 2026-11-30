@@ -1,0 +1,93 @@
+{
+ "account_id": "5830214",
+ "account_scope": "acc_id 5830214 market 100 only; sim_trade_* family only; 5809095 untouched; no account_* call",
+ "actions": [
+  "fetched clone (FETCHED 859764a = remote, later c245893 = remote)",
+  "compliance.py --mode clock",
+  "fresh cash + positions + ALL history (1 page, has_more=false)",
+  "--mode book --record-risk (RR_EXIT 2 = risk_observation_not_persisted, expected)",
+  "published cloud/state/risk + exact snapshot via mounted pam_state.sh -> PUSHED c245893",
+  "refetched -> FETCHED c245893 = remote",
+  "recheck SAME snapshot from clone -> exit 0 pass=true observation_persisted=true",
+  "no orders placed, no orders cancelled, no position opened, no target leg"
+ ],
+ "blackout": {
+  "entries_blocked": false,
+  "events": [],
+  "note": "carried from --mode clock at 14:13:15 ET; compliance verdict shows its own blackout block",
+  "status": "open"
+ },
+ "book": {
+  "all_terminal": true,
+  "cash": {
+   "balance": "100041.536",
+   "hold": "0",
+   "max_power_long": "200083.072",
+   "mv": "0",
+   "total_asset": "100041.536"
+  },
+  "fills_today": 0,
+  "history_rows": 20,
+  "newest_order": "3301097 DOC probe status5 cum_qty0 cancelled 19:06Z (no fill)",
+  "positions": 0,
+  "resting_orders": 0
+ },
+ "captured_at": "2026-11-19T19:14:46+00:00",
+ "clock": {
+  "blackout": {
+   "entries_blocked": false,
+   "events": [],
+   "min_stars": 3,
+   "status": "open",
+   "window_minutes": 15
+  },
+  "close_out_et": "1545",
+  "entries_allowed": true,
+  "entries_stop_et": "1530",
+  "flatten_due": false,
+  "now_et": "2026-11-19T14:13:15-05:00",
+  "reason": "entry_window",
+  "session_date_et": "2026-11-19"
+ },
+ "drawdown": {
+  "close_order_slots": 196,
+  "daily_halted": false,
+  "daily_loss_fraction": "0",
+  "flatten_required": false,
+  "observation_persisted": true,
+  "observation_sha256": "2e245ffe7f8686efac2211517610e3793f405596e0d3000520c9e7318833c8f6",
+  "opening_nav": "100041.536",
+  "portfolio_drawdown_fraction": "0",
+  "portfolio_halted": false,
+  "valid_until": "2026-11-19T19:15:46+00:00"
+ },
+ "evidence": {
+  "final_check": "/tmp/fc.json",
+  "observation_in_clone": true,
+  "snapshot": "/data/out/cloud/state/runs/2026-11-19/m191446-book-snapshot.json",
+  "snapshot_in_clone": true,
+  "snapshot_sha256": "f0636fe2288d0f847773f5bf1a93243755ad067bcdb4219e3c55aaf4e6b78fbb",
+  "transport": "mounted /data/workspace/pam_state.sh"
+ },
+ "friction_note": "no fills this tick; no friction estimate produced",
+ "halt_handling": "none required: no daily/portfolio halt, no flatten_required, no liquidity alert; deadline check --mode clock close_out 15:45 ET, now 14:15 ET, not due",
+ "lp_book_carry": "not applicable: no candidate, no entry this tick",
+ "market": 100,
+ "mode": "MONITOR",
+ "monitor": "CLEAN",
+ "params_source": "cloud/state/inputs/pam_params.csv (fetched clone) + scripts/compliance.py; compliance_max_age_seconds=60",
+ "protection": {
+  "book_after": "sim_trade_position_list -> {\"ret_code\":0,\"ret_msg\":\"success\",\"data\":{\"positions\":[]}} at 2026-11-19T19:14:46Z",
+  "handed_off_at_et": null,
+  "open_qty": 0,
+  "shard_search": "read prior monitor shards m190030t/m190402b/m190935 (*_executor.json under cloud/state/runs/2026-11-19) and the m190935 programmatic scan (72 protection blocks, 0 with open_qty != 0); fresh readback is flat with 0 resting orders, so nothing needs a watcher this tick and no quote was pulled",
+  "sibling_cancelled": null,
+  "stop_mechanism": "none",
+  "stop_trigger": null,
+  "symbol": null,
+  "target_order_id": null,
+  "verified": true
+ },
+ "role": "pam-3-executor",
+ "tick_et": "2026-11-19T14:14:46-05:00"
+}

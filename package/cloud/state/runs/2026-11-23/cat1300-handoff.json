@@ -1,0 +1,80 @@
+{
+ "captured_at": "2026-11-23T18:11:24.658534+00:00",
+ "dispatch_ready": true,
+ "executor_commands": {
+  "per_symbol": {
+   "US.CRWD": {
+    "decide": "cd /data/clone && python3 scripts/gate_batch.py --phase decide --plan /data/out/cloud/state/runs/2026-11-23/exec-cat1300-CRWD-plan.json --payload '/tmp/exec/cat1300-CRWD/*.json' --stage /data/out --clone /data/clone --day 2026-11-23 --label exec-cat1300-CRWD --exec-guard /data/out/2026-11-23/exec-cat1300-CRWD.guard.json --queue cloud/state/runs/2026-11-23/displaced_queue.csv",
+    "fast": "cd /data/clone && python3 scripts/exec_fast.py --handoff /data/out/cloud/state/runs/2026-11-23/cat1300-handoff.json --plan /data/out/cloud/state/runs/2026-11-23/cat1300-plan.json --symbol US.CRWD --label cat1300-CRWD --position-qty <signed qty you hold in US.CRWD now, 0 if none> --resting-orders <count of non-terminal orders for US.CRWD> --ref-price <live ask for a long / bid for a short> --max-qty <max_cash_buy_qty_round_lot for a long / max_sell_short_qty for a short>",
+    "guard": "/data/out/2026-11-23/exec-cat1300-CRWD.guard.json",
+    "plan": "cd /data/clone && python3 scripts/gate_batch.py --phase plan --candidates /data/out/cloud/state/runs/2026-11-23/cat1300-plan.json --only US.CRWD --held <OTHER open/resting symbols from your book read, or drop --held when flat> --exec-guard /data/out/2026-11-23/exec-cat1300-CRWD.guard.json --out /data/out/cloud/state/runs/2026-11-23/exec-cat1300-CRWD-plan.json",
+    "tmp_dir": "/tmp/exec/cat1300-CRWD"
+   },
+   "US.TSLA": {
+    "decide": "cd /data/clone && python3 scripts/gate_batch.py --phase decide --plan /data/out/cloud/state/runs/2026-11-23/exec-cat1300-TSLA-plan.json --payload '/tmp/exec/cat1300-TSLA/*.json' --stage /data/out --clone /data/clone --day 2026-11-23 --label exec-cat1300-TSLA --exec-guard /data/out/2026-11-23/exec-cat1300-TSLA.guard.json --queue cloud/state/runs/2026-11-23/displaced_queue.csv",
+    "fast": "cd /data/clone && python3 scripts/exec_fast.py --handoff /data/out/cloud/state/runs/2026-11-23/cat1300-handoff.json --plan /data/out/cloud/state/runs/2026-11-23/cat1300-plan.json --symbol US.TSLA --label cat1300-TSLA --position-qty <signed qty you hold in US.TSLA now, 0 if none> --resting-orders <count of non-terminal orders for US.TSLA> --ref-price <live ask for a long / bid for a short> --max-qty <max_cash_buy_qty_round_lot for a long / max_sell_short_qty for a short>",
+    "guard": "/data/out/2026-11-23/exec-cat1300-TSLA.guard.json",
+    "plan": "cd /data/clone && python3 scripts/gate_batch.py --phase plan --candidates /data/out/cloud/state/runs/2026-11-23/cat1300-plan.json --only US.TSLA --held <OTHER open/resting symbols from your book read, or drop --held when flat> --exec-guard /data/out/2026-11-23/exec-cat1300-TSLA.guard.json --out /data/out/cloud/state/runs/2026-11-23/exec-cat1300-TSLA-plan.json",
+    "tmp_dir": "/tmp/exec/cat1300-TSLA"
+   }
+  },
+  "rules": "You own ONE symbol; use only its commands and its /tmp/exec/<tag> directory (other executors run at the same time in this sandbox). Never write a candidate file. Exit 4 = place nothing, end. Exit 3 = rewrite only the named files verbatim. Do the protection record + watch-start BEFORE any post-entry write-up.",
+  "run_verbatim": true
+ },
+ "not_dispatched": [],
+ "note": "the executor repeats the whole rule-15 cycle on its own evidence; a gate PASS is not reusable (skills/pam-risk:126)",
+ "orders": [
+  {
+   "account_id": "5830214",
+   "book": "strict",
+   "direction": "long",
+   "entry": "388.09",
+   "estimated_fill": "388.13",
+   "lp_distance_atr": null,
+   "lp_level": null,
+   "lp_source": null,
+   "lp_verified": null,
+   "market": 100,
+   "order_trade_time_type": 1,
+   "order_type": 3,
+   "planned_entry": "388.09",
+   "price": null,
+   "quantity": "7",
+   "reference_price": "388.13",
+   "setup_class": "CAT-catalyst",
+   "snapshot_path": "/data/clone/cloud/state/runs/2026-11-23/tsla-a3-snapshot.json",
+   "snapshot_sha256": "29a6e08b7fba5f06165fbaba56112283264ebd2fddc7e3f8c32bd2d630c80bff",
+   "stop": "354.97",
+   "symbol": "US.TSLA",
+   "target": "454.33",
+   "valid_until": "2026-11-23T18:19:24.658534+00:00"
+  },
+  {
+   "account_id": "5830214",
+   "book": "strict",
+   "direction": "short",
+   "entry": "207.12",
+   "estimated_fill": "206.04",
+   "lp_distance_atr": null,
+   "lp_level": null,
+   "lp_source": null,
+   "lp_verified": null,
+   "market": 100,
+   "order_trade_time_type": 1,
+   "order_type": 3,
+   "planned_entry": "207.12",
+   "price": null,
+   "quantity": "9",
+   "reference_price": "206.04",
+   "setup_class": "CAT-catalyst",
+   "snapshot_path": "/data/clone/cloud/state/runs/2026-11-23/crwd-a1-snapshot.json",
+   "snapshot_sha256": "d6928acd1abacb6d90ec916ce341a18064eb08eaa10046c0695b2236fbc6efd3",
+   "stop": "232.2",
+   "symbol": "US.CRWD",
+   "target": "156.95",
+   "valid_until": "2026-11-23T18:19:24.658534+00:00"
+  }
+ ],
+ "produced_by": "gate_batch",
+ "tick_label": "cat1300"
+}

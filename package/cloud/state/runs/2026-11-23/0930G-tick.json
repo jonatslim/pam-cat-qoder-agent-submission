@@ -1,0 +1,125 @@
+{
+  "produced_by": "pam-2-lead",
+  "schema": 1,
+  "tick_label": "0930G",
+  "half": "G",
+  "session_date_et": "2026-11-23",
+  "fetched_sha": "0dc9d3128db369febd2c8c6787d1cdf6fd762b52",
+  "remote_sha_confirmed": "0dc9d3128db369febd2c8c6787d1cdf6fd762b52",
+  "clock": {
+    "cmd": "python3 scripts/compliance.py --mode clock",
+    "exit": 0,
+    "entries_allowed": true,
+    "entry_window_et": "0930-1530",
+    "entries_stop_et": "1600",
+    "close_out_et": "1545",
+    "hold_overnight": true,
+    "flatten_due": false,
+    "blackout": "open (0 events, star>=3, +/-15 min)",
+    "now_et": "2026-11-23T09:47:19-05:00",
+    "note": "no --now passed"
+  },
+  "label_source": "python3 scripts/wait_bar_close.py --half G printed LABEL 0930G (bar that just closed ends at 09:30 ET); the same call was the D3 wait",
+  "inline_stages": {
+    "pam-scan": "not dispatched - inline TICK: lead ran scripts/scan_slice.py itself",
+    "pam-gate": "not dispatched - inline TICK, and lp_verify returned 0 strict candidates under books_allowed=strict, so there was nothing to gate (empty-tick short path)",
+    "pam-3-executor": "not dispatched - no gate-passed candidate",
+    "pam-4-report": "not dispatched - empty tick, heartbeat row folded by the next report stage"
+  },
+  "slice": {
+    "file": "cloud/state/runs/2026-11-23/scan_slice_2026-11-23.csv",
+    "source": "frozen daily slice in the fetched clone (present, non-empty, header + 480 rows) - pam-scan fallback not needed",
+    "scan_slice_size_param": 480,
+    "pipeline_leads": 8,
+    "lead_block_size": 60,
+    "names_mine": 60,
+    "names_scanned": 60,
+    "half_command_used": "python3 scripts/scan_slice.py --slice-file cloud/state/runs/2026-11-23/scan_slice_2026-11-23.csv --half G --print-names"
+  },
+  "book_evidence_from_lead_read": {
+    "acc_id": "5830214",
+    "market": 100,
+    "family": "sim_trade_* only (no account_* call was made this tick)",
+    "positions": [],
+    "positions_count": 0,
+    "history_pages": 2,
+    "history_window_us": [1794787200000000, 1795531639000000],
+    "history_rows_checked": "page 1 ~50 rows all terminal (status 4 CANCELLED / 5 FILLED), page 2 empty with has_more=false",
+    "flat": true,
+    "flatness_evidence": "step-3 read itself (positions empty AND every history row terminal), not a monitor shard",
+    "correction_note": "the first two history_order_list calls in this tick used 2025-era microsecond bounds and returned no rows; those reads were invalid, not flat. Bounds recomputed with date -u -d '2026-11-16 00:00:00' +%s before the flat claim was accepted."
+  },
+  "scan": {
+    "shard": "cloud/state/runs/2026-11-23/0930G-scan.json",
+    "candidates_file": "cloud/state/runs/2026-11-23/0930G-candidates.json",
+    "cmd": "python3 scripts/scan_slice.py --tick 0930G-scan --date 2026-11-23 --half G --slice-file /data/clone/cloud/state/runs/2026-11-23/scan_slice_2026-11-23.csv --out /data/out/cloud/state/runs/2026-11-23/0930G-scan.json --candidates-out /data/out/cloud/state/runs/2026-11-23/0930G-candidates.json",
+    "coverage": "screened 60 / not screened 418 of 478 orderable names",
+    "signals": 2,
+    "rejects": 58,
+    "reject_breakdown": {
+      "current_bar_is_not_an_EXE_sign": 24,
+      "no_setup_pattern_completed": 34
+    },
+    "missing_bars": 0,
+    "signal_bar_time_key_ms": 1795208400000,
+    "signal_bar_et": "2026-11-20 16:00:00 ET",
+    "signal_bar_epoch_s": 1795208400,
+    "nav_usd": 99935,
+    "note": "first tick of the session: at 09:30 ET no M15 bar had closed today, so the newest completed bar is the 2026-11-20 16:00 ET close (drift collar behaviour, matches the known first-tick pattern). Kline pulls made after 09:45 ET included today's 09:45 bar, so the 60 harvested payloads have mixed last-bar coverage; recorded, not re-pulled."
+  },
+  "lp": {
+    "shard": "cloud/state/runs/2026-11-23/0930G-candidates-lp.json",
+    "cmd": "python3 scripts/lp_verify.py --candidates <0930G-candidates.json> --params /data/clone/cloud/state/inputs/pam_params.csv --out /data/out/cloud/state/runs/2026-11-23/0930G-candidates-lp.json",
+    "strict": 0,
+    "loose": 0,
+    "candidates_in": 2,
+    "strict_only": true,
+    "books_allowed_param": "strict",
+    "verdicts": {"PNR": "loose", "IVZ": "loose"},
+    "reason": "no live unbreached low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+    "bars_zero_frames": "none - codes_with_series = US.IVZ, US.PNR for both frames",
+    "notes_from_script": ["mcp_3004c3acb7caf7b06646cc3a.txt holds no kline rows"],
+    "note_interpretation": "that file is this tick's quote_market_snapshot payload, not a kline answer, so the note is benign; lp_verify was not rerun and no bars=0 condition existed",
+    "deferred_not_gated": [
+      {"symbol": "US.PNR", "book": "loose", "lp_verified": false},
+      {"symbol": "US.IVZ", "book": "loose", "lp_verified": false}
+    ]
+  },
+  "gate": {
+    "dispatched": false,
+    "why": "lp_verify returned 0 strict candidates with books_allowed=strict; the two names in the candidates file are in deferred_not_gated and the procedure forbids gating them. Empty-tick short path taken.",
+    "handoff": null
+  },
+  "candidates": [
+    {
+      "symbol": "US.PNR",
+      "rank": 1,
+      "book": "loose",
+      "lp_verified": false,
+      "gated": false,
+      "setup": "EXE sell signal in the scan shard; sized by the scan's sizing block"
+    },
+    {
+      "symbol": "US.IVZ",
+      "rank": 2,
+      "book": "loose",
+      "lp_verified": false,
+      "gated": false,
+      "setup": "EXE buy signal in the scan shard; sized by the scan's sizing block"
+    }
+  ],
+  "disagreement_record": "Both candidates were dropped solely for absent HTF liquidity-pool confluence. books_allowed=strict is the selector that made that a drop rather than a downgrade, and the parameter is the script's answer, so it is obeyed - but the classify rule says an absent LP changes the label, not the trade. Recorded here with each candidate's book (loose) and lp_verified (false) per the N113/D3 instruction, for pam-4-report to log; nothing was reinterpreted or re-labelled by me.",
+  "heartbeat": {
+    "shard": "cloud/state/runs/2026-11-23/0930G_heartbeat.csv",
+    "written_by": "scripts/tick_heartbeat.py (procedure command, verbatim args: --date 2026-11-23 --label 0930G --signal-bar-epoch 1795208400 --ts 2026-11-23T14:51:04Z --entry-window OPEN --slice-size 60 --names-scanned 60)",
+    "disclosure": "the row's wording 'scan signals 0 of 60 names' is the script's own rendering; the scan shard records signals=2 with both names deferred as loose, so 0 names reached the gate. The row was not edited.",
+    "staging_note": "the script wrote the file into the clone at cloud/state/runs/2026-11-23/ (that is the procedure's --out-dir); an identical copy was staged at /data/out/cloud/state/runs/2026-11-23/ so the mounted transport stages it under rule 2"
+  },
+  "reconcile": "not dispatched - book flat, nothing placed or amended this tick, no halt, no flatten flag, no unconfirmed readback, no persistence failure",
+  "report": "not dispatched, empty tick, heartbeat row folded by the next report stage",
+  "errors_and_notes": [
+    "rate limit: the first step-3 turn returned ret_code -11 (rate limit exceeded) for all 60 quote_cur_kline calls - 8 leads share one login's kline quota. Ground through the quota in batches of 4-8 with waits between turns until all 60 payloads were persisted; the scan then reported missing=0, so neither the --payload retry nor the pam-scan fallback was needed.",
+    "params disagreement (recorded, not resolved): the mounted copy of pam_params.csv says slot_pct_nav=6 while the fetched clone says slot_pct_nav=6.25. Clone wins per the priority rules; both give 2 slots x 8 leads = 16 slots. No gate ran this tick, so no slot count was consumed.",
+    "no order tools are held by this lead and none was used; all account reads were sim_trade_* against acc_id 5830214 market 100."
+  ]
+}

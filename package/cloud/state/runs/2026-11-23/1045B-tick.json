@@ -1,0 +1,83 @@
+{
+  "role": "pam-2-lead",
+  "half": "B",
+  "tick_label": "1045B",
+  "session_date_et": "2026-11-23",
+  "signal_bar_et": "2026-11-23T10:45:00-05:00",
+  "signal_bar_time_key_ms": 1795448700000,
+  "label_source": "wait_bar_close.py --half B printed NOWAIT / LABEL 1045B (not hand-derived)",
+  "written_at_utc": "2026-11-23T15:59:50Z",
+  "transport": {
+    "fetch_before_tick": "FETCHED 1f9135488240c8104ad3ecc024b8bddc9dce1f37 remote=1f9135488240c8104ad3ecc024b8bddc9dce1f37 mode=ff",
+    "clock_script_output": "entries_allowed=true reason=entry_window blackout.status=open blackout.events=[] flatten_due=false hold_overnight=true entries_stop_et=1600 close_out_et=1545 session_date_et=2026-11-23"
+  },
+  "params_note": "pipeline_leads read as 16 on this fetch (changed from 8 by Florence 2026-11-23, row now says only leads A and B run, in series), so half B is a 30-name block: ADI DELL QCOM V JNJ XOM CRWD KLAC WDC CSCO STX INTU LITE COHR HD CAT KO ABBV CVX BAC ANET NXPI MA TTWO AMGN MRK MPWR PG VRT UBER. books_allowed=strict, gate_max_candidates=2, lp_pool_size=20, entry_order_type=market, entry_max_drift_atr=0.5, exec_fast_path=1, pipeline_slots=2, slot_pct_nav=6.25, compliance_max_age_seconds=480, hold_overnight=1.",
+  "scan": {
+    "produced_by": "inline scan_slice.py (no pam-scan child, per the INLINE TICK block)",
+    "coverage": "screened 30 / not screened 448 of 478 orderable names; scanned=30 missing=0 signals=7 rejected_names=24",
+    "candidate_file": "cloud/state/runs/2026-11-23/1045B-candidates.json",
+    "candidate_count": 6,
+    "candidates": ["US.QCOM", "US.V", "US.COHR", "US.BAC", "US.NXPI", "US.MA"],
+    "all_short_fs_reversal": true
+  },
+  "lp_verify": {
+    "produced_by": "inline lp_verify.py after a separate history turn (6 daily num=250 no-start + 6 H1 num=370 ktype=9 start=2026-08-25)",
+    "result": "3 strict / 3 loose of 6; strict_only cap gate_max_candidates=2 -> 2 to the gate",
+    "gated": [
+      {"symbol": "US.V", "book": "strict", "lp_verified": true, "lp_level": 408.735, "distance_atr": 0.396},
+      {"symbol": "US.NXPI", "book": "strict", "lp_verified": true, "lp_level": 261.83, "distance_atr": 0.8276}
+    ],
+    "deferred_not_gated": [
+      {"symbol": "US.QCOM", "why": "loose"},
+      {"symbol": "US.COHR", "why": "loose"},
+      {"symbol": "US.BAC", "why": "loose"},
+      {"symbol": "US.MA", "why": "gate_max_candidates"}
+    ],
+    "bars_zero": "none reported"
+  },
+  "book_read": {
+    "flat": false,
+    "open_positions": [{"symbol": "NVDA", "qty": "-36", "cost": "168.67", "owner": "lead A, order 3308975 PAM 1045A-NVDA"}],
+    "zero_qty_rows": ["GOOG", "GOOGL"],
+    "resting_orders": "none; both history pages read, every row terminal (status 4 or 5)",
+    "held_passed_to_gate": "US.NVDA"
+  },
+  "gate": {
+    "produced_by": "inline gate_batch.py --phase plan then --phase decide (no pam-gate child)",
+    "captured_at": "2026-11-23T15:55:35.953420+00:00",
+    "plan_broker_calls": 8,
+    "attempt_1": "action=no_entry, dispatch_ready=false, evidence_not_persisted=2, rule_ref 'evidence_unavailable + risk-observation-not-persisted-remote' on both US.V and US.NXPI (class=infrastructure). Root cause: my hand-saved /tmp/gate/03_sim_trade_history_order_list.json nested pagination INSIDE data, while the raw broker answer carries pagination as a SIBLING of data; compliance.order_book (scripts/compliance.py:424) reads page['pagination'] and raised 'order history pagination incomplete'.",
+    "disclosure": "DISCLOSED TRANSCRIPTION DEFECT (third instance of the hand-saved-gate-payload class): between attempt 1 and attempt 2 I re-keyed ONLY the pagination field of that one file from data.pagination to top-level pagination, reproducing the shape the broker actually returned. The five order rows, every field and every number are byte-identical to the raw answer; nothing was re-typed, re-timed, added or removed, and no file was touched. The correction is to the envelope shape of my own transcription, not to broker data.",
+    "attempt_2": "action=dispatch, dispatch_ready=true, compliance_pass=1, evidence_not_persisted=0, expired_at_check=0",
+    "verdicts": [
+      {"symbol": "US.V", "pass": true, "dispatchable": true, "reason": "PASS approved_order US.V x15 at 410.77, valid_until 2026-11-23T16:03:35.953420+00:00; the gate places nothing"},
+      {"symbol": "US.NXPI", "pass": false, "dispatchable": false, "rule_ref": "entry_drift_beyond_collar + R1"}
+    ],
+    "shards": [
+      "cloud/state/runs/2026-11-23/1045B-plan.json",
+      "cloud/state/runs/2026-11-23/1045B.json",
+      "cloud/state/runs/2026-11-23/1045B-gate.csv",
+      "cloud/state/runs/2026-11-23/1045B-handoff.json",
+      "cloud/state/runs/2026-11-23/v-a1-snapshot.json",
+      "cloud/state/runs/2026-11-23/nxpi-a1-snapshot.json"
+    ],
+    "n113_note": "no gate rejection on this tick cited an absent HTF LP confluence, so there is no classify-rule disagreement to log; US.NXPI fell on the N125 drift collar plus R1, which is a rule-based refusal and was not reinterpreted."
+  },
+  "executor": {
+    "dispatched": ["US.V"],
+    "task": "one pam-3-executor child, FAST PATH (place after the short exec_fast pre-check, full independent re-check AFTER the order, flag disagreement, never decline or undo)",
+    "thread": "sthr_00wdm31bwb30gjemwyv6",
+    "result": "verified=true; order 3308996 MARKET short order_type 3 no price order_trade_time_type 1, 15/15 filled at avg 410.503 (create 1795449542000000 = 10:59:02 ET), quantity exactly sizing.size 15, not resized; position V qty -15 cost 410.503; fill 0.065% favourable vs the 410.77 basis; drift 0.2925 ATR vs collar 0.5",
+    "protection": "cloud/state/protection/US_V.json (short 15, entry 410.503, stop_trigger 411.26, target_price 407.9), stop_mechanism=watch_session, watcher session <QCA_SESSION_ID>; nothing rests on the broker book",
+    "post_entry_recheck_flag": "F4 gate_batch decide exit 2 pass=false rule_ref 'R6 + R1' reasons [symbol_already_open_or_pending_reconcile_first, fee_aware_sizing_or_book_limit] with sizing size 0, while compliance --mode book on the same refetched snapshot returned pass=true (open_symbols [US.NVDA, US.V], close_order_slots 194) and --mode entry returned the same two reasons. This is the known structural artifact of re-running an entry check after the fill has landed, not a halt and not a reason to cancel, reduce or close; recorded here and in the executor shard, no action taken.",
+    "risk": "NAV 99442.185, cash 92105.529, opening_nav 99486.762, daily_net_pnl -44.577 (0.0448%), peak 100055.702, portfolio dd 0.613%; no daily halt, no portfolio halt, flatten_required false; observation_persisted true sha 3290b5d364b8bad09e7d591cba0e6d3f852be31f4a176c6573b03860d21d0357; snapshot cloud/state/runs/2026-11-23/v-a3-snapshot.json",
+    "shard": "cloud/state/runs/2026-11-23/1045B-V-executor.json"
+  },
+  "reconcile": "not dispatched, executor verified, watcher owns stops",
+  "report": "not dispatched, per the tick procedure; the scan, candidates, lp, plan, gate shard+CSV, hand-off, risk snapshots and this tick shard are the evidence, and the EOD report folds every shard of the session with pam_ledger.py --fold (N52).",
+  "ledger_rows_to_fold": [
+    "gate reject: ts=2026-11-23T15:58:17+00:00 ticker=NXPI tf=M15 setup_class=FS-reversal book=strict signal_bar=1795448700000 entry=259.2325 stop=260.32 target=256.63 RR=2.393 size= blank gate_results=compliance F(entry_drift_beyond_collar|R1)|dispatch F reason=entry_drift_beyond_collar + R1",
+    "entry: ts=2026-11-23T15:59:02+00:00 ticker=V tf=M15 setup_class=FS-reversal direction=short book=strict signal_bar=1795448700000 entry=410.2875 stop=411.26 target=407.9 RR=2.455 size=15 order_id=3308996 fill_price=410.503 gate_results=gate PASS(approved 15@410.77)|fast PLACE(drift 0.2925<=0.5)|recheck F(symbol_already_open_or_pending_reconcile_first|fee_aware_sizing_or_book_limit)|book P|drawdown P"
+  ],
+  "no_further_action": "US.MA was capped out by gate_max_candidates=2 and stays deferred, not gated; the loose names QCOM/COHR/BAC were dropped by strict-only and were never gate candidates."
+}

@@ -1,0 +1,39 @@
+{
+ "session_id": "<QCA_SESSION_ID>",
+ "role": "pam-watch",
+ "symbol": "US.LOW",
+ "et_date": "2026-11-23",
+ "dispatch": "WATCH US.LOW",
+ "infra_note": "Broker sim_trade_*/quote_* tools were NOT registered at session start (MCP config changed mid-session); the first bare-name probe returned 'Tool does not exist'. They became available at ~15:33 ET; the first fresh book read then contradicted the stale canonical record and revealed a live short 109 opened 15:30:58 ET.",
+ "record_before": {"status": "closed", "open_qty": 0, "closed_reason": "stop", "updated_at": "2026-11-23T18:17:25Z", "note": "stale: covered the prior 1245B trade, not the 1515B entry"},
+ "trade": {
+  "direction": "short", "qty": 109,
+  "entry_order_id": "3309568", "entry_fill": "227.37", "entry_time_et": "15:30:58",
+  "stop_trigger": "227.79", "target_price": "226.93",
+  "exit_order_id": "3309576", "exit_fill": "226.82", "exit_time_et": "15:37:33",
+  "exit_reason": "target",
+  "exit_mechanism": "watcher market close (order_type 3, no price, order_trade_time_type 1) at price 226.915 <= target 226.93; fill 226.82 traded through the level, so this is target and not flatten",
+  "gross_pnl": 59.95,
+  "sibling_target_leg": "none placed (sizing.legs.stop place=never; record target_order_id null)"
+ },
+ "levels_source": "sizing.legs from cloud/state/runs/2026-11-23/1515B.json candidates[0] (stop.trigger 227.79, target.price 226.93, tick 0.01, book strict, lp_verified true), confirmed verbatim by the executor record written_by_session 1515B-LOW-exec",
+ "evidence": {
+  "pre_exit_snapshot": "cloud/state/runs/2026-11-23/watch-LOW-c1-book-snapshot.json",
+  "pre_exit_snapshot_sha256": "7cc5fb18a0cc0a3280060e5d4ead227a90a4b317fa7c539d286d6ee6bd30c847",
+  "pre_exit_check": "pass=true reject_reasons=[] close_order_slots=175 pending_orders=0 observation_persisted=true valid_until=2026-11-23T20:44:20+00:00",
+  "post_exit_snapshot": "cloud/state/runs/2026-11-23/watch-LOW-postexit-snapshot.json",
+  "post_exit_snapshot_sha256": "d3fe37a979e3a957d02572b1a8ceba72fd4da417b56784ab90a27f7962b2410f",
+  "post_exit_check": "pass=true reject_reasons=[] close_order_slots=174 nav=99692.977 pending_orders=0 flatten_required=false observation_persisted=true",
+  "override_directive": "mode=none new_entries=allowed close_all_positions=false suppress_unmanaged_position_close=false exits_never_blocked=true flatten_due=null",
+  "competing_close_check": "no LOW close pending (1/2/3) and no LOW close filled within 5 min before submission; prior LOW close 3309395 filled 13:15:17 ET"
+ },
+ "nav": {"broker_nav_pre_exit": "99706.242", "broker_nav_post_exit": "99692.977", "opening_nav": "99486.762"},
+ "protection": {
+  "open_qty": 0, "stop_trigger": "227.79", "stop_mechanism": "watch_session",
+  "target_order_id": null, "sibling_cancelled": null,
+  "handed_off_at_et": "2026-11-23T15:37:33-05:00",
+  "book_after": "US.LOW qty 0, qty_avbl 0, pstn_type 0, realized profit 59.95 (fresh sim_trade_position_list 15:37:50 ET, re-confirmed in the post-exit snapshot)",
+  "verified": true
+ },
+ "fallback_schedule": "NOT paused: the flat-case pause would have stopped the shared pam-monitor fallback while US.CRWD -9, US.NVDA +11 and US.TSLA +7 remain open under other sessions. Reported instead of executed."
+}

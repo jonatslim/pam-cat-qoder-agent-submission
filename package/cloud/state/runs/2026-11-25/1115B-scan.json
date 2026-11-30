@@ -1,0 +1,1866 @@
+{
+  "bars_pull": {
+    "answer_files_harvested": 60,
+    "autype": 1,
+    "bars_dir": "/tmp/pam_bars",
+    "extended_time": 0,
+    "forming_bar_present": false,
+    "harvest_note": "the 60 externalised quote_cur_kline answers under /tmp/qoder-mcp-outputs, /tmp/qoder-mcp-outputs, /tmp/qoder-501/*/qoder-mcp-outputs, /tmp/qoder-501/*/qoder-mcp-outputs, /tmp/tool-outputs were read straight off disk; no bar text passed through the model",
+    "ktype": 7,
+    "note": "quote_cur_kline takes one symbol per call; a num=370 payload is externalised to a file by the harness, so the model reads the path and never the candles",
+    "num_kept_after_trim": 60,
+    "num_requested": 370,
+    "payloads_ingested": 60,
+    "per_symbol_calls": 60,
+    "snapshot_answer_files_harvested": 0,
+    "tool": "moomoo quote_cur_kline",
+    "trim_rule": "modal newest time_key across the slice, bars <= it, last 60 (scan.py sees exactly the bars the per-name path saw)"
+  },
+  "blackout_check": {
+    "blackout_at_signal_bar": false,
+    "checked_at": "signal_bar",
+    "error": null,
+    "events": [],
+    "file": "/data/clone/cloud/state/inputs/event_blackout.csv",
+    "matching_row": null,
+    "note": "entry-only; exits and the flatten deadline are never gated here (N25)",
+    "rule": "no new entries within +/-15 min of a star>=3 macro print (compliance.py \u00a70.3)",
+    "star_threshold": 3,
+    "status": "open",
+    "window_minutes": 15
+  },
+  "candidates": [
+    {
+      "atr20": 4.4607,
+      "atr20_pct_of_close": 0.6632,
+      "book": "loose",
+      "close_position_in_range": 0.9729,
+      "direction": "long",
+      "entry": 671.2899,
+      "entry_zone": [
+        671.2899,
+        672.6799
+      ],
+      "estimated_fees": 2.976142,
+      "exe_sign": "bullish",
+      "expansion_in_atr": null,
+      "flags": [
+        "preliminary_sizing",
+        "degraded_bullet"
+      ],
+      "flow": "down",
+      "group_bars": 4,
+      "k": 3,
+      "legs": {
+        "entry": {
+          "estimated_fill": "671.29",
+          "order_side": 1,
+          "order_type": 3,
+          "price": null,
+          "quantity": "37",
+          "reference_price": "671.29",
+          "resting": false,
+          "side": "buy"
+        },
+        "est": {
+          "entry_order_type": "market",
+          "fill_basis": "market_reference",
+          "planned_entry": "671.29"
+        },
+        "flags": [],
+        "risk_at_placed": 51.43,
+        "stop": {
+          "on_breach": {
+            "order_side": 2,
+            "order_type": 3,
+            "price": null,
+            "quantity": "fresh_residual_open_qty_from_position_list",
+            "side": "sell"
+          },
+          "order_side": 2,
+          "order_type": null,
+          "place": "never",
+          "price": null,
+          "resting": false,
+          "side": "sell",
+          "trigger": "669.90",
+          "why": "no stop order exists on order_type {1,3}; a close-side limit at the market fills immediately and is a flatten, not a stop"
+        },
+        "target": {
+          "order_side": 2,
+          "order_type": 1,
+          "price": "675.29",
+          "resting": true,
+          "side": "sell"
+        },
+        "tick": "0.01"
+      },
+      "level": 671.12,
+      "net_reward_risk": 2.6655787870420955,
+      "net_target_reward": 145.023858,
+      "notional": 24837.73,
+      "pass": true,
+      "per_name_cap_remaining": 24983.75,
+      "pivot_offset": null,
+      "preliminary_quantity": 37,
+      "rationale": "FS-reversal long on signal bar 1795623300000 (11:15 ET), close 672.595, scan.py stop_mode=bar target_rr=2.0; atr20_exp=4.4607, flow=down, sma50=690.2004, close_position_in_range=0.9729; level=671.12 expansion_in_atr=None pivot_offset=None group_bars=4; sizing.py on NAV 99935, spread=None (unknown: preliminary, size is an upper bound); flags=preliminary_sizing,degraded_bullet; PRELIMINARY sizing only - not entry approval",
+      "reject_reasons": [],
+      "risk_intended": 100.0,
+      "risk_realized": 51.43,
+      "risk_realized_pct_of_intended": 51.43,
+      "setup_class": "FS-reversal",
+      "signal_bar_time_key_ms": 1795623300000,
+      "sma50": 690.2004,
+      "snapshot": null,
+      "spread_used": null,
+      "stop": 669.9,
+      "stop_candidates": {
+        "atr": 668.1343,
+        "bar": 669.9,
+        "swing": null
+      },
+      "stop_mode": "bar",
+      "symbol": "US.TMO",
+      "target": 675.29,
+      "target_rr": 2.0,
+      "ticker": "TMO",
+      "tradability": null
+    },
+    {
+      "atr20": 0.7777,
+      "atr20_pct_of_close": 0.5345,
+      "book": "loose",
+      "close_position_in_range": 0.2889,
+      "direction": "short",
+      "entry": 145.605,
+      "entry_zone": [
+        145.37,
+        145.605
+      ],
+      "estimated_fees": 2.998386,
+      "exe_sign": "bearish",
+      "expansion_in_atr": null,
+      "flags": [
+        "preliminary_sizing",
+        "degraded_bullet"
+      ],
+      "flow": "up",
+      "group_bars": 6,
+      "k": 5,
+      "legs": {
+        "entry": {
+          "estimated_fill": "145.60",
+          "order_side": 2,
+          "order_type": 3,
+          "price": null,
+          "quantity": "171",
+          "reference_price": "145.60",
+          "resting": false,
+          "side": "sell"
+        },
+        "est": {
+          "entry_order_type": "market",
+          "fill_basis": "market_reference",
+          "planned_entry": "145.60"
+        },
+        "flags": [],
+        "risk_at_placed": 41.04,
+        "stop": {
+          "on_breach": {
+            "order_side": 1,
+            "order_type": 3,
+            "price": null,
+            "quantity": "fresh_residual_open_qty_from_position_list",
+            "side": "buy"
+          },
+          "order_side": 1,
+          "order_type": null,
+          "place": "never",
+          "price": null,
+          "resting": false,
+          "side": "buy",
+          "trigger": "145.84",
+          "why": "no stop order exists on order_type {1,3}; a close-side limit at the market fills immediately and is a flatten, not a stop"
+        },
+        "target": {
+          "order_side": 1,
+          "order_type": 1,
+          "price": "145.18",
+          "resting": true,
+          "side": "buy"
+        },
+        "tick": "0.01"
+      },
+      "level": 145.71,
+      "net_reward_risk": 1.5627642211955723,
+      "net_target_reward": 68.821614,
+      "notional": 24897.6,
+      "pass": true,
+      "per_name_cap_remaining": 24983.75,
+      "pivot_offset": null,
+      "preliminary_quantity": 171,
+      "rationale": "FS-reversal short on signal bar 1795623300000 (11:15 ET), close 145.51, scan.py stop_mode=bar target_rr=2.0; atr20_exp=0.7777, flow=up, sma50=142.4773, close_position_in_range=0.2889; level=145.71 expansion_in_atr=None pivot_offset=None group_bars=6; sizing.py on NAV 99935, spread=None (unknown: preliminary, size is an upper bound); flags=preliminary_sizing,degraded_bullet; PRELIMINARY sizing only - not entry approval",
+      "reject_reasons": [],
+      "risk_intended": 100.0,
+      "risk_realized": 41.04,
+      "risk_realized_pct_of_intended": 41.04,
+      "setup_class": "FS-reversal",
+      "signal_bar_time_key_ms": 1795623300000,
+      "sma50": 142.4773,
+      "snapshot": null,
+      "spread_used": null,
+      "stop": 145.84,
+      "stop_candidates": {
+        "atr": 146.2877,
+        "bar": 145.84,
+        "swing": 147.4499
+      },
+      "stop_mode": "bar",
+      "symbol": "US.TJX",
+      "target": 145.18,
+      "target_rr": 2.0,
+      "ticker": "TJX",
+      "tradability": null
+    },
+    {
+      "atr20": 1.5033,
+      "atr20_pct_of_close": 0.9874,
+      "book": "loose",
+      "close_position_in_range": 0.8384,
+      "direction": "long",
+      "entry": 151.7263,
+      "entry_zone": [
+        151.7263,
+        152.51
+      ],
+      "estimated_fees": 2.990418,
+      "exe_sign": "bullish",
+      "expansion_in_atr": null,
+      "flags": [
+        "preliminary_sizing"
+      ],
+      "flow": "up",
+      "group_bars": 5,
+      "k": 4,
+      "legs": {
+        "entry": {
+          "estimated_fill": "151.73",
+          "order_side": 1,
+          "order_type": 3,
+          "price": null,
+          "quantity": "123",
+          "reference_price": "151.73",
+          "resting": false,
+          "side": "buy"
+        },
+        "est": {
+          "entry_order_type": "market",
+          "fill_basis": "market_reference",
+          "planned_entry": "151.73"
+        },
+        "flags": [],
+        "risk_at_placed": 95.94,
+        "stop": {
+          "on_breach": {
+            "order_side": 2,
+            "order_type": 3,
+            "price": null,
+            "quantity": "fresh_residual_open_qty_from_position_list",
+            "side": "sell"
+          },
+          "order_side": 2,
+          "order_type": null,
+          "place": "never",
+          "price": null,
+          "resting": false,
+          "side": "sell",
+          "trigger": "150.95",
+          "why": "no stop order exists on order_type {1,3}; a close-side limit at the market fills immediately and is a flatten, not a stop"
+        },
+        "target": {
+          "order_side": 2,
+          "order_type": 1,
+          "price": "153.55",
+          "resting": true,
+          "side": "sell"
+        },
+        "tick": "0.01"
+      },
+      "level": 151.51,
+      "net_reward_risk": 2.221338233303003,
+      "net_target_reward": 221.779782,
+      "notional": 18662.79,
+      "pass": true,
+      "per_name_cap_remaining": 24983.75,
+      "pivot_offset": null,
+      "preliminary_quantity": 123,
+      "rationale": "FS-continuation long on signal bar 1795623300000 (11:15 ET), close 152.25, scan.py stop_mode=bar target_rr=2.0; atr20_exp=1.5033, flow=up, sma50=148.93, close_position_in_range=0.8384; level=151.51 expansion_in_atr=None pivot_offset=None group_bars=5; sizing.py on NAV 99935, spread=None (unknown: preliminary, size is an upper bound); flags=preliminary_sizing; PRELIMINARY sizing only - not entry approval",
+      "reject_reasons": [],
+      "risk_intended": 100.0,
+      "risk_realized": 96.85,
+      "risk_realized_pct_of_intended": 96.85,
+      "setup_class": "FS-continuation",
+      "signal_bar_time_key_ms": 1795623300000,
+      "sma50": 148.93,
+      "snapshot": null,
+      "spread_used": null,
+      "stop": 150.9426,
+      "stop_candidates": {
+        "atr": 150.7467,
+        "bar": 150.9426,
+        "swing": null
+      },
+      "stop_mode": "bar",
+      "symbol": "US.DLTR",
+      "target": 153.5574,
+      "target_rr": 2.0,
+      "ticker": "DLTR",
+      "tradability": null
+    },
+    {
+      "atr20": 1.022,
+      "atr20_pct_of_close": 0.5245,
+      "book": "loose",
+      "close_position_in_range": 0.3032,
+      "direction": "short",
+      "entry": 195.02,
+      "entry_zone": [
+        194.54,
+        195.02
+      ],
+      "estimated_fees": 2.991248,
+      "exe_sign": "bearish",
+      "expansion_in_atr": null,
+      "flags": [
+        "preliminary_sizing",
+        "degraded_bullet"
+      ],
+      "flow": "down",
+      "group_bars": 5,
+      "k": 4,
+      "legs": {
+        "entry": {
+          "estimated_fill": "195.02",
+          "order_side": 2,
+          "order_type": 3,
+          "price": null,
+          "quantity": "128",
+          "reference_price": "195.02",
+          "resting": false,
+          "side": "sell"
+        },
+        "est": {
+          "entry_order_type": "market",
+          "fill_basis": "market_reference",
+          "planned_entry": "195.02"
+        },
+        "flags": [],
+        "risk_at_placed": 61.44,
+        "stop": {
+          "on_breach": {
+            "order_side": 1,
+            "order_type": 3,
+            "price": null,
+            "quantity": "fresh_residual_open_qty_from_position_list",
+            "side": "buy"
+          },
+          "order_side": 1,
+          "order_type": null,
+          "place": "never",
+          "price": null,
+          "resting": false,
+          "side": "buy",
+          "trigger": "195.50",
+          "why": "no stop order exists on order_type {1,3}; a close-side limit at the market fills immediately and is a flatten, not a stop"
+        },
+        "target": {
+          "order_side": 1,
+          "order_type": 1,
+          "price": "194.17",
+          "resting": true,
+          "side": "buy"
+        },
+        "tick": "0.01"
+      },
+      "level": 194.85,
+      "net_reward_risk": 1.642196221311746,
+      "net_target_reward": 105.808752,
+      "notional": 24962.56,
+      "pass": true,
+      "per_name_cap_remaining": 24983.75,
+      "pivot_offset": null,
+      "preliminary_quantity": 128,
+      "rationale": "FS-continuation short on signal bar 1795623300000 (11:15 ET), close 194.835, scan.py stop_mode=bar target_rr=2.0; atr20_exp=1.022, flow=down, sma50=195.2581, close_position_in_range=0.3032; level=194.85 expansion_in_atr=None pivot_offset=None group_bars=5; sizing.py on NAV 99935, spread=None (unknown: preliminary, size is an upper bound); flags=preliminary_sizing,degraded_bullet; PRELIMINARY sizing only - not entry approval",
+      "reject_reasons": [],
+      "risk_intended": 100.0,
+      "risk_realized": 61.44,
+      "risk_realized_pct_of_intended": 61.44,
+      "setup_class": "FS-continuation",
+      "signal_bar_time_key_ms": 1795623300000,
+      "sma50": 195.2581,
+      "snapshot": null,
+      "spread_used": null,
+      "stop": 195.5,
+      "stop_candidates": {
+        "atr": 195.857,
+        "bar": 195.5,
+        "swing": null
+      },
+      "stop_mode": "bar",
+      "symbol": "US.RTX",
+      "target": 194.17,
+      "target_rr": 2.0,
+      "ticker": "RTX",
+      "tradability": null
+    },
+    {
+      "atr20": 1.1263,
+      "atr20_pct_of_close": 0.6532,
+      "book": "loose",
+      "close_position_in_range": 0.8181,
+      "direction": "long",
+      "entry": 172.255,
+      "entry_zone": [
+        172.255,
+        172.54
+      ],
+      "estimated_fees": 2.99407,
+      "exe_sign": "bullish",
+      "expansion_in_atr": null,
+      "flags": [
+        "preliminary_sizing",
+        "degraded_bullet"
+      ],
+      "flow": "down",
+      "group_bars": 6,
+      "k": 5,
+      "legs": {
+        "entry": {
+          "estimated_fill": "172.26",
+          "order_side": 1,
+          "order_type": 3,
+          "price": null,
+          "quantity": "145",
+          "reference_price": "172.26",
+          "resting": false,
+          "side": "buy"
+        },
+        "est": {
+          "entry_order_type": "market",
+          "fill_basis": "market_reference",
+          "planned_entry": "172.26"
+        },
+        "flags": [],
+        "risk_at_placed": 40.6,
+        "stop": {
+          "on_breach": {
+            "order_side": 2,
+            "order_type": 3,
+            "price": null,
+            "quantity": "fresh_residual_open_qty_from_position_list",
+            "side": "sell"
+          },
+          "order_side": 2,
+          "order_type": null,
+          "place": "never",
+          "price": null,
+          "resting": false,
+          "side": "sell",
+          "trigger": "171.98",
+          "why": "no stop order exists on order_type {1,3}; a close-side limit at the market fills immediately and is a flatten, not a stop"
+        },
+        "target": {
+          "order_side": 2,
+          "order_type": 1,
+          "price": "172.88",
+          "resting": true,
+          "side": "sell"
+        },
+        "tick": "0.01"
+      },
+      "level": 170.71,
+      "net_reward_risk": 1.961853733002558,
+      "net_target_reward": 88.34143,
+      "notional": 24977.7,
+      "pass": true,
+      "per_name_cap_remaining": 24983.75,
+      "pivot_offset": null,
+      "preliminary_quantity": 145,
+      "rationale": "FS-reversal long on signal bar 1795623300000 (11:15 ET), close 172.43, scan.py stop_mode=bar target_rr=2.0; atr20_exp=1.1263, flow=down, sma50=172.6949, close_position_in_range=0.8181; level=170.71 expansion_in_atr=None pivot_offset=None group_bars=6; sizing.py on NAV 99935, spread=None (unknown: preliminary, size is an upper bound); flags=preliminary_sizing,degraded_bullet; PRELIMINARY sizing only - not entry approval",
+      "reject_reasons": [],
+      "risk_intended": 100.0,
+      "risk_realized": 42.04,
+      "risk_realized_pct_of_intended": 42.04,
+      "setup_class": "FS-reversal",
+      "signal_bar_time_key_ms": 1795623300000,
+      "sma50": 172.6949,
+      "snapshot": null,
+      "spread_used": null,
+      "stop": 171.9701,
+      "stop_candidates": {
+        "atr": 171.3037,
+        "bar": 171.9701,
+        "swing": null
+      },
+      "stop_mode": "bar",
+      "symbol": "US.TGT",
+      "target": 172.8899,
+      "target_rr": 2.0,
+      "ticker": "TGT",
+      "tradability": null
+    },
+    {
+      "atr20": 1.1456,
+      "atr20_pct_of_close": 0.3938,
+      "book": "loose",
+      "close_position_in_range": 0.0769,
+      "direction": "short",
+      "entry": 291.16,
+      "entry_zone": [
+        290.89,
+        291.16
+      ],
+      "estimated_fees": 2.98411,
+      "exe_sign": "bearish",
+      "expansion_in_atr": 4.01,
+      "flags": [
+        "preliminary_sizing",
+        "degraded_bullet"
+      ],
+      "flow": "up",
+      "group_bars": null,
+      "k": null,
+      "legs": {
+        "entry": {
+          "estimated_fill": "291.16",
+          "order_side": 2,
+          "order_type": 3,
+          "price": null,
+          "quantity": "85",
+          "reference_price": "291.16",
+          "resting": false,
+          "side": "sell"
+        },
+        "est": {
+          "entry_order_type": "market",
+          "fill_basis": "market_reference",
+          "planned_entry": "291.16"
+        },
+        "flags": [],
+        "risk_at_placed": 22.95,
+        "stop": {
+          "on_breach": {
+            "order_side": 1,
+            "order_type": 3,
+            "price": null,
+            "quantity": "fresh_residual_open_qty_from_position_list",
+            "side": "buy"
+          },
+          "order_side": 1,
+          "order_type": null,
+          "place": "never",
+          "price": null,
+          "resting": false,
+          "side": "buy",
+          "trigger": "291.43",
+          "why": "no stop order exists on order_type {1,3}; a close-side limit at the market fills immediately and is a flatten, not a stop"
+        },
+        "target": {
+          "order_side": 1,
+          "order_type": 1,
+          "price": "290.45",
+          "resting": true,
+          "side": "buy"
+        },
+        "tick": "0.01"
+      },
+      "level": 291.545,
+      "net_reward_risk": 2.211986067769436,
+      "net_target_reward": 57.36589,
+      "notional": 24748.6,
+      "pass": true,
+      "per_name_cap_remaining": 24983.75,
+      "pivot_offset": 2,
+      "preliminary_quantity": 85,
+      "rationale": "UR short on signal bar 1795623300000 (11:15 ET), close 290.94, scan.py stop_mode=bar target_rr=2.0; atr20_exp=1.1456, flow=up, sma50=289.4562, close_position_in_range=0.0769; level=291.545 expansion_in_atr=4.01 pivot_offset=2 group_bars=None; sizing.py on NAV 99935, spread=None (unknown: preliminary, size is an upper bound); flags=preliminary_sizing,degraded_bullet; PRELIMINARY sizing only - not entry approval",
+      "reject_reasons": [],
+      "risk_intended": 100.0,
+      "risk_realized": 22.95,
+      "risk_realized_pct_of_intended": 22.95,
+      "setup_class": "UR",
+      "signal_bar_time_key_ms": 1795623300000,
+      "sma50": 289.4562,
+      "snapshot": null,
+      "spread_used": null,
+      "stop": 291.43,
+      "stop_candidates": {
+        "atr": 292.0856,
+        "bar": 291.43,
+        "swing": 291.36
+      },
+      "stop_mode": "bar",
+      "symbol": "US.UNP",
+      "target": 290.45,
+      "target_rr": 2.0,
+      "ticker": "UNP",
+      "tradability": null
+    }
+  ],
+  "compliance_clock": {
+    "cmd": "/usr/bin/python3 /data/clone/scripts/compliance.py --mode clock",
+    "exit": 0,
+    "output": {
+      "blackout": {
+        "checked_at_et": "2026-11-25T11:23:35.323904-05:00",
+        "entries_blocked": false,
+        "error": null,
+        "events": [],
+        "min_stars": 3,
+        "status": "open",
+        "window_minutes": 15
+      },
+      "close_out_et": "1345",
+      "entries_allowed": true,
+      "entries_stop_et": "1300",
+      "flatten_due": false,
+      "now_et": "2026-11-25T11:23:35.323904-05:00",
+      "reason": "entry_window",
+      "session_date_et": "2026-11-25"
+    },
+    "stderr": ""
+  },
+  "coverage": "screened 60 / not screened 418 of 478 orderable names",
+  "errors_and_notes": [],
+  "et_session_date": "2026-11-25",
+  "fire_time_et": "2026-11-25T11:15:00-05:00",
+  "params_source": "/data/clone/cloud/state/inputs/pam_params.csv",
+  "params_used": {
+    "atr_clamp_threshold": 0.29,
+    "close_out_et": 1545,
+    "contest_min_market_cap": 500000000,
+    "contest_min_price": 1,
+    "entry_window_end_et": 1530,
+    "entry_window_start_et": 930,
+    "per_ticker_notional_cap": 35000,
+    "risk_per_bullet": 100,
+    "scan_bars_keep": 60,
+    "scan_kline_num": 370,
+    "scan_slice_size": 120,
+    "scan_tf": "M15",
+    "static_nav_basis": 99935
+  },
+  "per_name": [
+    {
+      "atr20_exp": 0.953,
+      "bars_used": 60,
+      "close": 283.825,
+      "close_position_in_range": 0.4695,
+      "exe_sign": "neutral",
+      "flow": "up",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 61,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 278.8998,
+      "symbol": "US.MCD"
+    },
+    {
+      "atr20_exp": 1.7793,
+      "bars_used": 60,
+      "close": 519.78,
+      "close_position_in_range": 0.4304,
+      "exe_sign": "neutral",
+      "flow": "up",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 62,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 516.616,
+      "symbol": "US.LIN"
+    },
+    {
+      "atr20_exp": 2.3247,
+      "bars_used": 60,
+      "close": 311.075,
+      "close_position_in_range": 0.7621,
+      "exe_sign": "bullish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 63,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 317.2132,
+      "symbol": "US.GE"
+    },
+    {
+      "atr20_exp": 0.597,
+      "bars_used": 60,
+      "close": 121.985,
+      "close_position_in_range": 0.315,
+      "exe_sign": "bearish",
+      "flow": "up",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 64,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 121.2589,
+      "symbol": "US.DIS"
+    },
+    {
+      "atr20_exp": 0.5207,
+      "bars_used": 60,
+      "close": 144.81,
+      "close_position_in_range": 0.1429,
+      "exe_sign": "bearish",
+      "flow": "up",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 65,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 142.1585,
+      "symbol": "US.PEP"
+    },
+    {
+      "atr20_exp": 3.19,
+      "bars_used": 60,
+      "close": 230.45,
+      "close_position_in_range": 0.7547,
+      "exe_sign": "bullish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 66,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 243.8415,
+      "symbol": "US.NXPI"
+    },
+    {
+      "atr20_exp": 3.9228,
+      "bars_used": 60,
+      "close": 176.135,
+      "close_position_in_range": 0.1875,
+      "exe_sign": "bearish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 67,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 200.3758,
+      "symbol": "US.COHR"
+    },
+    {
+      "atr20_exp": 2.3675,
+      "bars_used": 60,
+      "close": 221.81,
+      "close_position_in_range": 0.7911,
+      "exe_sign": "bullish",
+      "flow": "up",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 68,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 217.5144,
+      "symbol": "US.TTWO"
+    },
+    {
+      "atr20_exp": 8.8104,
+      "bars_used": 60,
+      "close": 631.96,
+      "close_position_in_range": 0.1383,
+      "exe_sign": "bearish",
+      "flow": "up",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 69,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 623.1403,
+      "symbol": "US.DE"
+    },
+    {
+      "atr20_exp": 2.4202,
+      "bars_used": 60,
+      "close": 155.68,
+      "close_position_in_range": 0.2735,
+      "exe_sign": "bearish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 70,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 170.0251,
+      "symbol": "US.ANET"
+    },
+    {
+      "atr20_exp": 0.6722,
+      "bars_used": 60,
+      "close": 184.51,
+      "close_position_in_range": 0.5,
+      "exe_sign": "neutral",
+      "flow": "up",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 71,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 184.211,
+      "symbol": "US.PM"
+    },
+    {
+      "atr20_exp": 0.869,
+      "bars_used": 60,
+      "close": 68.91,
+      "close_position_in_range": 0.191,
+      "exe_sign": "bearish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 72,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 73.9902,
+      "symbol": "US.APH"
+    },
+    {
+      "atr20_exp": 4.4607,
+      "bars_used": 60,
+      "candidate_count": 1,
+      "close": 672.595,
+      "close_position_in_range": 0.9729,
+      "exe_sign": "bullish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795623300000,
+      "preliminary_notional": 24837.73,
+      "preliminary_size": 37,
+      "rank": 73,
+      "rejects": [],
+      "risk_realized": 51.43,
+      "setup_classes": [
+        "FS-reversal"
+      ],
+      "signal_count": 1,
+      "sma50": 690.2004,
+      "symbol": "US.TMO"
+    },
+    {
+      "atr20_exp": 1.0221,
+      "bars_used": 60,
+      "close": 89.58,
+      "close_position_in_range": 0.807,
+      "exe_sign": "bullish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 74,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 91.5041,
+      "symbol": "US.NOW"
+    },
+    {
+      "atr20_exp": 5.5976,
+      "bars_used": 60,
+      "close": 975.2,
+      "close_position_in_range": 0.6141,
+      "exe_sign": "neutral",
+      "flow": "up",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 75,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 964.549,
+      "symbol": "US.REGN"
+    },
+    {
+      "atr20_exp": 0.7991,
+      "bars_used": 60,
+      "close": 54.26,
+      "close_position_in_range": 0.4167,
+      "exe_sign": "neutral",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 76,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 57.8115,
+      "symbol": "US.MCHP"
+    },
+    {
+      "atr20_exp": 0.8515,
+      "bars_used": 60,
+      "close": 110.85,
+      "close_position_in_range": 0.3269,
+      "exe_sign": "bearish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 77,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 113.5765,
+      "symbol": "US.C"
+    },
+    {
+      "atr20_exp": 0.2238,
+      "bars_used": 60,
+      "close": 35.775,
+      "close_position_in_range": 0.3431,
+      "exe_sign": "neutral",
+      "flow": "up",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 78,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 34.9946,
+      "symbol": "US.NKE"
+    },
+    {
+      "atr20_exp": 3.4728,
+      "bars_used": 60,
+      "close": 420.45,
+      "close_position_in_range": 0.928,
+      "exe_sign": "bullish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 79,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 425.311,
+      "symbol": "US.ISRG"
+    },
+    {
+      "atr20_exp": 0.4321,
+      "bars_used": 60,
+      "close": 64.14,
+      "close_position_in_range": 0.6429,
+      "exe_sign": "neutral",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 80,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 64.7826,
+      "symbol": "US.UBER"
+    },
+    {
+      "atr20_exp": 0.7777,
+      "bars_used": 60,
+      "candidate_count": 1,
+      "close": 145.51,
+      "close_position_in_range": 0.2889,
+      "exe_sign": "bearish",
+      "flow": "up",
+      "newest_bar_time_key_ms": 1795623300000,
+      "preliminary_notional": 24897.6,
+      "preliminary_size": 171,
+      "rank": 81,
+      "rejects": [],
+      "risk_realized": 41.04,
+      "setup_classes": [
+        "FS-reversal"
+      ],
+      "signal_count": 1,
+      "sma50": 142.4773,
+      "symbol": "US.TJX"
+    },
+    {
+      "atr20_exp": 2.8162,
+      "bars_used": 60,
+      "close": 273.49,
+      "close_position_in_range": 0.7623,
+      "exe_sign": "bullish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 82,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 279.4354,
+      "symbol": "US.INTU"
+    },
+    {
+      "atr20_exp": 2.7875,
+      "bars_used": 60,
+      "close": 162.9377,
+      "close_position_in_range": 0.2265,
+      "exe_sign": "bearish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 83,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 176.5775,
+      "symbol": "US.VRT"
+    },
+    {
+      "atr20_exp": 0.9906,
+      "bars_used": 60,
+      "close": 145.11,
+      "close_position_in_range": 0.5965,
+      "exe_sign": "neutral",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 84,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 146.2412,
+      "symbol": "US.BKNG"
+    },
+    {
+      "atr20_exp": 0.8696,
+      "bars_used": 60,
+      "close": 166.83,
+      "close_position_in_range": 0.5952,
+      "exe_sign": "neutral",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 85,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 167.3299,
+      "symbol": "US.TMUS"
+    },
+    {
+      "atr20_exp": 3.3891,
+      "bars_used": 60,
+      "close": 304.56,
+      "close_position_in_range": 0.4969,
+      "exe_sign": "neutral",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 86,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 323.6101,
+      "symbol": "US.ETN"
+    },
+    {
+      "atr20_exp": 0.873,
+      "bars_used": 60,
+      "close": 57.75,
+      "close_position_in_range": 0.3575,
+      "exe_sign": "neutral",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 87,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 62.8422,
+      "symbol": "US.ON"
+    },
+    {
+      "atr20_exp": 1.5033,
+      "bars_used": 60,
+      "candidate_count": 1,
+      "close": 152.25,
+      "close_position_in_range": 0.8384,
+      "exe_sign": "bullish",
+      "flow": "up",
+      "newest_bar_time_key_ms": 1795623300000,
+      "preliminary_notional": 18662.79,
+      "preliminary_size": 123,
+      "rank": 88,
+      "rejects": [],
+      "risk_realized": 96.85,
+      "setup_classes": [
+        "FS-continuation"
+      ],
+      "signal_count": 1,
+      "sma50": 148.93,
+      "symbol": "US.DLTR"
+    },
+    {
+      "atr20_exp": 0.0882,
+      "bars_used": 60,
+      "close": 23.19,
+      "close_position_in_range": 0.0,
+      "exe_sign": "bearish",
+      "flow": "up",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 89,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 22.6819,
+      "symbol": "US.T"
+    },
+    {
+      "atr20_exp": 0.903,
+      "bars_used": 60,
+      "close": 61.93,
+      "close_position_in_range": 0.4444,
+      "exe_sign": "neutral",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 90,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 65.4332,
+      "symbol": "US.HOOD"
+    },
+    {
+      "atr20_exp": 2.252,
+      "bars_used": 60,
+      "close": 232.08,
+      "close_position_in_range": 0.205,
+      "exe_sign": "bearish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 91,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 245.6087,
+      "symbol": "US.CEG"
+    },
+    {
+      "atr20_exp": 7.3182,
+      "bars_used": 60,
+      "close": 543.801,
+      "close_position_in_range": 0.4634,
+      "exe_sign": "neutral",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 92,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 587.4422,
+      "symbol": "US.PWR"
+    },
+    {
+      "atr20_exp": 1.581,
+      "bars_used": 60,
+      "close": 93.56,
+      "close_position_in_range": 0.0714,
+      "exe_sign": "bearish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 93,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 102.8803,
+      "symbol": "US.GLW"
+    },
+    {
+      "atr20_exp": 1.1471,
+      "bars_used": 60,
+      "close": 162.165,
+      "close_position_in_range": 0.6404,
+      "exe_sign": "neutral",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 94,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 163.0133,
+      "symbol": "US.BA"
+    },
+    {
+      "atr20_exp": 0.4301,
+      "bars_used": 60,
+      "close": 79.71,
+      "close_position_in_range": 0.375,
+      "exe_sign": "neutral",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 95,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 80.5237,
+      "symbol": "US.WFC"
+    },
+    {
+      "atr20_exp": 0.4889,
+      "bars_used": 60,
+      "close": 46.16,
+      "close_position_in_range": 0.9615,
+      "exe_sign": "bullish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 96,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 47.9657,
+      "symbol": "US.FCX"
+    },
+    {
+      "atr20_exp": 4.139,
+      "bars_used": 60,
+      "close": 191.575,
+      "close_position_in_range": 0.2409,
+      "exe_sign": "bearish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 97,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 217.0788,
+      "symbol": "US.TER"
+    },
+    {
+      "atr20_exp": 4.2893,
+      "bars_used": 60,
+      "close": 1078.17,
+      "close_position_in_range": 0.4905,
+      "exe_sign": "neutral",
+      "flow": "up",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 98,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 1068.9537,
+      "symbol": "US.MCK"
+    },
+    {
+      "atr20_exp": 1.022,
+      "bars_used": 60,
+      "candidate_count": 1,
+      "close": 194.835,
+      "close_position_in_range": 0.3032,
+      "exe_sign": "bearish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795623300000,
+      "preliminary_notional": 24962.56,
+      "preliminary_size": 128,
+      "rank": 99,
+      "rejects": [],
+      "risk_realized": 61.44,
+      "setup_classes": [
+        "FS-continuation"
+      ],
+      "signal_count": 1,
+      "sma50": 195.2581,
+      "symbol": "US.RTX"
+    },
+    {
+      "atr20_exp": 0.5335,
+      "bars_used": 60,
+      "close": 106.53,
+      "close_position_in_range": 0.3377,
+      "exe_sign": "neutral",
+      "flow": "up",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 100,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 106.0161,
+      "symbol": "US.SBUX"
+    },
+    {
+      "atr20_exp": 0.3731,
+      "bars_used": 60,
+      "close": 21.35,
+      "close_position_in_range": 0.3019,
+      "exe_sign": "bearish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 101,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 23.1765,
+      "symbol": "US.SMCI"
+    },
+    {
+      "atr20_exp": 0.7517,
+      "bars_used": 60,
+      "close": 147.73,
+      "close_position_in_range": 0.0,
+      "exe_sign": "bearish",
+      "flow": "up",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 102,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 147.0164,
+      "symbol": "US.EOG"
+    },
+    {
+      "atr20_exp": 0.1238,
+      "bars_used": 60,
+      "close": 28.2417,
+      "close_position_in_range": 0.0155,
+      "exe_sign": "bearish",
+      "flow": "up",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 103,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 28.0736,
+      "symbol": "US.PFE"
+    },
+    {
+      "atr20_exp": 1.1263,
+      "bars_used": 60,
+      "candidate_count": 1,
+      "close": 172.43,
+      "close_position_in_range": 0.8181,
+      "exe_sign": "bullish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795623300000,
+      "preliminary_notional": 24977.7,
+      "preliminary_size": 145,
+      "rank": 104,
+      "rejects": [],
+      "risk_realized": 42.04,
+      "setup_classes": [
+        "FS-reversal"
+      ],
+      "signal_count": 1,
+      "sma50": 172.6949,
+      "symbol": "US.TGT"
+    },
+    {
+      "atr20_exp": 1.6888,
+      "bars_used": 60,
+      "close": 231.145,
+      "close_position_in_range": 0.4448,
+      "exe_sign": "neutral",
+      "flow": "up",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 105,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 229.2476,
+      "symbol": "US.ADBE"
+    },
+    {
+      "atr20_exp": 2.7558,
+      "bars_used": 60,
+      "close": 306.82,
+      "close_position_in_range": 0.3814,
+      "exe_sign": "neutral",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 106,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 310.1417,
+      "symbol": "US.RCL"
+    },
+    {
+      "atr20_exp": 3.3695,
+      "bars_used": 60,
+      "close": 403.7,
+      "close_position_in_range": 0.0284,
+      "exe_sign": "bearish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 107,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 417.3701,
+      "symbol": "US.CMI"
+    },
+    {
+      "atr20_exp": 0.5407,
+      "bars_used": 60,
+      "close": 107.925,
+      "close_position_in_range": 0.2833,
+      "exe_sign": "bearish",
+      "flow": "up",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 108,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 105.107,
+      "symbol": "US.ABT"
+    },
+    {
+      "atr20_exp": 3.2403,
+      "bars_used": 60,
+      "close": 592.75,
+      "close_position_in_range": 0.1034,
+      "exe_sign": "bearish",
+      "flow": "up",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 109,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 582.501,
+      "symbol": "US.LMT"
+    },
+    {
+      "atr20_exp": 0.1638,
+      "bars_used": 60,
+      "close": 47.745,
+      "close_position_in_range": 0.0295,
+      "exe_sign": "bearish",
+      "flow": "up",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 110,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 46.9446,
+      "symbol": "US.VZ"
+    },
+    {
+      "atr20_exp": 1.24,
+      "bars_used": 60,
+      "close": 225.665,
+      "close_position_in_range": 0.9172,
+      "exe_sign": "bullish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 111,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 227.6765,
+      "symbol": "US.DHR"
+    },
+    {
+      "atr20_exp": 1.4347,
+      "bars_used": 60,
+      "close": 221.225,
+      "close_position_in_range": 1.0,
+      "exe_sign": "bullish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 112,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 222.175,
+      "symbol": "US.HON"
+    },
+    {
+      "atr20_exp": 1.1456,
+      "bars_used": 60,
+      "candidate_count": 1,
+      "close": 290.94,
+      "close_position_in_range": 0.0769,
+      "exe_sign": "bearish",
+      "flow": "up",
+      "newest_bar_time_key_ms": 1795623300000,
+      "preliminary_notional": 24748.6,
+      "preliminary_size": 85,
+      "rank": 113,
+      "rejects": [],
+      "risk_realized": 22.95,
+      "setup_classes": [
+        "UR"
+      ],
+      "signal_count": 1,
+      "sma50": 289.4562,
+      "symbol": "US.UNP"
+    },
+    {
+      "atr20_exp": 0.4365,
+      "bars_used": 60,
+      "close": 82.16,
+      "close_position_in_range": 0.1429,
+      "exe_sign": "bearish",
+      "flow": "up",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 114,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 80.8345,
+      "symbol": "US.CVS"
+    },
+    {
+      "atr20_exp": 1.7959,
+      "bars_used": 60,
+      "close": 240.0,
+      "close_position_in_range": 0.3721,
+      "exe_sign": "neutral",
+      "flow": "up",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 115,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 230.014,
+      "symbol": "US.ACN"
+    },
+    {
+      "atr20_exp": 0.449,
+      "bars_used": 60,
+      "close": 92.4,
+      "close_position_in_range": 0.306,
+      "exe_sign": "bearish",
+      "flow": "down",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 116,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 93.196,
+      "symbol": "US.SCHW"
+    },
+    {
+      "atr20_exp": 0.2983,
+      "bars_used": 60,
+      "close": 43.98,
+      "close_position_in_range": 0.3571,
+      "exe_sign": "neutral",
+      "flow": "up",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 117,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 43.3993,
+      "symbol": "US.BSX"
+    },
+    {
+      "atr20_exp": 0.6782,
+      "bars_used": 60,
+      "close": 134.665,
+      "close_position_in_range": 0.007,
+      "exe_sign": "bearish",
+      "flow": "up",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 118,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 134.3261,
+      "symbol": "US.COP"
+    },
+    {
+      "atr20_exp": 3.3236,
+      "bars_used": 60,
+      "close": 555.35,
+      "close_position_in_range": 0.3366,
+      "exe_sign": "neutral",
+      "flow": "up",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 119,
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 551.5825,
+      "symbol": "US.VRTX"
+    },
+    {
+      "atr20_exp": 0.5767,
+      "bars_used": 60,
+      "close": 31.03,
+      "close_position_in_range": 0.829,
+      "exe_sign": "bullish",
+      "flow": "up",
+      "newest_bar_time_key_ms": 1795623300000,
+      "rank": 120,
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "setup_classes": [],
+      "signal_count": 0,
+      "sma50": 28.8851,
+      "symbol": "US.HPQ"
+    }
+  ],
+  "produced_by": "scripts/scan_slice.py (scan.py and sizing.py output verbatim; see its docstring)",
+  "role": "pam-1-scan",
+  "scan": {
+    "args": "--stop-mode bar --target-rr 2.0 --tick 0.01, bars trimmed to 60",
+    "names_missing_bars": [],
+    "names_scanned": 60,
+    "reject_breakdown": {
+      "current_bar_is_not_an_EXE_sign": [
+        "MCD",
+        "LIN",
+        "PM",
+        "REGN",
+        "MCHP",
+        "NKE",
+        "UBER",
+        "BKNG",
+        "TMUS",
+        "ETN",
+        "ON",
+        "HOOD",
+        "PWR",
+        "BA",
+        "WFC",
+        "MCK",
+        "SBUX",
+        "ADBE",
+        "RCL",
+        "ACN",
+        "BSX",
+        "VRTX"
+      ],
+      "no_setup_pattern_completed": [
+        "GE",
+        "DIS",
+        "PEP",
+        "NXPI",
+        "COHR",
+        "TTWO",
+        "DE",
+        "ANET",
+        "APH",
+        "NOW",
+        "C",
+        "ISRG",
+        "INTU",
+        "VRT",
+        "T",
+        "CEG",
+        "GLW",
+        "FCX",
+        "TER",
+        "SMCI",
+        "EOG",
+        "PFE",
+        "CMI",
+        "ABT",
+        "LMT",
+        "VZ",
+        "DHR",
+        "HON",
+        "CVS",
+        "SCHW",
+        "COP",
+        "HPQ"
+      ]
+    },
+    "rejects": 54,
+    "script": "scripts/scan.py, called from scripts/scan_slice.py (verbatim)",
+    "signals": 6
+  },
+  "signal_bar_et": "2026-11-25 11:15:00 ET",
+  "signal_bar_time_key_ms": 1795623300000,
+  "sizing": {
+    "all_pass": true,
+    "nav": 99935,
+    "open_names_at_check": [],
+    "script": "scripts/sizing.py (run verbatim, one call per signal)",
+    "signal_count": 6,
+    "spread_source": "no snapshot payload given: spread unknown, sizing is preliminary and an upper bound",
+    "status": "PRELIMINARY - fee+spread estimate only, NOT approval; the gate pulls the live book and reruns compliance.py --mode entry for the exact qty"
+  },
+  "slice": {
+    "ranking": "not recorded by the caller",
+    "size": 60,
+    "source": "the --slice-file CSV",
+    "staged_to": "/data/clone/cloud/state/runs/2026-11-25/scan_slice_2026-11-25.csv",
+    "symbols_ranked": [
+      "US.MCD",
+      "US.LIN",
+      "US.GE",
+      "US.DIS",
+      "US.PEP",
+      "US.NXPI",
+      "US.COHR",
+      "US.TTWO",
+      "US.DE",
+      "US.ANET",
+      "US.PM",
+      "US.APH",
+      "US.TMO",
+      "US.NOW",
+      "US.REGN",
+      "US.MCHP",
+      "US.C",
+      "US.NKE",
+      "US.ISRG",
+      "US.UBER",
+      "US.TJX",
+      "US.INTU",
+      "US.VRT",
+      "US.BKNG",
+      "US.TMUS",
+      "US.ETN",
+      "US.ON",
+      "US.DLTR",
+      "US.T",
+      "US.HOOD",
+      "US.CEG",
+      "US.PWR",
+      "US.GLW",
+      "US.BA",
+      "US.WFC",
+      "US.FCX",
+      "US.TER",
+      "US.MCK",
+      "US.RTX",
+      "US.SBUX",
+      "US.SMCI",
+      "US.EOG",
+      "US.PFE",
+      "US.TGT",
+      "US.ADBE",
+      "US.RCL",
+      "US.CMI",
+      "US.ABT",
+      "US.LMT",
+      "US.VZ",
+      "US.DHR",
+      "US.HON",
+      "US.UNP",
+      "US.CVS",
+      "US.ACN",
+      "US.SCHW",
+      "US.BSX",
+      "US.COP",
+      "US.VRTX",
+      "US.HPQ"
+    ]
+  },
+  "tick_label": "1115B-scan",
+  "timeframe": "M15",
+  "totals": {
+    "candidate_count": 6,
+    "gross_notional_usd": 143086.98,
+    "gross_risk_realized_usd": 315.75,
+    "nav_usd": 99935
+  },
+  "universe": {
+    "csv": "cloud/universe/sp500_moomoo.csv",
+    "excluded": [
+      {
+        "file": "cloud/universe/untradeable_2026-11-19.csv",
+        "rows": 25
+      }
+    ],
+    "orderable_names": 478,
+    "rows": 503
+  }
+}

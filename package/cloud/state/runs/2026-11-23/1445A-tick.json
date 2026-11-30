@@ -1,0 +1,79 @@
+{
+  "stage": "lead-A-tick",
+  "label": "1445A",
+  "date_et": "2026-11-23",
+  "half": "A",
+  "chain": "AB",
+  "ts_utc": "2026-11-23T19:52:30Z",
+  "source": "clone fetched 19ac2709e2050367bae3d9e3f49c1a7ac0dad7e5 (FETCHED = remote)",
+  "verdict": "NO TRADE THIS TICK - 0 scan signals on the 14:45 bar, nothing to gate, nothing placed",
+  "clock": {
+    "mode": "clock",
+    "exit": 0,
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "now_et": "2026-11-23T14:45:28-05:00",
+    "blackout": "open",
+    "blackout_at_signal_bar": false,
+    "close_out_et": "1545",
+    "flatten_due": false
+  },
+  "tick_label": "1445A (from wait_bar_close.py --half A; NOWAIT - latest bar closed more than 30 s ago)",
+  "scan": {
+    "signal_bar_epoch_ms": 1795463100000,
+    "signal_bar_et": "2026-11-23 14:45:00",
+    "names_scanned": 60,
+    "coverage": "60/60, missing=0",
+    "candidate_count": 0,
+    "rejected_names": 60,
+    "not_screened": "418 of 478 orderable names (outside slice)",
+    "shard": "cloud/state/runs/2026-11-23/1445A-scan.json",
+    "candidates_file": "empty (0 candidates)"
+  },
+  "lp_verify": "not run - candidate_count 0",
+  "book": {
+    "flat": false,
+    "positions": [
+      {"symbol": "US.CRWD", "side": "short", "qty": 9, "cost": 205.54, "cur": 205.05},
+      {"symbol": "US.TSLA", "side": "long", "qty": 7, "cost": 388.46, "cur": 385.835}
+    ],
+    "resting_orders": [],
+    "flatness_evidence": "sim_trade_position_list + sim_trade_history_order_list pages 1-2 (page 2 has_more=false, next_key=0); every history row terminal status 4 (filled) or 5 (cancelled). MRNA closed this session via watch target order 3309499 (avg 209.16, status 4), so MRNA now qty 0.",
+    "note": "book non-flat but no new order placed or amended by this tick; both open legs are owned by their per-trade pam-watch sessions"
+  },
+  "gate": "not dispatched - candidate_count 0, there is nothing to gate; no strict candidate reached lp_verify so no plan/decide calls were made",
+  "executor": "not dispatched - no gate pass",
+  "reconcile": "not dispatched - no order placed this tick, no halt, no flatten flag, no unconfirmed readback, no persistence failure; watch sessions own the CRWD and TSLA stops",
+  "report": "not dispatched, empty tick, heartbeat row folded by the next report stage",
+  "chain_relay": {
+    "command": "python3 /data/workspace/pam_relay.py tick --half B --chain AB --tick-file /data/workspace/tick_prompt.txt",
+    "result": "RELAY SKIPPED_BUSY <QCA_SESSION_ID> status=running age_m=30",
+    "fired_at": "immediately after scan_slice returned, before heartbeat/shard",
+    "retried": false,
+    "note": "lead B's session was still running its previous chained tick (age 30 min), so the relay did NOT deliver the 1445A tick prompt. Per procedure this call is made exactly once and never retried by me; the relay owns retry/wakeup of lead B. Lead B may miss the 1445 bar for half B as a result - recorded, not corrected."
+  },
+  "data_call_notes": {
+    "tool_names": "Called the broker tools under the names registered in THIS session (mcp__moomoo-mcp__quote_cur_kline, mcp__moomoo-mcp__quote_market_snapshot, mcp__moomoo-mcp__sim_trade_position_list, mcp__moomoo-mcp__sim_trade_history_order_list). The procedure's 'bare names only, mcp__moomoo-mcp__ does not exist' text does not match this session's tool list; the bare names are not callable here. Deviation recorded, no other account or tool family touched.",
+    "rate_limit": "quote_cur_kline burst: round 1 (20 names) all ret_code 0; round 2 (20 names) 10 succeeded, 10 returned ret_code -11 rate limit exceeded 'retry after 40-41s' (ADI, DELL, QCOM, V, JNJ, XOM, CRWD, KLAC, WDC, CSCO); after a 45 s backoff round 3 (10 names) all ret_code 0; round 4 (10 names) all ret_code 0; round 5 (10 names) all ret_code 0. Final coverage 60/60, missing=0, so the pam-scan fallback was NOT needed.",
+    "account": "acc_id 5830214, market 100 (sim_trade_* family only; no account_* or crypto_* call made)"
+  },
+  "params_used": {
+    "scan_kline_num": 370,
+    "scan_slice_size": 120,
+    "books_allowed": "strict",
+    "gate_max_candidates": 5,
+    "lp_pool_size": 20,
+    "pipeline_slots": 5,
+    "slot_pct_nav": 25,
+    "entry_order_type": "market",
+    "exec_fast_path": 1,
+    "compliance_max_age_seconds": 480
+  },
+  "shards_pushed": [
+    "cloud/state/runs/2026-11-23/1445A-scan.json",
+    "cloud/state/runs/2026-11-23/1445A-candidates.json",
+    "cloud/state/runs/2026-11-23/1445A_heartbeat.csv",
+    "cloud/state/runs/2026-11-23/1445A-tick.json"
+  ],
+  "heartbeat_boilerplate_caveat": "tick_heartbeat.py writes template reason text ('no candidates this tick / flat book'); the flat-book half of that template is FALSE for this tick (CRWD and TSLA are open). The --rejects argument in the row carries the real tick facts; the template is not evidence. See memory note pam_heartbeat_boilerplate."
+}

@@ -1,0 +1,101 @@
+{
+  "label": "1000B-RTX",
+  "mode": "entry",
+  "path": "fast",
+  "symbol": "US.RTX",
+  "tick_label": "1000B",
+  "half": "B",
+  "et_session_date": "2026-11-24",
+  "executed_at_utc": "2026-11-24T15:27:30Z",
+  "approval_source": {
+    "gate_prescreen": {
+      "verdict": "PASS approved_order US.RTX SHORT x95",
+      "valid_until": "2026-11-24T15:29:06.023148+00:00",
+      "gate_captured_at": "2026-11-24T15:21:06.023148+00:00",
+      "tickers": [
+        "US.DHR",
+        "US.RTX"
+      ]
+    },
+    "executor_entry": {
+      "verdict": "REFUSE",
+      "reasons": [
+        "entry_drift_beyond_collar"
+      ],
+      "drift": 1.4267,
+      "collar_atr20": 0.44265,
+      "atr20": 0.8853,
+      "fast_command_exit_code": 2,
+      "recheck": "not run - FAST PATH F2: REFUSE is final for this tick"
+    }
+  },
+  "pre_order_reads": {
+    "captured_at_note": "all four reads taken in one turn immediately before the fast command; ref-price is a live book level, not a dispatch number",
+    "position_qty_US_RTX": 0,
+    "resting_non_terminal_orders_US_RTX": 0,
+    "live_bid_short_ref_price": 195.35,
+    "live_ask": 195.51,
+    "max_sell_short_qty": 820,
+    "other_open_positions": {
+      "US.NVDA": 11,
+      "US.CRWD": -9,
+      "US.TSLA": 7
+    },
+    "clone_fetched_sha": "8b6ebb9a16c730f1fd379213c0940c5a63419891"
+  },
+  "sized_levels_as_approved": {
+    "direction": "short",
+    "planned_entry": "196.7767",
+    "reference_price": "196.42",
+    "estimated_fill": "196.42",
+    "stop_trigger": "197.2733",
+    "target_price": "195.6267",
+    "quantity": "95",
+    "order_type": 3,
+    "order_trade_time_type": 1,
+    "setup_class": "FS-reversal",
+    "book": "strict",
+    "lp_verified": true,
+    "signal_bar_ms": 1795533300000
+  },
+  "order": {
+    "placed": false,
+    "order_id": null,
+    "reason": "fast path REFUSE entry_drift_beyond_collar: live bid 195.35 is 1.4267 away from the sized short entry 196.7767, against a collar of 0.44265 (0.5 x ATR20 0.8853). The market moved through the entry band after gate capture, so the approval's price basis no longer describes the tape."
+  },
+  "protection": {
+    "open_qty": 0,
+    "stop_trigger": null,
+    "stop_mechanism": "none",
+    "target_order_id": null,
+    "sibling_cancelled": null,
+    "handed_off_at_et": null,
+    "book_after": "US.RTX flat (0) - no position was opened, nothing to protect",
+    "verified": true
+  },
+  "watcher": "not started - no position",
+  "evidence": {
+    "handoff": "cloud/state/runs/2026-11-24/1000B-handoff.json",
+    "plan": "cloud/state/runs/2026-11-24/1000B-plan.json",
+    "gate_csv": "cloud/state/runs/2026-11-24/1000B-gate.csv",
+    "rtx_snapshot": "cloud/state/runs/2026-11-24/rtx-a1-snapshot.json",
+    "rtx_snapshot_sha256": "e4f272e95b9dd53dcc0170b20d440637dd7e79999014076161a3a7232399aaf3"
+  },
+  "no_risk_observation_this_fire": "entry-mode fast path terminated on REFUSE before any order; the book (NVDA/CRWD/TSLA, not this symbol) is observed by the tick gate and the per-symbol watchers",
+  "log_fragment": "cloud/state/runs/2026-11-24/1000B-RTX-executor.csv",
+  "log_fragment_fields": 23,
+  "post_decision_readback": {
+    "read_at_utc": "2026-11-24T15:29Z",
+    "positions": {
+      "US.NVDA": 11,
+      "US.CRWD": -9,
+      "US.TSLA": 7,
+      "US.RTX": 0
+    },
+    "history_pages": "page1 (50 rows, has_more) + page2 (has_more=false) \u2014 complete",
+    "US_RTX_orders_found": 0,
+    "non_terminal_orders_for_US_RTX": 0,
+    "verified": true,
+    "note": "US.RTX never appears in any history page: no order was sent this tick, so the book for this symbol is unchanged and unprotected exposure is zero. NVDA/CRWD/TSLA belong to other executors and their own watchers."
+  }
+}

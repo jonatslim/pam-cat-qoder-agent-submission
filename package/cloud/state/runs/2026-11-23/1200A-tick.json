@@ -1,0 +1,97 @@
+{
+  "produced_by": "pam-2-lead",
+  "schema": 1,
+  "tick_label": "1200A",
+  "half": "A",
+  "et_session_date": "2026-11-23",
+  "signal_bar_time_key_ms": 1795453200000,
+  "signal_bar_et": "12:00:00",
+  "clock": "compliance.py --mode clock exit=0 entries_allowed=true blackout_at_signal_bar=false",
+  "scan": {
+    "names_scanned": 60,
+    "missing": 0,
+    "signals": 15,
+    "rejected_names": 45,
+    "shard": "cloud/state/runs/2026-11-23/1200A-scan.json",
+    "note": "first kline turn hit shared-login rate limit (-11) on 30/60 names; re-pulled after the printed ~46s retry window; full coverage"
+  },
+  "lp_verify": {
+    "strict": [
+      "US.LLY",
+      "US.XOM"
+    ],
+    "loose_dropped_or_deferred": 13,
+    "shard": "cloud/state/runs/2026-11-23/1200A-candidates-lp.json"
+  },
+  "book_before_gate": "FLAT - positions empty (4 zero-qty closed rows), every history order terminal (status 4/5), read at step 3 and re-read at gate",
+  "gate": {
+    "plan": "cloud/state/runs/2026-11-23/1200A-plan.json",
+    "plan_sha256": "4e66041a53006289ea2a1eab937ae3bcbd8445bb594c23a7459c259f60c34119",
+    "captured_at": "2026-11-23T17:04:11.947535+00:00",
+    "decide": "cloud/state/runs/2026-11-23/1200A.json",
+    "gate_csv": "cloud/state/runs/2026-11-23/1200A-gate.csv",
+    "handoff": "cloud/state/runs/2026-11-23/1200A-handoff.json",
+    "verdicts": [
+      {
+        "symbol": "US.LLY",
+        "pass": false,
+        "dispatchable": false,
+        "rule_ref": "R1",
+        "class": "strategy",
+        "book": "strict",
+        "lp_verified": true
+      },
+      {
+        "symbol": "US.XOM",
+        "pass": true,
+        "dispatchable": true,
+        "approved_order": "US.XOM long x62 MARKET, est fill 158.21, stop 157.775, target 158.505",
+        "valid_until": "2026-11-23T17:12:11.947535+00:00"
+      }
+    ],
+    "summary": {
+      "candidates": 2,
+      "compliance_pass": 1,
+      "dispatchable": 1,
+      "displaced": 0,
+      "evidence_not_persisted": 0,
+      "expired_at_check": 0,
+      "orders_placed_by_gate": 0
+    }
+  },
+  "executor": {
+    "dispatched": [
+      "US.XOM"
+    ],
+    "thread": "sthr_00wds0n2xab5sxyb27bf",
+    "mode": "fast path (place after short pre-order check, full compliance re-check after the order, flag disagreement)",
+    "result": {
+      "verified": true,
+      "symbol": "US.XOM",
+      "order_id": "3309271",
+      "status": "4 FILLED",
+      "side": "long",
+      "qty": 62,
+      "avg_fill": "158.27",
+      "market_cost_vs_reference": "+0.06/sh, +3.72 USD vs est 158.21",
+      "drift_at_place": "0.3325 vs collar_atr20 0.3819, within collar",
+      "levels": {
+        "stop_trigger": "157.775",
+        "target_price": "158.505",
+        "re_anchored": false
+      },
+      "protection": "cloud/state/protection/US_XOM.json PUSHED 469f1181fff1",
+      "watcher": "pam_relay watch-start -> <QCA_SESSION_ID>, stop_mechanism=watch_session, no resting stop/target leg (API cannot rest one)",
+      "recheck_f4": "pass=false R6+R1 on post-fill evidence (already-open, cap spent) - FLAG ONLY, does not contradict fast-path authority which saw a flat book inside the collar",
+      "risk_observation": "xom-a2-snapshot.json + observation 83de988c PUSHED 8a387f7d0c17; drawdown daily_halted=false flatten_required=false nav 99532.408",
+      "executor_shards": [
+        "cloud/state/runs/2026-11-23/1200A-XOM_exec.json",
+        "cloud/state/runs/2026-11-23/1200A-XOM_exec.csv (PUSHED 53c94a378b58)"
+      ],
+      "final_readback": "XOM long 62 @158.27 mv 9825.45; cash 89718.428 total_asset 99532.408; no live XOM leg"
+    }
+  },
+  "reconcile": "not dispatched, executor verified, watcher owns stops",
+  "report": "pam-4-report not dispatched this tick (per-tick report disabled, Florence 2026-11-20); shards of this tick are folded by the next report stage / EOD pam_ledger.py --fold",
+  "lly_disagreement_note": "LLY gate reject cites rule_ref R1 (strategy), book=strict, lp_verified=true; recorded per N113 procedure, no override applied"
+}

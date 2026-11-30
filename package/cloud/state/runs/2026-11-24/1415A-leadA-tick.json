@@ -1,0 +1,109 @@
+{
+  "role": "lead-A tick shard (pam-2-lead, HALF=A, chain AB)",
+  "half": "A",
+  "tick_label": "1415A",
+  "et_session_date": "2026-11-24",
+  "signal_bar": {"time_key_ms": 1795547700000, "et": "2026-11-24 14:15:00", "timeframe": "M15"},
+  "produced_at_utc": "2026-11-24T19:25:10Z",
+  "transport": {
+    "tick_open_fetch": "FETCHED 462cecfedc51c836febaee78b8a96a4469b8359d remote=462cecfedc51c836febaee78b8a96a4469b8359d mode=deepened kept=0 files=closed_dates.csv event_blackout.csv fileprobe.csv pam_params.csv",
+    "book_publish": "PUSHED 7bc3827cb694ca5edc4d7b96a67e9b6a04f979e0 (1415A-book: cloud/state/risk + cloud/state/runs/2026-11-24/1415A-book-snapshot.json)",
+    "refetch_after_publish": "FETCHED 7bc3827cb694ca5edc4d7b96a67e9b6a04f979e0 remote=7bc3827cb694ca5edc4d7b96a67e9b6a04f979e0 mode=tip kept=0",
+    "pam_state_sha256": "161b56be5fee6fdf359d88fba99675380f970a43a26fc31a21893f93b4437c05"
+  },
+  "clock": {"mode": "clock", "checked_at_et": "2026-11-24T14:23:50.086530-05:00 (compliance clock block echoed in the book run)", "entries_allowed": true, "reason": "entry_window", "entry_window_et": "0930-1530", "close_out_et": "1545", "entries_stop_et": "1600", "flatten_due": false, "hold_overnight": true, "blackout_status": "open, entries_blocked=false, events=[], min_stars=3", "closed_dates_hit": false},
+  "label_source": "scripts/wait_bar_close.py --half A printed the D3 wait after the 1415 bar and LABEL 1415A; label taken from the tool, not hand-derived",
+  "already_evaluated_check": "cloud/state/runs/2026-11-24/1415A-scan.json absent at step 1 (listed present only after my own push of 1415A-book-snapshot.json)",
+  "params": {"source": "cloud/state/inputs/pam_params.csv in the fetched clone", "books_allowed": "strict", "lp_pool_size": 12, "gate_max_candidates": 5, "pipeline_slots": 5, "slot_pct_nav": 25, "scan_slice_size": 120, "scan_kline_num": 370, "entry_order_type": "market", "entry_max_drift_atr": 0.5, "executor_budget_seconds": 240, "exec_fast_path": 1, "compliance_max_age_seconds": 480, "per_ticker_notional_cap": 35000, "cash_floor": 5000, "risk_per_bullet": 100, "hold_overnight": 1, "sim_account_id": "5830214"},
+  "slice": {"file": "cloud/state/runs/2026-11-24/scan_slice_2026-11-24.csv", "slice_size": 120, "half_leads": 2, "my_block_names": 60, "names_source": "scan_slice.py --half A --print-names (block computed by the script, not by hand)"},
+  "quote_throttle": {
+    "m15_first_pass": "roughly 28-30 of the 60 quote_cur_kline calls (ktype 7, num 370, autype 1) returned ret_code -11 rate limit exceeded in the first turn",
+    "m15_repair": "one 45 s backoff plus scripted have/miss detection over /tmp/tool-outputs/mcp_*.txt, then three rounds of ~10 names separated by 42 s waits; final coverage 60/60, scan names_missing_bars=[]",
+    "htf": "one daily (ktype 2, num 250, autype 1) and one H1 (ktype 9, num 370, autype 1) quote_cur_kline call per candidate name in the candidates file, no start/end; lp_verify tested all 7 names on both frames (codes_with_series=7, verdicts=7, no untested name)",
+    "lp_note_verbatim": "mcp_908ac449215bc5b0500bc994.txt holds no kline rows",
+    "snapshot_and_book": "quote_market_snapshot for the block and sim_trade_position_list + sim_trade_history_order_list for acc_id 5830214 market 100 read in the step-3 turn; the small broker answers are not persisted by the harness, so the book batch was re-collected and saved verbatim for the snapshot below"
+  },
+  "scan": {
+    "shard": "/data/out/cloud/state/runs/2026-11-24/1415A-scan.json",
+    "candidates_file": "/data/out/cloud/state/runs/2026-11-24/1415A-candidates.json",
+    "command": "scripts/scan_slice.py --tick 1415A-scan --date 2026-11-24 --half A --slice-file /data/clone/cloud/state/runs/2026-11-24/scan_slice_2026-11-24.csv --out /data/out/cloud/state/runs/2026-11-24/1415A-scan.json --candidates-out /data/out/cloud/state/runs/2026-11-24/1415A-candidates.json",
+    "coverage": "screened 60 / not screened 418 of 478 orderable names",
+    "signal_bar": "1795547700000 (2026-11-24 14:15:00 ET) scanned=60 missing=0",
+    "candidate_count": 7,
+    "reject_breakdown": {"current_bar_is_not_an_EXE_sign": 12, "no_setup_pattern_completed": 41},
+    "candidates_in_order": ["US.META","US.ORCL","US.TXN","US.GS","US.GEV","US.MA","US.APH"],
+    "payload_flag_needed": false,
+    "totals": {"gross_notional_usd": 172618.67, "gross_risk_realized_usd": 383.39, "nav_usd": 99935}
+  },
+  "lp_verify": {
+    "shard": "/data/out/cloud/state/runs/2026-11-24/1415A-candidates-lp.json",
+    "command": "python3 scripts/lp_verify.py --candidates /data/out/cloud/state/runs/2026-11-24/1415A-candidates.json --params /data/clone/cloud/state/inputs/pam_params.csv --out /data/out/cloud/state/runs/2026-11-24/1415A-candidates-lp.json",
+    "result": "0 strict / 7 loose of 7; strict-only: 0 go to the gate, 7 dropped or deferred",
+    "verdicts": {"META": "loose", "ORCL": "loose", "TXN": "loose", "GS": "loose", "GEV": "loose", "MA": "loose", "APH": "loose"},
+    "deferred_not_gated": ["US.META","US.ORCL","US.TXN","US.GS","US.GEV","US.MA","US.APH"],
+    "bars_zero_frames": 0,
+    "strict_only": true,
+    "note": "all 7 candidates carry book=loose in the scan; with books_allowed=strict none is gateable. Not a data gap - every candidate had both HTF frames tested, so this is a clean strict-only blank, not an untested drop."
+  },
+  "gate": {
+    "dispatch": "plan only - the lp pool is empty, so there is nothing to gate",
+    "plan_shard": "/data/out/cloud/state/runs/2026-11-24/1415A-plan.json",
+    "command": "python3 scripts/gate_batch.py --phase plan --candidates /data/out/cloud/state/runs/2026-11-24/1415A-candidates-lp.json --half A --slice-file /data/clone/cloud/state/runs/2026-11-24/scan_slice_2026-11-24.csv --held US.CRWD,US.NVDA,US.TSLA --out /data/out/cloud/state/runs/2026-11-24/1415A-plan.json",
+    "plan_output": "0 candidates, 0 broker calls; captured_at 2026-11-24T19:21:27.616232+00:00, history_start 2026-11-23T18:21:27.616232+00:00, plan_sha256 5ab73839d23cba6a8472096de6411087aa92468aa80ea95fd5d7249aea58a776, held_symbols [US.CRWD,US.NVDA,US.TSLA], half_symbols 60",
+    "decide": "not run - the plan printed zero calls, so decide would have received an empty payload (same handling as 1400A); the lead's own book snapshot below is the fresh evidence for this tick",
+    "dispatch_ready": false
+  },
+  "executor": "not dispatched - no candidate cleared the strict lp pool, no approved order exists, and no sizing was produced",
+  "relay": {
+    "fired_at": "immediately after lp_verify returned, before heartbeat/tick-shard/gate, one Bash call, not retried",
+    "output": "RELAY PREWARMED <QCA_SESSION_ID> HTTP 200 age_m=30; replacement <QCA_SESSION_ID> setup message HTTP 200"
+  },
+  "book": {
+    "flat": false,
+    "open_positions": 3,
+    "open_symbols": ["US.CRWD","US.NVDA","US.TSLA"],
+    "pending_orders": 0,
+    "detail": "NVDA long 11 @164.715 cur 153.255 mv 1685.805 pnl -126.06 | CRWD short -9 @205.54 cur 211.785 mv -1906.065 pnl -56.205 | TSLA long 7 @388.46 cur 384.08 mv 2688.56 pnl -30.66 | TTWO qty 0 turnover +88.2 (watch target order 3311293 status 4, filled 222.1)",
+    "history_window_rows": 8,
+    "all_history_terminal": true,
+    "snapshot": "/data/out/cloud/state/runs/2026-11-24/1415A-book-snapshot.json",
+    "captured_at": "2026-11-24T19:23:09+00:00",
+    "history_start": "2026-11-23T19:23:09+00:00",
+    "collect_note": "the 19:21:44Z batch was not persisted by the harness and was lost to context compaction before it could be written, so a fresh complete cash+positions+history batch was collected at 19:23:09Z and saved verbatim; no earlier numbers were reused or reconstructed",
+    "first_check": "compliance.py --mode book --record-risk -> pass=false, reject_reasons=[risk_observation_not_persisted], nav 99575.828, opening_nav 99562.854, daily_halted=false, portfolio_halted=false, flatten_required=false, observation_sha256 298e7539161f20cdaec02e4f6b672c402e7feb36c5cff29c4e2d627583353087",
+    "published": "sh /data/workspace/pam_state.sh 2026-11-24 1415A-book \"risk observation\" cloud/state/risk cloud/state/runs/2026-11-24/1415A-book-snapshot.json -> PUSHED 7bc3827cb694ca5edc4d7b96a67e9b6a04f979e0",
+    "refetch": "FETCHED 7bc3827cb694ca5edc4d7b96a67e9b6a04f979e0 remote=same (clone contains risk-298e7539...json and 1415A-book-snapshot.json)",
+    "rerun_same_snapshot_from_clone": {
+      "pass": true, "reject_reasons": [], "nav": "99575.828", "opening_nav": "99562.854",
+      "daily_halt_latched": false, "baseline_eligible": false, "liquidity_alert": false,
+      "daily_net_pnl": "12.974", "account_return_since_start_pct": "-0.42417200",
+      "portfolio_drawdown_fraction": "0.004796068493927512496988927228", "portfolio_peak_nav": "100055.702",
+      "pending_orders": 0, "open_positions": 3, "close_order_slots": 198,
+      "maintenance_headroom_estimate": "96873.07150", "maintenance_requirement_estimate": "2702.75650",
+      "quota_day": "2026-11-24", "snapshot_sha256": "3f48145fe434949ed443a0b952a1539a71494326b7ff0be7b49e42eebd71ef22",
+      "valid_until": "2026-11-24T19:31:09+00:00"
+    },
+    "attempts": 1,
+    "no_orders_placed": true
+  },
+  "slots": {"pipeline_slots": 5, "slot_pct_nav": 25, "used_by_my_block": 0, "note": "no entry placed; the gate counted held names US.CRWD/US.NVDA/US.TSLA from my step-3 book read as --held, but none is a candidate this tick"},
+  "reconcile": "not dispatched - no order was placed or amended this tick, no halt, no flatten flag, no unconfirmed readback and no persistence failure; the existing per-trade pam-watch sessions own the NVDA/CRWD/TSLA stops",
+  "report": "not dispatched - no candidate cleared the lp pool, nothing was gated or executed; the heartbeat row is folded into DECISION_LOG.csv by the next report stage (pam_ledger.py --fold, idempotent)",
+  "heartbeat": {
+    "file": "/data/out/cloud/state/runs/2026-11-24/1415A_heartbeat.csv",
+    "command": "python3 scripts/tick_heartbeat.py --date 2026-11-24 --label 1415A --signal-bar-epoch 1795547700 --ts 2026-11-24T19:24:32Z --entry-window OPEN --slice-size 120 --names-scanned 60 --rejects \"current_bar_is_not_an_EXE_sign=12; no_setup_pattern_completed=41; signals=7; lp_strict=0; lp_loose_dropped=7\" --out-dir cloud/state/runs/2026-11-24",
+    "row_left_unedited": true,
+    "defect_recorded_not_repaired": "tick_heartbeat.py writes a fixed template reason_text - 'scan signals 0 of 60 names' and 'flat book, nothing placed' - which is false for this tick (scan signals=7, book holds 3 open positions, 7 loose candidates dropped by the strict-only lp policy). Script row kept verbatim for the ledger; true state is in the scan, lp and book sections above. Same defect already recorded for 1330A, 1345A and 1400A.",
+    "first_attempt": "ts '2026-11-24T19:24:22.000000+00:00' rejected with pam_ledger.LedgerError: ts ... is not a recognised time; re-run with the Z form the ledger accepts (2026-11-24T19:24:32Z) succeeded"
+  },
+  "shards_pushed": [
+    "cloud/state/risk/risk-298e7539161f20cdaec02e4f6b672c402e7feb36c5cff29c4e2d627583353087.json",
+    "cloud/state/runs/2026-11-24/1415A-book-snapshot.json",
+    "cloud/state/runs/2026-11-24/1415A-scan.json",
+    "cloud/state/runs/2026-11-24/1415A-candidates.json",
+    "cloud/state/runs/2026-11-24/1415A-candidates-lp.json",
+    "cloud/state/runs/2026-11-24/1415A-plan.json",
+    "cloud/state/runs/2026-11-24/1415A_heartbeat.csv",
+    "cloud/state/runs/2026-11-24/1415A-leadA-tick.json"
+  ]
+}

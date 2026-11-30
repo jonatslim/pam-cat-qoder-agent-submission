@@ -1,0 +1,78 @@
+{
+ "mode": "WATCH",
+ "session_id": "pam-watch-2026-11-23-XOM",
+ "symbol": "US.XOM",
+ "date_et": "2026-11-23",
+ "started_et": "1206",
+ "ended_et": "1228",
+ "cycles": 12,
+ "record": {
+   "source": "cloud/state/protection/US_XOM.json",
+   "direction": "long",
+   "qty": 62,
+   "entry_fill": "158.27",
+   "entry_order_id": "3309271",
+   "stop_trigger": "157.775",
+   "target_price": "158.505",
+   "target_order_id": null,
+   "written_by_session": "e1044248-1623-4430-bb18-c32139299c95"
+ },
+ "watch_log": [
+   "cycle 1-9: price-only (quote_stock_quote) plus ET clock; XOM oscillated 157.79-158.50, never settled at/through either level before cycle 11",
+   "cycle 5 target proximity: price 158.50, 0.003% under target 158.505, no exit; journal refresh deferred once and stated",
+   "cycle 10 (every-5th FULL cycle): fresh cash/positions/all history pages -> snapshot watch-xom-c10-book-snapshot.json (orders=59, pages=2, captured_at 2026-11-23T17:19:40+00:00) -> --mode book --record-risk exit 2 risk_observation_not_persisted -> published cloud/state/risk + snapshot -> PUSHED b84594677639a50dd74b966e2c30e29df94d1044 -> --fetch-only FETCHED b8459467 -> rerun on refetched clone: pass=true observation_persisted=true close_order_slots=191 nav=99508.228 drawdown=0.00547 no halt flatten_due=false",
+   "cycle 11 12:27:10 ET: quote 157.76 <= stop_trigger 157.775 -> FULL read first: history page 1 showed NO XOM close pending or filled in the last 5 min (only the 12:05A entry 3309271), so this session owns the exit",
+   "cycle 11: market close submitted order_type 3 side 2 qty 62 (fresh residual position, no sibling target leg to cancel - record target_order_id null) -> order_id 3309323",
+   "cycle 11 readback: 3309323 status 4 avg_fill_price 157.759 cum_qty 62; positions US.XOM qty 0; cash total_asset 99501.806 immediately after fill",
+   "cycle 12 post-exit evidence: fresh cash 99505.406 / positions (XOM qty 0, today_turnover -31.682; only foreign US.V -24 open) / history page1+page2 complete (61 orders, all status 4 or 5, pending 0)"
+ ],
+ "exit": {
+   "exit_reason": "stop",
+   "mechanism": "watcher-fired MARKET close (no native stop exists on this venue; a close-side limit would be the N84 flatten)",
+   "fired_by_session": "pam-watch-2026-11-23-XOM",
+   "trigger": "157.775",
+   "price_at_breach": "157.76",
+   "close_order_id": "3309323",
+   "fill": "157.759",
+   "qty_closed": 62,
+   "slippage_vs_trigger": "-0.016",
+   "realized": "-31.682",
+   "realized_basis": "positions today_turnover -31.682 vs entry fill 158.27 x62; friction estimate only, verified_fees null"
+ },
+ "post_exit_book": {
+   "nav": "99505.406",
+   "opening_nav": "99486.762",
+   "portfolio_peak_nav": "100055.702",
+   "portfolio_drawdown_fraction": "0.0054999",
+   "daily_halted": false,
+   "portfolio_halted": false,
+   "flatten_required": false,
+   "flatten_due": false,
+   "close_out_et": "1545",
+   "open_symbols": ["US.V"],
+   "open_symbols_note": "US.V short x24 is another session's position (1215A-V fast entry), not covered by this watch session",
+   "close_order_slots": 189,
+   "pending_orders": 0
+ },
+ "evidence": {
+   "post_exit_snapshot": "cloud/state/runs/2026-11-23/watch-xom-exit-book-snapshot.json",
+   "post_exit_snapshot_sha256": "f58c2e4edf9ceb2e75fa8bd6592a6cac21eef4e9bd39d708432d3ec2bd0bbb03",
+   "post_exit_risk_record": "cloud/state/risk/risk-df7dc72c6d5fa5f2c00a652ea5c5e53f170b9538392b8b0277f50f4d215068b4.json",
+   "post_exit_observation_sha256": "df7dc72c6d5fa5f2c00a652ea5c5e53f170b9538392b8b0277f50f4d215068b4",
+   "post_exit_publish": "PUSHED 6542aadbd7e783aefcad43d8a74cb22bce3688b6 then FETCHED 6542aad (equal)",
+   "post_exit_recheck": "pass=true observation_persisted=true reject_reasons=[]",
+   "cycle10_snapshot_sha256": "c86d50cf462984bf53fda431aaf4b59b3bcd4e9a10d595cd44f9bc4c3cac090f",
+   "cycle10_risk_record": "risk-79a0f4759354d9306529f21776296722f65553a119e03abe4b6a05724a37a40c.json"
+ },
+ "protection": {
+   "open_qty": 62,
+   "stop_trigger": "157.775",
+   "stop_mechanism": "watch_session",
+   "target_order_id": null,
+   "sibling_cancelled": null,
+   "handed_off_at_et": "1228",
+   "book_after": "sim_trade_position_list: US.XOM qty 0 (cur_price 157.745, today_turnover -31.682); no other XOM row",
+   "verified": true
+ },
+ "protection_record_close": "protection.py close --symbol US.XOM --reason stop --session-id pam-watch-2026-11-23-XOM -> CLOSED status closed open_qty 0"
+}

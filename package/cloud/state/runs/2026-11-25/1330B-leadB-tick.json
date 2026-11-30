@@ -1,0 +1,89 @@
+{
+  "produced_by": "pam-2-lead (inline tick)",
+  "role": "lead-B",
+  "tick_label": "1330B",
+  "half": "B",
+  "et_session_date": "2026-11-25",
+  "timeframe": "M15",
+  "fire_time_et": "2026-11-25T13:32:00-05:00",
+  "fetched": "75a0776ed0adfeca2cf1fbb2cf88efa528837def (= remote, mode=ff)",
+  "label_source": "wait_bar_close.py --half B -> 'NOWAIT the latest bar closed more than 30 s ago; LABEL 1330B'",
+  "signal_bar_epoch": 1795631400,
+  "signal_bar_et": "2026-11-25T13:30:00-05:00",
+  "compliance_clock": {
+    "entries_allowed": false,
+    "reason": "outside_entry_window",
+    "entries_stop_et": "1300",
+    "close_out_et": "1345",
+    "flatten_due": false,
+    "blackout": {
+      "status": "open",
+      "entries_blocked": false,
+      "events": []
+    },
+    "now_et": "2026-11-25T13:32:00.220462-05:00",
+    "session_date_et": "2026-11-25"
+  },
+  "already_evaluated": false,
+  "path_taken": "inline-tick step 1 CLOSED-window branch: compliance --mode clock says entries are not allowed, so per procedure the tick writes the heartbeat row with --entry-window CLOSED and ends - no klines, no scan, no candidates, no lp_verify, no gate, no executor",
+  "klines": "0 calls (CLOSED-window branch)",
+  "scan": "not run this tick by procedure; heartbeat row names-scanned='?' (no scan count exists; 'NO CANDIDATES THIS TICK / scan signals 0 of ?' prefix is known tick_heartbeat template boilerplate - truth is in the rejects field)",
+  "lp_verify": "not dispatched",
+  "gate": "not dispatched",
+  "executor": "not dispatched",
+  "pam_scan_child": "not dispatched (procedure step 1 CLOSED branch overrides step 2 slice fallback)",
+  "rule15_batch": "no entry/approval decision made this tick, so no collect/publish/refetch/check entry cycle was required; book was read fresh with sim_trade_* only",
+  "book_read_at_tick": {
+    "account": "5830214 market 100, sim_trade_* family only (sim_trade_position_list + sim_trade_history_order_list page 1 next_key 3305471 + page 2 has_more=false). No account_* tool called.",
+    "flat": false,
+    "positions": [
+      {
+        "symbol": "US.NVDA",
+        "qty": 11,
+        "cost": "164.715",
+        "cur": "147.026",
+        "profit": "-194.579"
+      },
+      {
+        "symbol": "US.CRWD",
+        "qty": -9,
+        "cost": "205.54",
+        "cur": "203.575",
+        "profit": "17.685"
+      },
+      {
+        "symbol": "US.TSLA",
+        "qty": 7,
+        "cost": "388.46",
+        "cur": "376.23",
+        "profit": "-85.61"
+      }
+    ],
+    "resting_orders": "none - every row on both history pages is terminal (status 4 filled or 5 cancelled); newest order overall is 3311378 (DASH watch close, 2026-11-24)",
+    "note": "all three positions are carry-over entries from earlier sessions; none is a half-B name (FCX TER MCK RTX SBUX SMCI EOG PFE TGT ADBE RCL CMI ABT LMT VZ DHR HON UNP CVS ACN SCHW BSX COP VRTX HPQ)"
+  },
+  "close_out_watch": "OPEN DUTY, not this lead's to execute: close_out_et is 1345 ET (2026-11-25 early-flatten session, entries_stop 1300); NVDA +11, CRWD -9, TSLA +7 must be flattened by their pam-watch sessions before 1345 ET. pam-2-lead has no order tools; this tick records the deadline and the fresh read showing no close-out order placed yet for the three residual positions.",
+  "heartbeat": "cloud/state/runs/2026-11-25/1330B_heartbeat.csv written by scripts/tick_heartbeat.py (--entry-window CLOSED, --slice-size 120, --names-scanned ?, signal_bar 1795631400, ts 2026-11-25T18:33:01Z)",
+  "reconcile": "not dispatched - no order was sent this tick, no stage reported a halt, flatten flag, unconfirmed readback or persistence failure; book non-flat by design (carry-overs), each position owns its pam-watch session and the watcher owns every stop including this early-flatten session's 1345 ET close-out duty",
+  "report": "not dispatched, closed-window heartbeat tick, heartbeat row folded by the next report stage (EOD pam_ledger.py --fold)",
+  "stages_run": [
+    "fetch",
+    "compliance clock",
+    "wait_bar_close (NOWAIT)",
+    "book read (positions + all history pages)",
+    "tick_heartbeat",
+    "push"
+  ],
+  "stages_skipped": [
+    "kline pull",
+    "scan_slice",
+    "lp_verify",
+    "gate_batch",
+    "pam-3-executor",
+    "pam-4-report",
+    "reconcile"
+  ],
+  "skip_reason": "compliance --mode clock entries_allowed=false reason=outside_entry_window at 13:32:00 ET (entries_stop_et 1300 for the 2026-11-25 early-flatten session; close_out_et 1345)",
+  "params_read_from": "cloud/state/inputs/pam_params.csv at FETCHED 75a0776e (books_allowed=strict, scan_slice_size=120, gate_max_candidates=5, lp_pool_size=12, pipeline_slots=5, slot_pct_nav=25, entry_order_type=market, hold_overnight=1 with special-session early flatten still applying to 2026-11-25 per compliance clock)",
+  "push": "PUSHED 70203f82b4a8e2feabd50118eda9811866de8285 (70203f8) - 1330B_heartbeat.csv + 1330B-leadB-tick.json, pam_state.sh STATUS PUSHED"
+}

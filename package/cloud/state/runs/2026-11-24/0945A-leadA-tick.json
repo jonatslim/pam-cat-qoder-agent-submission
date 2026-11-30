@@ -1,0 +1,100 @@
+{
+  "kind": "pam-2-lead tick shard",
+  "tick_label": "0945A",
+  "half": "A",
+  "et_session_date": "2026-11-24",
+  "ts_utc": "2026-11-24T14:51:46Z",
+  "transport": {
+    "fetched_sha": "12665e78f8a403e76c5c4715d4e0839577a8b6fe",
+    "remote_sha": "12665e78f8a403e76c5c4715d4e0839577a8b6fe",
+    "mode": "deepened (re-used session, fetch-only)"
+  },
+  "compliance_clock": {
+    "command": "python3 scripts/compliance.py --mode clock",
+    "exit": 0,
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "now_et": "2026-11-24T09:45:16-05:00",
+    "blackout_status": "open",
+    "blackout_at_signal_bar": false,
+    "flatten_due": false,
+    "hold_overnight": true
+  },
+  "label_source": "wait_bar_close.py --half A -> LABEL 0945A (WAIT 7.1 s for the 0945 bar + 30 s, now 09:45:22 ET); D3 wait honoured, no hand-computed sleep",
+  "scan": {
+    "shard": "cloud/state/runs/2026-11-24/0945A-scan.json",
+    "candidates_file": "cloud/state/runs/2026-11-24/0945A-candidates.json",
+    "lp_file": "cloud/state/runs/2026-11-24/0945A-candidates-lp.json",
+    "signal_bar_time_key_ms": 1795531500000,
+    "signal_bar_et": "2026-11-24 09:45:00 ET",
+    "slice_size": 120,
+    "names_scanned": 60,
+    "screened": 60,
+    "not_screened_of_orderable": "418 of 478",
+    "missing": 0,
+    "signals": 13,
+    "rejected_names": 47,
+    "first_pass_note": "60-name M15 pull (ktype 7, num 370, autype 1) took three rounds: round 1 20/20 ok, round 2 20/20 ok, round 3 10/20 ok and 10 x ret_code -11 'rate limit exceeded, retry after 13-15s'; repaired with one 36 s backoff and a final 10-name round. No name was left unscanned; scanned=60 missing=0.",
+    "signals_detail": [
+      "NVDA UR short entry=156.8075 zone=[153.685,156.8075] stop=159.93 target=149.79 qty=30 risk=93.90 pass=True",
+      "MRVL UR short entry=137.305 zone=[133.8501,137.305] stop=140.76 target=130.62 qty=28 risk=96.88 pass=True",
+      "AMAT UR short entry=329.74 zone=[322.42,329.74] stop=337.06 target=317.4 qty=13 risk=95.16 pass=True",
+      "LRCX UR short entry=198.78 zone=[194.38,198.78] stop=203.18 target=191.19 qty=22 risk=96.80 pass=True",
+      "TXN UR short entry=277.4489 zone=[273.5079,277.4489] stop=281.39 target=270.47 qty=24 risk=94.80 pass=True",
+      "ADI UR short entry=328.775 zone=[319.97,328.775] stop=337.58 target=310.57 qty=11 risk=96.91 pass=True",
+      "GEV UR short entry=735.1093 zone=[722.1487,735.1093] stop=748.07 target=702.29 qty=7 risk=90.79 pass=True",
+      "KLAC UR short entry=137.035 zone=[134.06,137.035] stop=140.01 target=131.5 qty=32 risk=95.36 pass=True",
+      "HPE UR short entry=41.19 zone=[40.07,41.19] stop=42.31 target=39.28 qty=86 risk=96.32 pass=True",
+      "ABBV DR long entry=291.76 zone=[291.76,294.83] stop=288.6901 target=300.1099 qty=31 risk=95.17 pass=True",
+      "MPWR UR short entry=1264.575 zone=[1241.26,1264.575] stop=1287.89 target=1202.43 qty=4 risk=93.28 pass=True",
+      "PG DR long entry=170.825 zone=[170.825,171.83] stop=169.82 target=173.74 qty=96 risk=96.96 pass=True",
+      "SMCI UR short entry=23.3675 zone=[22.865,23.3675] stop=23.87 target=22.15 qty=190 risk=96.90 pass=True"
+    ]
+  },
+  "lp_verify": {
+    "command": "scripts/lp_verify.py --candidates 0945A-candidates.json --params cloud/state/inputs/pam_params.csv --out 0945A-candidates-lp.json",
+    "run_in": "separate turn AFTER all 26 HTF answers (13 daily ktype 2 num 250, 13 H1 ktype 9 num 370, both autype 1, quote_cur_kline, no start/end) landed; 0 errors, no retries",
+    "result": "0 strict / 13 loose of 13; strict_only pool 0; deferred_not_gated 13",
+    "candidates_in": 13,
+    "codes_with_series": ["US.ABBV","US.ADI","US.AMAT","US.GEV","US.HPE","US.KLAC","US.LRCX","US.MPWR","US.MRVL","US.NVDA","US.PG","US.SMCI","US.TXN"],
+    "min_bars": {"H1": 60, "M15": 20, "daily": 60},
+    "no_bars_zero": "every candidate returned both frames with series, so no rerun was required",
+    "reason_all_loose": "no live unbreached 3-bar swing pivot of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it (the 09:45 gap-down blew through the prior HTF swing levels for the shorts; ABBV and PG gapped above their HTF lows)",
+    "notes": ["mcp_108ce5adfa7860b3ec5249a2.txt holds no kline rows", "mcp_31b590d575d0644ec1ec01e4.txt holds no kline rows"]
+  },
+  "candidate_disposition": {
+    "strict": 0,
+    "gated": 0,
+    "deferred_not_gated": "all 13 loose names (NVDA MRVL AMAT LRCX TXN ADI GEV KLAC HPE ABBV MPWR PG SMCI) - loose book is closed (books_allowed=strict), never gated",
+    "note": "an absent HTF LP confluence downgrades the label, it does not veto the trade (classify rule); recorded here, not as a gate disagreement, because no gate ran"
+  },
+  "book": {
+    "flat": false,
+    "evidence": "step-3 read of acc_id 5830214 market 100 (sim_trade_position_list + sim_trade_history_order_list, both pages, pagination.has_more=false on page 2, every row status 4 or 5)",
+    "positions": [
+      {"symbol": "NVDA", "qty": "11", "cost": "164.715", "cur": "155.38", "mv": "1709.18", "profit": "-102.685", "type": "long"},
+      {"symbol": "CRWD", "qty": "-9", "cost": "205.54", "cur": "212.83", "mv": "-1915.47", "profit": "-65.61", "type": "short"},
+      {"symbol": "TSLA", "qty": "7", "cost": "388.46", "cur": "385.853", "mv": "2700.971", "profit": "-18.249", "type": "long"}
+    ],
+    "resting_orders": [],
+    "held_names_for_gate": "NVDA,CRWD,TSLA (unused, no gate ran)"
+  },
+  "stages": {
+    "scan": "inline by lead (per Florence 2026-11-20: scan/gate are formulas, run the scripts)",
+    "gate": "not dispatched - lp_verify returned 0 strict candidates and books_allowed=strict, so there is nothing to gate; no compliance/sizing/capacity round was collected",
+    "executor": "not dispatched - no gate pass, no dispatch_ready",
+    "report": "not dispatched, empty tick, heartbeat row folded by the next report stage (no halt, no flatten flag, no unconfirmed readback, no persistence failure)",
+    "reconcile": "not dispatched - nothing was placed, amended or cancelled this tick; the book is unchanged from 0930A and the existing pam-watch sessions own the stops"
+  },
+  "chain_relay": {
+    "command": "python3 /data/workspace/pam_relay.py tick --half B --chain AB --tick-file /data/workspace/tick_prompt.txt",
+    "fired": "immediately after lp_verify returned, before heartbeat/shard/gate, exactly once, not retried",
+    "result": "RELAY PREWARMED <QCA_SESSION_ID> HTTP 200 age_m=34; replacement <QCA_SESSION_ID> setup message HTTP 200"
+  },
+  "market_context": "09:45 bar is a broad gap-down: MU -7.79%, AMD -8.41%, DELL -10.20%, ADI -14.44%, HPE -15.05%, MRVL/AMAT/LRCX/TXN/KLAC/COHR/STX/VRT/NXPI/SMCI all -4% to -8%; defensives flat to up (KO +1.00%, JNJ +1.12%, PG +1.29%, XOM +1.07%, WMT +1.30%).",
+  "caveats": [
+    "tick_heartbeat.py boilerplate is wrong for this tick in two ways and must not be read as evidence: it prints 'scan signals 0 of 60' (the scan reported 13 signals, all downgraded to loose by lp_verify) and 'flat book' (the book carries NVDA 11 long, CRWD -9 short, TSLA 7 long). The scan/lp/book facts in this shard are the record; the heartbeat row is a fold marker only.",
+    "no risk observation was collected this tick: rule 15 binds gate/executor/reporter, and none of those stages ran. No entry was approved against any NAV.",
+    "params read from the fetched clone (cloud/state/inputs/pam_params.csv), not from memory: books_allowed=strict, gate_max_candidates=5, lp_pool_size=20, scan_kline_num=370, compliance_max_age_seconds=480."
+  ]
+}

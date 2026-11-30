@@ -1,0 +1,92 @@
+{
+  "role": "pam-2-lead",
+  "half": "B",
+  "label": "0930B",
+  "session_date_et": "2026-11-27",
+  "ts_utc": "2026-11-27T14:52:00Z",
+  "source": "re-used session; sh /data/workspace/pam_state.sh --fetch-only -> FETCHED c0f3c30a7a75494536387d827460b4d0804dfe7b remote=c0f3c30a7a75494536387d827460b4d0804dfe7b mode=tip kept=0 (FETCHED SHA = remote SHA); clone HEAD re-confirmed c0f3c30 at shard-write time",
+  "tick_label_source": "ONE Bash call `python3 scripts/wait_bar_close.py --half B` printed LABEL 0930B (bar-END convention: the bar that ends at 09:30 ET) and performed the D3 wait; that stdout was not teed to /tmp/ticknotes_0930B.txt and this shard was written after a context compaction, so the durable evidence of the label is the scan shard field tick_label=0930B-scan, which the driver stamped from the same label.",
+  "duplicate_bar_check": "cloud/state/runs/2026-11-27/ in the fetched clone held only scan_slice_2026-11-27.csv - no 0930B-scan.json on the remote tip - so this bar was not already evaluated; nothing was skipped as a duplicate fire.",
+  "compliance_clock": {
+    "cmd": "python3 scripts/compliance.py --mode clock (from the fetched clone, before any scan)",
+    "exit": 0,
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "now_et": "2026-11-27T09:40:19.928855-05:00",
+    "session_date_et": "2026-11-27",
+    "entries_stop_et": "1245",
+    "close_out_et": "1245 (market_closes_early_et half-day)",
+    "flatten_due": false,
+    "blackout": {
+      "status": "open",
+      "entries_blocked": false,
+      "events": [],
+      "min_stars": 3,
+      "window_minutes": 15
+    }
+  },
+  "universe": {
+    "slice_file": "cloud/state/runs/2026-11-27/scan_slice_2026-11-27.csv (frozen, used as-is; scan_slice_size=120)",
+    "half_partition": "python3 scripts/scan_slice.py --half B --print-names -> my block = ranks 61-120, 60 names, worked only those",
+    "names_scanned": 60,
+    "coverage_line": "screened 60 / not screened 418 of 478 orderable names"
+  },
+  "book_state": {
+    "acc_id": 5830214,
+    "market": 100,
+    "positions": "sim_trade_position_list empty",
+    "history": "sim_trade_history_order_list every page, all rows terminal (status 4/5)",
+    "verdict": "FLAT - read this tick by lead B itself; this read, not a monitor shard, is the flatness evidence"
+  },
+  "scan": {
+    "shard": "cloud/state/runs/2026-11-27/0930B-scan.json",
+    "signal_bar_time_key_ms": 1795640400000,
+    "signal_bar_et": "2026-11-25 16:00:00 ET",
+    "names_missing_bars": [],
+    "signals": 6,
+    "reject_breakdown": {
+      "current_bar_is_not_an_EXE_sign": 16,
+      "no_setup_pattern_completed": 38
+    },
+    "candidate_count": 6,
+    "nav_usd": 99935,
+    "gross_notional_usd": 124435.61,
+    "gross_risk_realized_usd": 528.68
+  },
+  "stale_signal_bar_note": "signal_bar 1795640400000 is 2026-11-25 16:00 ET, not a 2026-11-27 bar: this is the first tick of the session, so no current-session M15 bar had closed when the last bars were pulled (documented first-tick condition). This tick is NOT reported as a clean tape; the note stands so the next tick (0945B onward) is read against a live bar.",
+  "quote_throttle": "quote_cur_kline returned ret_code -11 (rate limit exceeded, retry after 54-55 s) on 30 of 60 names; repaired in 3 rounds of 10 with 33-57 s backoff interleaved with an account-page read (separate quota). All 60 names ended with live payloads - scan names_missing_bars=[].",
+  "lp_verify": {
+    "shard": "cloud/state/runs/2026-11-27/0930B-candidates-lp.json",
+    "candidates_in": 6,
+    "strict": 0,
+    "strict_only": true,
+    "codes_with_series": ["US.COIN", "US.ETN", "US.GE", "US.GLW", "US.UBER", "US.VRT"],
+    "verdicts": {"COIN": "loose", "ETN": "loose", "GE": "loose", "GLW": "loose", "UBER": "loose", "VRT": "loose"},
+    "reason": "no live unbreached high/low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+    "notes_verbatim": ["mcp_215d58ad5b3e5fcf80015c5b.txt holds no kline rows"],
+    "note_triage": "that file is the step-3 quote_market_snapshot payload (ret_code 0, data.snapshot_list len 60), picked up by lp_verify's /tmp/tool-outputs glob - it is not a candidate HTF frame. All 6 candidates appear in codes_with_series and all 6 carry a tested verdict, so no frame reported bars=0 and the one permitted rerun of lp_verify was not needed.",
+    "gated": 0
+  },
+  "path": "empty-tick short path (books_allowed=strict, lp_verify kept 0): gate, executor and reconcile not dispatched.",
+  "dispatch_ready": false,
+  "gate": "not dispatched - 0 strict candidates after lp_verify under books_allowed=strict; gate_batch plan/decide never run this tick, so no 480 s evidence batch was collected or expired",
+  "executor": "not dispatched - no candidate ready",
+  "reconcile": "not dispatched - no order was placed or amended this tick and the book read this tick is flat",
+  "report": "not dispatched, empty tick, heartbeat row folded by the next report stage",
+  "heartbeat": {
+    "shard": "cloud/state/runs/2026-11-27/0930B_heartbeat.csv",
+    "cmd": "python3 scripts/tick_heartbeat.py --date 2026-11-27 --label 0930B --signal-bar-epoch 1795640400000 --ts 2026-11-27T14:49:52Z --entry-window OPEN --slice-size 120 --names-scanned 60 --rejects \"54 rejected (16 current_bar_is_not_an_EXE_sign, 38 no_setup_pattern_completed); 6 signals all book=loose -> 0 strict gated under books_allowed=strict\" --out-dir /data/out/cloud/state/runs/2026-11-27",
+    "exit": 0,
+    "row_reason": "no_candidates",
+    "rejects_column_wording": "the boilerplate says 'scan signals 0 of 60 names'; the accurate count for this tick is 6 signals, 0 gated after lp_verify (no scan ran differently - the heartbeat script composes that sentence itself), so this shard records the true numbers alongside the row."
+  },
+  "halt_state": "no halt reported by any stage; compliance --mode clock exit 0 entries_allowed=true; flatten_due=false; no drawdown trip seen or asserted this tick (no rule-15 batch was required because no entry was sought beyond the scan's own clock check)",
+  "files_pushed": [
+    "cloud/state/runs/2026-11-27/0930B-scan.json",
+    "cloud/state/runs/2026-11-27/0930B-candidates.json",
+    "cloud/state/runs/2026-11-27/0930B-candidates-lp.json",
+    "cloud/state/runs/2026-11-27/0930B_heartbeat.csv",
+    "cloud/state/runs/2026-11-27/0930B-leadB-tick.json"
+  ],
+  "push": "PENDING at shard-write time; the pam_state.sh PUSHED/NO_LOCAL_CHANGES line with its remote SHA is appended by the same tick's push turn and teed to /tmp/ticknotes_0930B.txt"
+}

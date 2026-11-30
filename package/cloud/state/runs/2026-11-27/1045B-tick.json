@@ -1,0 +1,183 @@
+{
+ "producer": "pam-2-lead",
+ "half": "B",
+ "tick_label": "1045B",
+ "session_date_et": "2026-11-27",
+ "written_at_utc": "2026-11-27T16:03:30Z",
+ "transport": {
+  "fetch_start": "FETCHED d963e813ed133b5467ca1dacf6c1445686b7311d remote=d963e813ed133b5467ca1dacf6c1445686b7311d mode=tip kept=0",
+  "gate_batch_push": "PUSHED 8cc6f8cb887722a3cb01d331043c7593a4a045ae (risk observation + lin-a1-snapshot.json)",
+  "gate_batch_refetch": "FETCHED 8cc6f8cb887722a3cb01d331043c7593a4a045ae remote=same mode=tip kept=0"
+ },
+ "clock": {
+  "ran": "2026-11-27T15:53:26Z (10:53:26 ET)",
+  "exit": 0,
+  "entries_allowed": true,
+  "reason": "entry_window",
+  "close_out_et": "1245",
+  "entries_stop_et": "1245",
+  "market_closes_early_et": "1300",
+  "blackout_at_signal_bar": false
+ },
+ "label_source": "scripts/wait_bar_close.py --half B -> NOWAIT (>30 s after close), LABEL 1045B",
+ "slice": {
+  "file": "cloud/state/runs/2026-11-27/scan_slice_2026-11-27.csv",
+  "slice_size": 120,
+  "pipeline_leads": 2,
+  "half_B_names": 60,
+  "pre_existing_shard": "no 1045B scan shard on the remote tip before this tick"
+ },
+ "quotes": {
+  "kline_calls": 60,
+  "ktype": 7,
+  "num": 370,
+  "autype": 1,
+  "throttle": "first round 12 of 30 rejected ret_code -11 (TMO GILD ETN TTWO HPE MPWR DASH LIN NKE SCHW SBUX C); repaired in 3 back-off rounds (40 s / 38 s / 36 s); all 60 retrieved",
+  "signal_bar_last_time_key_ms": 1795794300000,
+  "snapshot": "one quote_market_snapshot for the 60 half-B names; book read sim_trade_position_list + sim_trade_history_order_list (2 pages, 92 rows, all terminal status 4/5)",
+  "htf_pulls": "20 quote_cur_kline for the 10 candidates (daily ktype 2 num 250, H1 ktype 9 num 370, autype 1, no start/end)"
+ },
+ "scan": {
+  "script": "scripts/scan_slice.py",
+  "coverage": "screened 60 / not screened 418 of 478 orderable names",
+  "signal_bar_ms": 1795794300000,
+  "signal_bar_et": "2026-11-27 10:45:00 ET",
+  "scanned": 60,
+  "missing": 0,
+  "signals": 11,
+  "rejected_names": 50,
+  "candidates_to_gate": 10,
+  "deferred_by_gate_cap": [
+   "US.C"
+  ],
+  "candidate_order": [
+   "US.GE",
+   "US.PWR",
+   "US.C",
+   "US.VRT",
+   "US.ISRG",
+   "US.CEG",
+   "US.LIN",
+   "US.UNP",
+   "US.FCX",
+   "US.COP"
+  ]
+ },
+ "lp_verify": {
+  "script": "scripts/lp_verify.py",
+  "out": "cloud/state/runs/2026-11-27/1045B-candidates-lp.json",
+  "strict": 1,
+  "loose": 9,
+  "strict_only": true,
+  "bars_zero_frames": 0,
+  "strict_candidate": {
+   "symbol": "US.LIN",
+   "direction": "short",
+   "lp_level": 530.35,
+   "lp_source": "H1",
+   "lp_distance_atr": 0.4588
+  },
+  "note": "all 9 loose names dropped per books_allowed=strict; no kline-rows caveat this tick"
+ },
+ "gate": {
+  "script": "scripts/gate_batch.py --phase plan/decide",
+  "plan": "cloud/state/runs/2026-11-27/1045B-plan.json",
+  "captured_at": "2026-11-27T16:01:19.666452+00:00",
+  "valid_until": "2026-11-27T16:09:19.666452+00:00",
+  "broker_calls": 6,
+  "held_passed": "US.NFLX,US.NEM",
+  "shard": "cloud/state/runs/2026-11-27/1045B.json",
+  "gate_csv": "cloud/state/runs/2026-11-27/1045B-gate.csv",
+  "action": "no_entry",
+  "dispatch_ready": false,
+  "verdicts": [
+   {
+    "symbol": "US.LIN",
+    "book": "strict",
+    "lp_verified": true,
+    "dispatchable": false,
+    "rule_ref": "R1",
+    "class": "strategy",
+    "reasons": [
+     "stop_on_wrong_side_of_entry",
+     "stop_inside_tick",
+     "fee_aware_sizing_or_book_limit"
+    ],
+    "detail": "scan entry 529.75 / stop 530.26 / target 528.78 short; live book at decide was bid 530.48 / ask 530.61 (LIN), i.e. price had already traded through the 530.35 H1 pool and above the scan stop; sizing pass=false size 46 vs scan_quantity 47, risk_realized 11.96 vs risk_intended 100 (degraded_bullet); basket P, book P(strict)",
+    "compliance_pass": false
+   }
+  ],
+  "evidence_not_persisted": 0,
+  "errors_verbatim": [],
+  "risk_observation": "cloud/state/risk/risk-ffaa8177f618d38c70301e15a534c400f42040bf5ab242c45b4e45c003694c21.json (published by the gate batch, observation_persisted=true; no separate lead snapshot needed - the gate batch IS this tick's rule-15 evidence, NAV 99400.895)"
+ },
+ "book": {
+  "flat": false,
+  "nav": "99400.895",
+  "balance": "80240.06",
+  "max_power_long": "160480.12",
+  "open": [
+   {
+    "symbol": "US.NFLX",
+    "qty": "-179",
+    "cost": "60.466",
+    "cur": "60.775",
+    "mv": "-10878.725",
+    "profit": "-55.311"
+   },
+   {
+    "symbol": "US.NEM",
+    "qty": "-200",
+    "cost": "105.352",
+    "cur": "105.28",
+    "mv": "-21056",
+    "profit": "14.4"
+   }
+  ],
+  "closed_today": [
+   {
+    "symbol": "US.KO",
+    "qty": "0",
+    "note": "watch target filled x255 @97.44 (order 3315283) at 15:55:58Z"
+   },
+   {
+    "symbol": "US.JPM",
+    "qty": "0"
+   },
+   {
+    "symbol": "US.STX",
+    "qty": "0"
+   }
+  ],
+  "resting_orders": 0,
+  "close_order_slots": 193,
+  "risk": {
+   "opening_nav": "99450.605",
+   "daily_loss_fraction": "0.0004998461296439574",
+   "daily_halted": false,
+   "portfolio_peak_nav": "100055.702",
+   "portfolio_drawdown_fraction": "0.006544424624595608",
+   "portfolio_halted": false,
+   "flatten_required": false,
+   "entry_allowed": true
+  }
+ },
+ "executor": "not dispatched - gate dispatch_ready=false (no candidate cleared)",
+ "reconcile": "not dispatched - no order placed or amended this tick, no halt, no flatten flag, no unconfirmed readback, no persistence failure",
+ "report": "not dispatched - evaluation row is 1045B-gate.csv (LIN reject, R1); folded by the next pam-4-report / EOD pam_ledger.py --fold",
+ "defects": [
+  "shared-login quote throttle ret_code -11 on 12 of the first 30 M15 kline calls; cleared with back-off rounds",
+  "harness persisted only the >100 KB answers; the six gate-batch broker answers were hand-saved verbatim to /tmp/gate/ - the first hand-write of the 3-name market snapshot carried one invented key (overnight_volume_note) on the NFLX row, stripped before decide so the file matches the raw response shape (106 keys, same as the LIN row); no value was re-typed or altered",
+  "the plan's history call returned 8 rows inside the 1-day window (all terminal); full history was separately read as 92 rows (2 pages, all terminal) at step 3"
+ ],
+ "shards": [
+  "cloud/state/runs/2026-11-27/1045B-scan.json",
+  "cloud/state/runs/2026-11-27/1045B-candidates.json",
+  "cloud/state/runs/2026-11-27/1045B-candidates-lp.json",
+  "cloud/state/runs/2026-11-27/1045B-plan.json",
+  "cloud/state/runs/2026-11-27/1045B-gate.csv",
+  "cloud/state/runs/2026-11-27/1045B.json",
+  "cloud/state/runs/2026-11-27/lin-a1-snapshot.json",
+  "cloud/state/runs/2026-11-27/1045B-tick.json"
+ ]
+}

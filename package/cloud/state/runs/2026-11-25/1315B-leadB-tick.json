@@ -1,0 +1,63 @@
+{
+  "produced_by": "pam-2-lead (parallel lead B)",
+  "role": "tick",
+  "tick_label": "1315B",
+  "half": "B",
+  "et_session_date": "2026-11-25",
+  "timeframe": "M15",
+  "fire_time_et": "2026-11-25T13:15:51-05:00",
+  "fetched": "865db1f1255eb6d6ddf3c1ca6751678d9921dd7e (FETCHED == remote, mode=deepened)",
+  "label_source": "scripts/wait_bar_close.py --half B printed 'NOWAIT the latest bar closed more than 30 s ago' then 'LABEL 1315B'; label taken from the script, not hand-derived; no hand-written sleep",
+  "signal_bar_epoch": 1795630500,
+  "signal_bar_et": "2026-11-25T13:15:00-05:00 (18:15 UTC)",
+  "compliance_clock": {
+    "entries_allowed": false,
+    "reason": "outside_entry_window",
+    "now_et": "2026-11-25T13:15:51.639782-05:00",
+    "entries_stop_et": "1300",
+    "close_out_et": "1345",
+    "flatten_due": false,
+    "blackout": {
+      "status": "open",
+      "entries_blocked": false,
+      "events": [],
+      "min_stars": 3,
+      "window_minutes": 15,
+      "checked_at_et": "2026-11-25T13:15:51.639782-05:00"
+    },
+    "session_date_et": "2026-11-25",
+    "note": "early-flatten session (2026-11-25): entries stopped 1300 ET, close-out due 1345 ET"
+  },
+  "already_evaluated": "no 1315B-scan.json and no 1315B shard existed in the fetched clone before this tick (13-series in clone: 1300A_heartbeat.csv, 1300A-leadA-correction.json, 1300A-leadA-tick.json, 1310N-watch-NVDA-snapshot.json)",
+  "path_taken": "inline-tick step 1 CLOSED-window branch: compliance --mode clock says entries are not allowed, so per procedure the tick writes the heartbeat row with --entry-window CLOSED and ends - no klines, no scan, no candidates, no lp_verify, no gate, no executor",
+  "klines": "not pulled (0 quote_cur_kline calls this tick)",
+  "scan": "not run (entry window closed at 1300 ET for this early-flatten session)",
+  "lp_verify": "not run (nothing to verify)",
+  "gate": "not dispatched (no candidate file exists for 1315B)",
+  "executor": "not dispatched (no gate pass; entries blocked by the closed window)",
+  "pam_scan_child": "not dispatched - the frozen slice cloud/state/runs/2026-11-25/scan_slice_2026-11-25.csv exists with 120 rows and lead B's block of 60 names was returned by scan_slice.py --half B --print-names (US.MCD ... US.HPQ)",
+  "rule15_batch": "skipped on purpose, same call lead A made at 1300A. No approval was sought this tick (closed entry window, no candidate file), so a fresh collect->publish->refetch->check batch would only add another same-day baseline without any decision to support. Read-only journal census at this tick instead: 549 records in cloud/state/risk, exactly ONE opening_nav value stamped 2026-11-25 (99303.696, 9 records - up from A's 7 at 13:00, the extra two from the 1310N watch batch), daily_halt_latched False x537 / field absent x12 and NEVER true, no flatten_required field in any record. Newest record 2026-11-25T18:11:40+00:00 nav=99434.653 opening_nav=99303.696 daily_halt_latched=false baseline_eligible=true. The conflicting-baseline fail-closed claim recorded at 0945-1015 ET is therefore NOT evidenced at 13:15 ET; the only thing blocking entries this bar is the closed entry window.",
+  "book_read_at_tick": {
+    "account": "5830214 market 100, sim_trade_* family only (sim_trade_cash_info, sim_trade_position_list, sim_trade_history_order_list page 1 + page 2 via next_key 3305471, page 2 has_more=false). No account_* tool called.",
+    "flat": false,
+    "cash_info": {"total_asset": "99447.656", "balance": "94105.248", "mv": "2421.44", "long_mv": "4247.045", "short_mv": "-1825.605", "max_power_long": "192457.541"},
+    "positions": [
+      {"symbol": "US.NVDA", "qty": 11, "cost": "164.715", "cur": "147.515", "profit": "-189.20", "profit_ratio_pct": "-10.442"},
+      {"symbol": "US.CRWD", "qty": -9, "cost": "205.54", "cur": "202.885", "profit": "23.895", "profit_ratio_pct": "1.292"},
+      {"symbol": "US.TSLA", "qty": 7, "cost": "388.46", "cur": "374.77", "profit": "-95.83", "profit_ratio_pct": "-3.524"}
+    ],
+    "resting_orders": "none - every row on both history pages is terminal (status 4 filled or 5 cancelled)",
+    "half_B_slot_use": "0 of 5 - none of NVDA/CRWD/TSLA is in lead B's slice block",
+    "note": "positions carried from earlier ticks; nothing was placed, amended or cancelled by this tick"
+  },
+  "heartbeat": "cloud/state/runs/2026-11-25/1315B_heartbeat.csv written by scripts/tick_heartbeat.py (--entry-window CLOSED, --slice-size 120, --names-scanned ?, signal_bar 1795630500). NOTE the script's fixed prefix text reads 'NO CANDIDATES THIS TICK ... scan signals 0 of ? names' - that is template boilerplate (known heartbeat defect); the truth for this row is in its rejects field: NO SCAN WAS RUN this tick because the entry window is closed, 0 kline calls, 0 candidates. names-scanned is the literal '?' because no scan count exists; it is not 60 and not 0-scan-failure.",
+  "reconcile": "not dispatched - no order was sent this tick, no stage reported a halt, flatten flag, unconfirmed readback or persistence failure; the book is non-flat but each position owns its pam-watch session (a 1310N watch snapshot for NVDA is already in the clone), and the watcher owns every stop including this early-flatten session's 1345 ET close-out duty",
+  "report": "not dispatched, empty tick (closed window), heartbeat row folded by the next report stage",
+  "close_out_watch": "OPEN DUTY, not this lead's to execute: entries_stop 1300 ET has passed and close_out_et is 1345 ET (2026-11-25 early-flatten session), so NVDA +11, CRWD -9 and TSLA +7 must be flattened by their pam-watch sessions before 1345 ET. pam-2-lead has no order tools; this tick could only record the deadline.",
+  "tool_name_finding": "the tick prompt's first rule (call broker tools by bare names) is wrong for THIS session: a bare sim_trade_position_list returned \"Tool 'sim_trade_position_list' does not exist in this session's tool set\" (single probe, no wasted turn); the registered names mcp__moomoo-mcp__* all returned ret_code 0. Recorded so the next tick does not probe bare names again.",
+  "stages_run": ["compliance --mode clock", "book read (cash/positions/history both pages)", "read-only risk journal census", "tick_heartbeat.py"],
+  "stages_skipped": ["klines", "scan_slice.py scan", "lp_verify.py", "gate_batch.py plan/decide", "pam-3-executor", "pam-4-report", "reconcile"],
+  "skip_reason": "compliance --mode clock entries_allowed=false reason=outside_entry_window at 13:15:51 ET (entries_stop_et 1300 for the 2026-11-25 early-flatten session)",
+  "params_read_from": "cloud/state/inputs/pam_params.csv at FETCHED 865db1f1255eb6d6ddf3c1ca6751678d9921dd7e (books_allowed=strict, entry_order_type=market, hold_overnight=1, close_out_et=1545 base / market_closes_early_et=1300, gate_max_candidates=5, lp_pool_size=12, pipeline_slots=5, slot_pct_nav=25, compliance_max_age_seconds=480)",
+  "push": "pending in this turn - see pam_state.sh output for PUSHED"
+}

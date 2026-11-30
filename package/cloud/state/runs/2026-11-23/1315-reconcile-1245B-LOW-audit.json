@@ -1,0 +1,188 @@
+{
+  "role": "pam-3-executor",
+  "mode": "RECONCILE",
+  "session_id": "pam-3-executor-reconcile-2026-11-23-1315",
+  "run_label": "1315-reconcile-1245B-LOW-audit",
+  "et_time": "2026-11-23T13:23:09-05:00",
+  "session_date_et": "2026-11-23",
+  "source": "fetched",
+  "fetched_sha": "43529780840fb6796cbb67d8e5bd3f75434412ae",
+  "pushed_sha": "68ea092a432acbd6c38d5a9f7fd57bf9e9547d17",
+  "account": {
+    "acc_id": "5830214",
+    "market": 100,
+    "book": "strict"
+  },
+  "clock": {
+    "reason": "entry_window",
+    "entries_allowed": true,
+    "close_out_et": "1545",
+    "flatten_due": false,
+    "hold_overnight": true,
+    "blackout_status": "open",
+    "blackout_events": []
+  },
+  "directive": {
+    "mode": "none",
+    "new_entries": "allowed",
+    "close_all_positions": false,
+    "suppress_unmanaged_position_close": false,
+    "deadline_flatten_applies": true,
+    "kill_switches_apply": true,
+    "exits_never_blocked": true
+  },
+  "book": {
+    "cash_total_asset": "99524.662",
+    "cash_balance": "95697.834",
+    "mv": "865.18",
+    "opening_nav": "99486.762",
+    "daily_net_pnl": "37.900",
+    "portfolio_peak_nav": "100055.702",
+    "portfolio_drawdown_fraction": "0.005307443647739336",
+    "daily_halted": false,
+    "portfolio_halted": false,
+    "flatten_required": false,
+    "close_order_slots": 180,
+    "open_positions": [
+      {
+        "symbol": "US.CRWD",
+        "direction": "short",
+        "qty": -9,
+        "cost": "205.54",
+        "cur": "205.67",
+        "mv": "-1851.03"
+      },
+      {
+        "symbol": "US.TSLA",
+        "direction": "long",
+        "qty": 7,
+        "cost": "388.46",
+        "cur": "388.015",
+        "mv": "2716.105"
+      }
+    ],
+    "resting_orders": [],
+    "history_read_complete": true,
+    "history_rows_in_snapshot": 70,
+    "history_newest_order_id": "3309395",
+    "all_history_rows_terminal": true
+  },
+  "audit_lead_item": {
+    "item": "1245B US.LOW short 109 FILLED @227.19 (order 3309379); executor reported recheck_budget_exhausted (F4 exit 4, 334s vs 240s) and FLAG 2: no clean post-entry immutable risk observation published; low-a2-snapshot.json answered pass=false reject_reasons=incomplete_or_invalid_evidence (order history pagination incomplete)",
+    "order_chain_found": {
+      "entry": {
+        "order_id": "3309379",
+        "side": "SELL",
+        "qty": "109",
+        "avg_fill_price": "227.19",
+        "order_type": 3,
+        "status": 4,
+        "create_time_us": "1795457014000000",
+        "update_time_us": "1795457016000000",
+        "et": "2026-11-23 13:13:34",
+        "text": "PAM 1245B-LOW fast-LOW market entry short x109"
+      },
+      "exit": {
+        "order_id": "3309395",
+        "side": "BUY",
+        "qty": "109",
+        "avg_fill_price": "227.33",
+        "order_type": 3,
+        "status": 4,
+        "create_time_us": "1795457717000000",
+        "update_time_us": "1795457721000000",
+        "et": "2026-11-23 13:15:21",
+        "trigger": "227.32",
+        "session_id": "<QCA_SESSION_ID>",
+        "mechanism": "pam-watch session, monitored market close"
+      }
+    },
+    "position_state_at_audit": "US.LOW qty 0 (closed); realized -15.26 on the round trip (broker position row today_turnover -15.26)",
+    "exit_reason": "stop",
+    "exit_session_id": "<QCA_SESSION_ID>",
+    "observation_published_now": {
+      "risk_record": "cloud/state/risk/risk-379d838ee3af62743d1dab7b6e674e6f870cbc7c617fc85f1f1de654168b1dca.json",
+      "risk_record_sha256": "379d838ee3af62743d1dab7b6e674e6f870cbc7c617fc85f1f1de654168b1dca",
+      "raw_snapshot": "cloud/state/runs/2026-11-23/recon-1245B-LOW-postentry-182243-snapshot.json",
+      "captured_at": "2026-11-23T18:19:01+00:00",
+      "valid_until": "2026-11-23T18:27:01+00:00",
+      "record_risk_exit": 2,
+      "record_risk_reason": "risk_observation_not_persisted (expected pre-push)",
+      "push": "PUSHED 68ea092a432acbd6c38d5a9f7fd57bf9e9547d17",
+      "refetch": "FETCHED 68ea092a432acbd6c38d5a9f7fd57bf9e9547d17 remote=68ea092a432acbd6c38d5a9f7fd57bf9e9547d17",
+      "post_publish_check_exit": 0,
+      "post_publish_pass": true,
+      "observation_persisted": true,
+      "reject_reasons": []
+    },
+    "honest_scope_note": "By the first read of this fire (13:15:53 ET) the LOW short had already been closed by its watcher at 13:15:21 ET, so no observation of an OPEN 1245B LOW position exists anywhere in the journal. What this fire publishes is the immutable complete-history evidence for the whole LOW round trip (entry 3309379 and exit 3309395 both present, pagination terminal has_more=false, 70 rows), which is the defect the lead named in low-a2-snapshot.json. The old low-a2-snapshot.json is left unmodified and still invalid; nothing here edits or deletes journal records.",
+    "defect_root_cause": "low-a2-snapshot.json carried only history page 1 (has_more=true) -> incomplete_or_invalid_evidence; a single page_size=200 history read returns all 70 rows with has_more=false, which is what this snapshot uses."
+  },
+  "audit_positions": [
+    {
+      "symbol": "US.CRWD",
+      "direction": "short",
+      "open_qty": -9,
+      "entry_fill": "205.54",
+      "stop_trigger": "232.2",
+      "target_price": "156.95",
+      "target_order_id": null,
+      "quote": "205.67",
+      "distance_to_stop_pct": "11.44 (stop is above; breach at >= 232.2)",
+      "distance_to_target_pct": "23.57 below (breach at <= 156.95)",
+      "state": "HOLD",
+      "protection_record": "cloud/state/protection/US_CRWD.json status=open COVERED",
+      "watcher": "WATCH ALREADY <QCA_SESSION_ID> status=running",
+      "watcher_ownership": "owned by pam-watch; this fire acted on nothing"
+    },
+    {
+      "symbol": "US.TSLA",
+      "direction": "long",
+      "open_qty": 7,
+      "entry_fill": "388.46",
+      "stop_trigger": "354.97",
+      "target_price": "454.33",
+      "target_order_id": null,
+      "quote": "388.015",
+      "distance_to_stop_pct": "8.54 below (breach at <= 354.97)",
+      "distance_to_target_pct": "17.09 above (breach at >= 454.33)",
+      "state": "HOLD",
+      "protection_record": "cloud/state/protection/US_TSLA.json status=open COVERED",
+      "watcher": "WATCH ALREADY <QCA_SESSION_ID> status=running",
+      "watcher_ownership": "owned by pam-watch; this fire acted on nothing"
+    }
+  ],
+  "stale_records_checked": [
+    {
+      "symbol": "US.LOW",
+      "finding": "protection record already status=closed (written by the watcher that closed it); no stale open record to retire"
+    }
+  ],
+  "actions": {
+    "orders_placed": [],
+    "orders_cancelled": [],
+    "entries_placed": 0,
+    "risk_reducing_closes": 0,
+    "reason": "no halt, no flatten_required, no close_all_positions, no resting leg on a flat symbol, no breached level, and both open positions are owned by live watchers"
+  },
+  "protection": {
+    "open_qty": "CRWD -9, TSLA +7",
+    "stop_trigger": "CRWD 232.2, TSLA 354.97",
+    "stop_mechanism": "watch_session",
+    "target_order_id": null,
+    "sibling_cancelled": null,
+    "handed_off_at_et": "2026-11-23T13:23:09-05:00",
+    "book_after": "sim_trade_position_list 13:19:01Z batch: LOW 0, GOOG 0, V 0, GOOGL 0, XOM 0, NVDA 0, CRWD -9 @205.67, TSLA +7 @388.015; newest order 3309395; all rows terminal",
+    "verified": true
+  },
+  "evidence": {
+    "snapshot_raw": "/data/out/cloud/state/runs/2026-11-23/recon-1245B-LOW-postentry-182243-snapshot.json",
+    "cash_sha_input": "99524.662",
+    "reads": "cash+positions paired at 2026-11-23T18:19:01Z; history page_size=200 (70 rows, has_more=false) at 18:17:43Z; re-confirmed newest order id 3309395 at 18:23Z"
+  },
+  "decision_log": {
+    "rows_written_by_this_fire": 0,
+    "why": "both rows for the audited trade already exist and are correct in mechanism: cloud/state/runs/2026-11-23/1245B_exec_LOW.csv (entry 3309379 fill 227.19, size 109, risk_realized 33.52, stop_mechanism watch_session) and 1319-LOW-watch-exit.csv (exit_price 227.33, exit_reason stop, names watcher session <QCA_SESSION_ID>). Nothing here rewrites a pushed row (pam-log: never rewrite, correct by appending) and no mechanism correction is due - a watch-fired market close is exactly stop.",
+    "gap_this_fire_closes": "the evidence defect itself: the 18:08:04Z LOW row recorded book F(incomplete_or_invalid_evidence order history pagination incomplete) + risk_observation_not_persisted; the observation published by this fire (risk-379d838e..., raw snapshot recon-1245B-LOW-postentry-182243-snapshot.json) passes with 70-row terminal history, so the LOW round trip now has hash-named immutable evidence."
+  }
+}

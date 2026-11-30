@@ -1,0 +1,80 @@
+{
+ "role": "pam-3-executor",
+ "mode": "MONITOR",
+ "account_id": "5830214",
+ "market": 100,
+ "session_date_et": "2026-11-19",
+ "tick_et": "2026-11-19T10:22 ET",
+ "label": "102249",
+ "action": "none",
+ "status": "CLEAN",
+ "clock": {
+  "entries_allowed": true,
+  "reason": "entry_window",
+  "close_out_et": "1545",
+  "flatten_due": false,
+  "date_specific_deadline": "none today (Nov25 13:45 / Nov27 12:45 not applicable)"
+ },
+ "book": {
+  "positions": 0,
+  "pending_orders": 0,
+  "history_rows": 20,
+  "history_pages": 1,
+  "has_more": false,
+  "all_terminal": true,
+  "last_fill_et": "2026-11-18 ~15:00 (pre-ET-midnight)",
+  "fills_since_et_midnight": 0,
+  "latest_order": "3301097 DOC probe status=5 cancelled cum_qty=0"
+ },
+ "nav": {
+  "broker_total_asset": "100041.536",
+  "opening_nav": "100041.536",
+  "peak_nav": "100041.536",
+  "daily_loss_fraction": "0",
+  "daily_limit": "0.02",
+  "portfolio_drawdown_fraction": "0",
+  "portfolio_limit": "0.05",
+  "daily_halted": false,
+  "portfolio_halted": false,
+  "flatten_required": false,
+  "liquidity_alert": false,
+  "initial_capital": "100000",
+  "account_return_since_start_pct": "0.04153600"
+ },
+ "quota": {
+  "close_order_slots": 196,
+  "executed_orders_lookback": 4,
+  "basis": "unique filled order IDs, conservative rolling window"
+ },
+ "protection": {
+  "open_qty": 0,
+  "stop_trigger": null,
+  "stop_mechanism": "none",
+  "target_order_id": null,
+  "sibling_cancelled": null,
+  "handed_off_at_et": null,
+  "book_after": "{\"ret_code\":0,\"ret_msg\":\"success\",\"data\":{\"positions\":[]}}",
+  "verified": true,
+  "note": "no open position and no resting order; searched *_exec.json and *_executor.json in cloud/state/runs/2026-11-19 - newest three (151156/151710/151930) all report open_qty 0, nothing to watch"
+ },
+ "evidence": {
+  "snapshot": "cloud/state/runs/2026-11-19/1022-exec-monitor-snapshot.json",
+  "snapshot_sha256": "55e9a0aae78dc59bf70e07660758c5646223be1268ef2c8b5d3cad71770751b9",
+  "risk_observation": "cloud/state/risk/risk-90d3a3dc1d3424b3f0f3b4e9dbc65177af14f0083c88b6e0cfba33a07ffc587c.json",
+  "observation_sha256": "90d3a3dc1d3424b3f0f3b4e9dbc65177af14f0083c88b6e0cfba33a07ffc587c",
+  "captured_at": "2026-11-19T15:22:22+00:00",
+  "valid_until": "2026-11-19T15:23:22+00:00",
+  "post_publish_check": {
+   "exit": 0,
+   "pass": true,
+   "observation_persisted": true,
+   "pushed": "7a5dcdabbcfeb9708113c69a88f19a8bb4e8a908",
+   "fetched_matches_remote": true,
+   "attempts": 2
+  },
+  "note": "attempt 1 died on a python NameError in the snapshot builder before any evidence was written; no broker re-read needed"
+ },
+ "orders_placed": [],
+ "no_entry_rule": "MONITOR never opens a position or places a target leg",
+ "friction_estimate_note": "no positions, so no open friction estimate; historical gross risk_realized unchanged"
+}

@@ -1,0 +1,143 @@
+{
+ "account_id": "5830214",
+ "calls": [
+  {
+   "args": {
+    "acc_id": "5830214"
+   },
+   "tool": "sim_trade_cash_info"
+  },
+  {
+   "args": {
+    "acc_id": "5830214",
+    "market": 100
+   },
+   "tool": "sim_trade_position_list"
+  },
+  {
+   "args": {
+    "acc_id": "5830214",
+    "market": 100,
+    "next_key": "",
+    "time_begin": 1795099728070632,
+    "time_end": 1795189728070632
+   },
+   "tool": "sim_trade_history_order_list"
+  },
+  {
+   "args": {
+    "code_list": [
+     "US.CRM",
+     "US.NOW"
+    ]
+   },
+   "tool": "quote_market_snapshot"
+  },
+  {
+   "args": {
+    "code": "US.NOW",
+    "num": 1
+   },
+   "tool": "quote_order_book"
+  },
+  {
+   "args": {
+    "code": "US.CRM",
+    "num": 1
+   },
+   "tool": "quote_order_book"
+  },
+  {
+   "args": {
+    "acc_id": "5830214",
+    "market": 100,
+    "order_type": 3,
+    "symbol": "US.NOW"
+   },
+   "tool": "sim_trade_max_buy_sell"
+  },
+  {
+   "args": {
+    "acc_id": "5830214",
+    "market": 100,
+    "order_type": 3,
+    "symbol": "US.CRM"
+   },
+   "tool": "sim_trade_max_buy_sell"
+  }
+ ],
+ "candidates": [
+  {
+   "atr20": "1.0476",
+   "book": "loose",
+   "direction": "short",
+   "entry": "91.8975",
+   "entry_order_type": "market",
+   "entry_place": "91.89",
+   "legs_flags": [],
+   "lp_distance_atr": null,
+   "lp_level": null,
+   "lp_source": null,
+   "lp_verified": false,
+   "quantity": 206,
+   "rationale": "UR short on signal bar 1795189500000 (10:45 ET), close 91.65, scan.py stop_mode=bar target_rr=2.0; atr20_exp=1.0476, flow=up, sma50=90.2489, close_position_in_range=0.2265; level=93.155 expansion_in_atr=5.25 pivot_offset=2 group_bars=None; sizing.py on NAV 99935, spread=None (unknown: preliminary, size is an upper bound); flags=preliminary_sizing; PRELIMINARY sizing only - not entry approval",
+   "scan_notional": 18929.34,
+   "setup_class": "UR",
+   "signal_bar_time_key_ms": 1795189500000,
+   "stop": "92.36",
+   "stop_trigger": "92.36",
+   "symbol": "US.NOW",
+   "target": "90.94",
+   "target_atr_distance": "0.9139938907980145093547155403",
+   "target_place": "90.94",
+   "ticker": "NOW",
+   "trend_state": null
+  },
+  {
+   "atr20": "1.6296",
+   "book": "loose",
+   "direction": "short",
+   "entry": "187.8825",
+   "entry_order_type": "market",
+   "entry_place": "187.88",
+   "legs_flags": [],
+   "lp_distance_atr": null,
+   "lp_level": null,
+   "lp_source": null,
+   "lp_verified": false,
+   "quantity": 85,
+   "rationale": "UR short on signal bar 1795189500000 (10:45 ET), close 186.89, scan.py stop_mode=bar target_rr=2.0; atr20_exp=1.6296, flow=down, sma50=187.7792, close_position_in_range=0.0579; level=189.72 expansion_in_atr=4.24 pivot_offset=2 group_bars=None; sizing.py on NAV 99935, spread=None (unknown: preliminary, size is an upper bound); flags=preliminary_sizing; PRELIMINARY sizing only - not entry approval",
+   "scan_notional": 15969.8,
+   "setup_class": "UR",
+   "signal_bar_time_key_ms": 1795189500000,
+   "stop": "189.015",
+   "stop_trigger": "189.01",
+   "symbol": "US.CRM",
+   "target": "184.765",
+   "target_atr_distance": "1.913046146293568973981345115",
+   "target_place": "184.77",
+   "ticker": "CRM",
+   "trend_state": null
+  }
+ ],
+ "captured_at": "2026-11-20T15:48:48.070632+00:00",
+ "compliance_max_age_seconds": "240",
+ "et_session_date": "2026-11-20",
+ "evidence_rules": [
+  "captured_at is stamped by this plan, immediately before the oldest call below; never edit it afterwards",
+  "issue every call in `calls` in one turn, in the order listed",
+  "sim_trade_max_buy_sell answers carry no symbol echo, so pairing is positional: the Nth answer file by mtime belongs to the Nth candidate; a shortfall is read as the tail calls having failed",
+  "quote_order_book answers are merged by code",
+  "fetch every order-history page until pagination.has_more is false",
+  "if a held or pending name has no quote row, decide asks for exactly those codes and this attempt buys nothing"
+ ],
+ "history_start": "2026-11-19T14:48:48.070632+00:00",
+ "market": 100,
+ "phase": "plan",
+ "plan_sha256": "367e5100a1f40539e345986133e2324f86bbd3b3395575be83a46939854f6924",
+ "produced_by": "gate_batch",
+ "schema": 1,
+ "signal_bar_et": null,
+ "signal_bar_time_key_ms": null,
+ "tick_label": "gate"
+}

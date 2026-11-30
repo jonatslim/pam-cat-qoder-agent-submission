@@ -1,0 +1,65 @@
+{
+  "role": "pam-2-lead",
+  "half": "B",
+  "label": "1400B",
+  "session_date_et": "2026-11-25",
+  "ts_utc": "2026-11-25T19:01:54Z",
+  "transport": {
+    "script_sha256": "161b56be5fee6fdf359d88fba99675380f970a43a26fc31a21893f93b4437c05",
+    "fetched_sha": "c38125c05cc82ce223e76f2a84d8a9e8f338d290",
+    "remote_sha": "c38125c05cc82ce223e76f2a84d8a9e8f338d290",
+    "mode": "deepened",
+    "source": "mount"
+  },
+  "clock": {
+    "command": "python3 scripts/compliance.py --mode clock",
+    "now_et": "2026-11-25T14:01:01-05:00",
+    "session_date_et": "2026-11-25",
+    "entries_allowed": false,
+    "reason": "outside_entry_window",
+    "entries_stop_et": "1300",
+    "close_out_et": "1345",
+    "flatten_due": true,
+    "blackout_status": "blocked",
+    "blackout_entries_blocked": true,
+    "blackout_events": [
+      {
+        "kind": "beige_book_day_flattens_1345",
+        "ts_et": "2026-11-25T14:00",
+        "window_et": "13:45 -> 14:15",
+        "star": 3
+      }
+    ]
+  },
+  "tick_path": "closed-entry-window short path: no kline calls, no scan, no lp_verify, no gate, no executor",
+  "scan": "not run (clock blocks entries for the rest of this early-flatten session: entries_stop_et 1300, close_out_et 1345)",
+  "gate": "not dispatched",
+  "executor": "not dispatched",
+  "label_source": "python3 scripts/wait_bar_close.py --half B printed 'NOWAIT the latest bar closed more than 30 s ago' then 'LABEL 1400B'",
+  "signal_bar_epoch": 1795633200,
+  "slice": {
+    "file": "cloud/state/runs/2026-11-25/scan_slice_2026-11-25.csv",
+    "rows": 120,
+    "names_in_my_block": 30,
+    "names": ["US.CEG","US.PWR","US.GLW","US.BA","US.WFC","US.FCX","US.TER","US.MCK","US.RTX","US.SBUX","US.SMCI","US.EOG","US.PFE","US.TGT","US.ADBE","US.RCL","US.CMI","US.ABT","US.LMT","US.VZ","US.DHR","US.HON","US.UNP","US.CVS","US.ACN","US.SCHW","US.BSX","US.COP","US.VRTX","US.HPQ"]
+  },
+  "book": {
+    "acc_id": "5830214",
+    "market": 100,
+    "evidence": "fresh read at 14:01 ET (sim_trade_position_list + sim_trade_history_order_list), this lead's own read, not a monitor shard",
+    "positions": [
+      {"symbol": "TSLA", "qty": "0", "mv": "0"},
+      {"symbol": "NVDA", "qty": "0", "mv": "0"},
+      {"symbol": "CRWD", "qty": "0", "mv": "0"}
+    ],
+    "flat": true,
+    "resting_orders": "none - newest order NVDA 3313044 create_time 2026-11-25T13:45:27 ET status 4 (filled); no status 1/2/3 row on the newest page",
+    "close_out": "13:45 ET deadline flatten already executed by the per-position watch sessions: CRWD 3313026 13:38:31 x9, TSLA 3313032 13:40:46 x7, NVDA 3313044 13:45:27 x11, all status 4"
+  },
+  "risk_journal": "no entry/gate batch this tick, so no new observation produced; nothing to record",
+  "flatten_due_handling": "flatten_due=true from the clock, but the session close-out is COMPLETE and independently confirmed by the book read above (flat, no residual, no resting order), so no risk-reducing close remains and no executor was dispatched",
+  "reconcile": "not dispatched - no order was placed or amended by this tick, the close-out legs are all terminal status 4, and the book reads flat on fresh evidence",
+  "report": "not dispatched, empty tick, heartbeat row folded by the next report stage",
+  "params_note": "clone params at c38125c0: books_allowed=strict, scan_slice_size=120, lp_pool_size=12, gate_max_candidates=5, pipeline_slots=5, slot_pct_nav=25, entry_order_type=market, exec_fast_path=1, compliance_max_age_seconds=480. Mounted /data/workspace/pam_params.csv still differs (scan_slice_size=480, pipeline_leads=8, gate_max_candidates=2, lp_pool_size=20, pipeline_slots=2, slot_pct_nav=6); the fetched clone was used, per ground rule 1/5. scan_slice.py --half B returned 30 of 120 rows, i.e. a 4-way cut, while only leads A and B have fired today (0930-1345) - ranks 61-120 were not scanned by either lead; flagged, not acted on.",
+  "outcome": "no signal, no entry, book flat, tick complete"
+}

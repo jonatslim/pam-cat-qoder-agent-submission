@@ -1,0 +1,86 @@
+{
+  "role": "pam-2-lead (half A, chain AB)",
+  "tick_label": "1230A",
+  "et_session_date": "2026-11-25",
+  "ts_utc": "2026-11-25T17:35:57Z",
+  "transport": {
+    "fetched_sha": "b45b900d9ec47969e9fce81de58d96a003f87669",
+    "mode": "ff (re-used session, pam_state.sh --fetch-only)",
+    "remote_sha_at_fetch": "b45b900d9ec47969e9fce81de58d96a003f87669"
+  },
+  "compliance_clock": {
+    "entries_allowed": true,
+    "now_et": "2026-11-25T12:30:15-05:00",
+    "entries_stop_et": "1300",
+    "close_out_et": "1345",
+    "flatten_due": false,
+    "blackout": {
+      "status": "open",
+      "entries_blocked": false
+    },
+    "source": "scripts/compliance.py --mode clock exit=0"
+  },
+  "label_source": "scripts/wait_bar_close.py --half A printed: WAIT 11.3 s for the 1230 bar + 30 s (now 12:30:18 ET) / LABEL 1230A",
+  "scan": {
+    "tool": "scripts/scan_slice.py inline (no pam-scan child)",
+    "coverage": "screened 60 / not screened 418 of 478 orderable names",
+    "signal_bar_time_key_ms": 1795627800,
+    "signal_bar_et": "2026-11-25 12:30:00 ET",
+    "names_scanned": 60,
+    "names_missing_bars": 0,
+    "candidate_count": 0,
+    "reject_breakdown": {
+      "current_bar_is_not_an_EXE_sign": 12,
+      "no_setup_pattern_completed": 48
+    },
+    "nav_usd_in_totals": 99935,
+    "throttle": "ret_code -11 rate limit exceeded hit 10 of 60 klines in the 4th round (MA STX GILD APP CRM MPWR MS AMGN PG CVX); one 48 s backoff, all 10 returned ret_code 0; 60/60 harvested, scan printed missing=0",
+    "stale_payload_check": "printed signal_bar 1795627800000 = the 12:30 bar, matches the label - not a 12:15 re-scan",
+    "shards": [
+      "cloud/state/runs/2026-11-25/1230A-scan.json",
+      "cloud/state/runs/2026-11-25/1230A-candidates.json"
+    ]
+  },
+  "lp_verify": "not run - candidates file is empty (0 candidates), nothing to verify; strict-only policy so no loose names carried forward",
+  "gate": "not dispatched - 0 candidates; gate_batch --phase plan would print 0 broker calls",
+  "executor": "not dispatched - no candidate ready",
+  "reconcile": "not dispatched - no order placed or amended this tick",
+  "report": "not dispatched, empty-candidate tick; heartbeat row folded by the next report stage (pam_ledger.py --fold, idempotent)",
+  "rule15_batch": {
+    "performed": false,
+    "rationale": "no approval sought this tick, so no entry-pass was needed; republishing a lead book snapshot adds a 10th same-day baseline (2026-11-25 already has 9 by 10:31 ET - conflicting-opening-nav defect, entries blocked account-wide). Newest remote observation (1215A batch, cloud/state/risk/risk-8508e7d4...json): captured_at 2026-11-25T17:22:35Z, nav 99392.776, opening_nav 99303.696, daily_halt_latched false, baseline_eligible true -> no daily/portfolio halt in force as of 12:22 ET.",
+    "flatten_due_check": "compliance --mode clock: close_out_et 1345, flatten_due false at 12:30 ET; entries stop 1300 ET - next ticks must not place entries after 1300"
+  },
+  "book_read_at_tick": {
+    "source": "step-3 sim_trade_position_list + sim_trade_history_order_list (acc 5830214, market 100; history page1 has_more=true next_key=3305471, page2 has_more=false, every row status 4 or 5)",
+    "flat": false,
+    "resting_orders": 0,
+    "positions": [
+      {
+        "symbol": "US.NVDA",
+        "qty": 11,
+        "avg_price": 164.715,
+        "unrealized": -225.665
+      },
+      {
+        "symbol": "US.CRWD",
+        "qty": -9,
+        "avg_price": 205.54,
+        "unrealized": 49.23
+      },
+      {
+        "symbol": "US.TSLA",
+        "qty": 7,
+        "avg_price": 388.46,
+        "unrealized": -148.47
+      }
+    ],
+    "slots": "3 of 5 half-A slots held by my own block names (NVDA, CRWD, TSLA are all in half A)"
+  },
+  "relay_chain_AB": "python3 /data/workspace/pam_relay.py tick --half B --chain AB --tick-file /data/workspace/tick_prompt.txt -> RELAY SENT <QCA_SESSION_ID> HTTP 200 age_m=12 ; fired the instant scan_slice.py returned (0 candidates -> no lp_verify to wait for), before heartbeat/shard, once, not retried",
+  "errors_and_notes": [
+    "tool-name slip this tick: one turn issued 15 kline calls as mcp__moomoo_mcp__quote_cur_kline (underscore) and every call came back 'Tool ... does not exist in this session's tool set'; no broker traffic was sent, retried immediately with the registered name mcp__moomoo-mcp__quote_cur_kline. Recorded because the standing instruction says bare names while this session only registers the mcp__moomoo-mcp__* spelling.",
+    "no credentials echoed; no order tools used (none are granted to this lead).",
+    "carried-position stop/target legs remain owned by their per-position pam-watch sessions; this tick placed, amended or cancelled nothing."
+  ]
+}

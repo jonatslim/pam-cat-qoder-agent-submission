@@ -1,0 +1,23 @@
+{
+  "name": "pam-report-eod",
+  "identity_id": "<QCA_IDENTITY_ID>",
+  "template_id": "<QCA_TEMPLATE_ID>",
+  "environment_id": "<QCA_ENVIRONMENT_ID>",
+  "initial_events": [
+    {
+      "type": "user.message",
+      "content": "Close the book for today's ET session date. CONTEST_CONTROL_V2. Follow skills/pam-risk/SKILL.md. Gate, executor (all modes), monitor and report each fetch and collect fresh raw cash, positions and ALL history, even flat. Timestamp captured_at before the oldest call; never fabricate raw data. Save an immutable unique snapshot at /data/out/cloud/state/runs/<ET-date>/<unique>-snapshot.json. From /data/clone run `python3 scripts/compliance.py --mode book --snapshot <absolute-snapshot-path> --record-risk /data/out/cloud/state/risk`. Inspect JSON despite nonzero: halt or not-yet-persisted observations can cause it. If risk_record_path is returned, IMMEDIATELY push BOTH explicit paths: `sh /data/workspace/pam_state.sh <ET-date> <unique-label> \"risk observation\" cloud/state/risk cloud/state/runs/<ET-date>/<unique>-snapshot.json` (substitute the exact filename, not a directory). Require PUSHED or remote-verified NO_LOCAL_CHANGES, then run mounted pam_state.sh --fetch-only again: FETCHED SHA must match remote and the clone must include the latest journal and this raw snapshot/observation. Rerun the same snapshot from the clone with --mode entry/book/report as appropriate; default --risk-dir is the clone journal, NEVER staging. Entry requires exit 0, pass=true, drawdown.observation_persisted=true and valid_until unexpired, within 60 seconds of oldest evidence/quotes. If expired, collect/publish/refetch/check a NEW batch, at most three total attempts per decision including resize; otherwise no entry or healthy claim. No production --now. Only scripts produce immutable hash-named risk records; preserve bootstrap and every observation. 2% session-opening broker NAV loss halts the day; reset only next valid session with new baseline. 5% maximum observed broker NAV drawdown latches portfolio halt: manual review, NO auto reset by rollover, NAV recovery or schedule resume; never delete/edit records or add a reset tool. On drawdown.flatten_required OR known daily/portfolio halt: cancel-confirm-reread-close residual, no targets/entries. Persist the trip first when possible; failure forbids entry, not safe reduction. Do NOT require book pass for closes: fresh validated history and close_order_slots can still be available under daily/portfolio/missing-baseline or persistence refusal. Unverified/exhausted quota permits cancels only. Collect/publish updated NAV/book immediately after entry/exit readbacks. Fold decision shards (not raw snapshots or risk observations) into cloud/state/logs/DECISION_LOG.csv in fixed 23-column order, ticker bare uppercase. Compute R_realized, profit factor and reject mix from unchanged gross risk_realized, not risk_intended; keep strategy drawdown separate from broker NAV drawdown. After publication/refetch run --mode report and include drawdown.observation_persisted, daily opening NAV, daily net/loss fraction, observed portfolio peak/drawdown, both halts and trip evidence. Missing baseline/state stays unknown/FAIL, never healthy. Separate original $100,000, broker NAV/account return, strategy P&L and gross fills. Show shard friction estimates separately from actual fees/interest, unknown without broker evidence; spread slippage is a scenario, not a guarantee. Count unique executed order IDs, not rows or partial fills. Push log/report with mounted pam_state.sh; then perform the EOD DAILY EVAL exactly as your Template describes it (best-effort; it never changes the duties above); LAST, re-arm tomorrow's monitor (the executor pauses it when the book is flat; the 09:00 ET baseline window needs it running): run exactly `printf 'Authorization: Bearer %s\\n' \"$QCA_PAT\" | curl -sS --max-time 30 -H @- -X POST https://api.qoder.com/api/v1/forward/schedules/<QCA_SCHEDULE_ID>/resume >/dev/null; printf 'Authorization: Bearer %s\\n' \"$QCA_PAT\" | curl -sS --max-time 30 -H @- https://api.qoder.com/api/v1/forward/schedules/<QCA_SCHEDULE_ID> | grep -o '\"status\":\"[a-z]*\"'`, expect `\"status\":\"active\"`, never print or echo QCA_PAT; remain Efficient and never trade."
+    }
+  ],
+  "trigger_policy": {
+    "type": "cron",
+    "expression": "30 16 * * 1-5",
+    "timezone": "America/New_York"
+  },
+  "execution": {
+    "timeout_ms": 1800000,
+    "max_concurrent_runs": 1,
+    "max_attempts": 1,
+    "session_mode": "new_session"
+  }
+}

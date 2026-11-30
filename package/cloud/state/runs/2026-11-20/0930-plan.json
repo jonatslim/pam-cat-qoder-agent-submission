@@ -1,0 +1,143 @@
+{
+ "account_id": "5830214",
+ "calls": [
+  {
+   "args": {
+    "acc_id": "5830214"
+   },
+   "tool": "sim_trade_cash_info"
+  },
+  {
+   "args": {
+    "acc_id": "5830214",
+    "market": 100
+   },
+   "tool": "sim_trade_position_list"
+  },
+  {
+   "args": {
+    "acc_id": "5830214",
+    "market": 100,
+    "next_key": "",
+    "time_begin": 1795095212769936,
+    "time_end": 1795185212769936
+   },
+   "tool": "sim_trade_history_order_list"
+  },
+  {
+   "args": {
+    "code_list": [
+     "US.AVGO",
+     "US.DIS"
+    ]
+   },
+   "tool": "quote_market_snapshot"
+  },
+  {
+   "args": {
+    "code": "US.AVGO",
+    "num": 1
+   },
+   "tool": "quote_order_book"
+  },
+  {
+   "args": {
+    "code": "US.DIS",
+    "num": 1
+   },
+   "tool": "quote_order_book"
+  },
+  {
+   "args": {
+    "acc_id": "5830214",
+    "market": 100,
+    "order_type": 3,
+    "symbol": "US.AVGO"
+   },
+   "tool": "sim_trade_max_buy_sell"
+  },
+  {
+   "args": {
+    "acc_id": "5830214",
+    "market": 100,
+    "order_type": 3,
+    "symbol": "US.DIS"
+   },
+   "tool": "sim_trade_max_buy_sell"
+  }
+ ],
+ "candidates": [
+  {
+   "atr20": "3.3939",
+   "book": "loose",
+   "direction": "short",
+   "entry": "347.695",
+   "entry_order_type": "market",
+   "entry_place": "347.69",
+   "legs_flags": [],
+   "lp_distance_atr": null,
+   "lp_level": null,
+   "lp_source": null,
+   "lp_verified": false,
+   "quantity": 63,
+   "rationale": "FS-continuation short on signal bar 1795122000000 (16:00 ET), close 346.65, scan.py stop_mode=bar target_rr=2.0; atr20_exp=3.3939, flow=down, sma50=353.1678, close_position_in_range=0.1528; level=348.97 expansion_in_atr=None pivot_offset=None group_bars=3; sizing.py on NAV 99935, spread=None (unknown: preliminary, size is an upper bound); flags=preliminary_sizing; PRELIMINARY sizing only - not entry approval",
+   "scan_notional": 21904.47,
+   "setup_class": "FS-continuation",
+   "signal_bar_time_key_ms": 1795122000000,
+   "stop": "349.21",
+   "stop_trigger": "349.21",
+   "symbol": "US.AVGO",
+   "target": "344.09",
+   "target_atr_distance": "1.062199829105159256312796488",
+   "target_place": "344.09",
+   "ticker": "AVGO",
+   "trend_state": null
+  },
+  {
+   "atr20": "0.5589",
+   "book": "loose",
+   "direction": "short",
+   "entry": "120.5875",
+   "entry_order_type": "market",
+   "entry_place": "120.58",
+   "legs_flags": [],
+   "lp_distance_atr": null,
+   "lp_level": null,
+   "lp_source": null,
+   "lp_verified": false,
+   "quantity": 273,
+   "rationale": "FS-continuation short on signal bar 1795122000000 (16:00 ET), close 120.25, scan.py stop_mode=bar target_rr=2.0; atr20_exp=0.5589, flow=down, sma50=121.3681, close_position_in_range=0.0; level=120.8 expansion_in_atr=None pivot_offset=None group_bars=3; sizing.py on NAV 99935, spread=None (unknown: preliminary, size is an upper bound); flags=preliminary_sizing; PRELIMINARY sizing only - not entry approval",
+   "scan_notional": 32918.34,
+   "setup_class": "FS-continuation",
+   "signal_bar_time_key_ms": 1795122000000,
+   "stop": "120.935",
+   "stop_trigger": "120.93",
+   "symbol": "US.DIS",
+   "target": "119.565",
+   "target_atr_distance": "1.829486491322240114510645912",
+   "target_place": "119.57",
+   "ticker": "DIS",
+   "trend_state": null
+  }
+ ],
+ "captured_at": "2026-11-20T14:33:32.769936+00:00",
+ "compliance_max_age_seconds": "120",
+ "et_session_date": "2026-11-20",
+ "evidence_rules": [
+  "captured_at is stamped by this plan, immediately before the oldest call below; never edit it afterwards",
+  "issue every call in `calls` in one turn, in the order listed",
+  "sim_trade_max_buy_sell answers carry no symbol echo, so pairing is positional: the Nth answer file by mtime belongs to the Nth candidate; a shortfall is read as the tail calls having failed",
+  "quote_order_book answers are merged by code",
+  "fetch every order-history page until pagination.has_more is false",
+  "if a held or pending name has no quote row, decide asks for exactly those codes and this attempt buys nothing"
+ ],
+ "history_start": "2026-11-19T13:33:32.769936+00:00",
+ "market": 100,
+ "phase": "plan",
+ "plan_sha256": "782e9bcc2630803daaae16739221cc32dd289712922236d8a2aad5fc6ecd6f75",
+ "produced_by": "gate_batch",
+ "schema": 1,
+ "signal_bar_et": null,
+ "signal_bar_time_key_ms": null,
+ "tick_label": "gate"
+}

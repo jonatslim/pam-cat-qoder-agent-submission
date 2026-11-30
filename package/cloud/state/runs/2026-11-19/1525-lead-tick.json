@@ -1,0 +1,94 @@
+{
+  "role": "pam-lead",
+  "mode": "inline_tick",
+  "fire": "late fire inside the 15:15 ET bar",
+  "tick_label": "1515",
+  "et_session_date": "2026-11-19",
+  "ts_utc": "2026-11-19T20:25:11Z",
+  "signal_bar_et": "2026-11-19 15:15:00 ET",
+  "signal_bar_time_key_ms": 1795119300000,
+  "outcome": "NO_WORK_ALREADY_COMMITTED - the last closed M15 bar (1515) was already scanned, gated-by-absence, heartbeated and pushed by the earlier 15:15 fire; this fire produced no new evaluation, no order and no child session",
+  "transport": {
+    "cmd": "sh /data/workspace/pam_state.sh --fetch-only",
+    "fetched_sha": "8b9815710de8ff3dc81c2258d6ff9e29c5d3c67e",
+    "remote_sha": "8b9815710de8ff3dc81c2258d6ff9e29c5d3c67e",
+    "match": true,
+    "fresh_clone": true
+  },
+  "compliance_clock": {
+    "cmd": "python3 scripts/compliance.py --mode clock (no --now), run from the fetched clone",
+    "exit": 0,
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "now_et": "2026-11-19T15:23:15.720633-05:00",
+    "entries_stop_et": "1530",
+    "close_out_et": "1545",
+    "flatten_due": false,
+    "blackout_status": "open",
+    "blackout_entries_blocked": false,
+    "blackout_events": []
+  },
+  "why_the_scan_was_not_rerun": {
+    "bar_already_evaluated": "At the 15:23:15 ET clock the newest CLOSED M15 bar is 15:15. The fetched remote at 8b98157 already carries that tick's complete, committed evidence: cloud/state/runs/2026-11-19/1515-scan.json, 1515-candidates.json, 1515_heartbeat.csv and 1515-lead-tick.json (prior fire: fetched 60fb2bf, ts 2026-11-19T20:18:53Z, candidate_count 0, coverage scanned=15 missing=0 signals=0).",
+    "entry_unreachable_before_the_stop": "Only ~6 minutes separated the clock check from entries_stop_et 1530. A fresh scan harvest, lp_verify, the two gate_batch phases and the executor's own fresh --mode entry collect/publish/refetch/check cycle cannot fit in that time, and the approval carries a 60-second valid_until, so any verdict produced would lapse into entry_window_closed. A bar whose signal cannot legally reach an order is not a reason to re-evaluate it.",
+    "no_next_bar_available": "The 1530 bar closes at 15:30:00 ET, exactly at entries_stop_et; per D3 a tick may not fire until 30 s after the close, i.e. 15:30:30, by which time compliance reports the entry window CLOSED. 15:15 is therefore the last entry-evaluable bar of this session and it is done.",
+    "duplicate_row_risk": "Re-running tick_heartbeat.py for label 1515 would write a second, later row for a signal bar that already holds its DECISION_LOG row (N52 is satisfied by the committed 1515_heartbeat.csv). Nothing is gained and the ledger is polluted."
+  },
+  "params_read_from_clone": {
+    "source": "cloud/state/inputs/pam_params.csv at 8b98157 (authoritative; the mounted /data/workspace copy is stale - it is missing scan_slice_size, scan_bars_keep, scan_kline_num, scan_calls_per_turn, scan_readback_turns, books_allowed, capacity_hold_bars, entry_order_type and entry_max_drift_atr)",
+    "entry_window_start_et": "0930",
+    "entry_window_end_et": "1530",
+    "close_out_et": "1545",
+    "scan_slice_size": 15,
+    "scan_kline_num": 370,
+    "books_allowed": "strict|loose",
+    "entry_order_type": "market",
+    "sim_account_id": "5830214"
+  },
+  "slice": {
+    "file": "cloud/state/runs/2026-11-19/scan_slice_2026-11-19.csv",
+    "pre_frozen": true,
+    "size": 15,
+    "symbols": ["US.NVDA", "US.MU", "US.AMD", "US.AAPL", "US.SNDK", "US.MSFT", "US.GOOGL", "US.AMZN", "US.AVGO", "US.GOOG", "US.TSLA", "US.PANW", "US.META", "US.INTC", "US.WMT"],
+    "note": "read only, not consumed by a scan this fire; scan_slice_2026-11-19_full60.csv ignored per the inline tick rule"
+  },
+  "data_calls": {
+    "quote_cur_kline": "none this fire (no scan run)",
+    "quote_market_snapshot": "none this fire",
+    "account_reads": "sim_trade_position_list, sim_trade_cash_info and sim_trade_history_order_list (one page, has_more false) on acc_id 5830214 / market 100 - read-only flat-book verification, raw responses preserved verbatim in cloud/state/runs/2026-11-19/1525-lead-verification-raw.json; NOT a compliance evidence batch and no captured_at stamped on them"
+  },
+  "book": {
+    "flat": true,
+    "open_positions": 0,
+    "resting_orders": 0,
+    "fills_today": 0,
+    "nav": "100041.536",
+    "mv": "0",
+    "hold": "0",
+    "fresh_lead_read": "positions [], total_asset 100041.536, one history order (DOC probe 3301097) status 5 cancelled terminal",
+    "committed_monitor_evidence": "cloud/state/runs/2026-11-19/m1920_monitor_executor.json (open 0, resting 0, nav 100041.536, monitor CLEAN) with raw book snapshots m200216-book-snapshot.json and m200636-snapshot.json (positions [], total_asset 100041.536) - agrees with the fresh read"
+  },
+  "halts_and_flags": {
+    "daily_halt": false,
+    "portfolio_halt": false,
+    "flatten_required": false,
+    "unconfirmed_readback": false,
+    "persistence_failure_at_write_time": false,
+    "risk_journal_write_this_tick": false,
+    "evidence": "latest cloud/state/risk observations (captured_at 17:36:02Z, 18:19:45Z, 18:53:12Z) all daily_halt_latched=false, baseline_eligible=true, nav 100041.536, opening_nav 100041.536; no 2% loss from the frozen session-opening NAV and no 5% peak drawdown",
+    "displaced_queue": "absent for 2026-11-19 - nothing waiting on R3/R6/R8 capacity"
+  },
+  "dispatches": {
+    "pam-1-scan": "not dispatched - slice already frozen and its 1515 tick already scanned and committed",
+    "pam-2-gate": "not dispatched - no new candidate exists to gate",
+    "pam-3-executor": "not dispatched - nothing cleared any gate and the entry window closes in ~6 minutes",
+    "reconcile": "not dispatched, book flat, no orders this tick, monitor owns stops",
+    "pam-4-report": "not dispatched, nothing placed, book flat; the 1515 heartbeat and this shard are folded by the next report stage"
+  },
+  "disagreements_recorded": [],
+  "orders_placed": 0,
+  "orders_amended": 0,
+  "orders_cancelled": 0,
+  "children_created": 0,
+  "next_expected_fire_duty": "After 15:30 ET the entry window is CLOSED: no new entry may be approved by any role. Remaining session duties are close-out (15:45 ET) and reporting, owned by pam-3-executor monitor/flatten and pam-4-report, not by a scan tick."
+}

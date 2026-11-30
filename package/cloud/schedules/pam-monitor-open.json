@@ -1,0 +1,23 @@
+{
+  "name": "pam-monitor-open",
+  "identity_id": "<QCA_IDENTITY_ID>",
+  "template_id": "<QCA_TEMPLATE_ID>",
+  "environment_id": "<QCA_ENVIRONMENT_ID>",
+  "initial_events": [
+    {
+      "type": "user.message",
+      "content": "MONITOR. Watch paper book 5830214 only. Fetch and run compliance.py --mode clock. CONTEST_CONTROL_V2. Follow skills/pam-risk/SKILL.md. Gate, executor (all modes), monitor and report each fetch and collect fresh raw cash, positions and ALL history, even flat. Timestamp captured_at before the oldest call; never fabricate raw data. Save an immutable unique snapshot at /data/out/cloud/state/runs/<ET-date>/<unique>-snapshot.json. From /data/clone run `python3 scripts/compliance.py --mode book --snapshot <absolute-snapshot-path> --record-risk /data/out/cloud/state/risk`. Inspect JSON despite nonzero: halt or not-yet-persisted observations can cause it. If risk_record_path is returned, IMMEDIATELY push BOTH explicit paths: `sh /data/workspace/pam_state.sh <ET-date> <unique-label> \"risk observation\" cloud/state/risk cloud/state/runs/<ET-date>/<unique>-snapshot.json` (substitute the exact filename, not a directory). Require PUSHED or remote-verified NO_LOCAL_CHANGES, then run mounted pam_state.sh --fetch-only again: FETCHED SHA must match remote and the clone must include the latest journal and this raw snapshot/observation. Rerun the same snapshot from the clone with --mode entry/book/report as appropriate; default --risk-dir is the clone journal, NEVER staging. Entry requires exit 0, pass=true, drawdown.observation_persisted=true and valid_until unexpired, within 60 seconds of oldest evidence/quotes. If expired, collect/publish/refetch/check a NEW batch, at most three total attempts per decision including resize; otherwise no entry or healthy claim. No production --now. Only scripts produce immutable hash-named risk records; preserve bootstrap and every observation. 2% session-opening broker NAV loss halts the day; reset only next valid session with new baseline. 5% maximum observed broker NAV drawdown latches portfolio halt: manual review, NO auto reset by rollover, NAV recovery or schedule resume; never delete/edit records or add a reset tool. On drawdown.flatten_required OR known daily/portfolio halt: cancel-confirm-reread-close residual, no targets/entries. Persist the trip first when possible; failure forbids entry, not safe reduction. Do NOT require book pass for closes: fresh validated history and close_order_slots can still be available under daily/portfolio/missing-baseline or persistence refusal. Unverified/exhausted quota permits cancels only. Collect/publish updated NAV/book immediately after entry/exit readbacks. At/after 09:00 ET on a valid session, flat/no pending/no fills since ET midnight allows the script to freeze the first persisted qualifying opening NAV. Late arrivals cannot clear a halt. No positions AND no resting orders permits monitor=CLEAN ONLY after healthy post-publish --mode book with drawdown.observation_persisted=true. No clone/cash/push shortcut; missing state/baseline or known halt is FAIL/HALT even flat. Enforce drawdown halts, date-specific flatten deadlines, liquidity alerts, missing protection and recorded stop breaches. Cancel competing legs, confirm terminal, reread residual positions and verify close_order_slots before closing. Search both *_exec.json and *_executor.json for protection. Never open, place a target, loop or sleep. Push action shards; only healthy unbreached protected positions may report HOLD with trigger/quote and no order. Remain Efficient."
+    }
+  ],
+  "trigger_policy": {
+    "type": "cron",
+    "expression": "*/1 22-23 * * 1-5",
+    "timezone": "Asia/Singapore"
+  },
+  "execution": {
+    "timeout_ms": 300000,
+    "max_concurrent_runs": 1,
+    "max_attempts": 1,
+    "session_mode": "new_session"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "mode": "reconcile",
+  "label": "r1345N-recon",
+  "session_id": "<QCA_SESSION_ID>",
+  "et_now": "2026-11-25T13:49:53-05:00",
+  "dispatch_reason": "tick-end audit after scheduled 1345 early-flatten (25 Nov) reported by clock 1345A",
+  "evidence": {
+    "captured_at": "2026-11-25T18:46:10+00:00",
+    "oldest_read_et": "13:46",
+    "valid_until": "2026-11-25T18:54:10+00:00",
+    "snapshot": "cloud/state/runs/2026-11-25/r1345N-recon-snapshot.json",
+    "snapshot_sha256": "7fd4494a4f60b5aa39e3defbb4543db7622779a0dccce768344374b6435f6ab8",
+    "risk_record": "cloud/state/risk/risk-34138d03c09f3fa2970272325181fcb4d161034780acd7f3e1918f0a363472d7.json",
+    "publish": "PUSHED 13cf93ee6b9fe8d2fe0577f5f6f755f9c25b259d",
+    "refetch": "FETCHED 13cf93ee6b9fe8d2fe0577f5f6f755f9c25b259d remote=13cf93ee6b9fe8d2fe0577f5f6f755f9c25b259d",
+    "note": "cash + positions are this session's fresh tool reads. History page 1 is the 3 flatten orders (3313044/3313032/3313026) whose full rows are byte-identical between this session's fresh read and the committed 1346N-watch-NVDA-exit blob (diffed before use); page 1 order_rows beyond those 3, and all of page 2 (34 older terminal rows, newest 3305491), come from this session's fresh sim_trade_history_order_list reads. No non-terminal order exists in either page."
+  },
+  "book": {
+    "acc_id": "5830214",
+    "market": 100,
+    "nav": "99450.605",
+    "balance": "99450.605",
+    "mv": "0",
+    "hold": "0",
+    "max_power_long": "198901.21",
+    "positions": [
+      {"symbol": "US.TSLA", "qty": "0", "mv": "0", "qty_avbl": "0", "profit": "-74.893", "today_turnover": "-48.433"},
+      {"symbol": "US.NVDA", "qty": "0", "mv": "0", "qty_avbl": "0", "profit": "-185.658", "today_turnover": "-82.973"},
+      {"symbol": "US.CRWD", "qty": "0", "mv": "0", "qty_avbl": "0", "profit": "6.705", "today_turnover": "54.585"}
+    ],
+    "residual_qty": 0,
+    "live_orders": [],
+    "history_pages": 2,
+    "history_complete": true,
+    "order_rows": 37,
+    "all_terminal": true
+  },
+  "today_flattens": [
+    {"order_id": "3313026", "symbol": "US.CRWD", "side": "buy", "qty": "9", "cum_qty": "9", "avg_fill": "204.795", "status": 4, "fill_et": "13:38", "text": "PAM watch-CRWD deadline flatten x9 (close_out 1345) sess <QCA_SESSION_ID>"},
+    {"order_id": "3313032", "symbol": "US.TSLA", "side": "sell", "qty": "7", "cum_qty": "7", "avg_fill": "377.761", "status": 4, "fill_et": "13:40", "text": "PAM watch-TSLA deadline flatten market close x7 (close_out 1345)"},
+    {"order_id": "3313044", "symbol": "US.NVDA", "side": "sell", "qty": "11", "cum_qty": "11", "avg_fill": "147.837", "status": 4, "fill_et": "13:45", "text": "PAM watch-NVDA deadline flatten x11 (close_out 1345 25Nov) sess <QCA_SESSION_ID>"}
+  ],
+  "exit_vocabulary_note": "all three closes were monitor/watch-submitted MARKET orders at or through the recorded levels on the deadline (close_out 1345, 25 Nov); mechanism is `flatten`, not `stop`; no close-side limit leg was filed, so no N84 flatten risk this cycle",
+  "checks": {
+    "mode_book_recheck_on_clone": "pass=true reject_reasons=[]",
+    "open_positions": 0,
+    "pending_orders": 0,
+    "close_order_slots": 197,
+    "drawdown": {
+      "observation_persisted": true,
+      "daily_halt_latched": false,
+      "portfolio_halted": false,
+      "flatten_required": false,
+      "portfolio_drawdown_fraction": "0.00605",
+      "portfolio_peak_nav": "100055.702",
+      "opening_nav": "99303.696",
+      "nav": "99450.605"
+    },
+    "clock": {
+      "session_date_et": "2026-11-25",
+      "flatten_due": true,
+      "deadline": "1345 ET (25 Nov early close, closed_dates.csv)",
+      "satisfied": true,
+      "blackout_entries_blocked": true,
+      "blackout_event": "beige_book_day_flattens_1345 macro star 3 window 13:45-14:15 ET"
+    },
+    "override_directive": "mode=none, close_all_positions=false, deadline_flatten_applies=true, kill_switches_apply=true, suppress_unmanaged_position_close=false",
+    "protection_records": "18 files in cloud/state/protection, all status=closed; none open while the broker holds no position, so nothing stale to close",
+    "watcher_ownership": "no open position, so no symbol is under a live pam-watch; nothing was closed or re-armed by this audit",
+    "entries": "none placed - RECONCILE mode, entries_blocked=true (blackout), flatten_due=true, and no watch-start issued (never watch a flat symbol)"
+  },
+  "verdict": "CLEAN-FLAT: book genuinely flat with no residual quantity and no resting/competing order; NAV 99450.605, 3 executed fills today all terminal, 0 pending, close_order_slots 197, no halt, drawdown persisted",
+  "verified": true
+}

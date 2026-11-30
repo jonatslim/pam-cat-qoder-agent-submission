@@ -1,0 +1,107 @@
+{
+  "role": "pam-2-lead tick shard",
+  "tick_label": "0945B",
+  "half": "B",
+  "et_session_date": "2026-11-23",
+  "produced_by": "pam-2-lead (inline tick: scan and gate performed by the lead itself, no pam-scan/pam-gate children)",
+
+  "transport": {
+    "fetch": "sh /data/workspace/pam_state.sh --fetch-only -> FETCHED e2b1099fd83ed91438b76cd6c8bfbf81f955e802 remote=e2b1099f... mode=tip kept=0",
+    "fetched_sha_equals_remote_sha": true,
+    "note": "tip was the lead's own 0930B commit"
+  },
+
+  "compliance_clock": {
+    "command": "python3 scripts/compliance.py --mode clock",
+    "exit": 0,
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "now_et": "2026-11-23T09:47:17.278156-05:00",
+    "session_date_et": "2026-11-23",
+    "blackout": {"status": "open", "entries_blocked": false, "events": []},
+    "flatten_due": false,
+    "hold_overnight": true
+  },
+
+  "label_source": "python3 scripts/wait_bar_close.py --half B -> 'NOWAIT the latest bar closed more than 30 s ago', 'LABEL 0945B' (one call, no hand-derived label, no wait for a later bar)",
+  "already_evaluated_check": "no cloud/state/runs/2026-11-23/0945B-scan.json existed in the fetched clone, so this bar was not yet evaluated",
+
+  "universe": {
+    "slice_file": "cloud/state/runs/2026-11-23/scan_slice_2026-11-23.csv",
+    "slice_size": 480,
+    "orderable": 478,
+    "pipeline_leads": 8,
+    "block": "half B, obtained from ONE command: python3 scripts/scan_slice.py --slice-file ... --half B --print-names (60 names)",
+    "params_source": "cloud/state/inputs/pam_params.csv in the fetched clone"
+  },
+
+  "scan": {
+    "mode": "inline (no pam-scan child dispatched)",
+    "command": "python3 scripts/scan_slice.py --tick 0945B-scan --date 2026-11-23 --half B --slice-file /data/clone/cloud/state/runs/2026-11-23/scan_slice_2026-11-23.csv --out /data/out/cloud/state/runs/2026-11-23/0945B-scan.json --candidates-out /data/out/cloud/state/runs/2026-11-23/0945B-candidates.json",
+    "coverage": "screened 60 / not screened 418 of 478 orderable names",
+    "signal_bar": "1795445100000 (2026-11-23 09:45:00 ET)",
+    "scanned": 60,
+    "missing_bars": 0,
+    "signals": 4,
+    "rejected_names": 56,
+    "reject_breakdown": {
+      "current_bar_is_not_an_EXE_sign": 23,
+      "no_setup_pattern_completed": 33
+    },
+    "signals_detail": [
+      {"symbol": "US.MRNA", "setup_class": "DR", "direction": "long", "entry": 207.05, "zone": [207.05, 211.8196], "stop": 202.2805, "target": 220.7795, "qty": 20, "risk": 95.39},
+      {"symbol": "US.DASH", "setup_class": "DR", "direction": "long", "entry": 160.135, "zone": [160.135, 161.76], "stop": 158.51, "target": 164.09, "qty": 39, "risk": 63.57},
+      {"symbol": "US.VZ", "setup_class": "UR", "direction": "short", "entry": 46.03, "zone": [45.785, 46.03], "stop": 46.275, "target": 45.595, "qty": 135, "risk": 33.08},
+      {"symbol": "US.DE", "setup_class": "DR", "direction": "long", "entry": 622.415, "zone": [622.415, 625.69], "stop": 619.14, "target": 631.44, "qty": 10, "risk": 32.80}
+    ],
+    "sizing_note": "PRELIMINARY fee+spread estimate only, NOT approval",
+    "totals": {"candidate_count": 4, "gross_notional_usd": 22824.71, "gross_risk_realized_usd": 224.84, "nav_usd": 99935}
+  },
+
+  "htf_lp_verification": {
+    "mode": "inline by the lead; history pulls in ONE turn holding only quote_history_kline calls, lp_verify in the NEXT turn",
+    "pulls": "per candidate: daily {ktype 2, num 250, autype 1, end 2026-11-23} with NO start, and H1 {ktype 9, num 370, autype 1, end 2026-11-23, start 2026-08-25}; 8/8 succeeded, all arrived as payload files",
+    "command": "python3 scripts/lp_verify.py --candidates /data/out/cloud/state/runs/2026-11-23/0945B-candidates.json --params /data/clone/cloud/state/inputs/pam_params.csv --out /data/out/cloud/state/runs/2026-11-23/0945B-candidates-lp.json",
+    "verdict_verbatim": "wrote /data/out/cloud/state/runs/2026-11-23/0945B-candidates-lp.json: 0 strict / 4 loose of 4; strict-only: 0 go to the gate, 4 dropped or deferred",
+    "reasons_verbatim": [
+      "MRNA long loose - no live unbreached low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+      "DASH long loose - no live unbreached low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+      "VZ short loose - no live unbreached high swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+      "DE long loose - no live unbreached low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it"
+    ],
+    "candidates_in": 4,
+    "codes_with_series": ["US.DASH", "US.DE", "US.MRNA", "US.VZ"],
+    "min_bars_required": {"H1": 60, "M15": 20, "daily": 60},
+    "bars_zero_reported": false,
+    "strict_only": true,
+    "strict": 0,
+    "deferred_not_gated": ["US.MRNA", "US.DASH", "US.VZ", "US.DE"],
+    "script_note_verbatim": "mcp_4f7699755b0c4410c0b063b4.txt holds no kline rows (that file is the quote_market_snapshot answer, not a kline frame; harmless)",
+    "gate_route": "0 strict candidates under books_allowed=strict -> treated as the empty-tick short path per the inline procedure step 5; the loose names are in deferred_not_gated and were NOT gated"
+  },
+
+  "book": {
+    "account": "acc_id 5830214, market 100 (sim_trade_* family only; no account_*/crypto_* call was made)",
+    "positions": [],
+    "history_orders": "50 rows in the window 2026-11-17..2026-11-23, every one terminal (status 4 filled or 5 cancelled); page 2 returned orders=[] with has_more=false",
+    "live_orders": 0,
+    "flat": true,
+    "flatness_evidence": "this step-3 read, not a monitor shard"
+  },
+
+  "verdicts": {
+    "gate": "not dispatched - lp_verify reports 0 strict candidates under books_allowed=strict (4 signals all loose, held in deferred_not_gated and never gated); empty-tick short path per inline procedure step 5",
+    "executor": "not dispatched - no gate-ready candidate",
+    "reconcile": "not dispatched - no order was placed or amended this tick and the book read is flat",
+    "report": "not dispatched, empty tick, heartbeat row folded by the next report stage"
+  },
+
+  "operational_findings": [
+    "Shared-login quote throttle again bound the tick: batches of 5-6 quote_cur_kline calls succeeded, then ret_code -11 rate_limited (retry after 2..21 s) on the rest. 60/60 M15 klines plus the snapshot and the 8 HTF pulls were obtained by pacing with sleep turns honouring each retry-after; the 'ONE assistant turn' ideal in the procedure was not physically achievable on this login with 8 leads.",
+    "Stale-payload hygiene: the 61 /tmp/tool-outputs payload files from the 0930B tick were moved to /tmp/pam_stale/0930B/ BEFORE this harvest, because scan_slice trims by the modal newest time_key across whatever files it finds and leaving Friday's 16:00-bar payloads in place risked re-evaluating the wrong bar. Confirmed by the scan shard: every per_name newest_bar_time_key_ms = 1795445100000 (2026-11-23 09:45 ET), names_missing_bars=[].",
+    "tick_heartbeat.py row wording: it prints 'scan signals 0 of 60' because 0 candidates reached the gate. That is a wording artefact, not a fact about the tape - the scan produced 4 signals which lp_verify deferred as loose. The true breakdown is carried in the row's rejects field (current_bar_is_not_an_EXE_sign=23, no_setup_pattern_completed=33, lp_deferred_loose_not_gated=4).",
+    "First tick of the session to carry live signals; the 0930B tick evaluated Friday's 16:00 close bar and produced none, as expected."
+  ],
+
+  "next_tick_hint": "signal bar should advance to the 1000 ET bar at the next tick; watch whether any of MRNA/DASH/VZ/DE re-form at an HTF pool, and note that 4 loose signals against 0 strict means books_allowed=strict is currently the binding filter, not the scanner"
+}

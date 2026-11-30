@@ -1,0 +1,137 @@
+{
+  "role": "pam-4-report",
+  "et_session_date": "2026-11-18",
+  "tick_label": "1545",
+  "tick_et": "2026-11-18T15:45",
+  "tick_utc": "2026-11-18T20:45:39Z",
+  "run_fired_et": "2026-11-18T15:45:39-05:00",
+  "action": "CLOSE_OUT_TICK_REPORT_NO_CANDIDATES",
+  "delegation": {
+    "push_owner": "pam-lead",
+    "push_run_by_this_role": false,
+    "staged_only_under": "/data/out",
+    "transport_state_from_lead": "FETCHED 4bdbe10b3913f0312f56ca83284880927eba3aeb; origin/main since moved to eca9170 (added only cloud/state/runs/2026-11-18/1545_executor.json)"
+  },
+  "session_gate": {
+    "source": "cloud/state/inputs/closed_dates.csv",
+    "et_session_date": "2026-11-18",
+    "kind": "normal",
+    "entries_stop_et": "1530",
+    "close_out_et": "1545",
+    "note": "full session",
+    "entries_open_at_tick": false,
+    "minutes_past_entries_stop": 15,
+    "reason": "entry window closed (entries_stop_et 1530) - not a rule reject"
+  },
+  "pipeline": {
+    "scan": "not dispatched",
+    "gate": "not dispatched",
+    "sizing_script_called": false,
+    "orders": null,
+    "candidates": 0,
+    "reason": "entries_stop_et 1530 ET had passed 15 min before the 15:45:39 ET fire, so pam-1-scan and pam-2-gate were not dispatched. R1-R8 were never evaluated this tick. scripts/sizing.py was not called because there was no setup to size; no number in this report was computed by hand in place of a script.",
+    "reconcile": "ran (clock-independent, mandatory) - see cloud/state/runs/2026-11-18/1545_reconcile.md"
+  },
+  "book": {
+    "account": "5830214",
+    "market": 100,
+    "account_type": 2,
+    "tool_family": "sim_trade_* only; no account_* call",
+    "flat_confirmed": true,
+    "open_positions": [],
+    "resting_orders": [],
+    "unresolved_fills": [],
+    "position_list_rows": 2,
+    "position_list_qty": "both qty=0 (WMT, META)",
+    "history_order_rows": 13,
+    "history_order_status_mix": "all terminal: 4 filled / 5 cancelled; zero rows in status 2 (resting)",
+    "order_status_semantics_source": "cloud/state/runs/2026-11-18/1430_gate.json (2=resting, 4=filled, 5=cancelled)",
+    "nav": 100041.536,
+    "cash": 100041.536,
+    "mv": 0,
+    "hold": 0,
+    "close_out_et_action": "flatten was a no-op; nothing open and nothing resting at 15:45 ET, confirmed by read"
+  },
+  "cash_floor": {
+    "cash_floor_usd": 5000,
+    "cash_floor_param": "cash_floor (pam_params.csv, R8)",
+    "satisfied": true,
+    "headroom_usd": 95041.536,
+    "note": "headroom derived as cash 100041.536 - floor 5000"
+  },
+  "session_pnl": {
+    "realized_today_gross": 110.162,
+    "components": [
+      {"ticker": "WMT", "orders": ["3299772 SELL 158 @ 127.435", "3299774 BUY 158 @ 126.82"], "realized": 97.17},
+      {"ticker": "META", "orders": ["3299822 BUY 56 @ 615.24", "3299828 exit filled 615.472 at 15:19:49 ET"], "realized": 12.992}
+    ],
+    "static_nav_basis": 99935,
+    "nav_minus_static_basis": 106.536,
+    "unitemized_fees_implied": 3.626,
+    "fees_note": "110.162 gross minus 106.536 NAV uplift; the API does not itemize fees, so this is a residual, not a verified fee figure",
+    "cash_since_1500_tick": 11.002
+  },
+  "session_stats": {
+    "decision_log_rows_after_this_tick": 5,
+    "evaluations_with_a_signal": 4,
+    "executed_round_trips": 2,
+    "gate_passed_but_unplaced": 2,
+    "r1_r8_rule_rejects": 0,
+    "no_candidate_ticks_logged": 1,
+    "R_realized_sum_logged_basis": 0.68912,
+    "R_realized_basis": "sized entry as logged (WMT 0.524, META 0.16512); rows are not rewritten",
+    "pf_contrib_sum": 65.36,
+    "profit_factor": null,
+    "profit_factor_note": "gross profit 65.36 (WMT 52.14 + META 13.22), gross loss 0.00 - PF is undefined with no losing bullet, reported as such rather than as infinity",
+    "expectancy_per_round_trip": 32.68,
+    "reject_mix": {
+      "rule_rejects_R1_R8": 0,
+      "clock_or_blackout_non_arrivals": 2,
+      "entry_window_non_arrival_no_candidates": 1,
+      "note": "no candidate was refused by a risk limit all session; every unplaced bullet failed on the clock, which is the distinction the audit trail exists to show"
+    },
+    "alternate_basis_note": "WMT on a fill basis (1500_reconcile.md D2): risk 54.51, R_realized 1.783, pf_contrib 97.17. Logged row kept as sized, per R5/§4 - both bases stated, neither silently substituted."
+  },
+  "decision_log": {
+    "rows_appended_this_tick": 1,
+    "folded_in_this_commit": [
+      {
+        "ticker": "WMT",
+        "order_id": "3299772",
+        "source_shard": "cloud/state/runs/2026-11-18/1430_exec_log.csv",
+        "why": "the executed WMT round trip had never reached logs/DECISION_LOG.csv (flagged by 1500_reconcile.md D3 and repeated by 1530_report.json); consolidating shards is pam-report's job, and the session R/PF numbers are not derivable without it. Folded verbatim - no field rewritten.",
+        "ordering_flag": "ts 2026-11-18T19:37:38Z predates the existing META row (20:15:27Z); appended rather than re-sorted, because a row another role produced is never moved or edited"
+      }
+    ],
+    "existing_rows_preserved_verbatim": 3,
+    "rows_rewritten_or_deleted": 0,
+    "ticker_sentinel_note": "the 1545 row uses ticker=NONE (bare upper, not a symbol) because no symbol was evaluated; the reason text lives in reason_if_rejected with rule_ref=entry_window, so the ticker column stays the join key the moomoo readback expects",
+    "open_item_not_actioned": "N91: the committed META row has exit_reason=stop for an exit that filled 1.40 above its trigger. pam-report does not rewrite another role's row; a correction row citing order 3299822 needs the lead's call because it moves win/loss attribution."
+  },
+  "disagreement_recorded_not_resolved": {
+    "subject": "book verifiability at the 1545 close-out",
+    "earlier_1545_fire": {
+      "commit": "eca9170",
+      "artifact": "cloud/state/runs/2026-11-18/1545_executor.json",
+      "book_after": "UNKNOWN - not read this fire",
+      "run_state": "FAILED-TO-EXECUTE (transport OK, tool channel absent)",
+      "needs_human": "Restore the moomoo MCP server ... Until a sim_trade_position_list read comes back flat, treat acc_id 5830214 as unverified.",
+      "edited_by_this_run": false
+    },
+    "this_1545_fire": {
+      "artifact": "cloud/state/runs/2026-11-18/1545_reconcile.md",
+      "book_after": "FLAT, read-verified: sim_trade_position_list 2 rows both qty=0, zero rows in status 2, cash_info 100041.536",
+      "supersedes": "the unverified-book flag; closed out by direct evidence, not by argument"
+    },
+    "reading": "two fires of the same tick disagreed because one had no tool channel and one did. The earlier refusal to size a flatten from a prior shard was correct at the time and stands as a correct refusal; it is superseded on the facts only."
+  },
+  "coverage_gap": "No scan at this tick by design - the entry window closes at entries_stop_et 1530 and this tick is the close_out tick. Coverage is intentionally blank; there was nothing to evaluate, reject or trade.",
+  "errors": [],
+  "out_files": [
+    "/data/out/cloud/state/logs/DECISION_LOG.csv",
+    "/data/out/cloud/state/runs/2026-11-18/1545_reconcile.md",
+    "/data/out/cloud/state/runs/2026-11-18/1545_report.json",
+    "/data/out/cloud/state/runs/2026-11-18/1545_report.md",
+    "/data/out/cloud/state/runs/2026-11-18/1545_report_log.csv"
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "role": "lead-B tick shard",
+  "tick_label": "1100B",
+  "half": "B",
+  "et_session_date": "2026-11-25",
+  "session_kind": "special early_flatten (entries_stop_et 1300, close_out_et 1345)",
+  "produced_at_utc": "2026-11-25T16:16:30Z",
+  "signal_bar": {
+    "time_key_ms": 1795622400000,
+    "et": "2026-11-25 11:00:00"
+  },
+  "transport": {
+    "script_sha256": "161b56be5fee6fdf359d88fba99675380f970a43a26fc31a21893f93b4437c05",
+    "step1_fetched": "954f065b3c433d9cc6aa407a870fad030e7f864b (remote=tip)",
+    "gate_batch_push": "6424eefa2c90a970d8e560551fb45e0d544e0feb (risk observation + ceg-a1-snapshot.json; already remote -> NO_LOCAL_CHANGES, verified)",
+    "executor_push": "5b86ff0d2461df1ce58c95ff81b9b47ab8377b34 (PUSHED)",
+    "final_fetched": "5b86ff0d2461df1ce58c95ff81b9b47ab8377b34 = remote",
+    "stale_head_used": false
+  },
+  "clock": {
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "now_et": "2026-11-25T11:04:56-05:00",
+    "entries_stop_et": "1300",
+    "close_out_et": "1345",
+    "flatten_due": false,
+    "blackout": "status=open, entries_blocked=false, events=[] (also re-checked at signal bar by scan_slice: blackout_at_signal_bar=False)"
+  },
+  "universe": {
+    "slice_file": "cloud/state/runs/2026-11-25/scan_slice_2026-11-25.csv",
+    "slice_size": 120,
+    "pipeline_leads_names_used": 60,
+    "names_scanned": 60,
+    "coverage_line": "screened 60 / not screened 418 of 478 orderable names; scanned=60 missing=0",
+    "mode": "inline scan by lead (no pam-scan child)"
+  },
+  "scan": {
+    "shard": "cloud/state/runs/2026-11-25/1100B-scan.json",
+    "candidates_file": "cloud/state/runs/2026-11-25/1100B-candidates.json",
+    "signals": 10,
+    "candidate_names": 7,
+    "rejected_names": 53,
+    "candidates_in_order": ["US.CEG", "US.REGN", "US.RTX", "US.TGT", "US.LMT", "US.DHR", "US.VRTX"],
+    "scan_printed_gate_cap_note": "prints lp_pool_size=12, not a params change",
+    "note": "all 10 setups pass=True in the scan's own fee/spread-aware sizing; sizes and prices are the script's, never re-derived here"
+  },
+  "lp_verify": {
+    "shard": "cloud/state/runs/2026-11-25/1100B-candidates-lp.json",
+    "strict": 1,
+    "loose": 6,
+    "of": 7,
+    "strict_only": true,
+    "strict_candidate": "US.CEG long, daily LP 231.3, distance 0.9794 x ATR20",
+    "deferred_not_gated": ["US.REGN", "US.RTX", "US.TGT", "US.LMT", "US.DHR", "US.VRTX"],
+    "frames": "14 quote_cur_kline pulls (daily ktype 2 num 250, H1 ktype 9 num 370, autype 1, no start/end); no bars=0, so no rerun; no ret_code -12 exposure",
+    "note": "books_allowed=strict -> loose names are never gated; no gate or executor cited an absent LP confluence as a veto, so no N113 disagreement to record this tick"
+  },
+  "gate": {
+    "mode": "inline gate by lead (no pam-gate child), gate_batch.py plan+decide",
+    "plan": "cloud/state/runs/2026-11-25/1100B-plan.json",
+    "plan_sha256": "6a1495b889b797aebaa4080c11bc95cc200bac8f3607ec2475afc80e6b7318f4",
+    "captured_at": "2026-11-25T16:10:10.771143+00:00",
+    "history_start": "2026-11-24T15:10:10.771143+00:00",
+    "planned_broker_calls": 6,
+    "held_passed_to_plan": ["US.NVDA", "US.CRWD", "US.TSLA"],
+    "payload_dir": "/tmp/gate (6 files, saved verbatim; 04_quote_market_snapshot.json re-issued because the original raw answer died with its turn)",
+    "decide_shard": "cloud/state/runs/2026-11-25/1100B.json",
+    "decide_csv": "cloud/state/runs/2026-11-25/1100B-gate.csv",
+    "handoff": "cloud/state/runs/2026-11-25/1100B-handoff.json",
+    "dispatch_ready": true,
+    "approved_order": {
+      "symbol": "US.CEG",
+      "direction": "long",
+      "order_type": 3,
+      "price": null,
+      "quantity": "106",
+      "entry": "233.1575",
+      "stop": "232.145",
+      "target": "234.945",
+      "reference_price": "232.21",
+      "estimated_fill": "232.21",
+      "rr": 1.765,
+      "book": "strict",
+      "setup_class": "FS-reversal",
+      "lp_verified": true,
+      "order_trade_time_type": 1,
+      "valid_until": "2026-11-25T16:18:10.771143+00:00"
+    },
+    "risk_observation": {
+      "path": "cloud/state/risk/risk-61c0bd92c9c86a3d86ecb642023720d848a0fb8a7d02cc330c60482edba24a67.json",
+      "raw_snapshot": "cloud/state/runs/2026-11-25/ceg-a1-snapshot.json",
+      "snapshot_sha256": "bdd38c85f017332371a482baefaf974e41fe8ccac22e5a5badaaa5cf94376047",
+      "nav": "99344.056",
+      "opening_nav": "99303.696",
+      "baseline_eligible": true,
+      "daily_halt_latched": false,
+      "observation_persisted": true,
+      "attempt": 1,
+      "evidence_age_at_decide_seconds": 152,
+      "window_cap_seconds": 480
+    }
+  },
+  "executor": {
+    "thread": "sthr_00wksc3wu8m4h1tszwal",
+    "mode": "fast path, one executor for the one ready symbol, dispatched in one turn",
+    "shard": "cloud/state/runs/2026-11-25/1100B-CEG_executor.json",
+    "csv": "cloud/state/runs/2026-11-25/1100B-CEG_executor.csv",
+    "verdict": "REFUSE (exec_fast.py exit 2)",
+    "reason": "stop_on_wrong_side_of_entry",
+    "drift": 1.1275,
+    "collar_atr20": 1.14615,
+    "drift_was_the_blocker": false,
+    "live_evidence_at_verdict": {
+      "ts": "2026-11-25T16:13:47Z (11:13:47 ET)",
+      "ceg_best_ask": "232.03 (NASDAQ and ARCA)",
+      "ceg_consolidated_last": "232.08",
+      "ceg_session_low": "231.71",
+      "sized_stop": "232.145",
+      "ceg_position": 0,
+      "ceg_resting_orders": 0,
+      "max_cash_buy_qty_round_lot": 338,
+      "broker_nav_total_asset": "99326.916",
+      "cash_balance": "94165.944"
+    },
+    "orders_placed": 0,
+    "order_id": null,
+    "fill_price": null,
+    "readback": "verified: true for an untouched CEG book (position 0, no resting CEG order); nothing to cancel or modify",
+    "protection_record": "not written (no position)",
+    "watch_start": "not started (no position from this tick)",
+    "approval_lapsed": false
+  },
+  "stage_disagreements": [
+    "gate PASS vs executor REFUSE on US.CEG: both script answers stand as printed. The approval was live on the clock (verdict ~16:13:50Z vs valid_until 16:18:10Z) but not on the tape - price fell through the sized stop 232.145 between gate capture (16:10:10Z) and execution, so a market buy would have opened underneath its own protection level. No order was sent; nothing was re-anchored and sizing.size was never altered.",
+    "Context cited by the executor, NOT re-verified by this lead: a 14:55:35Z report-leg row records risk_state_unavailable (conflicting persisted opening-NAV baselines) as an account-wide entry block for 2026-11-25. This tick's own gate answered pass=true against a persisted, baseline-eligible observation (opening_nav 99303.696, daily_halt_latched false). Recorded as-is; the checker's answer for each batch is authoritative for that batch, and no order resulted either way.",
+    "Tool-name note: this session's registered broker tools are the mcp__moomoo-mcp__-prefixed names; the bare names in the TICK block are not in this session's schema. All calls this tick used the registered names and succeeded (ret_code 0), no double prefixing, and no account_*/crypto_* tool was ever called for 5830214.",
+    "Harness note: the batching turn in step 3/5 executed one tool call per turn, so the 60 M15 and 14 HTF pulls went out as sequential turns; scan_slice harvested all of them (missing=0), so no pam-scan fallback was needed. Only ~100 KB+ payloads persist to /tmp/tool-outputs, which is why the six gate payloads were hand-saved."
+  ],
+  "book_after_tick": {
+    "flat": false,
+    "positions": [
+      "US.NVDA long 11 @ last 141.7499",
+      "US.CRWD short 9 @ last 197.95",
+      "US.TSLA long 7 @ last 361.4798"
+    ],
+    "resting_orders": 0,
+    "history_page": "all rows terminal (status 4/5), has_more false",
+    "ownership": "these legs are other leads' / earlier legs; this tick placed nothing"
+  },
+  "halts_and_flatten": {
+    "daily_halt": false,
+    "portfolio_halt_latched": false,
+    "flatten_due": false,
+    "flatten_flag": false,
+    "persistence_failures": 0,
+    "unconfirmed_readbacks": 0
+  },
+  "reconcile": "not dispatched - no order was sent or amended this tick, the executor returned a clean verified: true, and no stage reported a halt, flatten flag, unconfirmed readback or persistence failure; watcher owns stops only for live positions, and this tick opened none",
+  "heartbeat": "not written - the empty-tick short path does not apply (a candidate reached the gate and a chain ran); the gate CSV row and the executor reject CSV row are this tick's log evidence, folded by the next pam-4-report run with pam_ledger.py --fold",
+  "report": "not dispatched, full chain ran clean, every verdict is already in a pushed shard",
+  "slots": {
+    "pipeline_slots_per_lead": 5,
+    "slot_pct_nav": 25,
+    "half_b_names_held_or_resting": 0,
+    "note": "gate counted the held names given via --held (NVDA, CRWD, TSLA) as instructed"
+  },
+  "next": "1115B tick re-evaluates the same frozen slice; CEG remains watchable only from a fresh capture, never from this lapsed approval"
+}

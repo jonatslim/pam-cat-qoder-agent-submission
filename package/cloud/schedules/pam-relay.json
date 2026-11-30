@@ -1,0 +1,23 @@
+{
+  "name": "pam-2-relay-tick",
+  "identity_id": "<QCA_IDENTITY_ID>",
+  "template_id": "<QCA_TEMPLATE_ID>",
+  "environment_id": "<QCA_ENVIRONMENT_ID>",
+  "initial_events": [
+    {
+      "type": "user.message",
+      "content": "tick"
+    }
+  ],
+  "trigger_policy": {
+    "type": "cron",
+    "expression": "*/15 9-15 * * 1-5",
+    "timezone": "America/New_York"
+  },
+  "execution": {
+    "timeout_ms": 300000,
+    "max_concurrent_runs": 1,
+    "max_attempts": 1,
+    "session_mode": "new_session"
+  }
+}

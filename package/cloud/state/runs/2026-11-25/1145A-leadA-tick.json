@@ -1,0 +1,33 @@
+{
+  "lead": "A",
+  "tick": "1145A",
+  "date": "2026-11-25",
+  "signal_bar_epoch_ms": 1795625100000,
+  "signal_bar_et": "2026-11-25 11:45:00 ET",
+  "fetched_sha": "d5d77dd054cc9feb1e0efa10a35f52ab4eacdb58",
+  "clock": {"entries_allowed": true, "reason": "entry_window", "blackout_at_signal_bar": false, "now_et": "2026-11-25T11:45:22", "entries_stop_et": "1300", "close_out_et": "1345"},
+  "scan": {"screened": 60, "not_screened": 418, "of_orderable": 478, "missing": 0, "signals": 4, "rejected_names": 56,
+    "throttle": "initial turn 30/60 ret_code -11; repaired in 3 rounds of 10 with 36 s backoff, all recovered",
+    "candidates": [
+      {"symbol": "US.DELL", "setup": "FS-continuation", "side": "short", "entry": 274.74, "stop": 275.89, "target": 272.3908, "qty": 84, "risk": 96.60},
+      {"symbol": "US.GS", "setup": "FS-continuation", "side": "short", "entry": 778.175, "stop": 779.87, "target": 773.81, "qty": 32, "risk": 54.40},
+      {"symbol": "US.QCOM", "setup": "FS-continuation", "side": "short", "entry": 157.7052, "stop": 158.19, "target": 156.606, "qty": 158, "risk": 77.42},
+      {"symbol": "US.CRM", "setup": "FS-reversal", "side": "short", "entry": 193.38, "stop": 193.95, "target": 192.02, "qty": 129, "risk": 73.53}
+    ],
+    "shard": "cloud/state/runs/2026-11-25/1145A-scan.json",
+    "candidates_file": "cloud/state/runs/2026-11-25/1145A-candidates.json"},
+  "lp_verify": {"strict": 0, "loose": 4, "of": 4, "reason_all": "no live unbreached high swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+    "deferred_not_gated": ["US.DELL", "US.GS", "US.QCOM", "US.CRM"],
+    "htf_frames": "8 quote_cur_kline pulls (daily ktype2 num250 + H1 ktype9 num370, autype1, no start/end), all persisted, no bars=0",
+    "lp_file": "cloud/state/runs/2026-11-25/1145A-candidates-lp.json"},
+  "book": {"flat": false, "positions": [{"symbol": "US.TSLA", "qty": 7, "cost": 388.46}, {"symbol": "US.NVDA", "qty": 11, "cost": 164.715}, {"symbol": "US.CRWD", "qty": -9, "cost": 205.54}],
+    "history": "2 pages (next_key 3305471), has_more=false, every row status 4 or 5 terminal", "resting_orders": "none",
+    "note": "positions owned by prior-session executors/watchers; no stop due this tick, no action taken"},
+  "relay": "tick --half B --chain AB fired once immediately after lp_verify: RELAY PREWARMED <QCA_SESSION_ID> HTTP 200 age_m=31; replacement <QCA_SESSION_ID> setup message HTTP 200",
+  "gate": "not dispatched: lp_verify strict-only 0, deferred names never gated",
+  "executor": "not dispatched: no strict candidate",
+  "reconcile": "not dispatched: no order placed, no halt, no flatten flag, no unconfirmed readback, no persistence failure",
+  "report": "not dispatched, empty tick (0 strict after lp_verify), heartbeat row folded by the next report stage",
+  "heartbeat": "cloud/state/runs/2026-11-25/1145A_heartbeat.csv",
+  "snapshot_note": "no new risk snapshot taken this tick; gate batch not run, existing published observations stand (memory: skip duplicate lead snapshot when gate batch already published; here no batch ran and no approval was sought)"
+}

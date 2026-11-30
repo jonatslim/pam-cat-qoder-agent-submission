@@ -1,0 +1,99 @@
+{
+ "session": "2026-11-25",
+ "label": "1215A",
+ "half": "A",
+ "role": "pam-2-lead",
+ "ts_utc": "2026-11-25T17:25:30Z",
+ "fetch": "FETCHED 44e6cd93d38a380547a47d91686e709f5e5d77a5 remote=44e6cd93d38a380547a47d91686e709f5e5d77a5 mode=tip kept=0 at tick start (re-used session, fetch not clone; pam_state.sh sha256 161b56be5fee6fdf359d88fba99675380f970a43a26fc31a21893f93b4437c05)",
+ "clock": {
+  "entries_allowed": true,
+  "reason": "entry_window",
+  "now_et": "2026-11-25T12:15:16.475734-05:00",
+  "blackout_at_signal_bar": false,
+  "blackout_status": "open",
+  "entries_stop_et": "1300",
+  "close_out_et": "1345",
+  "flatten_due": false
+ },
+ "tick_label_source": "wait_bar_close.py --half A printed WAIT 13.5 s for the 1215 bar + 30 s (now 12:15:16 ET), LABEL 1215A - label taken from the script, not derived",
+ "already_evaluated": "cloud/state/runs/2026-11-25/1215A-scan.json did not exist in the clone at 44e6cd93, so the 1215 bar was unevaluated for half A and this tick ran",
+ "scan": {
+  "file": "cloud/state/runs/2026-11-25/1215A-scan.json",
+  "signal_bar": 1795626900000,
+  "signal_bar_et": "2026-11-25 12:15:00 ET",
+  "signal_bar_matches_label": true,
+  "names_in_half": 60,
+  "scanned": 60,
+  "missing": 0,
+  "signals": 3,
+  "rejected_names": 57,
+  "coverage": "screened 60 / not screened 418 of 478 orderable names",
+  "throttle": "round 1 of the 60 quote_cur_kline (ktype 7, num 370, autype 1) calls hit moomoo ret_code -11 rate limit exceeded (retry after ~48 s) on the majority of names; repaired in four backoff rounds (own-turn sleep 50 s, ~13/13/12/12 names each), final scan line scanned=60 missing=0"
+ },
+ "candidates": {
+  "file": "cloud/state/runs/2026-11-25/1215A-candidates.json",
+  "n": 3,
+  "legs": [
+   "US.WMT FS-reversal short entry=132.12 zone=[131.91,132.12] stop=132.33 target=131.65 qty=189 risk=39.69 pass=True",
+   "US.ABBV FS-continuation long entry=296.8725 zone=[296.8725,297.505] stop=296.24 target=298.73 qty=84 risk=53.76 pass=True",
+   "US.GILD FS-continuation long entry=177.1475 zone=[177.1475,177.82] stop=176.475 target=178.805 qty=141 risk=95.18 pass=True"
+  ],
+  "note": "all three sizing pass=True inside risk_per_bullet 100 USD; prices are the scripts' own, untouched by hand (rule 6)"
+ },
+ "lp_verify": {
+  "file": "cloud/state/runs/2026-11-25/1215A-candidates-lp.json",
+  "cmd": "python3 scripts/lp_verify.py --candidates 1215A-candidates.json --params cloud/state/inputs/pam_params.csv --out 1215A-candidates-lp.json",
+  "strict": 0,
+  "loose": 3,
+  "exit": 0,
+  "frames": "3 daily (ktype 2, num 250, autype 1) + 3 H1 (ktype 9, num 370, autype 1) via quote_cur_kline, no start/end, pulled in the turn before lp_verify; lp_verify ran in a separate turn; no bars=0 so no rerun",
+  "verdicts": {
+   "US.WMT": "loose - no live unbreached high swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+   "US.ABBV": "loose - no live unbreached low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+   "US.GILD": "loose - no live unbreached low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it"
+  },
+  "deferred_not_gated": ["US.WMT", "US.ABBV", "US.GILD"],
+  "harvest_notes": ["lp_verify stdout: mcp_2ea251f471ab152093d96f0b.txt holds no kline rows", "mcp_eefb23f70ab1022cad8a5609.txt holds no kline rows - those are non-kline payloads in /tmp/tool-outputs; all 3 candidates still returned tested verdicts with codes_with_series US.ABBV, US.GILD, US.WMT"]
+ },
+ "gate": {
+  "phase_plan": "cloud/state/runs/2026-11-25/1215A-plan.json",
+  "plan_sha256": "438c555996d6cf93dc2b0fbefbc72fdae644294304fe1dc07f79b4cc8ef32920",
+  "plan_printed": "0 candidates, 0 broker calls; captured_at 2026-11-25T17:22:32.818160+00:00; half A; 60 half_symbols; held US.CRWD, US.NVDA, US.TSLA",
+  "candidates_in_plan": 0,
+  "broker_calls": 0,
+  "decide": "skipped: the lp file is empty under books_allowed=strict, so the plan issued no broker calls and there is no batch to decide (known empty-candidate gate path); the lead's own rule-15 book snapshot was used as the evidence batch instead of /tmp/gate"
+ },
+ "book": {
+  "flat": false,
+  "positions": {"US.NVDA": "+11 @164.715 cur 144.59 pnl -221.375", "US.CRWD": "-9 @205.54 cur 200.09 pnl +49.05", "US.TSLA": "+7 @388.46 cur 367.94 pnl -143.64"},
+  "pending_orders": 0,
+  "history_pages": 1,
+  "history_terminal": "all 4 rows inside the 24 h window status 4 (3311378 DASH sell, 3311366 DASH buy, 3311293 TTWO buy, 3311247 TTWO sell); pagination has_more=false; nothing resting",
+  "nav": "99392.776",
+  "balance": "94144.92",
+  "mv": "2366.56",
+  "max_power_long": "192457.21",
+  "snapshot": "cloud/state/runs/2026-11-25/1215A-book-snapshot.json",
+  "snapshot_sha256": "031571a21112545fd9b2facc0d8d8ce2016bc00d4603cfe00681b06f368fece0",
+  "captured_at": "2026-11-25T17:22:35+00:00",
+  "history_start": "2026-11-24T17:22:35+00:00",
+  "slots": "half A holds 3 of pipeline_slots 5 open names (NVDA, CRWD, TSLA), so 2 slots were free; slot count was never the binding constraint this tick"
+ },
+ "compliance_book": {
+  "first_pass": "pass=false rejects=['risk_observation_not_persisted'] (expected before publication); nav 99392.776 daily_net_pnl 89.080 valid_until 2026-11-25T17:30:35+00:00; risk_record_path cloud/state/risk/risk-8508e7d47991aed0ad65273cd83a411813f6870ce6dda372bb92fdf6860aadc6.json",
+  "push": "PUSHED 60ea38412dc35b8b14b37fc14cc51b0e000461f5 (risk observation + that exact snapshot file, both explicit paths)",
+  "refetch": "FETCHED 60ea38412dc35b8b14b37fc14cc51b0e000461f5 remote=60ea38412dc35b8b14b37fc14cc51b0e000461f5 mode=tip",
+  "rerun": "exit 0 pass=true rejects=[] observation_persisted=true valid_until 2026-11-25T17:30:35+00:00 opening_nav 99303.696 daily_net_pnl 89.080 daily_halted false portfolio_halted false portfolio_peak_nav 100055.702 flatten_required false entry_allowed true close_order_slots 200 pending_orders 0 open_symbols [US.CRWD, US.NVDA, US.TSLA]",
+  "attempt": "1 of 3 complete attempts; no --now used; same snapshot throughout",
+  "note": "no new same-day baseline: opening_nav stays frozen at 99303.696 for session 2026-11-25"
+ },
+ "executor": "not dispatched: 0 strict candidates, gate handed off nothing, so no approval exists to place",
+ "reconcile": "not dispatched: no order placed or amended this tick, no halt, no flatten flag, no unconfirmed readback, no persistence failure; the per-position watch sessions own the stops on NVDA/CRWD/TSLA",
+ "report": "not dispatched, no strict candidate and no judgement event; heartbeat row cloud/state/runs/2026-11-25/1215A_heartbeat.csv is folded by the next report stage (pam_ledger.py --fold is idempotent)",
+ "heartbeat_boilerplate_correction": "tick_heartbeat.py writes a template reason_if_rejected line ('scan signals 0 of 60 names ... flat book, nothing placed') that is wrong for this tick: the scan produced 3 signals, the book held 3 open positions and 0 resting orders, and nothing was placed. The accurate counts are in the rejects column (signals=3 rejected_names=57 missing=0 lp_strict=0 lp_loose=3). pam-4-report should append a correction row for 1215A (and the same defect on 1200A) rather than trust the template text; the previous tick 1200A carried the identical boilerplate.",
+ "relay": "fired exactly once the instant lp_verify returned, before heartbeat/gate/shard, not retried: RELAY SKIPPED_BUSY <QCA_SESSION_ID> status=running age_m=0 (chain AB, wakes lead B only) - lead B's 1215 bar is lost for this cycle because B was still running from the 1200 chain",
+ "rule_disagreement_note": "all 3 scan signals were dropped solely for absent HTF liquidity-pool confluence (lp_verified=loose, book=loose, lp strict=0). Per the classify rule an absent LP downgrades the label, it does not veto the trade; the veto here comes from params books_allowed=strict, which is the configured selector, so the drop stands and is recorded here for pam-4-report rather than overridden by judgement.",
+ "params_source": "cloud/state/inputs/pam_params.csv at FETCHED tip 44e6cd93 (kept=0, refreshed by the fetch): books_allowed=strict, gate_max_candidates=5, lp_pool_size=12, pipeline_slots=5, slot_pct_nav=25, entry_order_type=market, entry_max_drift_atr=0.5, exec_fast_path=1, hold_overnight=1, compliance_max_age_seconds=480, risk_per_bullet=100, per_ticker_notional_cap=35000, cash_floor=5000, market_closes_early_et=1300, quota_day_reset_sgt=1700, sim_account_id=5830214",
+ "evidence_age": "book batch oldest call 2026-11-25T17:22:35Z, valid_until 2026-11-25T17:30:35Z - inside the 480 s cap; gate plan captured_at 17:22:32Z; lp_verify generated_at 17:22:26Z",
+ "account": "5830214 market 100 (Moomoo x Qoder AI Paper Trading Agent Challenge) read with sim_trade_* only; no account_* tool was called; no order tool exists in this session"
+}

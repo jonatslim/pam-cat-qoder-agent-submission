@@ -1,0 +1,26 @@
+{
+ "tick": "1200",
+ "date": "2026-11-20",
+ "label_source": "scripts/wait_bar_close.py -> LABEL 1200",
+ "clock": {"entries_allowed": true, "reason": "entry_window", "checked_at_et": "12:00:11"},
+ "scan": {"scanned": 60, "missing": 0, "signals": 13, "rejected_names": 47, "signal_bar_epoch_ms": 1795194000000, "gate_cap": 5, "deferred": ["CRWD","MRVL","LITE","JNJ","GS","DIS","TXN","TGT"]},
+ "lp": {"strict": ["AAPL","INTC"], "loose": ["SNDK","GOOGL","GOOG"], "note": "2 strict / 3 loose of 5"},
+ "gate_attempts": [
+  {"attempt": 1, "plan": "1200-plan.json", "captured_at": "2026-11-20T17:03:03.327043+00:00", "outcome": "refetch_quotes: evidence_unavailable no quote row for US.META on all 5 candidates", "cause": "gate_batch --phase plan built quote_market_snapshot code_list from candidates only, omitting the held/pending name US.META, contradicting its own candidate+held+pending evidence rule"},
+  {"attempt": 2, "plan": "1200-plan-a2.json", "captured_at": "2026-11-20T17:05:10.790613+00:00", "outcome": "failed complete attempt: answers returned inline were never persisted verbatim to disk and the 240s window lapsed; refused to reconstruct raw broker JSON from notes"},
+  {"attempt": 3, "plan": "1200-plan-a3.json", "captured_at": "2026-11-20T17:08:22.505497+00:00", "outcome": "decide PASS x3 dispatch_ready, displaced x2", "note": "quote_market_snapshot code_list manually widened to include US.META per the attempt-1 decide instruction; snapshot then held all 6 codes"}
+ ],
+ "gate_verdicts": {
+  "US.AAPL": "PASS x79 @347.05 strict lp_verified=true",
+  "US.SNDK": "PASS x437 @79.98 loose lp_verified=false",
+  "US.INTC": "PASS x312 @53.22 strict lp_verified=true",
+  "US.GOOGL": "displaced no_capacity R8 basket 62368.21+34963.1 > 94833.078 (loose)",
+  "US.GOOG": "displaced no_capacity R8 basket 62368.21+34691.32 > 94833.078 (loose)"
+ },
+ "disagreements": [
+  "plan-vs-decide: gate_batch --phase plan omits held/pending names (US.META) from the snapshot code_list; decide demands them. Worked around this tick by widening the call; should be fixed in the script.",
+  "No gate rejection cited absent HTF LP confluence, so no classify-rule disagreement to record; the two loose displaced bullets were displaced on R8 capacity only, with book and lp_verified recorded above."
+ ],
+ "executor": "dispatched sthr_00w337qverrwgfh12vsf with /data/out/cloud/state/runs/2026-11-20/1200-handoff.json at 17:10Z; serial entries, executor re-runs its own fresh entry compliance",
+ "report": "not dispatched, normal tick; shards folded by the EOD pam_ledger.py --fold"
+}

@@ -1,0 +1,84 @@
+{
+  "produced_by": "pam-2-lead (parallel lead A, chain AB)",
+  "role": "tick",
+  "tick_label": "1245A",
+  "et_session_date": "2026-11-25",
+  "timeframe": "M15",
+  "fire_time_et": "2026-11-25T12:45:17-05:00",
+  "fetched": "86ebad6b79051b2bb14212d27ad3b6de39437e2b (FETCHED == remote, mode=ff)",
+  "label_source": "scripts/wait_bar_close.py --half A printed 'WAIT 10.2 s for the 1245 bar + 30 s (now 12:45:19 ET)' then 'LABEL 1245A'; D3 wait executed by that script, not hand-computed",
+  "compliance_clock": {
+    "exit": 0,
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "now_et": "2026-11-25T12:45:17-05:00",
+    "entries_stop_et": "1300",
+    "close_out_et": "1345",
+    "flatten_due": false,
+    "blackout": {
+      "status": "open",
+      "entries_blocked": false
+    },
+    "note": "early-flatten session; entries stop 1300 ET"
+  },
+  "already_evaluated": "no 1245A shard existed in the fetched clone",
+  "scan": {
+    "produced_by": "inline (scan_slice.py in this session; no pam-scan child, per Florence 2026-11-20)",
+    "command": "scripts/scan_slice.py --tick 1245A-scan --date 2026-11-25 --half A --slice-file cloud/state/runs/2026-11-25/scan_slice_2026-11-25.csv",
+    "coverage": "screened 60 / not screened 418 of 478 orderable names",
+    "signal_bar_time_key_ms": 1795628700000,
+    "signal_bar_et": "2026-11-25 12:45:00 ET",
+    "names_scanned": 60,
+    "names_missing_bars": 0,
+    "candidate_count": 0,
+    "reject_breakdown": {
+      "current_bar_is_not_an_EXE_sign": 4,
+      "no_setup_pattern_completed": 56
+    },
+    "stale_payload_check": "printed signal_bar 1795628700000 matches the 1245A label, so this is a fresh harvest of the 12:45 bar, not the 12:30 bar re-scanned from old /tmp payloads",
+    "throttle_repair": "quote_cur_kline ktype 7 num 370 autype 1 over 4 rounds: r1 20 names ok, r2 10 ok / 10 -11 rate limit (ORCL JPM QCOM WDC CSCO BE NFLX KLAC MRNA PANW), one 50 s backoff, r3 12 ok, r4 final 18 ok; all 60 newest bar time_key 1795628700000; no MISSING BARS, so no pam-scan fallback dispatch"
+  },
+  "lp_verify": "not run - scan found 0 candidates, nothing to verify (books_allowed=strict)",
+  "gate": "not dispatched - 0 candidates",
+  "executor": "not dispatched - no gate pass",
+  "rule15_batch": "skipped on purpose. 0 candidates means no approval was sought, so no new entry could be authorised this tick; the journal already carries 16 same-day 2026-11-25 baselines by 12:22:35 ET (conflicting-opening-nav defect, one baseline per rule-15 batch), and a 17th would add another session-opening NAV without any decision to support. Halt evidence instead read from the persisted journal: newest record risk-8508e7d47991... (captured_at 2026-11-25T17:22:35+00:00) nav 99392.776 vs opening_nav 99303.696, daily_halt_latched=false, baseline_eligible=true; a scan of every journal record for 2026-11-25 found NO daily_halt_latched, NO portfolio halt and NO flatten_required.",
+  "book_read_at_tick": {
+    "account": "5830214 market 100 (sim_trade_* only; no account_* call made)",
+    "flat": false,
+    "positions": [
+      {
+        "symbol": "US.CRWD",
+        "qty": -9,
+        "avg_price": "205.54",
+        "cur_price": 200.985,
+        "pl": 40.995
+      },
+      {
+        "symbol": "US.TSLA",
+        "qty": 7,
+        "avg_price": "388.46",
+        "cur_price": 368.695,
+        "pl": -138.355
+      },
+      {
+        "symbol": "US.NVDA",
+        "qty": 11,
+        "avg_price": "164.715",
+        "cur_price": 144.56,
+        "pl": -221.705
+      }
+    ],
+    "resting_orders": "none - sim_trade_history_order_list page 1 (has_more=true) and page 2 (has_more=false) every row status 4 FILLED or 5 CANCELLED",
+    "slots": "3 of 5 half-A pipeline slots held by names in my own block (NVDA, CRWD, TSLA)"
+  },
+  "relay_chain_AB": "python3 /data/workspace/pam_relay.py tick --half B --chain AB --tick-file /data/workspace/tick_prompt.txt -> 'RELAY PREWARMED <QCA_SESSION_ID> HTTP 200 age_m=27; replacement <QCA_SESSION_ID> setup message HTTP 200'. Ran once, immediately after scan_slice.py returned and before heartbeat/shard/gate, never retried; the relay did not print one of the four terminal words but reports a prewarmed sibling plus a replacement session setup, i.e. lead B was handed the tick.",
+  "reconcile": "not dispatched - no order was placed or amended this tick and no stage reported a halt, flatten flag, unconfirmed readback or persistence failure; the three carried positions each have their own pam-watch session that owns its stop",
+  "report": "not dispatched, empty tick (0 candidates); heartbeat row plus this shard are the evidence and the next pam-4-report run folds them into DECISION_LOG.csv with the idempotent pam_ledger.py --fold",
+  "orders_placed_this_tick": "none - this session holds no order tools",
+  "errors_and_notes": [
+    "tool-name mismatch carried forward: my standing instructions say to call broker tools by bare names, but this session registers only the mcp__moomoo-mcp__ prefixed names (an underscore variant and a bare name both return 'Tool ... does not exist in this session's tool set'); the prefixed names were used, which is the only working spelling here",
+    "1230A earlier this session lost one full turn to the underscore spelling before the hyphenated names worked; no broker traffic was sent in that failed turn",
+    "next tick 1300A: entries_stop_et=1300, so compliance clock should print entries_allowed=false at and after 13:00 ET; close-out due 1345 ET is pam-watch's duty, not the tick's",
+    "entries are still allowed account-wide (no halt in the journal), so a later tick may trade if the tape gives a strict candidate"
+  ]
+}

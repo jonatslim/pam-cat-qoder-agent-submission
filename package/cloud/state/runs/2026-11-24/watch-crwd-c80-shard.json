@@ -1,0 +1,55 @@
+{
+  "session_id": "<QCA_SESSION_ID>",
+  "role": "pam-watch",
+  "symbol": "US.CRWD",
+  "et_date": "2026-11-24",
+  "written_at_et": "11:21",
+  "cycles_covered": "61-80",
+  "dispatch": "WATCH US.CRWD - keep the position protected until it is closed",
+  "protection": {
+    "open_qty": -9,
+    "direction": "short",
+    "entry_fill": "205.54",
+    "stop_trigger": "232.2",
+    "stop_mechanism": "watch_session",
+    "target_price": "156.95",
+    "target_order_id": null,
+    "sibling_cancelled": null,
+    "record_source": "cloud/state/protection/US_CRWD.json (canonical, opened_session_date 2026-11-23)",
+    "book_after": "CRWD -9 (pstn_id 726094, cur 210.645), NVDA +11, TSLA +7",
+    "verified": true
+  },
+  "cheap_cycles": "61,62,63,64,66,67,68,69,71,72,73,74,76,77,78,79 - quote_stock_quote + ET date only, write nothing, push nothing; no stop or target level reached on any of them",
+  "full_cycles": [
+    {"cycle": 65, "snapshot": "watch-crwd-c65-snapshot.json", "pushed": "3e990be1384d614b7b7a78f52c688de8a0feb52e", "recheck": "pass True rej [] persisted True slots 200"},
+    {"cycle": 70, "snapshot": "watch-crwd-c70-snapshot.json", "pushed": "2b5a1b910df6947e81bb9e43e40d6b97aece1a6b", "recheck": "pass True rej [] persisted True slots 200"},
+    {"cycle": 75, "snapshot": "watch-crwd-c75-snapshot.json", "pushed": "4138471ae71a0d337510cd3ef7de79218760a4b0", "recheck": "pass True rej [] persisted True slots 200", "crwd": "211.50", "nav": "99433.543"},
+    {"cycle": 80, "et": "11:18", "crwd": "210.645", "nav": "99440.218", "snapshot": "watch-crwd-c80-snapshot.json", "snapshot_sha256": "a6fd466dc9b4c5c7786e08cda728e6f2e2de7f061674cc10c156f443723a4e63", "pushed": "6aa257b97bfb72be6d6b525f9a47f62de66a9deb", "fetched": "6aa257b97bfb72be6d6b525f9a47f62de66a9deb", "recheck": "pass True rej [] persisted True slots 200"}
+  ],
+  "levels_distance": {
+    "stop_trigger": "232.2",
+    "stop_near_band_0p3": "231.50",
+    "last_price": "210.645",
+    "distance_to_stop_pct": "10.23",
+    "target_price": "156.95",
+    "distance_to_target_pct": "25.5"
+  },
+  "drawdown": {
+    "opening_nav": "99562.854",
+    "peak_nav": "100055.702",
+    "latest_nav": "99440.218",
+    "daily_loss_fraction": "0.00123",
+    "daily_limit": "0.02",
+    "portfolio_halted": false,
+    "daily_halted": false,
+    "flatten_required": false
+  },
+  "clock": {"close_out_et": "1545", "flatten_due": false, "hold_overnight": true},
+  "override_directive": "mode none - new_entries allowed, close_all_positions not set, suppress_unmanaged_position_close false, exits_never_blocked true",
+  "book": "77 history rows (page1 50 + page2 27), all status 4 or 5, has_more false; no live or pending order on the book; CRWD entry 3309394 sell 9 filled 205.54",
+  "quota": {"close_order_slots": 200},
+  "verdict": "HOLD",
+  "actions": "none - no entry, no target leg, no close; short CRWD protected only by this watch session against stop 232.2 / target 156.95",
+  "tooling_note": "broker + quote tools resolve as mcp__moomoo-mcp__sim_trade_* / quote_* in this session; template bare names 404",
+  "history_window_note": "time_begin 1792886400000000 (wide); an ET-midnight start returns orders:[] empty-success, never proof of an empty book"
+}

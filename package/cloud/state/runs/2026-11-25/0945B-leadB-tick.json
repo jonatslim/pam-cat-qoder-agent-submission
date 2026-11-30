@@ -1,0 +1,272 @@
+{
+  "role": "pam-2-lead",
+  "half": "B",
+  "tick_label": "0945B",
+  "et_session_date": "2026-11-25",
+  "fire_time_et": "2026-11-25 09:45 ET relay fire; label from scripts/wait_bar_close.py --half B -> 'LABEL 0945B' (NOWAIT)",
+  "produced_at_utc": "2026-11-25T15:12:17Z",
+  "tool_names": {
+    "instruction": "bare names (quote_cur_kline, sim_trade_cash_info, ...)",
+    "actual_this_session": "bare names are not registered in this session; the registered tools are mcp__moomoo-mcp__* and all broker calls used those and succeeded",
+    "impact": "none (probe already recorded at 0930B)"
+  },
+  "transport": {
+    "fetch_sha": "84d611cd92ec15fd465bd09aeb3debe4216f7724",
+    "fetch_equals_remote": true,
+    "risk_publish": "PUSHED ca007ccc88777d72dac78ab3b1bfde765c39cb00 - observation risk-083cf5a3e46a4da988fc725ac35457593c83a66045e263dc2a10877a02317ec1.json + cloud/state/runs/2026-11-25/0945B-book-snapshot.json",
+    "refetch_sha": "ca007ccc88777d72dac78ab3b1bfde765c39cb00",
+    "refetch_equals_remote": true,
+    "duplicate_firing": "commit 3aebd83 (parent of my ca007cc) is a SECOND HALF=B session that published its own 0945B book batch under the same filename - captured_at 2026-11-25T15:06:10+00:00, NAV 99359.876, observation risk-90571ca00d00b03ad0898ecf8b7870251ff2ab996015b7a2b9c485987f872ad4.json. My push replaced that file with my batch (15:05:51Z, NAV 99355.024). No record was edited or deleted: the sibling bytes still live in commit 3aebd83 and both journal observations are immutable, but the account now carries a further conflicting same-day baseline. No 0945B-scan/candidates/lp/plan/tick/heartbeat existed remotely, so this bar was NOT already evaluated and I continued rather than stopping."
+  },
+  "clock": {
+    "mode": "clock",
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "blackout_status": "open",
+    "session_date_et": "2026-11-25",
+    "now_et": "2026-11-25T10:07:35.328754-05:00",
+    "entries_stop_et": "1300",
+    "close_out_et": "1345",
+    "flatten_due": false,
+    "note": "Thanksgiving special session - entries stop 13:00 ET and close-out 13:45 ET even with hold_overnight=1"
+  },
+  "signal_bar": {
+    "time_key_ms": 1795617900000,
+    "et": "2026-11-25 09:45:00 ET",
+    "matches_label": "yes, 0945B evaluates the bar ending 09:45:00 ET"
+  },
+  "scan": {
+    "shard": "cloud/state/runs/2026-11-25/0945B-scan.json",
+    "candidates_file": "cloud/state/runs/2026-11-25/0945B-candidates.json",
+    "half_block_names": 60,
+    "coverage": "screened 60 / not screened 418 of 478 orderable names",
+    "signals": 18,
+    "rejects": 42,
+    "reject_breakdown_counts": {
+      "current_bar_is_not_an_EXE_sign": 11,
+      "no_setup_pattern_completed": 31
+    },
+    "candidate_count_in_file": 12,
+    "names": [
+      "US.GE",
+      "US.COHR",
+      "US.ANET",
+      "US.APH",
+      "US.NOW",
+      "US.ISRG",
+      "US.INTU",
+      "US.VRT",
+      "US.HOOD",
+      "US.CEG",
+      "US.PWR",
+      "US.GLW"
+    ],
+    "directions": [
+      "short"
+    ],
+    "data_call_defects": [
+      "ret_code -11 rate limit hit 10 of 60 M15 pulls and again in later rounds (8 leads, one login); repaired in ~10-call rounds with 35-42 s backoffs, no call retried more than twice",
+      "first scan attempt exited 3 (scanned=20 missing=40) because tail truncated the --print-names list; full list saved to /tmp/ticknotes_0945B/halfB.txt, missing names pulled, same command rerun once -> scanned=60 missing=0"
+    ]
+  },
+  "lp_verify": {
+    "file": "cloud/state/runs/2026-11-25/0945B-candidates-lp.json",
+    "generated_at": "2026-11-25T15:11:28.439415+00:00",
+    "candidates_in": 12,
+    "strict": 0,
+    "loose": 0,
+    "candidates_out": 0,
+    "strict_only": true,
+    "tolerance_atr": 1.0,
+    "min_bars": {
+      "H1": 60,
+      "M15": 20,
+      "daily": 60
+    },
+    "codes_with_series": 12,
+    "verdicts": {
+      "ANET": "loose",
+      "APH": "loose",
+      "CEG": "loose",
+      "COHR": "loose",
+      "GE": "loose",
+      "GLW": "loose",
+      "HOOD": "loose",
+      "INTU": "loose",
+      "ISRG": "loose",
+      "NOW": "loose",
+      "PWR": "loose",
+      "VRT": "loose"
+    },
+    "deferred_not_gated": [
+      "US.GE",
+      "US.COHR",
+      "US.ANET",
+      "US.APH",
+      "US.NOW",
+      "US.ISRG",
+      "US.INTU",
+      "US.VRT",
+      "US.HOOD",
+      "US.CEG",
+      "US.PWR",
+      "US.GLW"
+    ],
+    "rule": "3-bar pivots, unbreached including the forming bar, signal range intersects or close within 1 x ATR20(M15); daily and H1 both tested, ties go to the higher frame",
+    "notes": [
+      "mcp_70017911a43c608759b1a525.txt holds no kline rows"
+    ],
+    "printed_line": "0 strict / 12 loose of 12; strict-only: 0 go to the gate, 12 dropped or deferred",
+    "per_name_reason": "no live unbreached high swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it (all 12)",
+    "rerun": "lp_verify reran once because of the notes line; identical verdicts and identical note, so it is deterministic. All 12 names have real daily+H1 series (codes_with_series=12, min_bars met), so this is a genuine loose verdict on a clean tape, not a ret_code -12 quota gap",
+    "note_field_meaning": "'loose' counter is 0 because it counts entries of the gateable candidates array, which is empty; the 12 loose verdicts are in verdicts/deferred_not_gated"
+  },
+  "gate": {
+    "dispatched": false,
+    "reason": "0 strict candidates under books_allowed=strict - loose names are never gated, so gate_batch.py plan/decide were not run and no 0945B-plan.json exists",
+    "also_blocked": "compliance --mode book exit=2 pass=false risk_state_unavailable: conflicting persisted opening NAV means no entry could have been approved this session even with a strict candidate"
+  },
+  "book": {
+    "flat": false,
+    "snapshot": "cloud/state/runs/2026-11-25/0945B-book-snapshot.json",
+    "captured_at": "2026-11-25T15:05:51+00:00",
+    "history_start": "2026-11-24T15:05:51+00:00",
+    "nav": "99355.024",
+    "balance": "94126.2",
+    "positions": [
+      {
+        "symbol": "NVDA",
+        "qty": "11",
+        "cost": "164.715",
+        "cur": "144.76"
+      },
+      {
+        "symbol": "CRWD",
+        "qty": "-9",
+        "cost": "205.54",
+        "cur": "201.39"
+      },
+      {
+        "symbol": "TSLA",
+        "qty": "7",
+        "cost": "388.46",
+        "cur": "364.184"
+      }
+    ],
+    "pending_orders": 0,
+    "history_rows": [
+      {
+        "symbol": "DASH",
+        "order_id": "3311378",
+        "status": 4,
+        "text": "PAM watch-DASH stop monitored market close x155 (trigger 159.52) sess <QCA_SESSION_ID>"
+      },
+      {
+        "symbol": "DASH",
+        "order_id": "3311366",
+        "status": 4,
+        "text": "PAM 1515-DASH fast-DASH market entry long x155"
+      },
+      {
+        "symbol": "TTWO",
+        "order_id": "3311293",
+        "status": 4,
+        "text": "PAM watch-TTWO target monitored market close x63 (target 222.45) sess <QCA_SESSION_ID>"
+      },
+      {
+        "symbol": "TTWO",
+        "order_id": "3311247",
+        "status": 4,
+        "text": "PAM 1315B-TTWO fast-TTWO market entry short x63"
+      }
+    ],
+    "history_terminal": "all 4 rows status 4 (filled), has_more=false - no resting order in either direction",
+    "stop_ownership": "the per-position pam-watch sessions own the NVDA / CRWD / TSLA stops; this lead placed nothing"
+  },
+  "risk_journal": {
+    "mode": "book",
+    "exit": 2,
+    "pass": false,
+    "reject_reasons": [
+      "risk_state_unavailable: conflicting persisted opening NAV"
+    ],
+    "risk_record_path": "/data/out/cloud/state/risk/risk-083cf5a3e46a4da988fc725ac35457593c83a66045e263dc2a10877a02317ec1.json",
+    "snapshot_sha256": "7243293d60ab66635275dbaf919f1592d76c6b01efbe1befa921f418eab1de05",
+    "observation": {
+      "account_id": "5830214",
+      "baseline_eligible": true,
+      "captured_at": "2026-11-25T15:05:51+00:00",
+      "kind": "observation",
+      "nav": "99355.024",
+      "schema": 1,
+      "snapshot_sha256": "7243293d60ab66635275dbaf919f1592d76c6b01efbe1befa921f418eab1de05"
+    },
+    "valid_until": "2026-11-25T15:13:51+00:00",
+    "close_order_slots": 200,
+    "nav": "99355.024",
+    "open_symbols": [
+      "US.CRWD",
+      "US.NVDA",
+      "US.TSLA"
+    ],
+    "account_return_since_start_pct": "-0.64497600",
+    "daily_halt": false,
+    "portfolio_halt": false,
+    "flatten_required": false,
+    "routine": "collect 15:05:51Z (cash + positions + full history page, captured_at stamped before the oldest call) -> compliance --mode book -> publish observation + that exact snapshot (PUSHED ca007cc) -> refetch (FETCHED ca007cc = remote) -> SAME-snapshot rerun from the clone exit=2 pass=false with the identical hash-named record, so nothing further to publish",
+    "state": "FAIL-CLOSED, not healthy and not CLEAN: no risk state is served, so NO NEW ENTRY on 5830214 for the rest of the 2026-11-25 session. daily/portfolio halt false, flatten false, close_order_slots=200, so risk-reducing management stays available. The journal was not edited, deleted or re-bootstrapped; review is not reset authority.",
+    "conflicting_baselines": [
+      "risk-802c1848f15... 14:36:08Z NAV 99303.696 (half A)",
+      "risk-fb4ca30f4e9... 14:40:39Z NAV 99288.746 (half B 0930B)",
+      "risk-90571ca00d0... 15:06:10Z NAV 99359.876 (second half-B fire, commit 3aebd83)",
+      "risk-083cf5a3e46... 15:05:51Z NAV 99355.024 (this tick, commit ca007cc)"
+    ]
+  },
+  "executor": {
+    "dispatched": false,
+    "reason": "no gate-approved candidate"
+  },
+  "reconcile": {
+    "dispatched": false,
+    "reason": "no order sent or amended this tick; opens are owned by their watchers and the fresh book read (3 positions, history all terminal, pending_orders 0) is the evidence"
+  },
+  "report": {
+    "dispatched": false,
+    "reason": "no halt trip, no flatten flag, no unconfirmed readback and no persistence failure. The risk_state_unavailable fail-closed condition is the same one already adjudicated by the 0930B report leg (row reason 'lp_deferred_not_gated / entries blocked by risk_state_unavailable') and the 0945A report leg (commit bc05061 'conflicting-baseline fail-closed record'), so a third bookkeeper child would only repeat it. This tick's evidence is the scan/candidates/lp/heartbeat/tick shards plus the book snapshot; the next report leg or the EOD fold appends my heartbeat row via pam_ledger.py --fold.",
+    "flag_for_next_report_leg": [
+      "two HALF=B sessions fired on bar 0945 and share the 0945B-* filenames - my tick shard is deliberately 0945B-leadB-tick.json so it cannot be clobbered; the sibling book batch is recoverable from commit 3aebd83",
+      "a third and fourth same-day baseline now exist (15:05:51Z and 15:06:10Z) - human review is needed, and leads must stop writing the same filename"
+    ],
+    "heartbeat_row": "2026-11-25T15:10:09Z,NONE,M15,,loose,1795617900,,,,,,,,,R1 n-e|R2 n-e|R3 n-e|R4 n-e|R6 n-e|R7 n-e|R8 n-e|entry_window OPEN,,,,,,,\"NO CANDIDATES THIS TICK - M15 tick 0945B ET on 2026-11-25: scan signals 0 of 60 names (slice 60; rejects signals 18 of 60 scanned (half B block of the frozen slice=120; rejects=42 -> current_bar_is_not_an_EXE_sign 11, no_setup_pattern_completed 31); candidates file 12 ("
+  },
+  "params_used": {
+    "atr_clamp_threshold": 0.29,
+    "close_out_et": 1545,
+    "contest_min_market_cap": 500000000,
+    "contest_min_price": 1,
+    "entry_window_end_et": 1530,
+    "entry_window_start_et": 930,
+    "per_ticker_notional_cap": 35000,
+    "risk_per_bullet": 100,
+    "scan_bars_keep": 60,
+    "scan_kline_num": 370,
+    "scan_slice_size": 120,
+    "scan_tf": "M15",
+    "static_nav_basis": 99935
+  },
+  "params_of_record": {
+    "books_allowed": "strict",
+    "scan_slice_size": 120,
+    "lp_pool_size": 12,
+    "gate_max_candidates": 5,
+    "pipeline_slots": 5,
+    "slot_pct_nav": 25,
+    "entry_order_type": "market",
+    "entry_max_drift_atr": 0.5,
+    "hold_overnight": 1,
+    "compliance_max_age_seconds": 480,
+    "per_ticker_notional_cap": 35000,
+    "cash_floor": 5000
+  },
+  "verdict": "0945B half B: 60 of the frozen 120 slice scanned, 18 signals, 12 LP-tested, 0 strict -> nothing gateable; no gate, no executor, no reconcile, no report child. No order was sent; the book is unchanged and NOT flat (NVDA +11 / CRWD -9 / TSLA +7, NAV 99355.024, 0 pending). Entries are blocked for the whole 2026-11-25 session by the conflicting opening-NAV baseline (fail-closed), independent of the LP result."
+}

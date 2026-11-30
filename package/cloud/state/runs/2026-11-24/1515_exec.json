@@ -1,0 +1,77 @@
+{
+ "label": "1515-DASH",
+ "et_session_date": "2026-11-24",
+ "symbol": "US.DASH",
+ "ticker": "DASH",
+ "tick_label": "1515",
+ "path": "fast",
+ "fast_verdict": "PLACE",
+ "fast_detail": {"drift": 0.2586, "collar_atr20": 0.4289, "approved_valid_until": "2026-11-24T20:37:07.124119+00:00", "checked_at_et": "15:31:2x"},
+ "own_reads": {
+  "captured_at": "2026-11-24T20:31:17.823460+00:00",
+  "plan_sha256": "9a9fe9febaa5571c2214a4be41b9d31b24d68975aab59b3a26794333e970546b",
+  "pre_order_position_qty_DASH": 0,
+  "pre_order_resting_DASH": 0,
+  "live_ask": 160.13,
+  "max_cash_buy_qty_round_lot": 489,
+  "held_other": ["US.NVDA", "US.CRWD", "US.TSLA"],
+  "history_pages_complete": true,
+  "evidence_files": [
+   "/tmp/exec/1515-DASH/01_sim_trade_cash_info.json",
+   "/tmp/exec/1515-DASH/02_sim_trade_position_list.json",
+   "/tmp/exec/1515-DASH/03_sim_trade_history_order_list.json",
+   "/tmp/exec/1515-DASH/04_quote_market_snapshot.json",
+   "/tmp/exec/1515-DASH/05_quote_order_book.json",
+   "/tmp/exec/1515-DASH/06_sim_trade_max_buy_sell_DASH.json"
+  ]
+ },
+ "gate_prescreen": {"verdict": "PASS", "valid_until": "2026-11-24T20:37:07.124119+00:00", "tickers": ["US.DASH"], "book": "strict", "lp_verified": true, "lp_source": "H1", "lp_level": 159.19, "lp_distance_atr": 0.956},
+ "executor_entry": {
+  "pass": true,
+  "valid_until": "2026-11-24T20:39:17.823460+00:00",
+  "entry_checked_at": "2026-11-24T20:34:0x+00:00",
+  "order_placed_at": "2026-11-24T20:31:34Z",
+  "approval_to_order_seconds": 14,
+  "snapshot_sha256": "1bfef9e69df091685e369d395fc18eae9be36062552d8f6e93e8587a278875d1",
+  "attempts_used": 3,
+  "attempt_notes": "attempts 1-2 returned evidence_unavailable (my hand-saved 01_sim_trade_cash_info.json dropped total_asset and short_mv); repaired by re-issuing sim_trade_cash_info and saving it verbatim, no patching of values"
+ },
+ "order": {
+  "account_id": "5830214",
+  "market": 100,
+  "symbol": "US.DASH",
+  "direction": "long",
+  "order_type": 3,
+  "order_trade_time_type": 1,
+  "qty": 155,
+  "price_sent": null,
+  "order_id": "3311366",
+  "status": 4,
+  "cum_qty": 155,
+  "fill_price": 159.95,
+  "create_time": "2026-11-24T20:31:34Z"
+ },
+ "entry_basis": {"mode": "market", "planned_entry": "159.8714", "reference_price": "159.97", "estimated_fill": "159.97", "fill_vs_reference": -0.02},
+ "recheck": "pass",
+ "recheck_detail": {
+  "verdict": "pass=true dispatchable=true, no rule rejected, compliance_pass 1 of 1",
+  "qty_mismatch_flag": "fast path placed x155 from the gate approval; the post-order recheck sized x123 because its cash read was taken after my own fill had consumed buying power (total_asset 99547.632, balance 69285.1734). Flag only: no cancel, no reduce, no retry, per FAST PATH F4.",
+  "levels_unchanged": {"stop_trigger": "159.52", "target_price": "160.50"}
+ },
+ "post_entry_nav": {"total_asset": "99547.632", "balance": "69285.1734", "mv": "27233.289", "long_mv": "29126.52", "short_mv": "-1893.231", "read_at": "2026-11-24T20:33:39Z"},
+ "protection": {
+  "open_qty": 155,
+  "stop_trigger": "159.52",
+  "stop_mechanism": "watch_session",
+  "target_price": "160.50",
+  "target_order_id": null,
+  "sibling_cancelled": null,
+  "handed_off_at_et": "15:32:1x",
+  "book_after": "DASH long 155 @ cost 159.95 (pstn 726635), NVDA long 11, CRWD short 9, TSLA long 7, TTWO 0",
+  "verified": true,
+  "watch_start_line": "WATCH STARTED <QCA_SESSION_ID> first message HTTP 200",
+  "canonical_record": "cloud/state/protection/US_DASH.json",
+  "session_id": "pam-exec-2026-11-24-1515-DASH"
+ },
+ "friction_estimate": {"note": "market entry filled 159.95 against reference 159.97; spread-aware fee estimate not verified by the venue", "estimated": -3.10}
+}

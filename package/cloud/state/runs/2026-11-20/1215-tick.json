@@ -1,0 +1,107 @@
+{
+ "tick": "1215",
+ "date": "2026-11-20",
+ "role": "coordinator",
+ "ts": "2026-11-20T17:24:48Z",
+ "clock": {
+  "entries_allowed": true,
+  "reason": "entry_window",
+  "checked_at_et": "12:15:16"
+ },
+ "signal_bar_epoch_ms": 1795194900000,
+ "scan": {
+  "mode": "inline",
+  "screened": 60,
+  "missing_bars": 0,
+  "signals": 4,
+  "rejected_names": 56,
+  "shard": "cloud/state/runs/2026-11-20/1215-scan.json"
+ },
+ "candidates": [
+  {
+   "symbol": "US.LLY",
+   "side": "short",
+   "setup": "FS-continuation",
+   "book": "loose",
+   "lp_verified": false,
+   "gate": "PASS dispatchable x16 @1353.01"
+  },
+  {
+   "symbol": "US.XOM",
+   "side": "long",
+   "setup": "FS-continuation",
+   "book": "loose",
+   "lp_verified": false,
+   "gate": "PASS dispatchable x217 @160.89"
+  },
+  {
+   "symbol": "US.PG",
+   "side": "long",
+   "setup": "FS-continuation",
+   "book": "loose",
+   "lp_verified": false,
+   "gate": "PASS dispatchable x205 @170.62"
+  },
+  {
+   "symbol": "US.PEP",
+   "side": "long",
+   "setup": "FS-continuation",
+   "book": "loose",
+   "lp_verified": false,
+   "gate": "PASS compliance but displaced: no_capacity R8 (basket 91538.39 + 34995.96 = 126534.35 vs 94703.078 available); rule_ref displaced"
+  }
+ ],
+ "lp_verify": {
+  "strict": 0,
+  "loose": 4,
+  "note": "no live unbreached daily/H1 swing intersects signal bar or sits within 1 x ATR20; per classify rule absent LP downgrades label only, no candidate vetoed on this ground"
+ },
+ "gate": {
+  "attempts": [
+   {
+    "attempt": 1,
+    "captured_at": "2026-11-20T17:17:44.271076+00:00",
+    "outcome": "FAILED - all 12 broker answers returned inline and unpersisted (<100 KB) and were lost to session context compaction before verbatim save; refused to retype raw broker JSON from notes"
+   },
+   {
+    "attempt": 2,
+    "captured_at": "2026-11-20T17:20:54.252729+00:00",
+    "plan": "cloud/state/runs/2026-11-20/1215-plan-a2.json",
+    "outcome": "decide exit 0, dispatch_ready true, 3 dispatchable / 1 displaced, evidence_not_persisted 0, expired 0; payloads saved verbatim in /tmp/gate before the window"
+   }
+  ],
+  "shard": "cloud/state/runs/2026-11-20/1215.json",
+  "csv": "cloud/state/runs/2026-11-20/1215-gate.csv",
+  "handoff": "cloud/state/runs/2026-11-20/1215-handoff.json",
+  "held": [
+   "US.META"
+  ],
+  "orders_placed_by_gate": 0
+ },
+ "book_at_gate": {
+  "positions": "META long 50 @574.385 (qty_avbl 0), zero-qty rows V/GOOGL/DELL",
+  "live_orders": [
+   "3305495 META SELL limit 50@582.60 status 2"
+  ],
+  "nav": "99703.078",
+  "cash": "71119.578"
+ },
+ "executor": {
+  "dispatched": true,
+  "thread": "sthr_00w34dkp3nny9ic937si",
+  "handoff": "1215-handoff.json (LLY, XOM, PG serial; PEP displaced)",
+  "authority": "executor re-runs its own fresh entry compliance; gate PASS advisory"
+ },
+ "reconcile": {
+  "dispatched": true,
+  "mode": "own session via pam_relay.py recon-start",
+  "reason": "1200-tick executor sthr_00w337qverrwgfh12vsf never returned a result; its three gate PASSes (AAPL x79, SNDK x437, INTC x312) lapsed unexecuted and unverified; 12:15 book read shows nothing was placed"
+ },
+ "disagreements": [
+  "1200-tick: gate attempt 1 omitted held/pending US.META from snapshot code_list while decide demanded it; fixed this tick by passing --held US.META to plan"
+ ],
+ "report": "not dispatched, normal tick; shards folded by the next pam-4-report run via pam_ledger.py --fold",
+ "transport": {
+  "fetched_sha": "313d42826e478d4cc6811f6ddfddc6cd9997e81c"
+ }
+}

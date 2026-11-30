@@ -1,0 +1,52 @@
+{
+  "role": "pam-lead",
+  "tick": "1545",
+  "session_date_et": "2026-11-19",
+  "produced_at_utc": "2026-11-19T20:46:30Z",
+  "fetched_sha": "e96418687fce000cd16d09f9ad4c5a1920b74b6e",
+  "remote_sha_at_fetch": "e96418687fce000cd16d09f9ad4c5a1920b74b6e",
+  "already_evaluated": false,
+  "clock": {
+    "source": "python3 scripts/compliance.py --mode clock (from fetched clone, no --now)",
+    "exit_code": 2,
+    "entries_allowed": false,
+    "reason": "outside_entry_window",
+    "now_et": "2026-11-19T15:45:09.079306-05:00",
+    "entries_stop_et": "1530",
+    "close_out_et": "1545",
+    "flatten_due": true,
+    "blackout_status": "open",
+    "blackout_entries_blocked": false,
+    "session_date_et": "2026-11-19"
+  },
+  "path_taken": "closed-entry-window short path: no klines, no scan, no gate, no lp_verify (step 1 of the tick instruction; entries_allowed=false because reason=outside_entry_window)",
+  "book_evidence": {
+    "acc_id": "5830214",
+    "market": 100,
+    "family": "sim_trade_* (account_* never called)",
+    "positions": "sim_trade_position_list ret_code 0, data.positions = [] (0 rows)",
+    "history": "sim_trade_history_order_list page 1 of 1, pagination.has_more=false, 21 rows, every row status 4 (filled) or 5 (cancelled) => terminal; no live/resting order",
+    "flat": true,
+    "placed_or_amended_this_tick": false,
+    "latest_session_activity": "1445 META long (order 3299822, filled 56@615.24) closed by its stop 3299828 filled 56@615.472 with target 3299829 cancelled; 1430 WMT short 3299772 filled 158@127.435 closed by target 3299774 filled 158@126.82"
+  },
+  "flatten_due_handling": "clock reported flatten_due=true at close_out_et 1545. Fresh book read (this tick, above) shows 0 positions and no live orders, so there is no residual to close and no competing order to cancel; the close-out flatten is already satisfied. No executor dispatched: nothing remains for it to do, and no order was placed or amended this tick.",
+  "dispatches": {
+    "pam-1-scan": "not dispatched (closed entry window; tick instruction forbids klines and scan on this path)",
+    "pam-2-gate": "not dispatched (no candidates)",
+    "pam-3-executor": "not dispatched (flat book, nothing placed or amended, no halt, no unconfirmed readback, no persistence failure)",
+    "pam-4-report": "not dispatched (empty tick; heartbeat row folds into DECISION_LOG.csv by the next report stage / EOD pam_ledger.py --fold, N52)"
+  },
+  "halt_or_flags": {
+    "daily_halt": "not reported by this tick's clock check (reason is outside_entry_window, not a halt)",
+    "portfolio_halt": "not reported by this tick's clock check",
+    "flatten_flag": "flatten_due=true from the scheduled close-out, satisfied by a verified flat book (see flatten_due_handling)",
+    "unconfirmed_readback": false,
+    "persistence_failure": null,
+    "note": "no compliance --mode book snapshot was collected on this closed-window path; the tick makes no NAV/halt claim and claims only the flatness directly read above, so the book is not being called healthy beyond that evidence"
+  },
+  "evidence_paths": [
+    "cloud/state/runs/2026-11-19/1545_heartbeat.csv"
+  ],
+  "report": "not dispatched, empty tick, heartbeat row folded by the next report stage"
+}

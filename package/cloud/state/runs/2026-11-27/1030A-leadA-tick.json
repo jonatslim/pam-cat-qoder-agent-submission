@@ -1,0 +1,71 @@
+{
+  "role": "pam-2-lead inline tick",
+  "half": "A",
+  "date_et": "2026-11-27",
+  "tick_label": "1030A",
+  "signal_bar_time_key_ms": 1795793400000,
+  "signal_bar_et": "2026-11-27 10:30:00 ET",
+  "ts_utc": "2026-11-27T15:36:30Z",
+  "fetched_sha": "b25d64893bb00f6540f605fc51343286d5fade93",
+  "clock": {"script": "scripts/compliance.py --mode clock", "entries_allowed": true, "reason": "entry_window", "blackout_at_signal_bar": false, "session_note": "half day: close_out_et/entries_stop_et 1245 override hold_overnight=1"},
+  "scan": {
+    "mode": "inline (scripts/scan_slice.py verbatim, no pam-scan child)",
+    "slice_file": "cloud/state/runs/2026-11-27/scan_slice_2026-11-27.csv",
+    "coverage": "screened 60 / not screened 418 of 478 orderable names",
+    "names_scanned": 60,
+    "names_missing_bars": [],
+    "signals": 7,
+    "rejects": 53,
+    "reject_breakdown": {"current_bar_is_not_an_EXE_sign": 12, "no_setup_pattern_completed": 41},
+    "candidate_count": 7,
+    "sizing_status": "PRELIMINARY (no snapshot payload in scan: spread unknown, upper bound only)",
+    "shards": ["1030A-scan.json", "1030A-candidates.json"]
+  },
+  "lp_verify": {
+    "script": "scripts/lp_verify.py verbatim",
+    "strict": 0,
+    "loose": 7,
+    "gated": 0,
+    "deferred_not_gated": ["US.AVGO", "US.DELL", "US.NFLX", "US.UNH", "US.BAC", "US.KLAC", "US.STX"],
+    "reasons": {
+      "US.AVGO": "no live unbreached high swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+      "US.DELL": "no live unbreached high swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+      "US.NFLX": "no live unbreached low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+      "US.UNH": "no live unbreached high swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+      "US.BAC": "no live unbreached low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+      "US.KLAC": "no live unbreached high swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+      "US.STX": "no live unbreached low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it"
+    },
+    "htf_frames": "quote_cur_kline daily ktype2 num250 autype1 + H1 ktype9 num370 autype1, 14/14 calls ret_code 0, no bars=0",
+    "shard": "1030A-candidates-lp.json"
+  },
+  "params_reads": {"books_allowed": "strict", "gate_max_candidates": 5, "lp_pool_size": 12, "pipeline_slots": 5, "slot_pct_nav": 25, "entry_order_type": "market", "compliance_max_age_seconds": 480},
+  "gate": "not dispatched: books_allowed=strict and lp_verify returned 0 strict candidates, so nothing is gatable this tick (scripts/lp_verify.py answer is the rule, not a filter)",
+  "executor": "not dispatched: no gate approval",
+  "reconcile": "not dispatched: no order sent or amended this tick, no halt, no flatten flag, no unconfirmed readback, no persistence failure",
+  "report": "not dispatched, empty tick, heartbeat row folded by the next report stage",
+  "book_read_step3": {
+    "acc_id": "5830214",
+    "market": 100,
+    "as_of_utc": "2026-11-27T15:31:00Z",
+    "positions": [
+      {"symbol": "US.NFLX", "qty": -179, "cost": 60.466, "lead": "A", "status": "open, watched by its pam-watch session"},
+      {"symbol": "US.KO", "qty": 255, "cost": 97.167, "lead": "A", "status": "open, watched by its pam-watch session"},
+      {"symbol": "US.NEM", "qty": -200, "cost": 105.352, "lead": "B", "status": "not this lead's book"}
+    ],
+    "closed_since_1000A": [
+      {"symbol": "US.JPM", "note": "stopped out, close order 3315224 fill 323.01, terminal"},
+      {"symbol": "US.STX", "note": "close order 3315209 fill 490.75, terminal"}
+    ],
+    "history_order_list": "all rows terminal (status 4 or 5), no resting legs",
+    "flat": false,
+    "leadA_slots": "2 of 5 used (NFLX, KO); no new slot consumed this tick"
+  },
+  "data_quality": {
+    "m15_kline_calls": "60 names, 30 ok on the first turn, 30 ret_code -11 rate limit; repair round 1 (15 names) ok after 56 s backoff, repair round 2 (15 names) ok; final coverage 60/60, missing=0",
+    "note": "shared-login quote throttle across parallel leads; no kline retried more than twice"
+  },
+  "relay": {"command": "python3 /data/workspace/pam_relay.py tick --half B --chain AB --tick-file /data/workspace/tick_prompt.txt", "output": "RELAY ROTATED <QCA_SESSION_ID> newest <QCA_SESSION_ID> status=idle age_m=46; first message HTTP 200", "fired": "immediately after lp_verify returned, before heartbeat/shard/gate", "times": 1},
+  "heartbeat": "1030A_heartbeat.csv",
+  "next": "1045A: clock stops new entries at 1245 ET; NFLX/KO remain under their watchers"
+}

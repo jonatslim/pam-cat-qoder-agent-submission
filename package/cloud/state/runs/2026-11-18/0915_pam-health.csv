@@ -1,0 +1,7 @@
+check,status,evidence
+summary,FINDING,"pre-open health 2026-11-18 2215 SGT (0915 ET): checks 2 and 3 FAILED - account/trading endpoints answer Unauthorized while the quote path answers ret_code 0; NAV/cash and flat-book are NOT confirmed; nothing repaired, no order touched"
+1_quote_token_alive,OK,"quote_stock_quote US.MMM (from clone cloud/universe/sp500_moomoo.csv row 2): ret_code=0 ret_msg=success data_date=2026-11-18 last_price=181.23"
+2_account_nav_cash,FAIL,"account_funds acc_id=5830214 currency=USD: MCP tool call failed: calling tools/call: sending tools/call: Unauthorized (retried once, identical); NAV and cash unreadable"
+3_active_orders,FAIL,"account_orders_active acc_id=5830214 trd_market=US: MCP tool call failed: calling tools/call: sending tools/call: Unauthorized (retried once, identical); cannot prove the book is flat pre-open, resting PAM-labeled orders unverifiable"
+4_transport_fetch,OK,"sh /data/workspace/pam_state.sh --fetch-only printed FETCHED babb8ec7b329f6521017f5dc80a14cd221291ecd remote=babb8ec7b329f6521017f5dc80a14cd221291ecd (SHA matches origin main); clone contains cloud/universe/ (sp500_moomoo.csv sp500_raw.csv) and cloud/state/inputs/pam_params.csv"
+5_workspace_tables,OK,"all five tables present under /data/workspace/: pam_params.csv closed_dates.csv event_blackout.csv sp500_moomoo.csv DECISION_LOG.csv (plus pam_state.sh); note: closed_dates.csv event_blackout.csv DECISION_LOG.csv have no copy in the clone - cloud/state/inputs holds only fileprobe.csv and pam_params.csv"

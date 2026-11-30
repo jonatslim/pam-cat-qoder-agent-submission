@@ -1,0 +1,85 @@
+{
+  "role": "pam-2-lead",
+  "half": "B",
+  "date_et": "2026-11-26",
+  "label": "1245B",
+  "ts_utc": "2026-11-26T17:46:12Z",
+  "source": "mounted pam_state.sh",
+  "transport": {
+    "script_sha256": "161b56be5fee6fdf359d88fba99675380f970a43a26fc31a21893f93b4437c05",
+    "fetched": "a2f74f0c4435f54663c88f36fd3f593ba9348275",
+    "remote": "a2f74f0c4435f54663c88f36fd3f593ba9348275",
+    "mode": "tip",
+    "match": true,
+    "note": "FETCHED SHA == remote SHA; kept=0; inputs refreshed (closed_dates.csv, event_blackout.csv, pam_params.csv, fileprobe.csv)"
+  },
+  "clock": {
+    "checked_at_et": "2026-11-26T12:45:52.147668-05:00",
+    "entries_allowed": false,
+    "reason": "closed_or_unknown_session",
+    "session_date_et": "2026-11-26",
+    "flatten_due": true,
+    "blackout_status": "open",
+    "blackout_entries_blocked": false,
+    "blackout_events": []
+  },
+  "closed_dates_row": "2026-11-26,market_closed,,,Thanksgiving; no US session; SGT cron mask 2-6 already skips Fri 22:30 Sat 04:45",
+  "tick_path": "clock forbids entries on a closed date -> scripts/tick_heartbeat.py row with --entry-window CLOSED and end; no HTF/M15 klines pulled, no scan, no lp_verify, no gate, no executor",
+  "label_source": "scripts/wait_bar_close.py --half B -> 'NOWAIT the latest bar closed more than 30 s ago' then 'LABEL 1245B'; no sleep run, no hand-derived label; signal_bar_epoch 1795714200 obtained by date -u -d '2026-11-26 17:30:00' +%s from the printed label bar-open convention used by today's earlier B heartbeats (0915B..1230B), not from memory",
+  "duplicate_fire_check": "no 1245B artifact existed in cloud/state/runs/2026-11-26/ at the fetched tip before this tick (latest B label was 1230B); B labels 0915B..1230B already pushed",
+  "params_read": {
+    "books_allowed": "strict",
+    "gate_max_candidates": 5,
+    "lp_pool_size": 12,
+    "scan_slice_size": 120,
+    "pipeline_slots": 5,
+    "slot_pct_nav": 25,
+    "entry_order_type": "market",
+    "entry_max_drift_atr": 0.5,
+    "exec_fast_path": 1,
+    "hold_overnight": 1,
+    "compliance_max_age_seconds": 480,
+    "sim_account_id": "5830214",
+    "market_id": 100,
+    "contest_last_session": "2026-11-27"
+  },
+  "slice": {
+    "file": "cloud/state/runs/2026-11-26/scan_slice_2026-11-26.csv",
+    "rows": 120,
+    "note": "exists (121 lines incl header); not scanned this tick (entry window CLOSED); --print-names block not taken this tick because no klines were needed"
+  },
+  "book": {
+    "acc_id": "5830214",
+    "market": 100,
+    "status": "VERIFIED FLAT THIS TICK via read-only tools",
+    "calls_made": [
+      "sim_trade_position_list -> ret_code 0, data.positions = [] (empty)",
+      "sim_trade_history_order_list page 1 (page_size 50) -> 50 rows, pagination.has_more=true next_key=3305495; every row status 4 (filled) or 5 (canceled)",
+      "sim_trade_history_order_list page 2 (next_key 3305495) -> 34 rows, pagination.has_more=false; every row terminal (status 4 or 5)"
+    ],
+    "flatness_rule": "positions empty AND every history row terminal -> FLAT; newest create_time 1795632327 s = 2026-11-25 ~12:25 ET (watch-NVDA deadline flatten), no orders on 2026-11-26 (closed day); nothing placed or amended by this session",
+    "no_fabrication": "all numbers above are verbatim from the two tool answers in this turn"
+  },
+  "tooling_recovery": {
+    "severity": "resolved for read tools - closes the 1230B tooling_outage action item",
+    "detail": "1230B reported every moomoo call failing with \"Tool 'moomoo-mcp__<name>' does not exist in this session's tool set\". This fire the MCP configuration changed (session reminder) and the tools are registered again: the two sim_trade reads above succeeded. In THIS session the registered tool names carry the mcp__moomoo-mcp__ prefix; the bare-name first rule in the standing prompt did not match this session's registry at 1245B, so the next fire must read its own tool list and use the exact registered names whatever they are.",
+    "unverified": "quote_cur_kline / quote_market_snapshot / quote_order_book and the order tools (sim_trade_input_order family) were NOT probed this tick - no quote or order was needed on a closed date. Probe one quote call at the 2026-11-27 pre-open/first tick before relying on the scan/gate chain."
+  },
+  "halt_flags": {
+    "daily_halt": "not evaluated - no compliance book/entry batch run (entries forbidden on a closed session); no halt reported by any stage",
+    "portfolio_halt": "not reported",
+    "flatten_due_note": "clock prints flatten_due=true on a market_closed day under hold_overnight=1 (closed-day default, same as 1230B). No live flatten obligation: book verified flat this tick, so nothing to close. NOT a trip."
+  },
+  "stages": {
+    "scan": "skipped by rule (entries_allowed=false, closed date) - NOT a clean-tape claim",
+    "gate": "not dispatched - no candidates, entry window CLOSED",
+    "executor": "not dispatched - nothing approved, no order placed or amended this tick",
+    "report": "not dispatched, empty tick, heartbeat row folded by the next report stage",
+    "reconcile": "not dispatched - no order sent this tick; book independently verified flat this tick, nothing to audit"
+  },
+  "next_session": "2026-11-27 half_day (contest_last_session): entries_stop 1245 ET, close_out 1245 ET; re-probe the quote tool family at the first fire",
+  "writes": [
+    "cloud/state/runs/2026-11-26/1245B_heartbeat.csv",
+    "cloud/state/runs/2026-11-26/1245B-leadB-tick.json"
+  ]
+}

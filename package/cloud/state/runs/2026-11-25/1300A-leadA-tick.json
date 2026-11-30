@@ -1,0 +1,78 @@
+{
+  "produced_by": "pam-2-lead (parallel lead A, chain AB)",
+  "role": "tick",
+  "tick_label": "1300A",
+  "et_session_date": "2026-11-25",
+  "timeframe": "M15",
+  "fire_time_et": "2026-11-25T13:00:19-05:00",
+  "fetched": "1d846cd9d4c771a13a30c41e77b3bc22d538da72 (FETCHED == remote, mode=ff)",
+  "label_source": "scripts/wait_bar_close.py --half A printed 'NOWAIT the latest bar closed more than 30 s ago' then 'LABEL 1300A'; label taken from the script, not hand-derived; no hand-written sleep",
+  "compliance_clock": {
+    "entries_allowed": false,
+    "reason": "outside_entry_window",
+    "now_et": "2026-11-25T13:00:19-05:00",
+    "entries_stop_et": "1300",
+    "close_out_et": "1345",
+    "flatten_due": false,
+    "blackout": {
+      "status": "open",
+      "entries_blocked": false,
+      "events": [],
+      "min_stars": 3,
+      "window_minutes": 15
+    },
+    "session_date_et": "2026-11-25",
+    "note": "early-flatten session: entries stopped 1300 ET, close-out due 1345 ET"
+  },
+  "already_evaluated": "no 1300A-scan.json / 1300A shard existed in the fetched clone before this tick",
+  "path_taken": "inline-tick step 1 CLOSED-window branch: clock says entries are not allowed, so NO klines, NO scan, NO candidates, NO lp_verify, NO gate, NO executor",
+  "scan": "not run this tick (entry window closed at 1300 ET per compliance --mode clock)",
+  "lp_verify": "not run (nothing to verify)",
+  "gate": "not dispatched (no candidate file exists for 1300A)",
+  "executor": "not dispatched (no gate pass; entries blocked account-wide for this bar by the closed window)",
+  "rule15_batch": "skipped on purpose. No approval was sought this tick (no candidate file, closed entry window), so no new entry could be authorised; a fresh collect->publish->refetch->check batch would only add another same-day baseline without any decision to support. Halt evidence read from the persisted journal instead (read-only, no writes): across all 547 cloud/state/risk/*.json records the recursive tally found daily_halt_latched=False x535 and NEVER true, no portfolio_halt and no flatten_required field anywhere in the schema, and exactly ONE same-day opening_nav for this session (99303.696, 7 records; the other values 100041.536 x264 / 99562.854 x135 / 99486.762 x126 belong to earlier sessions), so the conflicting-baseline fail-closed claim from 0945-1015 ET today is not evidenced by the journal now - consistent with the 1245B census-field correction (count opening_nav, never per-observation nav).",
+  "book_read_at_tick": {
+    "account": "5830214 market 100 via sim_trade_position_list + sim_trade_history_order_list only; no account_* call made",
+    "flat": false,
+    "positions": [
+      {
+        "symbol": "US.NVDA",
+        "qty": 11,
+        "cost_price": "164.715",
+        "cur_price": "145.67",
+        "mv": "1602.37",
+        "pl": "-209.495"
+      },
+      {
+        "symbol": "US.CRWD",
+        "qty": -9,
+        "cost_price": "205.54",
+        "cur_price": "200.425",
+        "mv": "-1803.825",
+        "pl": "46.035"
+      },
+      {
+        "symbol": "US.TSLA",
+        "qty": 7,
+        "cost_price": "388.46",
+        "cur_price": "371.46",
+        "mv": "2600.22",
+        "pl": "-119.00"
+      }
+    ],
+    "resting_orders": "none visible - sim_trade_history_order_list page 1 (50 rows, has_more=true, next_key 3305471) every row status 4 FILLED or 5 CANCELLED, and no row on that page was created today (newest create_time 1795553254 s = 2026-11-24); this tick needed no further page because nothing was placed or amended here",
+    "orders_today": "zero executed orders on 2026-11-25 in the newest 50 rows",
+    "slots": "3 of 5 half-A pipeline slots held by names inside my own block (NVDA, CRWD, TSLA)"
+  },
+  "relay_chain_AB": "python3 /data/workspace/pam_relay.py tick --half B --chain AB --tick-file /data/workspace/tick_prompt.txt -> 'RELAY SKIPPED_BUSY <QCA_SESSION_ID> status=running age_m=39'. Ran exactly ONCE, immediately after the scan stage resolved (this tick: the clock CLOSED branch, before heartbeat/shard/push), never retried. Lead B was NOT woken for bar 1300 - its session was still running - so half B loses this bar; entries were closed for both halves anyway.",
+  "reconcile": "not dispatched - no order was placed or amended this tick, no stage reported a halt, flatten flag, unconfirmed readback or persistence failure, and no stage errored after an order might have been sent; the three carried positions each have their own pam-watch session that owns its stop, and the 1345 ET close-out is that watcher's duty, not this tick's",
+  "report": "not dispatched, closed-window tick (no scan, no candidate); heartbeat row 1300A_heartbeat.csv plus this shard are the evidence and the next pam-4-report / EOD run folds them into DECISION_LOG.csv with the idempotent pam_ledger.py --fold",
+  "orders_placed_this_tick": "none - this session holds no order tools",
+  "errors_and_notes": [
+    "tick_heartbeat.py REFUSED the CLOSED-window row when given --names-scanned 0 ('REFUSED: not an empty tick - names-scanned is 0. A failed scan is not a quiet tape'). The script's own default for an unknown count is '?', which the 2026-11-20 0430 CLOSED row used, so the row was written with --names-scanned '?' rather than inventing 60 scanned names. Recorded as a procedure/interface disagreement: inline-tick step 1 says a closed window writes a heartbeat with no scan, and the script forbids claiming a zero-name scan.",
+    "tool spelling in THIS session: the broker/quote tools are registered as mcp__moomoo-mcp__sim_trade_position_list / sim_trade_history_order_list / quote_cur_kline etc.; both calls this tick returned ret_code 0 on that spelling. No account_* or crypto_* tool was called.",
+    "NVDA carried long at cost 164.715 marks 145.67 (-11.56%, -209.495 USD) and TSLA -4.38% (-119.00): both far beyond any per-trade stop this lead ever logged. Position-level stop management belongs to each position's pam-watch session, not to the tick; flagging the observation for the report stage rather than reinterpreting it.",
+    "session-level loss check: the journal shows a single same-day opening NAV 99303.696 and no daily_halt_latched=true anywhere, and the clock reported flatten_due=false, so no halt/flatten trip is evidenced for 13:00 ET; the account-level NAV itself was not re-read this tick because no approval or reduction was sought.",
+    "next fire is the 13:15A bar and, with close_out_et 1345, the remaining ticks of this session are reduction/management only - no new entry is available for the rest of 2026-11-25 (entries_stop_et 1300)."
+  ]
+}

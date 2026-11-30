@@ -1,0 +1,82 @@
+{
+ "mode": "WATCH",
+ "session_id": "<QCA_SESSION_ID>",
+ "symbol": "US.LOW",
+ "date_et": "2026-11-23",
+ "started_et": "1304",
+ "ended_et": "1319",
+ "cycles": null,
+ "cycle_note": "price-only cycles (quote_stock_quote + ET clock) are not individually persisted; the two FULL cycles that produced evidence are watch-low-c7-book-snapshot.json (breach cycle) and watch-low-postexit-book-snapshot.json (post-exit journal refresh)",
+ "handoff_gap": {
+   "finding": "cloud/state/protection/US_LOW.json was MISSING when this watcher started at 13:04 ET. Refetched clone three times (heads 7d50c3e, 6b25779, 2982aab) and ran scripts/protection.py match --position US.LOW:-109 -> MISSING; searched the whole filesystem.",
+   "decision": "did NOT flatten. The position was a healthy 14-second-old fill (entry order 3309379, status 4, 109 short at 227.19, 13:03:34 ET) and the executor's own committed evidence named its levels, so this was a late hand-off write rather than an unknown position; rule 6 reserves the unmanaged close for positions with no record on ANY date AND no evidence naming a stop. The record landed on commit 4352978 (updated_at 2026-11-23T18:04:07Z, written_by_session pam-exec-1245B-LOW-2026-11-23) with stop_trigger 227.32 / target_price 226.11 - exactly the levels already being watched, so no re-anchoring was needed.",
+   "provisional_levels_source": ["cloud/state/runs/2026-11-23/low-a1-snapshot.json", "cloud/state/runs/2026-11-23/low-a2-snapshot.json"],
+   "provisional_levels": {"direction": "short", "stop_trigger": "227.32", "target_price": "226.11", "entry": "227.0125", "quantity": 109, "atr20": "1.1346", "book": "strict"}
+ },
+ "record": {
+   "source": "cloud/state/protection/US_LOW.json",
+   "direction": "short",
+   "qty": 109,
+   "entry_fill": "227.19",
+   "entry_order_id": "3309379",
+   "stop_trigger": "227.32",
+   "target_price": "226.11",
+   "target_order_id": null,
+   "written_by_session": "pam-exec-1245B-LOW-2026-11-23"
+ },
+ "watch_log": [
+   "cycles 1-6: price-only reads + ET clock; LOW traded 227.05-227.30, at most ~0.1% below the 227.32 trigger, inside the 0.3% proximity band on the later cycles",
+   "journal refresh (every-5th-cycle duty): fresh cash/positions/all history pages -> snapshot watch-low-c7-book-snapshot.json -> --mode book --record-risk -> published cloud/state/risk + snapshot -> --fetch-only -> rerun on the refetched clone: pass=true observation_persisted=true daily_halted=false portfolio_halted=false flatten_required=false close_order_slots=183 valid_until 2026-11-23T18:21:11+00:00",
+   "breach 13:15 ET: quote_stock_quote last 227.3319 >= stop_trigger 227.32 (short). Read the history FIRST per the DELL duplicate-fill lesson: no LOW close order pending (status 1/2/3) and none filled within the last 5 minutes - only the 1245B entry 3309379 - so this session owns the exit",
+   "market close submitted order_type 3 side 1 (BUY) qty 109 from the fresh residual position read, no price, order_trade_time_type 1; no sibling target leg to cancel (record target_order_id null) -> order_id 3309395",
+   "readback: 3309395 status 4 avg_fill_price 227.33 cum_qty 109 create 2026-11-23T18:15:17Z update 18:15:21Z; sim_trade_position_list US.LOW qty 0; cash total_asset 99526.347 immediately after the fill",
+   "post-exit 13:17-13:19 ET: protection.py close -> CLOSED; fresh paired reads (cash 99522.989 / positions / history 20 rows has_more false, all status 4 or 5, pending 0) -> snapshot watch-low-postexit-book-snapshot.json -> --record-risk -> PUSHED c89d8e8 -> FETCHED c89d8e8 (equal) -> recheck pass=true persisted=true reject_reasons=[] close_order_slots=180 valid_until 2026-11-23T18:26:05+00:00"
+ ],
+ "exit": {
+   "exit_reason": "stop",
+   "mechanism": "watcher-fired MARKET close (no native stop exists on this venue; a close-side limit at the market would be the N84 flatten, so none was filed)",
+   "fired_by_session": "<QCA_SESSION_ID>",
+   "trigger": "227.32",
+   "price_at_breach": "227.3319",
+   "close_order_id": "3309395",
+   "fill": "227.33",
+   "qty_closed": 109,
+   "slippage_vs_trigger": "+0.01",
+   "realized": "-15.26",
+   "realized_basis": "positions today_turnover -15.26 vs entry fill 227.19 x109 closed at 227.33 x109; friction estimate only - compliance returned verified_fees null"
+ },
+ "post_exit_book": {
+   "nav": "99522.989",
+   "cash_balance": "95696.2212",
+   "max_power_long": "194107.9874",
+   "daily_halted": false,
+   "portfolio_halted": false,
+   "flatten_required": false,
+   "flatten_due": false,
+   "close_out_et": "1545",
+   "open_symbols": ["US.CRWD", "US.TSLA"],
+   "open_symbols_note": "US.CRWD short x9 and US.TSLA long x7 are other sessions' cat1300 entries (3309394 / 3309393); not this watcher's book and left untouched",
+   "close_order_slots": 180,
+   "pending_orders": 0
+ },
+ "evidence": {
+   "breach_cycle_snapshot": "cloud/state/runs/2026-11-23/watch-low-c7-book-snapshot.json",
+   "post_exit_snapshot": "cloud/state/runs/2026-11-23/watch-low-postexit-book-snapshot.json",
+   "post_exit_snapshot_sha256": "518b59e4709cf092c65512193e3e0680b92515e24c2e9373794a3a47d14b0273",
+   "post_exit_risk_record": "cloud/state/risk/risk-95a9bc09c5db173d1794bda9692a38164a721f77a11da9065b8544f9d53229f1.json",
+   "post_exit_publish": "PUSHED c89d8e8ea1487288f2e9f9eceac24a24e508e380 then --fetch-only FETCHED c89d8e8ea1487288f2e9f9eceac24a24e508e380 (equal)",
+   "post_exit_recheck": "pass=true drawdown.observation_persisted=true reject_reasons=null",
+   "decision_log_fragment": "cloud/state/runs/2026-11-23/1319-LOW-watch-exit.csv"
+ },
+ "protection": {
+   "open_qty": 109,
+   "stop_trigger": "227.32",
+   "stop_mechanism": "watch_session",
+   "target_order_id": null,
+   "sibling_cancelled": null,
+   "handed_off_at_et": "1319",
+   "book_after": "sim_trade_position_list: US.LOW qty 0 (cur_price 227.41, today_turnover -15.26, mv 0); no other LOW row; history 20 rows all status 4 or 5, no pending order for LOW",
+   "verified": true
+ },
+ "protection_record_close": "protection.py close --symbol US.LOW --reason stop --session-id <QCA_SESSION_ID> --dir /data/out/cloud/state/protection -> CLOSED /data/out/cloud/state/protection/US_LOW.json (stop), status closed open_qty 0 updated_at 2026-11-23T18:17:25Z"
+}

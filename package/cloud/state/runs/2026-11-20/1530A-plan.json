@@ -1,0 +1,168 @@
+{
+ "account_id": "5830214",
+ "calls": [
+  {
+   "args": {
+    "acc_id": "5830214"
+   },
+   "tool": "sim_trade_cash_info"
+  },
+  {
+   "args": {
+    "acc_id": "5830214",
+    "market": 100
+   },
+   "tool": "sim_trade_position_list"
+  },
+  {
+   "args": {
+    "acc_id": "5830214",
+    "market": 100,
+    "next_key": "",
+    "time_begin": 1795116902785241,
+    "time_end": 1795206902785241
+   },
+   "tool": "sim_trade_history_order_list"
+  },
+  {
+   "args": {
+    "code_list": [
+     "US.HD",
+     "US.SNPS"
+    ]
+   },
+   "tool": "quote_market_snapshot"
+  },
+  {
+   "args": {
+    "code": "US.HD",
+    "num": 1
+   },
+   "tool": "quote_order_book"
+  },
+  {
+   "args": {
+    "acc_id": "5830214",
+    "market": 100,
+    "order_type": 3,
+    "symbol": "US.HD"
+   },
+   "tool": "sim_trade_max_buy_sell"
+  }
+ ],
+ "candidates": [
+  {
+   "atr20": "1.5972",
+   "book": "strict",
+   "direction": "short",
+   "entry": "341.485",
+   "entry_order_type": "market",
+   "entry_place": "341.48",
+   "legs_flags": [],
+   "lp_distance_atr": 0.0,
+   "lp_level": 340.62,
+   "lp_source": "H1",
+   "lp_verified": true,
+   "quantity": 29,
+   "rationale": "FS-reversal short on signal bar 1795206600000 (15:30 ET), close 340.7275, scan.py stop_mode=bar target_rr=2.0; atr20_exp=1.5972, flow=up, sma50=340.0155, close_position_in_range=0.1341; level=342.35 expansion_in_atr=None pivot_offset=None group_bars=4; sizing.py on NAV 99935, spread=None (unknown: preliminary, size is an upper bound); flags=preliminary_sizing,degraded_bullet; PRELIMINARY sizing only - not entry approval",
+   "scan_notional": 9902.92,
+   "setup_class": "FS-reversal",
+   "signal_bar_time_key_ms": 1795206600000,
+   "stop": "342.53",
+   "stop_trigger": "342.53",
+   "symbol": "US.HD",
+   "target": "338.925",
+   "target_atr_distance": "1.602804908590032556974705735",
+   "target_place": "338.93",
+   "ticker": "HD",
+   "trend_state": null
+  }
+ ],
+ "captured_at": "2026-11-20T20:35:02.785241+00:00",
+ "compliance_max_age_seconds": "480",
+ "duplicate_symbols_dropped": [],
+ "et_session_date": "2026-11-20",
+ "evidence_rules": [
+  "captured_at is stamped by this plan, immediately before the oldest call below; never edit it afterwards",
+  "issue every call in `calls` in one turn, in the order listed",
+  "sim_trade_max_buy_sell answers carry no symbol echo, so pairing is positional: the Nth answer file by mtime belongs to the Nth candidate; a shortfall is read as the tail calls having failed",
+  "quote_order_book answers are merged by code",
+  "fetch every order-history page until pagination.has_more is false",
+  "if a held or pending name has no quote row, decide asks for exactly those codes and this attempt buys nothing"
+ ],
+ "half": "A",
+ "half_symbols": [
+  "US.AAPL",
+  "US.ADI",
+  "US.AMAT",
+  "US.AMD",
+  "US.AMZN",
+  "US.ANET",
+  "US.AVGO",
+  "US.BA",
+  "US.BAC",
+  "US.BE",
+  "US.BRK.B",
+  "US.C",
+  "US.CAT",
+  "US.COHR",
+  "US.COST",
+  "US.CRWD",
+  "US.CSCO",
+  "US.DELL",
+  "US.GEV",
+  "US.GOOG",
+  "US.GOOGL",
+  "US.GS",
+  "US.HD",
+  "US.HOOD",
+  "US.INTC",
+  "US.INTU",
+  "US.JNJ",
+  "US.JPM",
+  "US.KLAC",
+  "US.KO",
+  "US.LITE",
+  "US.LLY",
+  "US.LRCX",
+  "US.MA",
+  "US.META",
+  "US.MRK",
+  "US.MRNA",
+  "US.MRVL",
+  "US.MS",
+  "US.MSFT",
+  "US.MU",
+  "US.NFLX",
+  "US.NOW",
+  "US.NVDA",
+  "US.ORCL",
+  "US.PANW",
+  "US.PLTR",
+  "US.QCOM",
+  "US.SNDK",
+  "US.STX",
+  "US.TSLA",
+  "US.TTWO",
+  "US.TXN",
+  "US.UBER",
+  "US.UNH",
+  "US.V",
+  "US.VRT",
+  "US.WDC",
+  "US.WMT",
+  "US.XOM"
+ ],
+ "held_symbols": [
+  "US.SNPS"
+ ],
+ "history_start": "2026-11-19T19:35:02.785241+00:00",
+ "market": 100,
+ "phase": "plan",
+ "plan_sha256": "28664be3c23067c8a111854e498c72a80220ad548008d9a2d9f19c68e306df77",
+ "produced_by": "gate_batch",
+ "schema": 1,
+ "signal_bar_et": null,
+ "signal_bar_time_key_ms": null,
+ "tick_label": "gate"
+}

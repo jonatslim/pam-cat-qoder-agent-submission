@@ -1,0 +1,111 @@
+{
+ "role": "pam-3-executor",
+ "mode": "MONITOR",
+ "tick_et": "2026-11-19T12:59:35.581197-05:00",
+ "captured_at": "2026-11-19T17:59:25+00:00",
+ "account_id": "5830214",
+ "market": 100,
+ "clock": {
+  "close_out_et": "1545",
+  "entries_allowed": true,
+  "entries_stop_et": "1530",
+  "flatten_due": false,
+  "now_et": "2026-11-19T12:59:35.581197-05:00",
+  "reason": "entry_window",
+  "session_date_et": "2026-11-19"
+ },
+ "book": {
+  "nav": "100041.536",
+  "open_positions": 0,
+  "open_symbols": [],
+  "pending_orders": 0,
+  "resting_order_ids": [],
+  "executed_orders_lookback": 4,
+  "quota_basis": "unique filled order IDs updated in conservative rolling 24h; partial cancellations count once",
+  "close_order_slots": 196,
+  "broker_remaining_liquidity": null,
+  "liquidity_alert": false,
+  "history_pages": 1,
+  "history_rows": 20,
+  "history_has_more_false": true,
+  "all_statuses_terminal": true,
+  "statuses_observed": [
+   "4",
+   "5"
+  ]
+ },
+ "drawdown": {
+  "daily_halted": false,
+  "daily_loss_fraction": "0",
+  "daily_loss_limit": "0.02",
+  "daily_net_pnl": "0.000",
+  "daily_trip": null,
+  "entry_allowed": true,
+  "flatten_required": false,
+  "observation_persisted": true,
+  "observation_sha256": "1a2800991315f19672a7aa6f5e48cdafdf3ab766527ca51bae5de0f0384098a6",
+  "opening_nav": "100041.536",
+  "peak_basis": "maximum observed broker NAV; unobserved historical intraday peaks are unknown",
+  "portfolio_drawdown_fraction": "0",
+  "portfolio_drawdown_limit": "0.05",
+  "portfolio_halted": false,
+  "portfolio_peak_nav": "100041.536",
+  "portfolio_trip": null,
+  "reject_reasons": [],
+  "reset_policy": "daily: next valid session with verified opening NAV; portfolio: no automatic reset",
+  "session_date_et": "2026-11-19"
+ },
+ "halt_handling": "no drawdown.flatten_required, no daily/portfolio halt, no deadline breach (close_out 15:45 ET; Nov-25/Nov-27 date-specific deadlines not today)",
+ "protection": {
+  "open_qty": 0,
+  "stop_trigger": null,
+  "stop_mechanism": "none",
+  "target_order_id": null,
+  "sibling_cancelled": null,
+  "handed_off_at_et": null,
+  "book_after": "sim_trade_position_list -> data.positions == [] (17:59:25Z read)",
+  "verified": true,
+  "shard_search": "no open position on the fresh readback, so no protection record is required this tick; no stop was breached and nothing is unmanaged"
+ },
+ "evidence": {
+  "snapshot": "cloud/state/runs/2026-11-19/m1759t-175925-book-snapshot.json",
+  "snapshot_sha256": "0f05dc1dbd51e1eb0ff7bffa7da1849f41e4f6247188ac24c9d9c657f7811901",
+  "risk_observation": "cloud/state/risk/risk-1a2800991315f19672a7aa6f5e48cdafdf3ab766527ca51bae5de0f0384098a6.json",
+  "risk_observation_sha256": "5f8d2b243bd4c8456eb4ec9c38f0c321e625a967769997a6706f43b710da5a03",
+  "risk_record_path_in_rr_output": true,
+  "post_publish_check": "python3 scripts/compliance.py --mode book --snapshot /data/clone/cloud/state/runs/2026-11-19/m1759t-175925-book-snapshot.json",
+  "final_exit": 0,
+  "pass": true,
+  "observation_persisted": true,
+  "valid_until": "2026-11-19T18:00:25+00:00",
+  "attempts": [
+   {
+    "n": 1,
+    "captured_at": "2026-11-19T17:57:16+00:00",
+    "result": "expired",
+    "detail": "incomplete_or_invalid_evidence: stale or future broker snapshot at 78s elapsed; no risk_record_path emitted, nothing pushed"
+   },
+   {
+    "n": 2,
+    "captured_at": "2026-11-19T17:59:25+00:00",
+    "result": "pass",
+    "detail": "fresh reads byte-identical; record-risk -> PUSHED 99a5e16 -> FETCHED 99a5e16 -> pass=true in 10s of window"
+   }
+  ],
+  "source": "mount /data/workspace/pam_state.sh; FETCHED 912f953 then 99a5e16 == remote"
+ },
+ "orders_placed": [],
+ "orders_cancelled": [],
+ "actions": [
+  "read clock",
+  "read cash/positions/ALL history",
+  "built+published risk observation",
+  "refetched",
+  "re-ran book check on published snapshot"
+ ],
+ "monitor": "CLEAN",
+ "open": 0,
+ "resting": 0,
+ "verdict": "Flat book, no resting orders, no stop breach, no halt, no flatten deadline. monitor=CLEAN asserted only on healthy post-publish --mode book with drawdown.observation_persisted=true. No entries and no target legs in MONITOR mode.",
+ "note": "No position open, so nothing is handed to pam-monitor this tick; stop_mechanism is recorded as none rather than implying a resting stop."
+}

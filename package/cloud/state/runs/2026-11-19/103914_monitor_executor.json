@@ -1,0 +1,50 @@
+{
+ "mode": "MONITOR",
+ "role": "pam-3-executor",
+ "ts_utc": "2026-11-19T15:39:14+00:00",
+ "ts_et": "2026-11-19T10:39:14.111199-05:00",
+ "session_date_et": "2026-11-19",
+ "symbol": null,
+ "action": "none",
+ "monitor": "CLEAN",
+ "clock": {"close_out_et": "1545", "entries_stop_et": "1530", "flatten_due": false, "reason": "entry_window", "note": "date-specific deadlines (Nov25 13:45 / Nov27 12:45) not applicable today; 15:45 ET cron governs flatten"},
+ "book": {
+  "account": "5830214", "market": 100,
+  "nav": "100041.536", "balance": "100041.536", "mv": "0",
+  "open_positions": 0, "pending_orders": 0,
+  "close_order_slots": 196, "executed_orders_lookback": 4,
+  "liquidity_alert": false,
+  "history_rows": 20, "history_has_more": false,
+  "newest_order": "3301097 DOC probe status 5 (cancelled)",
+  "all_terminal": true,
+  "positions_raw": "{\"ret_code\":0,\"ret_msg\":\"success\",\"data\":{\"positions\":[]}}"
+ },
+ "drawdown": {
+  "opening_nav": "100041.536", "nav": "100041.536",
+  "daily_loss_fraction": "0", "daily_halted": false, "daily_trip": null,
+  "portfolio_peak_nav": "100041.536", "portfolio_drawdown_fraction": "0",
+  "portfolio_halted": false, "portfolio_trip": null,
+  "flatten_required": false, "observation_persisted": true,
+  "baseline_eligible": true, "entry_allowed": true,
+  "initial_capital": "100000", "account_return_since_start_pct": "0.04153600"
+ },
+ "evidence": {
+  "snapshot": "cloud/state/runs/2026-11-19/1537-snapshot.json",
+  "snapshot_sha256": "859071d7d62a4d031c20512fddf853de30d0a01e144dfac300c11ee500b0dfd0",
+  "risk_record": "cloud/state/risk/risk-18ec34ce268542425fe9cd09d040b77a29a59914e2fb66a3db20903224617360.json",
+  "captured_at": "2026-11-19T15:37:45+00:00",
+  "valid_until": "2026-11-19T15:38:45+00:00",
+  "attempts": "2 of 3 (attempt 1 expired: record-risk check ran 15:37:44Z vs captured_at 15:36:27Z, reject 'stale or future broker snapshot', no risk_record_path emitted, no push; attempt 2 pass=true exit 0, observation_persisted=true, final check 15:38:30Z inside window, checked against clone journal not staging)",
+  "risk_observation_pushed_sha": "a31380f3757f8f213d7e55ed90618c25b51717d7",
+  "refetch": "FETCHED a31380f3757f8f213d7e55ed90618c25b51717d7 = remote a31380f3757f8f213d7e55ed90618c25b51717d7",
+  "reuse": "raw blob rebuilt from just-pushed 1534b-exec-snapshot.json; asserts passed on cash equality, empty positions, 20 rows, all page ret_code 0, last-page has_more false, all statuses terminal, max update_time 1795098376000000; fresh broker reads byte-identical"
+ },
+ "protection": {
+  "open_qty": 0, "stop_trigger": null, "stop_mechanism": "none",
+  "target_order_id": null, "sibling_cancelled": null, "handed_off_at_et": null,
+  "book_after": "{\"ret_code\":0,\"ret_msg\":\"success\",\"data\":{\"positions\":[]}}",
+  "verified": true,
+  "note": "searched both *_exec.json and *_executor.json; newest records (153056, 153456) report open_qty 0 / stop_mechanism none, consistent with this tick's fresh position+history readback. Flat book: nothing to watch, no stop breach, no competing legs, no orders submitted."
+ },
+ "decision_log_row": "none - CLEAN monitor tick, no evaluation and no order this tick"
+}

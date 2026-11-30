@@ -1,0 +1,107 @@
+{
+ "account_id": "5830214",
+ "calls": [
+  {
+   "args": {
+    "acc_id": "5830214"
+   },
+   "tool": "sim_trade_cash_info"
+  },
+  {
+   "args": {
+    "acc_id": "5830214",
+    "market": 100
+   },
+   "tool": "sim_trade_position_list"
+  },
+  {
+   "args": {
+    "acc_id": "5830214",
+    "market": 100,
+    "next_key": "",
+    "time_begin": 1795365407876233,
+    "time_end": 1795455407876233
+   },
+   "tool": "sim_trade_history_order_list"
+  },
+  {
+   "args": {
+    "code_list": [
+     "US.TSLA",
+     "US.V"
+    ]
+   },
+   "tool": "quote_market_snapshot"
+  },
+  {
+   "args": {
+    "code": "US.TSLA",
+    "num": 1
+   },
+   "tool": "quote_order_book"
+  },
+  {
+   "args": {
+    "acc_id": "5830214",
+    "market": 100,
+    "order_type": 3,
+    "symbol": "US.TSLA"
+   },
+   "tool": "sim_trade_max_buy_sell"
+  }
+ ],
+ "candidates": [
+  {
+   "atr20": "4.39",
+   "book": "strict",
+   "direction": "short",
+   "entry": "390.645",
+   "entry_order_type": "market",
+   "entry_place": "390.64",
+   "legs_flags": [],
+   "lp_distance_atr": 0.9175,
+   "lp_level": 393.598,
+   "lp_source": "H1",
+   "lp_verified": true,
+   "quantity": 25,
+   "rationale": "FS-reversal short on signal bar 1795455000000 (12:30 ET), close 389.57, scan.py stop_mode=bar target_rr=2.0; atr20_exp=4.39, flow=up, sma50=368.4019, close_position_in_range=0.0426; level=391.05 expansion_in_atr=None pivot_offset=None group_bars=4; sizing.py on NAV 99935, spread=None (unknown: preliminary, size is an upper bound); flags=preliminary_sizing,degraded_bullet; PRELIMINARY sizing only - not entry approval",
+   "scan_notional": null,
+   "setup_class": "FS-reversal",
+   "signal_bar_time_key_ms": 1795455000000,
+   "stop": "391.83",
+   "stop_trigger": "391.83",
+   "symbol": "US.TSLA",
+   "target": "387.31",
+   "target_atr_distance": "0.7596810933940774487471526196",
+   "target_place": "387.31",
+   "ticker": "TSLA",
+   "trend_state": null
+  }
+ ],
+ "captured_at": "2026-11-23T17:36:47.876233+00:00",
+ "compliance_max_age_seconds": "480",
+ "duplicate_symbols_dropped": [],
+ "et_session_date": "2026-11-23",
+ "evidence_rules": [
+  "captured_at is stamped by this plan, immediately before the oldest call below; never edit it afterwards",
+  "issue every call in `calls` in one turn, in the order listed",
+  "sim_trade_max_buy_sell answers carry no symbol echo, so pairing is positional: the Nth answer file by mtime belongs to the Nth candidate; a shortfall is read as the tail calls having failed",
+  "quote_order_book answers are merged by code",
+  "fetch every order-history page until pagination.has_more is false",
+  "if a held or pending name has no quote row, decide asks for exactly those codes and this attempt buys nothing"
+ ],
+ "half": null,
+ "half_symbols": [],
+ "held_symbols": [
+  "US.V"
+ ],
+ "history_start": "2026-11-22T16:36:47.876233+00:00",
+ "market": 100,
+ "phase": "plan",
+ "plan_sha256": "0f85ac5734257d6351d4573915191eec130913b0ca28524a3e13245e69dbe68c",
+ "produced_by": "gate_batch",
+ "schema": 1,
+ "signal_bar_et": null,
+ "signal_bar_time_key_ms": null,
+ "tick_label": "gate"
+}

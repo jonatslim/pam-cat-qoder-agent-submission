@@ -1,0 +1,160 @@
+{
+  "role": "lead_b_tick_shard",
+  "tick_label": "1515B",
+  "half": "B",
+  "et_session_date": "2026-11-20",
+  "signal_bar_time_key_ms": 1795205700000,
+  "signal_bar_epoch_s": 1795205700,
+  "signal_bar_et": "2026-11-20 15:15:00 ET",
+  "produced_by": "pam-2-lead (inline tick, no scan/gate children)",
+  "clock": {
+    "command": "python3 scripts/compliance.py --mode clock",
+    "exit": 0,
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "blackout_open_at_check": true,
+    "now_et": "2026-11-20T15:15:11-05:00",
+    "close_out_et": "1545",
+    "entries_stop_et": "1600",
+    "hold_overnight": true
+  },
+  "scan": {
+    "shard": "cloud/state/runs/2026-11-20/1515B-scan.json",
+    "candidates_file": "cloud/state/runs/2026-11-20/1515B-candidates.json",
+    "half_names_scanned": 60,
+    "missing_bars": 0,
+    "signals": 10,
+    "rejected_names": 50,
+    "signal_names": [
+      "US.FCX",
+      "US.T",
+      "US.NKE",
+      "US.TJX",
+      "US.MCD",
+      "US.NEE",
+      "US.TGT",
+      "US.LOW",
+      "US.SBUX",
+      "US.SNPS"
+    ]
+  },
+  "lp_verify": {
+    "shard": "cloud/state/runs/2026-11-20/1515B-candidates-lp.json",
+    "strict": [
+      {
+        "symbol": "US.NKE",
+        "lp_level": 33.5,
+        "lp_distance_atr": 0.97,
+        "lp_source": "H1"
+      },
+      {
+        "symbol": "US.SNPS",
+        "lp_level": 403.33,
+        "lp_distance_atr": 0.8657,
+        "lp_source": "H1"
+      }
+    ],
+    "loose_not_gated": [
+      "US.FCX",
+      "US.T",
+      "US.TJX",
+      "US.MCD",
+      "US.NEE",
+      "US.TGT",
+      "US.LOW",
+      "US.SBUX"
+    ],
+    "all_frames_read": true,
+    "bars_zero_reruns": 0
+  },
+  "gate": {
+    "plan": "cloud/state/runs/2026-11-20/1515B-plan.json",
+    "plan_sha256": "e6a953be5e436c0a2eda76148fc3d32b9910b43e37db5fbdaba5864e279c8213",
+    "decide_shard": "cloud/state/runs/2026-11-20/1515B.json",
+    "gate_csv": "cloud/state/runs/2026-11-20/1515B-gate.csv",
+    "handoff": "cloud/state/runs/2026-11-20/1515B-handoff.json",
+    "captured_at": "2026-11-20T20:18:43.855012+00:00",
+    "broker_calls": 8,
+    "payloads_hand_saved": "/tmp/gate/01..08 - all 8 parsed as valid JSON before decide, 27 history rows, statuses only 4/5, snapshot codes INTC/NKE/SNPS",
+    "held_symbols": [
+      "US.INTC"
+    ],
+    "verdicts": {
+      "US.NKE": {
+        "pass": false,
+        "dispatchable": false,
+        "rule_ref": "entry_drift_beyond_collar",
+        "class": "strategy"
+      },
+      "US.SNPS": {
+        "pass": true,
+        "dispatchable": true,
+        "approved": "long x24 at 400.76",
+        "valid_until": "2026-11-20T20:26:43.855012+00:00"
+      }
+    },
+    "summary": {
+      "candidates": 2,
+      "compliance_pass": 1,
+      "dispatchable": 1,
+      "displaced": 0,
+      "evidence_not_persisted": 0,
+      "expired_at_check": 0,
+      "orders_placed_by_gate": 0,
+      "refusal_code": null
+    }
+  },
+  "executor": {
+    "dispatched": [
+      "US.SNPS"
+    ],
+    "thread": "sthr_00w3k6iytc6bkd0qpp5r",
+    "shard": "cloud/state/runs/2026-11-20/1515B-exec-SNPS-executor.json",
+    "csv_fragment": "cloud/state/runs/2026-11-20/1515B-executor.csv",
+    "verified": true,
+    "order_id": "3306745",
+    "fill": "long 24 @ avg 400.30, status 4, cum 24/24",
+    "own_rule_15_cycle": "exec decide attempt 2 PASS at captured_at 2026-11-20T20:21:56.589631Z, valid_until 20:29:56Z, observation 6c4a96f8 persisted, PUSHED 9408b83",
+    "protection_record": "cloud/state/protection/US_SNPS.json (long 24 @400.30, stop_trigger 398.57, target_price 402.09, target_order_id null)",
+    "watcher": "<QCA_SESSION_ID> owns SNPS stop and target; no native stop leg exists",
+    "post_entry_nav": {
+      "total_asset": 99592.096,
+      "decide_snapshot_total_asset": 99794.716,
+      "intra_minute_delta": -202.62,
+      "note": "SNPS -30.48, INTC -146.93; no halt tripped"
+    }
+  },
+  "book_after_tick": {
+    "open_positions": [
+      {
+        "symbol": "US.SNPS",
+        "qty": 24,
+        "cost": 400.3,
+        "opened": "1515B",
+        "owner_half": "B"
+      },
+      {
+        "symbol": "US.INTC",
+        "qty": 326,
+        "cost": 52.861,
+        "opened": "1445 by lead A",
+        "owner_half": "A"
+      }
+    ],
+    "live_orders": "none (every history row terminal, status 4/5)",
+    "flat": false
+  },
+  "reconcile": "not dispatched, executor verified true with readback status 4 cum 24/24, watcher owns stops",
+  "report": "not dispatched, no halt, no flatten flag, no unconfirmed readback, no persistence failure; shards pushed for the EOD pam_ledger.py --fold (N52)",
+  "disclosed_gaps": [
+    "executor reported post_entry_snapshot_unavailable on its own script path: the 240 s executor_budget_seconds stamp from the 20:21:56 plan had expired, so further gate_batch plan/decide calls answered EXEC_BUDGET_EXHAUSTED. The last persisted observation for this decision is 20:24:03 (snps-a2-snapshot.json, already on the remote); the watcher's fresh cycles carry NAV forward. Recorded, not patched.",
+    "executor reported that its `env | grep` echoed QCA_PAT into the tool transcript. Nothing was written or encoded by any role in this tick; the token may need rotation by the operator since the transcript may be retained.",
+    "the executor's refetch landed on remote tip 0bf9b7f (another role's commit adding exec_fast.py). This tick did not read or use that script; it ran the assigned gate_batch path."
+  ],
+  "disagreement_note": "books_allowed=strict (pam_params.csv) filtered the lp stage to 2 of 10 signals; FCX, T, TJX, MCD, NEE, TGT, LOW, SBUX produced real EXE signals but no live unbreached HTF LP within 1 x ATR20, so they were deferred and never gated. The classify rule says an absent LP downgrades the label, it does not veto the trade. Recorded for pam-4-report; the selector stays as the param file says, and I did not override it.",
+  "push": {
+    "first_push_sha": "bcdc3f9402b44a6d8e2ea484668deeae062dea1a",
+    "transport": "pam_state.sh PUSHED",
+    "verified_on_remote_tree": "see next fetch/ls-files"
+  }
+}

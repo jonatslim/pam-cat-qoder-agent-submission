@@ -1,0 +1,50 @@
+{
+  "role": "pam-2-lead",
+  "half": "A",
+  "date_et": "2026-11-26",
+  "label": "1445A",
+  "signal_bar_epoch": 1795723500,
+  "signal_bar_et": "2026-11-26T14:45:00-05:00 (clock label only - no US session exists on this date)",
+  "step1_guard": "cloud/state/runs/2026-11-26/ has NO 1445 file of any lead at the fetched tip 1f8ec6e9, and no 1445A-scan.json, so bar 1445 was unevaluated at tick start.",
+  "clock": {
+    "command": "sh /data/workspace/pam_state.sh --fetch-only && cd /data/clone && python3 scripts/compliance.py --mode clock (one shell invocation, first of the tick)",
+    "fetched_sha": "1f8ec6e9cfa32b45d08875ce1c4ef92536950d4f",
+    "remote_sha": "1f8ec6e9cfa32b45d08875ce1c4ef92536950d4f",
+    "match": true,
+    "fetch_mode": "ff (re-used session; tip moved past my 1430A push 6a805eb - other fires keep pushing, FETCHED=remote is the persistence test)",
+    "exit_code": 2,
+    "entries_allowed": false,
+    "flatten_due": true,
+    "reason": "closed_or_unknown_session",
+    "now_et": "2026-11-26T14:45:16.236861-05:00",
+    "session_date_et": "2026-11-26",
+    "blackout": {"status": "open", "entries_blocked": false, "events": [], "min_stars": 3, "window_minutes": 15, "error": null},
+    "closed_dates_row": "2026-11-26,market_closed,,,Thanksgiving; no US session; SGT cron mask 2-6 already skips Fri 22:30 Sat 04:45"
+  },
+  "label_source": "cd /data/clone && python3 scripts/wait_bar_close.py --half A -> 'WAIT 11.0 s for the 1445 bar + 30 s (now 14:45:19 ET)' / 'LABEL 1445A'. Script label, never hand-derived; same call is the D3 wait.",
+  "decision": "NO NEW ENTRY - 2026-11-26 is market_closed (Thanksgiving) and compliance --mode clock returns entries_allowed=false reason=closed_or_unknown_session. Closed-window path per step 1: heartbeat row only with --entry-window CLOSED; no kline pull, no scan, no lp_verify, no gate, no executor, no report, no reconcile.",
+  "flatten_due_handling": "flatten_due=true is inert on a closed venue: the 2026-11-25 close_out 1345 deadline flatten (NVDA 3313044, TSLA 3313032, CRWD 3313026, all status 4) is terminal and this fire's fresh read shows no residual quantity to reduce. Nothing cancelled, placed or amended; no close_order_slots requested; this session holds no order tools.",
+  "book_evidence": {
+    "acc_id": "5830214",
+    "market": 100,
+    "family": "sim_trade_* only (sim_trade_position_list, sim_trade_history_order_list x2 pages, sim_trade_cash_info); no account_*/crypto_* tool touched; no quote_order_book pulled (no entry decision possible).",
+    "positions": "[] - empty",
+    "history": "page 1 (50 rows, next_key 3305495) + page 2 (34 rows, has_more=false): every row status 4 or 5, newest order 3313044 create_time 1795632327000000 (2026-11-25 13:25 ET, NVDA deadline flatten, status 4); identical to the 1415A/1430A reads - no order on 2026-11-26, no resting order.",
+    "cash": "total_asset 99450.605, balance 99450.605, hold 0, mv 0, long_mv 0, short_mv 0, max_power_long 198901.21",
+    "verdict": "FLAT on this fire's own fresh read - that read, not a monitor shard, is the flatness evidence.",
+    "nav_note": "99450.605 unchanged across the whole 2026-11-26 series - itself evidence nothing traded on this closed venue. -0.549% vs contest_initial_capital 100000: inside the 2% collar, far inside the 5% peak-drawdown latch. No 2026-11-26 opening baseline exists because there is no 2026-11-26 session; not calling the book healthy or CLEAN beyond the flatness numbers."
+  },
+  "actions_skipped": {
+    "scan": "not run (entry window CLOSED); frozen slice scan_slice_2026-11-26.csv (120 names) untouched; half-A --print-names block not pulled",
+    "lp_verify": "not run - no scan, no candidates",
+    "gate": "not dispatched and not run inline - nothing to approve",
+    "executor": "not dispatched - no approved candidate",
+    "report": "not dispatched, empty tick, heartbeat row folded by the next report stage",
+    "reconcile": "not dispatched, no order placed or amended, no halt, no stage error, no persistence failure, no unconfirmed readback"
+  },
+  "heartbeat_template_note": "1445A_heartbeat.csv is the fixed script template; its 'scan signals 0 of ? names' / 'flat book' clauses are boilerplate, not observations - no scan ran. --names-scanned '?' is the documented spelling for 'no scan run'.",
+  "relay": "python3 /data/workspace/pam_relay.py tick --half B --chain AB --tick-file /data/workspace/tick_prompt.txt -> 'RELAY PREWARMED <QCA_SESSION_ID> HTTP 200 age_m=30; replacement <QCA_SESSION_ID> setup message HTTP 200' (exit 0). Fired exactly ONCE immediately after the closed-session decision and before heartbeat/shard/push, never retried: half B's session hit the 30-min prewarm age, so the relay handed bar 1445 to a fresh replacement session.",
+  "risk_observation": "none published: no entry approval and no management decision this tick, so no immutable snapshot was staged and nothing written under cloud/state/risk; journal untouched (rule 14).",
+  "stages_skipped_or_errored": "no stage errored, no persistence failure; scan/gate/executor/report/reconcile skipped BY DESIGN on the closed-session path.",
+  "next_session_note": "2026-11-27 is the contest's last session: half_day, entries stop 1245 ET, close_out 1245 ET (NYSE shuts 13:00 ET). First live tick there re-runs the full step-1 sequence and re-reads cash/positions/history fresh for any entry approval within the 480 s evidence window."
+}

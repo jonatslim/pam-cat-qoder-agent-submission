@@ -1,0 +1,37 @@
+{
+ "mode": "WATCH",
+ "symbol": "US.CRWD",
+ "session_id": "<QCA_SESSION_ID>",
+ "date": "2026-11-24",
+ "written_et": "2026-11-24 10:53 ET",
+ "protection": {
+   "open_qty": -9,
+   "direction": "short",
+   "entry_fill": "205.54",
+   "stop_trigger": "232.2",
+   "stop_mechanism": "watch_session",
+   "target_price": "156.95",
+   "target_order_id": null,
+   "sibling_cancelled": null,
+   "handed_off_at_et": null,
+   "book_after": "CRWD -9 (pstn_id 726094), NVDA +11, TSLA +7",
+   "verified": true
+ },
+ "record_source": "cloud/state/protection/US_CRWD.json (canonical, opened_session_date 2026-11-23); target_order_id null -> watcher is the only exit for stop and target",
+ "cycles_c40_c60": [
+   {"cycle": 45, "et": "10:31", "nav": "99469.328", "price": 209.345, "verdict": "HOLD", "snapshot": "watch-crwd-c45-snapshot.json", "pushed": "693a2a0328592302e11cb8740c83f7e2f1fea448"},
+   {"cycle": 50, "et": "10:38", "nav": "99484.429", "price": 209.96, "verdict": "HOLD", "snapshot": "watch-crwd-c50-snapshot.json", "pushed": "5e62ad9b9a49bad27f550c4bd851b21e9f58d201"},
+   {"cycle": 55, "et": "10:45", "nav": "99467.353", "price": 209.777, "verdict": "HOLD", "snapshot": "watch-crwd-c55-snapshot.json", "pushed": "73da666e9232c24301ced9a66661dcb1d555be37"},
+   {"cycle": 60, "et": "10:51", "nav": "99470.024", "price": 209.51, "verdict": "HOLD", "snapshot": "watch-crwd-c60-snapshot.json", "pushed": "7a354ce24ccb68803e1de2906ad27b3e398158ff"}
+ ],
+ "cheap_cycles": "51 209.50 / 52 209.22 / 53 209.00 / 54 208.805 / 56 209.835 / 57 209.21 / 58 209.27 / 59 209.43 - never within 0.3% of 232.2 (band >= 231.50) and never at/under 156.95",
+ "levels_distance": {"stop_pct_above_price": 10.8, "target_pct_below_price": -25.4, "near_stop_band": false},
+ "drawdown": {"opening_nav": "99562.854", "peak_nav": "100055.702", "daily_loss_pct_approx": 0.09, "daily_limit_pct": 2, "portfolio_drawdown_pct_approx": 0.59, "portfolio_limit_pct": 5, "halt": false},
+ "clock": {"close_out_et": "1545", "flatten_due": false, "hold_overnight": true},
+ "override_directive": {"close_all_positions": false, "deadline_flatten_applies": true, "close_order_slots_required": true},
+ "book_check": "77 history rows, two complete pages, all status 4/5 - no live or pending order on the book; CRWD entry 3309394 sell 9 filled 205.54",
+ "quota": {"close_order_slots": 200},
+ "actions": "none - no order placed, cancelled or modified; position remains protected by this watch session",
+ "tooling_note": "broker/quote tools resolve as mcp__moomoo-mcp__* in this session; Template bare names 404",
+ "history_window_note": "time_begin must be wide (1792886400000000); an ET-midnight begin returns orders:[] with ret_code 0, which is not proof of a flat book"
+}

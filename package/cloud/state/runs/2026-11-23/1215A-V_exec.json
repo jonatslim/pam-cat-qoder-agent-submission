@@ -1,0 +1,135 @@
+{
+  "tick": "1215A",
+  "half": "A",
+  "session_date": "2026-11-23",
+  "role": "pam-3-executor",
+  "symbol": "US.V",
+  "account": "5830214",
+  "market": 100,
+  "path": "fast",
+  "pre_order_reads": {
+    "position_qty": 0,
+    "resting_orders_us_v": 0,
+    "book_bid": 410.18,
+    "book_ask": 410.26,
+    "max_sell_short_qty": 384,
+    "read_at_utc": "2026-11-23T17:20Z"
+  },
+  "fast": {
+    "verdict": "PLACE",
+    "drift": 0.04,
+    "collar_atr20": 0.8925,
+    "drift_atr_limit": 0.5,
+    "approved_valid_until": "2026-11-23T17:27:34.007351+00:00",
+    "order": {
+      "acc_id": "5830214",
+      "market": 100,
+      "symbol": "US.V",
+      "order_side": 2,
+      "order_type": 3,
+      "order_trade_time_type": 1,
+      "qty": "24",
+      "text": "PAM 1215A-V fast-V market entry short x24"
+    }
+  },
+  "entry": {
+    "order_id": "3309316",
+    "side": "short",
+    "qty": 24,
+    "order_type": "MARKET",
+    "price_sent": null,
+    "order_trade_time_type": 1,
+    "final_status": 4,
+    "cum_qty": "24",
+    "avg_fill_price": 410.11,
+    "reference_price": 410.13,
+    "planned_entry": 410.22,
+    "fill_vs_reference": -0.02,
+    "fill_vs_planned": -0.11,
+    "drift_atr": 0.04,
+    "collar": 0.5,
+    "collar_breached": false,
+    "approval_to_order_seconds": 25,
+    "entry_basis": {
+      "mode": "market",
+      "planned_entry": 410.22,
+      "reference_price": 410.13,
+      "estimated_fill": 410.13
+    }
+  },
+  "sizing_legs": {
+    "entry": {"order_type": "MARKET", "price": null, "resting": false},
+    "target": {"price": 409.28, "placed": false, "note": "watcher is the only exit for stop and target; no leg rests"},
+    "stop": {"place": "never", "trigger": 410.7, "on_breach": "MARKET close"}
+  },
+  "book": "strict",
+  "lp_verified": true,
+  "lp_level": 408.735,
+  "lp_dist_atr": 0.703,
+  "setup": "FS-reversal",
+  "signal_bar_time_key_ms": 1795454100000,
+  "atr20": 1.7851,
+  "gate_prescreen": {
+    "verdict": "approved",
+    "approved_order": "US.V short x24 MARKET tts1",
+    "valid_until": "2026-11-23T17:27:34.007351+00:00",
+    "snapshot": "cloud/state/runs/2026-11-23/v-a5-snapshot.json",
+    "snapshot_sha256": "bd1663a087f2801e05cefe92587e28ba2fb9504e74871f9f458e177a9ecb7959",
+    "superseded_snapshot": "v-a4-snapshot.json 8d2821c36fd920fb5cabebc92034c8d120636c5998f8f347672168066bcd4eb1 (attempt-1, stray transcription key, disclosed in 1215A-evidence-disclosure.json); coordinator correction received 17:22Z after the fill - approved order UNCHANGED, so no second leg was placed (rule 1)"
+  },
+  "blackout": {
+    "status": "open",
+    "entries_blocked": false,
+    "events": [],
+    "min_stars": 3,
+    "window_minutes": 15,
+    "checked_at_et": "2026-11-23T12:23:05-05:00",
+    "source": "recheck candidate block; mounted /data/workspace/event_blackout.csv consistent"
+  },
+  "risk_cycle": {
+    "captured_at": "2026-11-23T17:21:38.809389+00:00",
+    "valid_until": "2026-11-23T17:29:38.809389+00:00",
+    "plan_sha256": "12e753905f333c1eed06872e76a4e839e1582016ea61dcf4f3a559a68c93cbac",
+    "nav_post_entry": "99510.148",
+    "opening_nav": "99486.762",
+    "daily_net_pnl": "23.386",
+    "daily_halted": false,
+    "flatten_required": false,
+    "observation_persisted": true,
+    "observation_sha256": "35384ac6ec505acc3884ae6c895fa17da1537b0ccbbfe811b26f073cb88e2414",
+    "snapshot_file": "cloud/state/runs/2026-11-23/v-a6-snapshot.json",
+    "close_order_slots": 190,
+    "published_by_decide": "PUSHED 9ac9999e7af5c15271046cf03ff6de43ea720508"
+  },
+  "recheck": {
+    "verdict": "recheck_disagreement",
+    "action": "no_entry",
+    "rule_ref": "R6 + R1",
+    "reason_codes": [
+      "symbol_already_open_or_pending_reconcile_first (R6)",
+      "fee_aware_sizing_or_book_limit (R1)"
+    ],
+    "note": "Expected post-fill answer: the recheck round sees the -24 short it was asked to authorise as an already-open position, so R6 and R1 both fail. Per FAST PATH F4 this is a FLAG only - the fill is not cancelled, reduced or closed, and the entry is not retried. Everything else in the round was clean: blackout open, clock entries_allowed true, flatten_due false, drawdown not halted, observation_persisted true, close_order_slots 190, book strict lp_verified true.",
+    "fast_verdict_recorded": "PLACE"
+  },
+  "protection": {
+    "open_qty": -24,
+    "stop_trigger": 410.7,
+    "stop_mechanism": "watch_session",
+    "watcher_session_id": "<QCA_SESSION_ID>",
+    "watch_start_line": "WATCH STARTED <QCA_SESSION_ID> first message HTTP 200",
+    "target_price": 409.28,
+    "target_order_id": null,
+    "sibling_cancelled": null,
+    "record_path": "cloud/state/protection/US_V.json",
+    "record_sha": "as pushed in 84796d4ca4ca463742d7f1c335006fe8794d2aaf",
+    "book_after": "V -24 @410.11 (pstn_type 1), XOM +62 @158.27, NVDA/GOOG/GOOGL 0; 0 pending orders",
+    "verified": true
+  },
+  "pushes": {
+    "shard_and_protection": "PUSHED 84796d4ca4ca463742d7f1c335006fe8794d2aaf (cloud/state/protection/US_V.json + cloud/state/runs/2026-11-23/1215A-V_exec.json)",
+    "refetch_after_shard": "FETCHED d4b7b19b30f3c80aa3b7a295a3aa92d68b7e2b04 (remote tip, contains both files on the tree)",
+    "risk_observation": "PUSHED 9ac9999e7af5c15271046cf03ff6de43ea720508 (decide self-publish: observation 35384ac6 + v-a6-snapshot.json)"
+  },
+  "decision_log_fragment": "cloud/state/runs/2026-11-23/1215A-V_exec.csv"
+}

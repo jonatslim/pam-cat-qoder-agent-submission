@@ -1,0 +1,80 @@
+{
+ "captured_at": "2026-11-27T15:09:57.788353+00:00",
+ "dispatch_ready": true,
+ "executor_commands": {
+  "per_symbol": {
+   "US.C": {
+    "decide": "cd /data/clone && python3 scripts/gate_batch.py --phase decide --plan /data/out/cloud/state/runs/2026-11-27/exec-1000B-C-plan.json --payload '/tmp/exec/1000B-C/*.json' --stage /data/out --clone /data/clone --day 2026-11-27 --label exec-1000B-C --exec-guard /data/out/2026-11-27/exec-1000B-C.guard.json --queue cloud/state/runs/2026-11-27/displaced_queue.csv",
+    "fast": "cd /data/clone && python3 scripts/exec_fast.py --handoff /data/out/cloud/state/runs/2026-11-27/1000B-handoff.json --plan /data/out/cloud/state/runs/2026-11-27/1000B-plan.json --symbol US.C --label 1000B-C --position-qty <signed qty you hold in US.C now, 0 if none> --resting-orders <count of non-terminal orders for US.C> --ref-price <live ask for a long / bid for a short> --max-qty <max_cash_buy_qty_round_lot for a long / max_sell_short_qty for a short>",
+    "guard": "/data/out/2026-11-27/exec-1000B-C.guard.json",
+    "plan": "cd /data/clone && python3 scripts/gate_batch.py --phase plan --candidates /data/out/cloud/state/runs/2026-11-27/1000B-plan.json --only US.C --held <OTHER open/resting symbols from your book read, or drop --held when flat> --exec-guard /data/out/2026-11-27/exec-1000B-C.guard.json --out /data/out/cloud/state/runs/2026-11-27/exec-1000B-C-plan.json",
+    "tmp_dir": "/tmp/exec/1000B-C"
+   },
+   "US.NEM": {
+    "decide": "cd /data/clone && python3 scripts/gate_batch.py --phase decide --plan /data/out/cloud/state/runs/2026-11-27/exec-1000B-NEM-plan.json --payload '/tmp/exec/1000B-NEM/*.json' --stage /data/out --clone /data/clone --day 2026-11-27 --label exec-1000B-NEM --exec-guard /data/out/2026-11-27/exec-1000B-NEM.guard.json --queue cloud/state/runs/2026-11-27/displaced_queue.csv",
+    "fast": "cd /data/clone && python3 scripts/exec_fast.py --handoff /data/out/cloud/state/runs/2026-11-27/1000B-handoff.json --plan /data/out/cloud/state/runs/2026-11-27/1000B-plan.json --symbol US.NEM --label 1000B-NEM --position-qty <signed qty you hold in US.NEM now, 0 if none> --resting-orders <count of non-terminal orders for US.NEM> --ref-price <live ask for a long / bid for a short> --max-qty <max_cash_buy_qty_round_lot for a long / max_sell_short_qty for a short>",
+    "guard": "/data/out/2026-11-27/exec-1000B-NEM.guard.json",
+    "plan": "cd /data/clone && python3 scripts/gate_batch.py --phase plan --candidates /data/out/cloud/state/runs/2026-11-27/1000B-plan.json --only US.NEM --held <OTHER open/resting symbols from your book read, or drop --held when flat> --exec-guard /data/out/2026-11-27/exec-1000B-NEM.guard.json --out /data/out/cloud/state/runs/2026-11-27/exec-1000B-NEM-plan.json",
+    "tmp_dir": "/tmp/exec/1000B-NEM"
+   }
+  },
+  "rules": "You own ONE symbol; use only its commands and its /tmp/exec/<tag> directory (other executors run at the same time in this sandbox). Never write a candidate file. Exit 4 = place nothing, end. Exit 3 = rewrite only the named files verbatim. Do the protection record + watch-start BEFORE any post-entry write-up.",
+  "run_verbatim": true
+ },
+ "not_dispatched": [],
+ "note": "the executor repeats the whole rule-15 cycle on its own evidence; a gate PASS is not reusable (skills/pam-risk:126)",
+ "orders": [
+  {
+   "account_id": "5830214",
+   "book": "strict",
+   "direction": "short",
+   "entry": "115.565",
+   "estimated_fill": "115.37",
+   "lp_distance_atr": 0.0,
+   "lp_level": 115.37,
+   "lp_source": "H1",
+   "lp_verified": true,
+   "market": 100,
+   "order_trade_time_type": 1,
+   "order_type": 3,
+   "planned_entry": "115.565",
+   "price": null,
+   "quantity": "159",
+   "reference_price": "115.37",
+   "setup_class": "UR",
+   "snapshot_path": "/data/clone/cloud/state/runs/2026-11-27/c-a1-snapshot.json",
+   "snapshot_sha256": "c20f18b11870db83dc7cf38cb15cd4f006448231b696866b97b5728e22123933",
+   "stop": "115.92",
+   "symbol": "US.C",
+   "target": "114.57",
+   "valid_until": "2026-11-27T15:17:57.788353+00:00"
+  },
+  {
+   "account_id": "5830214",
+   "book": "strict",
+   "direction": "short",
+   "entry": "105.18",
+   "estimated_fill": "105.25",
+   "lp_distance_atr": 0.0,
+   "lp_level": 104.9,
+   "lp_source": "H1",
+   "lp_verified": true,
+   "market": 100,
+   "order_trade_time_type": 1,
+   "order_type": 3,
+   "planned_entry": "105.18",
+   "price": null,
+   "quantity": "225",
+   "reference_price": "105.25",
+   "setup_class": "UR",
+   "snapshot_path": "/data/clone/cloud/state/runs/2026-11-27/nem-a1-snapshot.json",
+   "snapshot_sha256": "6a89701aed1b292c522c557334a0986246dd3f930e919a844529683941602f6d",
+   "stop": "105.58",
+   "symbol": "US.NEM",
+   "target": "104.2",
+   "valid_until": "2026-11-27T15:17:57.788353+00:00"
+  }
+ ],
+ "produced_by": "gate_batch",
+ "tick_label": "1000B"
+}

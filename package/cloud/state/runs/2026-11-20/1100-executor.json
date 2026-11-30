@@ -1,0 +1,172 @@
+{
+  "role": "pam-3-executor",
+  "mode": "entry",
+  "tick_label": "1100",
+  "session_date_et": "2026-11-20",
+  "session_id": "pam3-exec-2026-11-20-1100",
+  "account_id": "5830214",
+  "market": 100,
+  "written_at_utc": "2026-11-20T16:21:30+00:00",
+  "clone_head_fetched": "804eb670f93ccdb6ba0e1e191928ce851d6874fc",
+  "transport_note": "pam_state.sh printed FETCHED 804eb670 == remote 804eb670 mode=tip; local `git rev-parse HEAD` printed 750c24f50d9079e45704fbeb4f2d2c7adba200ea. The fetched compliance.py does emit a blackout block, so it is at least aa664a3-era.",
+  "clock": {
+    "now_et": "2026-11-20T11:10:29.900019-05:00",
+    "reason": "entry_window",
+    "entries_allowed": true,
+    "entries_stop_et": "1600",
+    "close_out_et": "1545",
+    "flatten_due": false,
+    "hold_overnight": true,
+    "blackout_status": "open",
+    "blackout_events": []
+  },
+  "book_at_start": {
+    "positions": [],
+    "history_rows_terminal_only": ["3304077 status=5", "3303883 status=5"],
+    "matching_lead_read": true
+  },
+  "gate_prescreen": {
+    "handoff": "cloud/state/runs/2026-11-20/1100-handoff.json",
+    "captured_at": "2026-11-20T16:07:47.350567+00:00",
+    "valid_until": "2026-11-20T16:11:47.350567+00:00",
+    "tickers": ["US.DELL", "US.V", "US.LRCX"],
+    "advisory_only": true,
+    "reused_as_authority": false
+  },
+  "symbols": [
+    {
+      "symbol": "US.DELL",
+      "verdict": "PLACED_AND_FILLED",
+      "gate_prescreen": {"qty": "27", "entry": "286.5701", "stop": "284.4001", "target": "290.6199", "valid_until": "2026-11-20T16:11:47.350567+00:00"},
+      "executor_entry_attempt_1": {
+        "plan": "cloud/state/runs/2026-11-20/exec-DELL-plan.json",
+        "captured_at": "2026-11-20T16:11:09.371085+00:00",
+        "valid_until": "2026-11-20T16:15:09.371085+00:00",
+        "snapshot": "cloud/state/runs/2026-11-20/dell-a2-snapshot.json",
+        "snapshot_sha256": "d6716a689b0e55af4b8893525ee67f4da280e68b4a375f28fc57b1ae6c017957",
+        "pass": true,
+        "observation_persisted": true,
+        "approved_order_qty": "19",
+        "entry_checked_at": "2026-11-20T16:12:12+00:00",
+        "outcome": "NOT_TRADED - ground rule 2d(e): verdict was 53 s old when the full verdict was read (16:13:05), beyond the 30 s approval-to-order bound. Re-ran b-d once from a new batch instead of placing on it."
+      },
+      "executor_entry_attempt_2": {
+        "plan": "cloud/state/runs/2026-11-20/exec-DELL-a2-plan.json",
+        "captured_at": "2026-11-20T16:13:07.900260+00:00",
+        "entry_checked_at": "2026-11-20T16:13:54+00:00",
+        "valid_until": "2026-11-20T16:17:07.900260+00:00",
+        "snapshot": "cloud/state/runs/2026-11-20/dell-a3-snapshot.json",
+        "snapshot_sha256": "5d58f8e38c18b097c74ef344969d9dc8bc2a94c1c4dac5de0309490ccb061d47",
+        "pass": true,
+        "observation_persisted": true,
+        "close_order_slots": 200,
+        "blackout": "open",
+        "book": "loose",
+        "lp_verified": false,
+        "approved_order": {
+          "account_id": "5830214", "market": 100, "symbol": "US.DELL", "direction": "long",
+          "order_type": 3, "price": null, "quantity": "18", "order_trade_time_type": 1,
+          "planned_entry": "286.5701", "reference_price": "288.91", "estimated_fill": "288.91"
+        },
+        "entry_basis": {"mode": "market", "planned_entry": "286.5701", "reference_price": "288.91", "estimated_fill": "288.91"},
+        "order_placed_at": "2026-11-20T16:14:05+00:00",
+        "approval_to_order_seconds": 11,
+        "order_id": "3305336",
+        "readback": {"status": 4, "cum_qty": "18", "avg_fill_price": "288.128", "position_qty": "18"},
+        "market_order_slippage_vs_reference": -0.782,
+        "remainder_cancelled": "none required - order fully filled",
+        "target_leg": {"order_id": "3305338", "order_type": 1, "side": "sell", "price": "290.61", "qty": "18", "status_at_last_read": 2, "price_source": "sizing.legs.target.price verbatim"},
+        "stop_leg": {"place": "never", "trigger": "284.41", "on_breach": "MARKET sell, fresh residual qty from position list"},
+        "protection": {
+          "open_qty": 18, "stop_trigger": "284.41", "stop_mechanism": "none",
+          "target_order_id": "3305338", "sibling_cancelled": null,
+          "handed_off_at_et": "2026-11-20T11:15:30-05:00",
+          "book_after": "DELL long 18 @288.128; V short -85 @408.334; resting 3305338 SELL 18@290.61, 3305356 BUY 85@406.48",
+          "verified": true,
+          "canonical_record": "cloud/state/protection/US_DELL.json (PUSHED 7af48a21c84512a8d28e6e166ae822ce0676c179)"
+        }
+      }
+    },
+    {
+      "symbol": "US.V",
+      "verdict": "PLACED_AND_FILLED",
+      "gate_prescreen": {"qty": "62", "entry": "407.99", "stop": "408.73", "target": "406.48"},
+      "executor_entry": {
+        "plan": "cloud/state/runs/2026-11-20/exec-V-plan.json",
+        "captured_at": "2026-11-20T16:15:31.457194+00:00",
+        "entry_checked_at": "2026-11-20T16:16:43.859284-05:00",
+        "valid_until": "2026-11-20T16:19:31.457194+00:00",
+        "snapshot": "cloud/state/runs/2026-11-20/v-a2-snapshot.json",
+        "snapshot_sha256": "faf9eb1562eec70f7e74966dc429c19742bdf0f934e6c9a1fc871b5d0ef3fedc",
+        "pass": true, "observation_persisted": true, "close_order_slots": 198, "blackout": "open",
+        "book": "loose", "lp_verified": false,
+        "approved_order": {
+          "account_id": "5830214", "market": 100, "symbol": "US.V", "direction": "short",
+          "order_type": 3, "price": null, "quantity": "85", "order_trade_time_type": 1,
+          "planned_entry": "407.99", "reference_price": "408.35", "estimated_fill": "408.35"
+        },
+        "entry_basis": {"mode": "market", "planned_entry": "407.99", "reference_price": "408.35", "estimated_fill": "408.35"},
+        "order_placed_at": "2026-11-20T16:16:56+00:00",
+        "approval_to_order_seconds": 12,
+        "order_id": "3305351",
+        "partial_then_full": "First readback showed status=2 cum_qty 0 with position -40; cancel of the remainder returned ret_code -5 backend business error; re-read showed status=4 cum_qty 85 avg 408.334 - the remainder filled during the cancel race, so nothing was left able to fill unprotected and no duplicate was sent.",
+        "cancel_error_verbatim": {"ret_code": -5, "ret_msg": "backend business error", "error": {"code": "backend_biz_error", "message": "backend business error"}, "order_id": "3305351"},
+        "readback": {"status": 4, "cum_qty": "85", "avg_fill_price": "408.334", "position_qty": "-85"},
+        "market_order_slippage_vs_reference": -0.016,
+        "target_leg": {"order_id": "3305356", "order_type": 1, "side": "buy", "price": "406.48", "qty": "85", "status_at_last_read": 2, "price_source": "sizing.legs.target.price verbatim"},
+        "stop_leg": {"place": "never", "trigger": "408.73", "on_breach": "MARKET buy, fresh residual qty from position list"},
+        "protection": {
+          "open_qty": -85, "stop_trigger": "408.73", "stop_mechanism": "none",
+          "target_order_id": "3305356", "sibling_cancelled": null,
+          "handed_off_at_et": "2026-11-20T11:18:00-05:00",
+          "book_after": "V short -85 @408.334; resting 3305356 BUY 85@406.48",
+          "verified": true,
+          "canonical_record": "cloud/state/protection/US_V.json (PUSHED 446c929c5ab0f61c62a0ade860ee1bc49c2c8b4e)"
+        }
+      }
+    },
+    {
+      "symbol": "US.LRCX",
+      "verdict": "REFUSED_NO_ORDER",
+      "gate_prescreen": {"qty": "44", "entry": "187.3375", "stop": "185.62", "target": "190.74"},
+      "executor_entry": {
+        "plan": "cloud/state/runs/2026-11-20/exec-LRCX-plan.json",
+        "captured_at": "2026-11-20T16:17:46.269087+00:00",
+        "entry_checked_at": "2026-11-20T16:19:00.226745-05:00",
+        "valid_until": "2026-11-20T16:21:46.269087+00:00",
+        "snapshot": "cloud/state/runs/2026-11-20/lrcx-a4-snapshot.json",
+        "snapshot_sha256": "bc8e3e7830fd7f51e80ec6626983665c84a4bdc373c57914aa6ea2f24b69be66",
+        "pass": false,
+        "reject_reasons": ["broker_cash_buffer"],
+        "rule_ref": "R8",
+        "class": "strategy",
+        "sizing_diagnostic": {"scan_quantity": 56, "size": "44", "risk_at_placed": 88.44},
+        "close_order_slots": 196,
+        "blackout": "open",
+        "observation_persisted": true,
+        "book": "loose",
+        "lp_verified": false,
+        "order_id": null,
+        "action": "Placed nothing, no re-priced retry, no alternate route - candidate-level reject is final for this decision (entry rule 2c)."
+      }
+    }
+  ],
+  "watcher": {
+    "per_trade_watch_start": "FAILED - tool absent",
+    "watch_start_error_verbatim": "python3: can't open file '/data/workspace/pam_relay.py': [Errno 2] No such file or directory",
+    "fallback_schedule_unpause": "FAILED - no credential",
+    "fallback_error_verbatim": "unpause_http=401; QCA_PAT_set=no; GET schedule printed STATUS_UNREADABLE (never printed or echoed the variable)",
+    "workspace_mount_contents": ["closed_dates.csv", "event_blackout.csv", "pam_params.csv", "pam_state.sh"],
+    "consequence": "stop_mechanism is recorded as \"none\" for both live positions: this session could neither start a pam-watch session nor confirm the pam-monitor schedule is active. Canonical protection records ARE pushed (US_DELL.json, US_V.json), so a pam-monitor fire that is already running will find and enforce them; nothing in this run proved it is running.",
+    "action_needed_by_lead": "Start pam-watch for US.DELL and US.V, or confirm <QCA_SCHEDULE_ID> is active, from a session holding QCA_PAT."
+  },
+  "nav_after_entries": {
+    "opening_observed_nav": "100041.536",
+    "post_entry_nav_at_16_17_46Z": "100031.726",
+    "daily_halted": false,
+    "portfolio_halted": false,
+    "flatten_required": false,
+    "observation_persisted": true
+  },
+  "friction_note": "Friction figures in the gate_batch verdicts are checker estimates (fees + one full spread scenario), not verified broker fees; gross risk_realized is unchanged."
+}

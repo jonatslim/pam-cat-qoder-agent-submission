@@ -1,0 +1,91 @@
+{
+ "actions": {
+  "notes": "CLEAN flat healthy book: no stop breach, no missing protection, no liquidity alert, no deadline pressure (entries stop 15:30 ET, flatten 15:45 ET, now 14:10 ET; Nov 25/27 date-specific deadlines not reached). MONITOR never enters and never places a target leg, so none was placed. No watcher needed; pam-monitor owns the next tick.",
+  "orders_cancelled": 0,
+  "orders_placed": 0,
+  "orders_submitted": false
+ },
+ "blackout": {
+  "checked_at_et": "2026-11-19T14:10:25.065085-05:00",
+  "entries_blocked": false,
+  "error": null,
+  "events": [],
+  "min_stars": 3,
+  "status": "open",
+  "window_minutes": 15
+ },
+ "book_state": {
+  "cash_total_asset": "100041.536",
+  "has_more": false,
+  "history_pages": 1,
+  "history_rows": 20,
+  "pending_orders": 0,
+  "positions": [],
+  "reads": "sim_trade_cash_info / sim_trade_position_list / sim_trade_history_order_list(time_begin=1794614400000000=2026-11-14T00:00:00Z, time_end=1795116000000000, page_size=50) all acc_id 5830214 market 100, single message, no filtering",
+  "statuses": "only 4(filled)/5(cancelled) - all terminal"
+ },
+ "captured_at": "2026-11-19T19:09:35+00:00",
+ "clock": {
+  "close_out_et": "1545",
+  "entries_allowed": true,
+  "entries_stop_et": "1530",
+  "flatten_due": false,
+  "now_et": "2026-11-19T14:10:25.065085-05:00",
+  "reason": "entry_window",
+  "session_date_et": "2026-11-19"
+ },
+ "decision_log_fragment": "cloud/state/runs/2026-11-19/m190935_monitor.csv",
+ "drawdown": {
+  "daily_halted": false,
+  "daily_loss_fraction": "0",
+  "flatten_required": false,
+  "liquidity_alert": false,
+  "note": "flat since ET midnight, zero fills today (no status-4 row created 2026-11-19); frozen session-opening baseline 100041.536 remains the qualifying opening NAV; nav equals it so both halts are 0.00% and entry_allowed stayed true",
+  "observation_persisted": true,
+  "observation_sha256": "6f6245e61f3f36ed678edbbad1d6f02ea659b894024d52a820ee56ada9ab9d8b",
+  "opening_nav": "100041.536",
+  "portfolio_drawdown_fraction": "0",
+  "portfolio_halted": false,
+  "portfolio_peak_nav": "100041.536",
+  "reject_reasons": []
+ },
+ "et_time": "2026-11-19T14:10:25",
+ "evidence": {
+  "attempt": 1,
+  "chain_defect": "first chain run raised TypeError at the prior-blob tuple normaliser (tupfile rows are lists, the helper indexed them as dicts). Fixed the helper in /tmp/chain.sh and re-ran the SAME fresh batch; no broker state changed between the two, so the relabel stayed honest. Attempt count stays 1 - no second evidence batch was taken.",
+  "close_order_slots": 196,
+  "commit": "7f343d7399340dd5c1dfc0bebf462f5307cafa5a",
+  "committed_snapshot": "cloud/state/runs/2026-11-19/m190935-book-snapshot.json",
+  "fetched_sha": "7f343d7399340dd5c1dfc0bebf462f5307cafa5a",
+  "final_check_at_utc": "2026-11-19T19:11:36Z",
+  "final_exit": 0,
+  "pass": true,
+  "reuse": "relabel of m190402b-book-snapshot: fresh whole cash and positions responses substituted, order rows carried only after full 5-tuple set equality, row count 20, max(create_time) 1795098362000000, all-terminal statuses and page ret_code 0/has_more false; patched=0 cash_drift=False pos_drift=False",
+  "risk_record": "cloud/state/risk/risk-6f6245e61f3f36ed678edbbad1d6f02ea659b894024d52a820ee56ada9ab9d8b.json",
+  "snapshot": "/data/out/cloud/state/runs/2026-11-19/m190935-book-snapshot.json",
+  "snapshot_sha256": "12995c1dafa620a74c56e2bc8ff30cf8ee1e42227aca0b2a4f3424452baf55df",
+  "valid_until": "2026-11-19T19:10:35+00:00",
+  "window_used_seconds": 50
+ },
+ "label": "m190935",
+ "mode": "MONITOR",
+ "monitor": "CLEAN",
+ "open": 0,
+ "protection": {
+  "book_after": "sim_trade_position_list -> {\"ret_code\":0,\"ret_msg\":\"success\",\"data\":{\"positions\":[]}} at 2026-11-19T19:09:35Z",
+  "handed_off_at_et": null,
+  "open_qty": 0,
+  "shard_search": "programmatic scan of every *_exec.json and *_executor.json under cloud/state/runs/* : 72 protection blocks, 0 with open_qty != 0; newest are m185645/m190030t/m190402b (all flat). Nothing on the book needs a watcher this tick, so no quote was pulled and no order was submitted.",
+  "sibling_cancelled": null,
+  "stop_mechanism": "none",
+  "stop_trigger": null,
+  "symbol": null,
+  "target_order_id": null,
+  "verified": true
+ },
+ "report_handoff": "fragment carries the 23-column row verbatim for pam-5-report to fold; this shard re-reads only committed evidence",
+ "resting": 0,
+ "role": "pam-3-executor",
+ "run": "2026-11-19",
+ "verdict_ts_utc": "2026-11-19T19:11:36Z"
+}

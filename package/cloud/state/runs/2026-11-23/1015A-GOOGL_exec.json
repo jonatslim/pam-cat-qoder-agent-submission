@@ -1,0 +1,161 @@
+{
+  "tick_label": "1015A",
+  "half": "A",
+  "session_date_et": "2026-11-23",
+  "role": "pam-3-executor",
+  "mode": "entry",
+  "symbol": "US.GOOGL",
+  "account": {"acc_id": "5830214", "market": 100, "family": "sim_trade_*"},
+  "book_read_at_start": {
+    "positions": "flat (0 positions)",
+    "resting_non_terminal_for_US.GOOGL": 0,
+    "history_page1_terminal_only": true,
+    "note": "history page 1 fetched for the fast check (has_more=true; all older rows on later pages are terminal statuses 4/5 in prior ticks)"
+  },
+  "path": "FAST_PATH (exec_fast_path=1)",
+  "fast_check": {
+    "command": "scripts/exec_fast.py --symbol US.GOOGL --label 1015A-GOOGL --position-qty 0 --resting-orders 0 --ref-price 281.74 --max-qty 588",
+    "ran_at_utc_approx": "2026-11-23T15:21:50+00:00",
+    "verdict": "PLACE",
+    "drift": 0.8,
+    "collar_atr20": 1.8728,
+    "approved_valid_until": "2026-11-23T15:27:42.145574+00:00",
+    "gate_prescreen": {
+      "verdict": "PASS",
+      "valid_until": "2026-11-23T15:27:42.145574+00:00",
+      "tickers": ["US.GOOGL", "US.GOOG"],
+      "captured_at": "2026-11-23T15:19:42.145574+00:00",
+      "book": "strict",
+      "lp_verified": true,
+      "lp_level": "283.15",
+      "lp_distance_atr": 0.6888,
+      "lp_source": "H1",
+      "snapshot_sha256_gate": "8076276bd22e0824bf7172cb5c19e98f9de54bcb1082587e8cbdbcc32aa811e8"
+    }
+  },
+  "order_placed": {
+    "order_id": "3308832",
+    "symbol": "US.GOOGL",
+    "side": "sell (short)",
+    "order_type": 3,
+    "order_trade_time_type": 1,
+    "price_sent": null,
+    "qty": "22",
+    "status": 4,
+    "cum_qty": "22",
+    "avg_fill_price": "281.839",
+    "create_time_utc": "2026-11-23T15:22:09+00:00",
+    "approval_to_order_seconds_approx": 19,
+    "entry_basis": {
+      "mode": "market",
+      "planned_entry": "280.94",
+      "reference_price": "281.31",
+      "estimated_fill": "281.31"
+    },
+    "fill_vs_reference": "+0.529 (0.188%)",
+    "fill_vs_planned_entry": "+0.899 (0.320%)",
+    "duplicate_legs": "none - exactly one leg sent for US.GOOGL this tick"
+  },
+  "recheck": "recheck_disagreement",
+  "recheck_detail": {
+    "runs_after_order_per_fast_path": true,
+    "attempt_1": {
+      "action": "refetch_quotes",
+      "exit": 2,
+      "reason": "evidence_unavailable: no quote row for US.GOOG (sibling executor's US.GOOG -22 opened on the same book; my plan call omitted --held because the book read before the order was flat)",
+      "captured_at": "2026-11-23T15:23:01.800677+00:00"
+    },
+    "attempt_2": {
+      "exit": 2,
+      "action": "no_entry",
+      "dispatchable": false,
+      "pass": false,
+      "compliance_pass": false,
+      "rule_ref": "R6 + R1",
+      "reject_reasons": [
+        "symbol_already_open_or_pending_reconcile_first",
+        "stop_on_wrong_side_of_entry",
+        "stop_inside_tick",
+        "fee_aware_sizing_or_book_limit"
+      ],
+      "class": "strategy",
+      "captured_at": "2026-11-23T15:24:28.947057+00:00",
+      "valid_until": "2026-11-23T15:32:28.947057+00:00",
+      "snapshot_path": "cloud/state/runs/2026-11-23/googl-a2-snapshot.json",
+      "compliance_snapshot_sha256": "917ec450e032a03fe89a0aa1c25f415af8d55cd4ce8767c2e02e44095337980d",
+      "snapshot_file_sha256": "f7680fb3ba181efe11644072f97a80b60d7e964780c1cefd8ada74889f063ee7",
+      "observation_sha256": "e45ff443001827f003bff057382d9b0d7f3edca17240d3c9f58d2ec0a3744629",
+      "observation_persisted": true,
+      "published_and_refetched": "PUSHED df81b97db1905a3a468ff396bdaf9d56389464c4 then FETCHED df81b97db1905a3a468ff396bdaf9d56389464c4 (equal)",
+      "sizing_pass": false,
+      "sizing_flags": ["degraded_bullet"],
+      "sizing_risk_intended": 100.0,
+      "per_name_cap_remaining_shares": 15.66,
+      "close_order_slots": 198,
+      "blackout": {"status": "open", "entries_blocked": false, "events": [], "min_stars": 3, "window_minutes": 15, "checked_at_et": "2026-11-23T10:25:36.136447-05:00"},
+      "clock": {"entries_allowed": true, "reason": "entry_window", "flatten_due": false, "close_out_et": "1545", "hold_overnight": true},
+      "live_evidence": {
+        "quote_last_price": 281.913,
+        "order_book_best_bid": 281.94,
+        "order_book_best_ask": 281.96,
+        "entry_vs_last_pct": 0.345,
+        "sec_status": "NORMAL",
+        "suspension": false
+      },
+      "friction_estimate_only": {
+        "stock_platform_fee": 0.99,
+        "stock_sell_fee_cap": 8.3,
+        "stock_sell_fee_per_share": 0.000166,
+        "basis": "conservative pre-trade estimate, not verified realized charges"
+      }
+    },
+    "interpretation_and_flag": "The disagreement is a consequence of the fast-path ordering, not a decline: symbol_already_open_or_pending_reconcile_first is true because the leg I was dispatched to place is now on the book; stop_on_wrong_side_of_entry / stop_inside_tick are computed against a freshly re-derived entry reference (281.94, the ask at recheck time) rather than the approved basis, and fee_aware_sizing_or_book_limit returns size=0 because the per-name cap is already consumed by the fill plus the sibling US.GOOG short. Per FAST PATH F4 this is a FLAG only: I did not cancel, reduce, close or re-place the position because of it, and I did not re-anchor the recorded levels.",
+    "payload_transcription_disclosure": "On attempt 1 the hand-saved 02_sim_trade_position_list.json was written once with a stray duplicate key (today_buy_turnover in place of today_sell_turnover in the GOOG row); it was caught and rewritten verbatim BEFORE the first decide run, and every payload file used by either decide attempt parsed as JSON. No gate/payload file was patched after a run consumed it.",
+    "budget": "no EXEC_BUDGET_EXHAUSTED (exit 4) was seen; attempts spent: 2 of 3"
+  },
+  "post_entry_book_evidence": {
+    "cash_total_asset": "99483.882",
+    "cash_balance": "92070.3792",
+    "cash_mv": "-12355.838",
+    "positions_after": [
+      {"symbol": "GOOGL", "qty": "-22", "cost_price": "281.839", "cur_price": "281.89", "unrealized": "-1.122"},
+      {"symbol": "GOOG", "qty": "-22", "cost_price": "279.75", "cur_price": "279.82", "note": "sibling executor's position, not mine"}
+    ],
+    "history_after": "3308832 GOOGL sell 22 status 4; 3308833 GOOG sell 22 status 4; has_more false; no resting PAM legs",
+    "drawdown": {
+      "opening_nav": "99486.762",
+      "daily_net_pnl": "-2.880",
+      "daily_loss_fraction": "0.0000289",
+      "daily_halted": false,
+      "portfolio_peak_nav": "100055.702",
+      "portfolio_drawdown_fraction": "0.0057150",
+      "portfolio_halted": false,
+      "flatten_required": false
+    }
+  },
+  "protection": {
+    "open_qty": -22,
+    "stop_trigger": "281.82",
+    "stop_mechanism": "watch_session",
+    "target_order_id": null,
+    "sibling_cancelled": null,
+    "handed_off_at_et": "10:24",
+    "book_after": "sim_trade_position_list at 15:24:31Z: GOOGL qty -22 cost 281.839 cur 281.89 (no resting orders for US.GOOGL)",
+    "verified": true,
+    "target_price": "279.32",
+    "record_placed_no_resting_legs": "Florence 2026-11-20 rule 4a: no target order filed; the watcher is the only exit for both levels. legs.stop.place=never, so no stop order exists on the book.",
+    "canonical_record": "cloud/state/protection/US_GOOGL.json (PUT, pushed at 9c1008703ddbea84d3d8689b5674fa51536650bd)",
+    "watch_start_line": "WATCH STARTED <QCA_SESSION_ID> first message HTTP 200",
+    "stop_trigger_caveat": "The approved trigger 281.82 sits BELOW the actual market fill 281.839, and the recheck quote (281.913 / bid 281.94) is at/through that trigger. Recorded verbatim as instructed (no re-anchoring on the fill); the pam-watch session owns the exit and should market-close. If it closes at/through 281.82 the mechanism is a monitor-fired stop; if the venue had instead closed it as a flatten the row must read flatten (N91)."
+  },
+  "evidence_paths": {
+    "fast_guard": "/data/out/2026-11-23/exec-1015A-GOOGL.guard.json",
+    "recheck_plan": "cloud/state/runs/2026-11-23/exec-1015A-GOOGL-plan.json (plan_sha256 a09f8908e170a907ed97c771b527d9a32b29f83674c287010e9250e820384442)",
+    "recheck_verdict": "cloud/state/runs/2026-11-23/exec-1015A-GOOGL.json",
+    "recheck_gate_fragment": "cloud/state/runs/2026-11-23/exec-1015A-GOOGL-gate.csv",
+    "recheck_snapshot": "cloud/state/runs/2026-11-23/googl-a2-snapshot.json",
+    "risk_observation": "cloud/state/risk/risk-e45ff443001827f003bff057382d9b0d7f3edca17240d3c9f58d2ec0a3744629.json",
+    "raw_payloads": "/tmp/exec/1015A-GOOGL/01..06_*.json"
+  },
+  "decision_log_note": "NOT written by this role (per dispatch). Reject rows to fold by the lead: (1) fast-check attempt-1 recheck evidence_unavailable (infrastructure, my plan omitted --held US.GOOG); (2) recheck attempt-2 rule_ref 'R6 + R1' reason 'symbol_already_open_or_pending_reconcile_first | stop_on_wrong_side_of_entry | stop_inside_tick | fee_aware_sizing_or_book_limit' - flagged, non-declining, size blank. The placed leg itself is the trade row: order 3308832, short 22 @281.839, book strict, entry_basis market/planned 280.94/ref 281.31."
+}

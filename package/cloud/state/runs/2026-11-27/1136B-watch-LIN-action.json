@@ -1,0 +1,94 @@
+{
+ "session_id": "<QCA_SESSION_ID>",
+ "role": "pam-3-executor",
+ "mode": "WATCH",
+ "symbol": "US.LIN",
+ "direction": "short",
+ "et_time": "2026-11-27T11:38:30-05:00",
+ "cycle": 1,
+ "record_source": "cloud/state/protection/US_LIN.json (canonical, clone)",
+ "record": {
+  "stop_trigger": "530.7",
+  "target_price": "529.15",
+  "entry_fill": "530.525",
+  "open_qty": -46,
+  "target_order_id": null,
+  "written_by_session": "pam-exec-2026-11-27-1115B-LIN"
+ },
+ "observation": {
+  "quote_last_first_read": "530.535",
+  "quote_last_second_read": "530.53",
+  "intraday_high": "530.71",
+  "intraday_low": "524.355",
+  "band_pct_to_stop": 0.0311,
+  "note": "stop_trigger 530.70 traded through intraday (high 530.71); last printed 530.53/530.535, inside the 0.3% band. Treated as a breach cycle per WATCH step 3."
+ },
+ "clock": {
+  "session_date_et": "2026-11-27",
+  "kind": "half_day",
+  "entries_stop_et": "1245",
+  "close_out_et": "1245",
+  "flatten_due_at_exit": false,
+  "blackout_status": "open",
+  "blackout_events": []
+ },
+ "exit": {
+  "action": "market close of the full residual short",
+  "order_id": "3315369",
+  "order_type": 3,
+  "side": "BUY",
+  "qty": 46,
+  "status": 4,
+  "cum_qty": 46,
+  "fill_price": "530.733",
+  "filled_at_et": "11:36:36",
+  "exit_reason": "stop",
+  "mechanism_evidence": "watcher-fired MARKET order (not a resting close-side limit); fill 530.733 is above the 530.70 trigger, and the level itself traded (high 530.71), so this is a stop, not a flatten",
+  "gross_pnl": "-9.568",
+  "sibling_target_leg": "none (record target_order_id null; legs.stop place=never)",
+  "close_order_slots_before": 192,
+  "entry_order_id": "3315362",
+  "watch_session_id": "<QCA_SESSION_ID>"
+ },
+ "protection": {
+  "open_qty": 0,
+  "stop_trigger": "530.7",
+  "stop_mechanism": "watch_session",
+  "target_order_id": null,
+  "sibling_cancelled": null,
+  "handed_off_at_et": null,
+  "book_after": "sim_trade_position_list at 11:36:59 ET: US.LIN qty 0 (pstn_type 0, mv 0, today_turnover -9.568); still open US.COST -22, US.NFLX -179",
+  "verified": true,
+  "record_closed": "protection.py close --symbol US.LIN --reason stop --session-id pam-watch-2026-11-27-LIN -> CLOSED /data/out/cloud/state/protection/US_LIN.json (stop)",
+  "watch_session_id": "<QCA_SESSION_ID>"
+ },
+ "evidence": {
+  "pre_close_snapshot": "cloud/state/runs/2026-11-27/lin-w1135-book-snapshot.json",
+  "pre_close_book": "pass=true close_order_slots=192 flatten_required=false daily_halted=false portfolio_halted=false valid_until=2026-11-27T16:44:13+00:00 nav=99355.03 sha256=bc21873b4614c84444d64577cd81561f8c8ac1a0f07675534dc0c3ca0f43cb77",
+  "post_exit_snapshot": "cloud/state/runs/2026-11-27/lin-w1135-postexit-snapshot.json",
+  "post_exit_snapshot_sha256": "d2a1f27409ec3eaa9b737e82d9c9d33e126e76bafd60d6905c3c432def2a9f94",
+  "post_exit_risk": "cloud/state/risk/risk-0de96b09483e1ab83e347fa7820c176637b785dc5e478941bb3e94024a48cf49.json",
+  "post_exit_nav": "99329.377",
+  "raw_reads": [
+   "cloud/state/runs/2026-11-27/raw-lin-w1135-cash.json",
+   "cloud/state/runs/2026-11-27/raw-lin-w1135-positions.json",
+   "cloud/state/runs/2026-11-27/raw-lin-w1135-quote.json",
+   "cloud/state/runs/2026-11-27/raw-lin-w1135-postexit-positions.json"
+  ],
+  "history_pages": "both pages read fresh; has_more=false reached (oldest 3296204); 3315369 and 3315365 are the only rows added since the pre-close snapshot",
+  "friction_estimate_note": "fill 530.733 vs trigger 530.700 = 0.033/share slippage on 46 shares ($1.52); entry fill 530.525 vs quote at approval; friction estimate only, not verified fees"
+ },
+ "other_sessions": "US.COST -22 and US.NFLX -179 remain open and belong to their own pam-watch sessions; US.NEM was closed by pam-watch-2026-11-27-NEM (order 3315365) in the same window. Nothing here was touched.",
+ "entry_context": {
+  "tick_label": "1115B",
+  "fast_verdict": "PLACE",
+  "fast_drift": 0.305,
+  "collar_atr20": 0.8467,
+  "recheck": "flagged",
+  "recheck_disagreement": "post-fill R1/R6/R8 fire on the exposure this entry opened; no action taken (fast-path recheck is a flag, not a decline)",
+  "entry_order_id": "3315362",
+  "entry_fill": "530.525",
+  "reference_price": "530.44",
+  "market_order_cost_estimate": "3.91"
+ }
+}

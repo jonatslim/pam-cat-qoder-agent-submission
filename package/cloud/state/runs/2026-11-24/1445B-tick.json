@@ -1,0 +1,107 @@
+{
+ "book": {
+  "balance": "94082.287",
+  "evidence": "lead's own --mode book cycle (a non-flat book is not an empty tick): raw snapshot cloud/state/runs/2026-11-24/1445B-book-snapshot.json (captured_at 2026-11-24T19:58:03Z, history_start 2026-11-23T19:58:03Z, one history page, has_more=false), snapshot_sha256 30fb071f1b7c97ddd9b0cde8131f7a996442e671e329296ee5e34b6a69b2b9ff, risk observation 1439a1a021dadf8ec468c557cd2d72ee462b3d7e583c6e2c48e122f7f44d4bbd pushed with both explicit paths (PUSHED 2d8da567dc45b0391463a6d6b54e0c077cf0d34e), refetch FETCHED 2d8da56 matched, rerun on the SAME snapshot from the clone: pass=true, reject_reasons=[], daily_halted=false, daily_net_pnl 2.029, flatten_required=false, entry_allowed=true, observation_persisted=true, valid_until 2026-11-24T20:06:03+00:00",
+  "flat": false,
+  "live_history_orders": "5 rows in the 24 h window, all status 4 (terminal)",
+  "nav_total_asset": "99564.883",
+  "open_positions": [
+   {
+    "cur_price": "152.52",
+    "qty": "11",
+    "symbol": "US.NVDA"
+   },
+   {
+    "cur_price": "210.09",
+    "qty": "-9",
+    "symbol": "US.CRWD"
+   },
+   {
+    "cur_price": "381.5",
+    "qty": "7",
+    "symbol": "US.TSLA"
+   }
+  ],
+  "pending_orders": 0,
+  "zero_qty_rows": [
+   {
+    "note": "closed 1315B entry, realised +88.20",
+    "qty": "0",
+    "symbol": "US.TTWO"
+   }
+  ]
+ },
+ "clock": "2026-11-24T14:49:30 ET at step 1; compliance --mode clock exit=0 entries_allowed=True reason=entry_window blackout open flatten_due=False close_out_et=1545",
+ "coverage": "scanned=60 missing=0 of 60 names in half B of the frozen slice (scan_slice_size 120, pipeline_leads 2)",
+ "data_integrity_note": "FIRST 1445B-scan attempt (~14:52 ET) reported scanned=60 missing=0 signals=0 but signal_bar=1795548600000 (14:30): the harvest had only found the 1430B tick's persisted payloads and re-evaluated an already-evaluated bar. Detected from this tick's own -11 answers (58 of 60 kline calls were throttled, only US.AMGN carried a 14:45 bar) and by checking the harvested files' newest time_keys/mtimes. All 60 M15 frames (ktype 7, num 370, autype 1) were re-pulled in rounds of 15/14/10/10/9 with 20-45 s backoffs after ret_code=-11 rate limit, then the same scan command was rerun: signal_bar=1795549500000 (14:45), scanned=60 missing=0, signals=2. The stale first pass was not treated as a clean tick.",
+ "disagreements": "none - no gate or executor verdict exists to dispute; the classify rule (an absent HTF LP downgrades the label, it does not veto) is not contradicted here because compliance is strict-only by books_allowed, which is the selector, not an invented confluence veto",
+ "et_session_date": "2026-11-24",
+ "executor": "not dispatched - no gate hand-off, no dispatch_ready, nothing placed or amended this tick",
+ "fetched_sha": "4381a0a79e7cbdbf02ee55987d0a23bd6c969c64 (step 1) then 2d8da567dc45b0391463a6d6b54e0c077cf0d34e after the risk publish",
+ "gate": "not dispatched - books_allowed=strict and lp_verify left 0 strict candidates, so the tick takes the empty-tick path for stage 5/6; the two loose names are in deferred_not_gated and are never gated",
+ "half": "B",
+ "heartbeat_note": "tick_heartbeat.py boilerplate reason text says 'scan signals 0' and 'flat book' - both are template text, not this tick's evidence. True state: scan gross candidate_count 2 (AMGN, VLO), both lp_verified loose and deferred under books_allowed=strict; book NOT flat (NVDA +11, CRWD -9, TSLA +7), evidenced by the lead's own 1445B book snapshot above.",
+ "lp_verify": {
+  "candidates_in": 2,
+  "deferred_not_gated": [
+   {
+    "book": "loose",
+    "symbol": "US.AMGN",
+    "why": "no live unbreached high swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it"
+   },
+   {
+    "book": "loose",
+    "symbol": "US.VLO",
+    "why": "no live unbreached high swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it"
+   }
+  ],
+  "frames_used": "quote_cur_kline daily (ktype 2, num 250, autype 1) and H1 (ktype 9, num 370, autype 1), no start/end, for AMGN and VLO only",
+  "loose": 0,
+  "script": "scripts/lp_verify.py",
+  "shard": "cloud/state/runs/2026-11-24/1445B-candidates-lp.json",
+  "strict": 0,
+  "verdicts": {
+   "AMGN": "loose",
+   "VLO": "loose"
+  }
+ },
+ "params_md5": "d36d49ba7710946641fad7eb175f036c",
+ "persistence": "pending push of 1445B shards (scan, candidates, candidates-lp, heartbeat, tick, book-snapshot, risk record)",
+ "produced_by": "pam-2-lead inline tick (scan and gate run by the lead, no pam-scan/pam-gate children)",
+ "quotes": "quote_market_snapshot for all 60 half-B names captured 14:50:23 ET (update_time 1795549823787); no order_book/sizing calls - the gate was not reached",
+ "reconcile": "not dispatched - nothing was placed or amended this tick and no stage reported a halt, flatten flag, unconfirmed readback or persistence failure; the existing pam-watch sessions own the NVDA/CRWD/TSLA legs",
+ "report": "not dispatched, empty tick (0 strict candidates), heartbeat row folded by the next report stage (pam_ledger.py --fold, idempotent)",
+ "role": "pam-2-lead",
+ "scan": {
+  "candidate_count_gross": 2,
+  "reject_breakdown": {
+   "current_bar_is_not_an_EXE_sign": 20,
+   "no_setup_pattern_completed": 38
+  },
+  "script": "scripts/scan_slice.py --tick 1445B-scan",
+  "shard": "cloud/state/runs/2026-11-24/1445B-scan.json",
+  "signals": [
+   {
+    "entry": 472.125,
+    "qty": 52,
+    "risk": 28.6,
+    "setup": "FS-reversal short",
+    "stop": 472.67,
+    "symbol": "US.AMGN",
+    "target": 470.94
+   },
+   {
+    "entry": 326.09,
+    "qty": 76,
+    "risk": 39.14,
+    "setup": "FS-continuation short",
+    "stop": 326.605,
+    "symbol": "US.VLO",
+    "target": 324.675
+   }
+  ]
+ },
+ "signal_bar_et": "2026-11-24 14:45:00 ET",
+ "signal_bar_time_key_ms": 1795549500000,
+ "tick_label": "1445B"
+}

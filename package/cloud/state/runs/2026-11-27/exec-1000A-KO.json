@@ -1,0 +1,223 @@
+{
+ "account": {
+  "acc_id": "5830214",
+  "book": null,
+  "market": 100,
+  "nav": null
+ },
+ "action": "refetch_quotes",
+ "attempt": 3,
+ "basket": {},
+ "candidates": [
+  {
+   "approved_order": null,
+   "atr20": "0.321",
+   "blackout": {},
+   "book": "strict",
+   "class": "infrastructure",
+   "clock": {},
+   "compliance": {},
+   "compliance_pass": false,
+   "diagnostic": {},
+   "direction": "long",
+   "dispatchable": false,
+   "displaced": false,
+   "drawdown": {},
+   "entry": "97.16",
+   "entry_place": "97.16",
+   "expired_at_check": false,
+   "fees": "0",
+   "friction": {},
+   "gate_results": "",
+   "live_evidence": {},
+   "lp_distance_atr": 0.7321,
+   "lp_level": 97.46,
+   "lp_source": "H1",
+   "lp_verified": true,
+   "notional": "0",
+   "observation_persisted": false,
+   "published": false,
+   "quantity": 257,
+   "reason_if_rejected": "evidence_unavailable: no quote row for US.JPM,US.STX \u2014 fetch exactly those codes and try again (attempt limit still applies)",
+   "reject_reasons": [
+    "evidence_unavailable: no quote row for US.JPM,US.STX \u2014 fetch exactly those codes and try again (attempt limit still applies)"
+   ],
+   "rule_ref": "evidence_unavailable",
+   "setup_class": "DR",
+   "signal_bar_time_key_ms": 1795791600000,
+   "sizing": {},
+   "snapshot_path": null,
+   "snapshot_sha256": null,
+   "stop": "97.0",
+   "symbol": "US.KO",
+   "target": "97.45",
+   "target_atr_distance": "0.9034267912772585669781931464",
+   "ticker": "KO",
+   "trend_state": null,
+   "valid_until": null
+  }
+ ],
+ "captured_at": "2026-11-27T15:13:54.968971+00:00",
+ "dispatch_ready": false,
+ "errors_verbatim": [
+  "quote_market_snapshot did not cover held/pending names: US.JPM,US.STX"
+ ],
+ "evidence": {
+  "capacity_audit": [
+   {
+    "file": "06_sim_trade_max_buy_sell_KO.json",
+    "paired_by": "file name",
+    "symbol": "US.KO"
+   }
+  ],
+  "capacity_pairing": "by_name",
+  "capacity_why": "",
+  "captured_at": "2026-11-27T15:13:54.968971+00:00",
+  "missing": [],
+  "missing_quote_codes": [
+   "US.JPM",
+   "US.STX"
+  ],
+  "rejected_before_captured": [],
+  "sources": [
+   {
+    "count": 1,
+    "files": [
+     "06_sim_trade_max_buy_sell_KO.json"
+    ],
+    "kind": "capacity"
+   },
+   {
+    "count": 1,
+    "files": [
+     "01_sim_trade_cash_info.json"
+    ],
+    "kind": "cash"
+   },
+   {
+    "count": 1,
+    "files": [
+     "05_quote_order_book.json"
+    ],
+    "kind": "order_book"
+   },
+   {
+    "count": 1,
+    "files": [
+     "03_sim_trade_history_order_list.json"
+    ],
+    "kind": "orders"
+   },
+   {
+    "count": 1,
+    "files": [
+     "02_sim_trade_position_list.json"
+    ],
+    "kind": "positions"
+   },
+   {
+    "count": 1,
+    "files": [
+     "04_quote_market_snapshot.json"
+    ],
+    "kind": "quotes"
+   }
+  ]
+ },
+ "findings": [],
+ "ground_rule_15": [
+  "compliance.check(mode=entry) on the published, refetched bytes is the only authority for an approval",
+  "approved_order is produced in the LAST phase before dispatch",
+  "a publish failure voids the entry of the candidate whose evidence did not land, and no other",
+  "the batch hands off at most a prefix of what compliance approved",
+  "the 60-second validity window is read, never widened"
+ ],
+ "handoff": {
+  "captured_at": "2026-11-27T15:13:54.968971+00:00",
+  "dispatch_ready": false,
+  "executor_commands": {
+   "per_symbol": {},
+   "rules": "You own ONE symbol; use only its commands and its /tmp/exec/<tag> directory (other executors run at the same time in this sandbox). Never write a candidate file. Exit 4 = place nothing, end. Exit 3 = rewrite only the named files verbatim. Do the protection record + watch-start BEFORE any post-entry write-up.",
+   "run_verbatim": true
+  },
+  "not_dispatched": [
+   {
+    "class": "infrastructure",
+    "rule_ref": "evidence_unavailable",
+    "symbol": "US.KO"
+   }
+  ],
+  "note": "the executor repeats the whole rule-15 cycle on its own evidence; a gate PASS is not reusable (skills/pam-risk:126)",
+  "orders": [],
+  "produced_by": "gate_batch",
+  "tick_label": "exec-1000A-KO"
+ },
+ "history_start": "2026-11-26T14:13:54.968971+00:00",
+ "ledger_rows": [
+  {
+   "RR": "1.812",
+   "R_realized": "",
+   "book": "strict",
+   "entry": "97.16",
+   "exit_price": "",
+   "exit_reason": "",
+   "fill_price": "",
+   "gate_results": "compliance F(evidence_unavailable: no quote row for US.JPM,US.STX \u2014 fetch exactly those codes and try again (attempt limit still applies))|sizing P|basket P|book P(strict)|dispatch F",
+   "notional": "",
+   "order_id": "",
+   "pf_contrib": "",
+   "reason_if_rejected": "evidence_unavailable: no quote row for US.JPM,US.STX \u2014 fetch exactly those codes and try again (attempt limit still applies)",
+   "risk_intended": "",
+   "risk_realized": "",
+   "rule_ref": "evidence_unavailable",
+   "setup_class": "DR",
+   "signal_bar": "1795791600000",
+   "size": "",
+   "stop": "97.0",
+   "target": "97.45",
+   "tf": "M15",
+   "ticker": "KO",
+   "ts": "2026-11-27T15:16:02.796956+00:00"
+  }
+ ],
+ "lp_verify": {
+  "candidates_labelled": 0,
+  "candidates_total": 0,
+  "note": "book and lp fields are carried verbatim from the scan file; an unverified level downgrades the label to loose and the trade still proceeds if R1-R8 pass",
+  "present": true,
+  "vetoes": 0
+ },
+ "plan": {
+  "calls": 6,
+  "candidates": 1,
+  "plan_sha256": "b795ca173dccf8be52770b8d5ada22a490d5cd153ce9ed41f8c53d697a3d23e6"
+ },
+ "produced_by": "gate_batch",
+ "queue": {
+  "dropped_duplicates": 0,
+  "error": null,
+  "expired": [],
+  "held": [],
+  "hold_bars": 3,
+  "path": "cloud/state/runs/2026-11-27/displaced_queue.csv"
+ },
+ "schema": 1,
+ "session_date_et": "2026-11-27",
+ "signal_bar_et": null,
+ "signal_bar_time_key_ms": null,
+ "stage": "gate",
+ "summary": {
+  "candidates": 1,
+  "compliance_pass": 0,
+  "dispatchable": 0,
+  "displaced": 0,
+  "evidence_not_persisted": 1,
+  "expired_at_check": 0,
+  "orders_placed_by_gate": 0,
+  "refusal_code": "evidence_unavailable"
+ },
+ "tick_label": "exec-1000A-KO",
+ "transport": "pam_state.sh",
+ "transport_log": [],
+ "written_at_utc": "2026-11-27T15:16:02.796956+00:00"
+}

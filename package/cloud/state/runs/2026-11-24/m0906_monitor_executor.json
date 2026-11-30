@@ -1,0 +1,110 @@
+{
+ "role": "pam-3-executor",
+ "mode": "MONITOR",
+ "session_id": "<QCA_SESSION_ID>",
+ "et_now": "2026-11-24T09:08:07-05:00",
+ "captured_at": "2026-11-24T14:07:19Z",
+ "book": {
+  "nav_total_asset": "99568.133",
+  "cash_balance": "94039.421",
+  "positions": {
+   "US.NVDA": 11,
+   "US.CRWD": -9,
+   "US.TSLA": 7
+  },
+  "resting_orders": 0,
+  "history": "complete, 2 pages (50 + 27 = 77 rows, has_more=false), every row terminal (status 4/5); latest rows are today's 3309536 NVDA entry fill and the 3309568/3309576 LOW round trip, both closed"
+ },
+ "clock": {
+  "mode": "clock",
+  "entries_allowed": false,
+  "reason": "outside_entry_window",
+  "flatten_due": false,
+  "close_out_et": "1545",
+  "hold_overnight": true,
+  "blackout_status": "open",
+  "blackout_events": []
+ },
+ "override_directive": {
+  "mode": "none",
+  "new_entries": "allowed",
+  "close_all_positions": false,
+  "suppress_unmanaged_position_close": false,
+  "deadline_flatten_applies": true,
+  "kill_switches_apply": true,
+  "exits_never_blocked": true
+ },
+ "protection_match": {
+  "US.NVDA": "COVERED long qty11 stop 142.63 target 212.92 (opened 2026-11-23)",
+  "US.CRWD": "COVERED short qty9 stop 232.2 target 156.95 (opened 2026-11-23)",
+  "US.TSLA": "COVERED long qty7 stop 354.97 target 454.33 (opened 2026-11-23)",
+  "target_order_ids": "all null (watcher-only exits, N125 records)"
+ },
+ "quotes_vs_levels": {
+  "US.NVDA": {
+   "price_pre": 157.29,
+   "stop": 142.63,
+   "target": 212.92,
+   "breached": false,
+   "stop_dist_pct": 9.35,
+   "target_dist_pct": 35.4
+  },
+  "US.CRWD": {
+   "price_pre": 207.4137,
+   "stop": 232.2,
+   "target": 156.95,
+   "breached": false,
+   "stop_dist_pct": 11.9,
+   "target_dist_pct": -24.3
+  },
+  "US.TSLA": {
+   "price_pre": 381.99,
+   "stop": 354.97,
+   "target": 454.33,
+   "breached": false,
+   "stop_dist_pct": 7.1,
+   "target_dist_pct": 18.9
+  },
+  "note": "pre-market prints (quote_stock_quote, data_date 2026-11-23, pre_market block); no BREACHED-PREMARKET condition (N126 step 3a) - no level is at or through on any side"
+ },
+ "chain": {
+  "snapshot": "cloud/state/runs/2026-11-24/m0906-monitor-snapshot.json",
+  "snapshot_sha256": "e70e5dd084bc6999855af3b3739f146f432b460eacda6cbbc790de1347c815e5",
+  "observation": "cloud/state/risk/risk-3f8545d81e7d529e58ff4ea4d81d2d95391b51bbee11e62f2bd28e06405046d9.json",
+  "pushed": "b1598d86b2b371c338bdf6d03a80d421f64437e5",
+  "refetched": "b1598d86b2b371c338bdf6d03a80d421f64437e5 (== remote)",
+  "first_book_run_exit": 2,
+  "first_book_rejects": ["risk_observation_not_persisted"],
+  "final_book_mode": {
+   "exit": 0,
+   "pass": true,
+   "observation_persisted": true,
+   "daily_halted": false,
+   "portfolio_halted": false,
+   "flatten_required": false,
+   "liquidity_alert": false,
+   "opening_nav": "99562.854",
+   "nav": "99568.133",
+   "daily_net_pnl": "5.279",
+   "portfolio_drawdown_fraction": "0.00487",
+   "close_order_slots": 200,
+   "valid_until": "2026-11-24T14:15:19+00:00",
+   "open_positions": 3,
+   "pending_orders": 0
+  },
+  "evidence_note": "cash, positions and captured_at are this fire's fresh reads; order_pages are the committed raw rows of m090336-snapshot.json, re-read this turn and verified identical to it in id order and terminal status (77 == 50+27), so no history row was relabelled or re-stamped"
+ },
+ "protection": {
+  "open_qty": "NVDA 11 / CRWD -9 / TSLA 7",
+  "stop_trigger": "142.63 / 232.2 / 354.97",
+  "stop_mechanism": "watch_session",
+  "target_order_id": null,
+  "sibling_cancelled": null,
+  "handed_off_at_et": null,
+  "book_after": "NVDA 11 / CRWD -9 / TSLA 7, no resting orders",
+  "verified": true
+ },
+ "action": "HOLD x3 - pre-market 0908 ET, no level breached, no orders placed; positions carried overnight (N126) are managed, not flattened; watch sessions own these symbols so no leg was touched",
+ "exit_reason": null,
+ "decision_log_row": "none (no fill/exit this fire)"
+}

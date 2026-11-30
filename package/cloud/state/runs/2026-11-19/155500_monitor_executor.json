@@ -1,0 +1,70 @@
+{
+ "role": "pam-3-executor",
+ "mode": "MONITOR",
+ "session_date_et": "2026-11-19",
+ "tick_et": "2026-11-19T15:55:00.345979+00:00",
+ "action": "none",
+ "monitor": "CLEAN",
+ "account": {
+  "acc_id": "5830214",
+  "market": 100,
+  "family": "sim_trade_*"
+ },
+ "clock": "{\n  \"close_out_et\": \"1545\",\n  \"entries_allowed\": true,\n  \"entries_stop_et\": \"1530\",\n  \"flatten_due\": false,\n  \"now_et\": \"2026-11-19T10:55:00.418781-05:00\",\n  \"reason\": \"entry_window\",\n  \"session_date_et\": \"2026-11-19\"\n}\n",
+ "book": {
+  "open_positions": 0,
+  "pending_orders": 0,
+  "nav": "100041.536",
+  "opening_nav": "100041.536",
+  "daily_net_pnl": "0.000",
+  "daily_loss_fraction": "0",
+  "daily_halted": false,
+  "portfolio_peak_nav": "100041.536",
+  "portfolio_drawdown_fraction": "0",
+  "portfolio_halted": false,
+  "flatten_required": false,
+  "liquidity_alert": false,
+  "close_order_slots": 196,
+  "executed_orders_lookback": 4,
+  "position_list_raw": "{\"ret_code\":0,\"ret_msg\":\"success\",\"data\":{\"positions\":[]}}"
+ },
+ "protection": {
+  "open_qty": 0,
+  "stop_trigger": null,
+  "stop_mechanism": "none",
+  "target_order_id": null,
+  "sibling_cancelled": null,
+  "handed_off_at_et": null,
+  "book_after": "{\"ret_code\":0,\"ret_msg\":\"success\",\"data\":{\"positions\":[]}}",
+  "verified": true,
+  "note": "Fresh reads this tick: sim_trade_position_list data.positions=[] and 20 history rows in one page (pagination.has_more=false), all statuses terminal (status 4 filled / 5 cancelled), newest create_time 1795098362000000 (order 3301097 DOC probe, cum_qty 0, cancelled). Bounds decoded 1794700000000000 -> 2026-11-14T23:46:40Z and 1795103600000000 -> 2026-11-19T15:53:20Z, both current-year, so the empty book is not a wrong-window artifact. Scanned every 2026-11-19 *exec* shard: no open_qty>0, so no position is unmanaged and no recorded stop is breached. Nothing to monitor; no close-side order filed, per N84. No entries or target legs placed in MONITOR mode."
+ },
+ "deadline": {
+  "entries_stop_et": "1530",
+  "close_out_et": "1545",
+  "flatten_due": false,
+  "note": "Normal full session; date-specific 13:45/12:45 deadlines apply to Nov 25 / Nov 27 only."
+ },
+ "evidence": {
+  "snapshot": "/data/clone/cloud/state/runs/2026-11-19/20261119-155419-m1-book-snapshot.json",
+  "snapshot_sha256": "149f7cb8ee25ac8e06b7ca39c17ae05adda1fe67468cb83f01085462faddbae8",
+  "risk_record": "cloud/state/risk/risk-200a354fe547c562b85af9ae5fc24ea46f12e54e01a3787868a500ea5202c66a.json",
+  "risk_record_sha256": "200a354fe547c562b85af9ae5fc24ea46f12e54e01a3787868a500ea5202c66a",
+  "captured_at": "2026-11-19T15:54:19+00:00",
+  "history_start": "2026-11-14T23:46:40+00:00 (actual query time_begin 1794700000000000, ~4.67 days back, <= now-24h)",
+  "history_bounds_us": "time_begin 1794700000000000 time_end 1795103600000000; both decoded to 2026",
+  "valid_until": "2026-11-19T15:55:19+00:00",
+  "checked_at_et": "2026-11-19T10:54:24-05:00 (4s inside window)",
+  "attempts": 1,
+  "reuse": "rebuilt from 20261119-155035-m1-book-snapshot.json after fresh reads proved byte-identical (20 rows, max create_time 1795098362000000, total_asset 100041.536, positions [], all-terminal asserted)"
+ },
+ "post_publish_check": {
+  "fetched_sha": "b12d495e7f0ec1ac5709754f9eafb06c6a7485b5",
+  "remote_sha": "b12d495e7f0ec1ac5709754f9eafb06c6a7485b5",
+  "match": true,
+  "exit_code": 0,
+  "pass": true,
+  "observation_persisted": true
+ },
+ "friction_note": "No fills or exits this tick, so no new decision-log row; historical gross risk_realized unchanged, no friction estimate produced."
+}

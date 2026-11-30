@@ -1,0 +1,52 @@
+{
+  "role": "pam-2-lead",
+  "half": "B",
+  "date_et": "2026-11-27",
+  "label": "1430B",
+  "tick_utc": "2026-11-27T19:31:32Z",
+  "fetched_sha": "ad2f6ee685fc0060d6395f4fa956094199dcd623",
+  "fetch_mode": "ff kept=0 remote==fetched",
+  "compliance_clock": {
+    "checked_at_et": "2026-11-27T14:30:52.398576-05:00",
+    "entries_allowed": false,
+    "reason": "outside_entry_window",
+    "entries_stop_et": "1245",
+    "close_out_et": "1245",
+    "flatten_due": true,
+    "blackout_status": "open",
+    "blackout_entries_blocked": false,
+    "session_date_et": "2026-11-27",
+    "contest_last_session": "2026-11-27",
+    "market_closes_early_et": "1300"
+  },
+  "label_source": "scripts/wait_bar_close.py --half B printed 'NOWAIT the latest bar closed more than 30 s ago' then 'LABEL 1430B'",
+  "signal_bar": 1795807800,
+  "signal_bar_utc": "2026-11-27T19:30:00Z",
+  "action": "no-scan closed-window tick: entries not allowed at 14:30:52 ET (half-day entry cutoff 12:45 ET on 2026-11-27, the last contest session), so kline pull, scan_slice, lp_verify, gate and executor were all skipped per step 1 of the procedure",
+  "block": {
+    "half": "B",
+    "names_in_block": 60,
+    "slice_file": "cloud/state/runs/2026-11-27/scan_slice_2026-11-27.csv",
+    "slice_rows_excl_header": 120,
+    "cut": "ranks 61-120 (2-lead mode, full coverage)"
+  },
+  "book_read": {
+    "acc_id": "5830214",
+    "market": 100,
+    "positions_at_1430": "FLAT - 7 rows, every one qty=0 / qty_avbl=0 / mv=0 / profit_ratio=0 (STX, COST, NFLX, LIN, NEM, KO, JPM); these are zero-quantity residual records, not holdings",
+    "live_legs": "none - history page 1 (50 rows, newest first) contained only status 4 (filled) and 5 (cancelled); no status 1/2/3, so nothing resting",
+    "last_fill": "3315533 PAM watch-NFLX flatten deadline, 179 x NFLX filled at avg 60.672, create_time 1795801531 s = 2026-11-27T19:05:31Z (14:05:31 ET), i.e. the deadline flatten already ran before this tick",
+    "orders_placed_this_tick": 0
+  },
+  "flatten_due_note": "flatten_due=true here is the calendar close_out 1245 ET on the 27 Nov half day, not a risk trip; the read above shows qty=0/mv=0 on every symbol, so there is no residual exposure to reduce and no halt to persist. No daily or portfolio halt was reported by --mode clock or by any stage.",
+  "scan": "not run (closed entry window)",
+  "lp_verify": "not run (closed entry window)",
+  "gate": "not dispatched, no candidates (entry window closed)",
+  "executor": "not dispatched",
+  "reconcile": "not dispatched - no order was sent this tick, the step-3/1430 book read is flat (qty=0, mv=0) with no resting leg, and the pam-watch sessions already flattened the day's positions (last close 14:05:31 ET); watcher owns any residual stop",
+  "report": "not dispatched, empty tick, heartbeat row folded by the next report stage",
+  "heartbeat": "cloud/state/runs/2026-11-27/1430B_heartbeat.csv",
+  "prior_bar_note": "1415B was already evaluated and is committed on the fetched tip (commit 5e82778/ad2f6ee 'run 2026-11-27 1415B ... entry window CLOSED (1245 half-day cutoff), heartbeat row, book flat at read'), so nothing was rewritten for that bar; this shard covers 1430B only",
+  "persistence": "pending - pam_state.sh must print PUSHED or remote-verified NO_LOCAL_CHANGES",
+  "params_read_from": "cloud/state/inputs/pam_params.csv at ad2f6ee (books_allowed=strict, pipeline_slots=5, slot_pct_nav=25, gate_max_candidates=5, lp_pool_size=12, entry_order_type=market, compliance_max_age_seconds=480, executor_budget_seconds=240, exec_fast_path=1)"
+}

@@ -1,0 +1,113 @@
+{
+  "role": "pam-2-lead",
+  "half": "A",
+  "tick_label": "1545A",
+  "session_date_et": "2026-11-23",
+  "ts_utc": "2026-11-23T20:51:14Z",
+  "verdict": "NO TRADE - 0 strict candidates after lp_verify under books_allowed=strict",
+  "transport": {
+    "fetched_sha": "da3ec2e754f37054acfe12556706953c246c3ba2",
+    "fetched_mode": "deepened",
+    "push": "pending - see shards_pushed"
+  },
+  "clock": {
+    "script": "scripts/compliance.py --mode clock (no --now)",
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "now_et": "2026-11-23T15:45:17.528076-05:00",
+    "close_out_et": "1545",
+    "entries_stop_et": "1600",
+    "flatten_due": false,
+    "hold_overnight": true,
+    "blackout": {
+      "status": "open",
+      "entries_blocked": false,
+      "events": [],
+      "min_stars": 3,
+      "window_minutes": 15,
+      "checked_at_et": "2026-11-23T15:45:17.528076-05:00"
+    }
+  },
+  "tick_label_source": "scripts/wait_bar_close.py --half A printed WAIT 12.4 s for the 1545 bar + 30 s (now 15:45:17 ET) then LABEL 1545A",
+  "scan": {
+    "driver": "scripts/scan_slice.py --tick 1545A-scan --date 2026-11-23 --half A",
+    "signal_bar_epoch": 1795466700000,
+    "signal_bar_et": "2026-11-23 15:45:00 ET",
+    "names_in_half_block": 60,
+    "scanned": 60,
+    "missing": 0,
+    "signals": 4,
+    "rejected_names": 56,
+    "coverage": "screened 60 / not screened 418 of 478 orderable names",
+    "candidates": [
+      {"symbol": "US.SNDK", "setup": "FS-reversal", "side": "short", "entry": 88.76, "zone": [88.29, 88.76], "stop": 89.23, "target": 87.79, "qty": 206, "risk": 96.82, "pass": true},
+      {"symbol": "US.COST", "setup": "FS-reversal", "side": "long", "entry": 1098.255, "zone": [1098.255, 1099.54], "stop": 1096.97, "target": 1101.05, "qty": 22, "risk": 28.38, "pass": true},
+      {"symbol": "US.NFLX", "setup": "FS-reversal", "side": "short", "entry": 58.365, "zone": [58.29, 58.365], "stop": 58.44, "target": 58.21, "qty": 428, "risk": 34.24, "pass": true},
+      {"symbol": "US.UBER", "setup": "FS-continuation", "side": "short", "entry": 64.6, "zone": [64.5, 64.6], "stop": 64.7, "target": 64.42, "qty": 386, "risk": 38.60, "pass": true}
+    ]
+  },
+  "lp_verify": {
+    "script": "scripts/lp_verify.py --candidates 1545A-candidates.json --params cloud/state/inputs/pam_params.csv",
+    "result": "0 strict / 4 loose of 4; strict-only: 0 go to the gate, 4 dropped or deferred",
+    "tested_loose": {
+      "US.SNDK": "short loose - no live unbreached high swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+      "US.COST": "long loose - no live unbreached low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+      "US.NFLX": "short loose - no live unbreached high swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it"
+    },
+    "not_tested": {
+      "US.UBER": "daily bars=0, H1 bars=0 - both quote_history_kline pulls refused with ret_code -12 history_quota_exceeded ('no quota for a new historical target'). The daily pull used the prescribed shape (ktype 2, num 250, autype 1, end 2026-11-23, NO start) and the H1 pull used ktype 9, num 370, start 2026-08-25, end 2026-11-23, so this is NOT the inline-answer case the script hint describes. RECORDED AS A DATA GAP: UBER is not a clean reject and this tick is not a clean tape for UBER."
+    }
+  },
+  "gate": "not dispatched - lp_verify returned 0 strict and books_allowed=strict, so the strict-only shortlist handed to the gate is empty; deferred_not_gated names are never gated",
+  "executor": "not dispatched - no gate approval exists and nothing was placed",
+  "reconcile": "not dispatched - no order was placed or amended this tick; the book already has per-position pam-watch sessions that own the stops (STRATEGY 11.1: the sim API cannot rest a stop order)",
+  "report": "not dispatched, empty-tick short path with a documented non-flat book; heartbeat row 1545A_heartbeat.csv folded by the next pam_ledger.py --fold",
+  "chain_relay": {
+    "command": "python3 /data/workspace/pam_relay.py tick --half B --chain AB --tick-file /data/workspace/tick_prompt.txt",
+    "fired_at": "immediately after lp_verify returned, before heartbeat/shard/gate/push",
+    "output": "RELAY SKIPPED_BUSY <QCA_SESSION_ID> status=running age_m=0",
+    "retried": false,
+    "note": "lead B's previous session is still running, so half B loses this bar's wake (known behaviour of the chain relay: it does not queue)"
+  },
+  "book": {
+    "source": "sim_trade_position_list + sim_trade_history_order_list (acc_id 5830214, market 100; history pages 1 and 2, has_more=false on page 2)",
+    "flat": false,
+    "open_positions": [
+      {"symbol": "NVDA", "qty": 11, "cost_price": "164.715", "cur_price": "164.397", "half": "A"},
+      {"symbol": "TSLA", "qty": 7, "cost_price": "388.46", "cur_price": "386.369", "half": "A"},
+      {"symbol": "CRWD", "qty": -9, "cost_price": "205.54", "cur_price": "209.225", "half": "A"}
+    ],
+    "zero_qty_rows": ["GOOGL", "MRNA", "XOM", "LOW", "PSX", "GOOG", "V"],
+    "resting_orders": "none - every history row readback is terminal (status 4 filled or 5 cancelled); the newest are the 15:15B LOW entry and its 15:37 ET watch close",
+    "half_A_slot_use": "3 of 5 pipeline_slots",
+    "changes_this_tick": "none placed or amended by this tick"
+  },
+  "data_call_notes": {
+    "tool_names": "called the registered mcp__moomoo-mcp__* names; the procedure's bare names are not in this session's tool list, and the system rule forbids calling unregistered tools. Same account 5830214 / market 100, same parameter shapes.",
+    "kline_batch": "60 quote_cur_kline (ktype 7, num 370, autype 1) completed; quote throttle ret_code -11 hit two rounds (a 20-call round fully blocked right after 20 successes, then a 10-call round, then 5 of 10 in a third), repaired with 25-40 s backoffs in 5-10 name rounds per the shared-login throttle pattern. All 60 names eventually returned ret_code 0 and the scan driver reported missing=0, so no --payload fallback rerun was needed.",
+    "snapshot": "one quote_market_snapshot for all 60 half-A names, ret_code 0 (update_time 1795467034076)",
+    "history_quota": "ret_code -12 history_quota_exceeded on both UBER frames; SNDK/COST/NFLX daily+H1 all returned ret_code 0"
+  },
+  "heartbeat_boilerplate_caveat": "tick_heartbeat.py prints template reason text ('scan signals 0', 'flat book'); the true tick facts are in its --rejects column and in this shard. pam-4-report must fold the rejects column, not the boilerplate.",
+  "params_used": {
+    "books_allowed": "strict",
+    "gate_max_candidates": 5,
+    "lp_pool_size": 20,
+    "scan_slice_size": 120,
+    "scan_kline_num": 370,
+    "pipeline_slots": 5,
+    "slot_pct_nav": 25,
+    "entry_order_type": "market",
+    "entry_max_drift_atr": 0.5,
+    "hold_overnight": 1,
+    "compliance_max_age_seconds": 480,
+    "sim_account_id": "5830214"
+  },
+  "shards_pushed": [
+    "cloud/state/runs/2026-11-23/1545A-scan.json",
+    "cloud/state/runs/2026-11-23/1545A-candidates.json",
+    "cloud/state/runs/2026-11-23/1545A-candidates-lp.json",
+    "cloud/state/runs/2026-11-23/1545A_heartbeat.csv",
+    "cloud/state/runs/2026-11-23/1545A-tick.json"
+  ]
+}

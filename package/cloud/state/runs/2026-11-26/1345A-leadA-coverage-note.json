@@ -1,0 +1,17 @@
+{
+  "role": "pam-2-lead",
+  "half": "A",
+  "date_et": "2026-11-26",
+  "label": "1345A-coverage-note",
+  "supersedes": "none - 1345A-leadA-tick.json stands as written; this note only corrects one inference in its relay clause",
+  "ts_utc": "2026-11-26T18:47:30Z",
+  "purpose": "My 1345A shard recorded relay=SKIPPED_BUSY and inferred that bar 1345 might be lost for half B. That inference was wrong and this note closes it with evidence from the remote tree.",
+  "transport": {
+    "push_of_my_shards": "PUSHED 55d6f23e9ab3d242445ce00e4ae1214d4f270c0c (1345A_heartbeat.csv + 1345A-leadA-tick.json, 68 insertions, no deletions)",
+    "post_push_verify": "sh /data/workspace/pam_state.sh --fetch-only -> FETCHED 83b2b27b4b9f0591c633a99e387ea42e81213533 remote=83b2b27b mode=ff kept=0. The remote tip moved past my commit because lead B pushed 1345B on top; git ls-tree FETCH_HEAD shows BOTH 1345A files still present at the tip and git show confirms my heartbeat row (ts 2026-11-26T18:45:44Z, signal_bar 1795719600, entry_window CLOSED) and my tick shard (label 1345A, relay clause, NO NEW ENTRY decision) intact. Content persisted on the remote tree even though the branch tip advanced - the shared-branch behaviour recorded in project_pam_shared_branch_force_updates.",
+    "git_direct_check": "git ls-remote origin main fails in this sandbox ('could not read Username': the credential lives inside pam_state.sh only, never echoed). Verification therefore goes through the mounted transport's FETCHED=remote line plus the tree listing above."
+  },
+  "relay_coverage": "RELAY SKIPPED_BUSY <QCA_SESSION_ID> status=running age_m=0, fired exactly once, never retried. Lead B's own fire was already running bar 1345 and did evaluate it independently: 1345B-leadB-tick.json, commit 83b2b27, ts_utc 2026-11-26T18:46:00Z, its own shard stating book flat on its own position+history reads and scan/lp/gate/executor/report/reconcile not dispatched. So SKIPPED_BUSY cost no coverage this bar: chain AB ordering was already satisfied by B's parallel fire, not lost.",
+  "state": "unchanged from 1345A: no order placed, amended or cancelled by this session; no candidate; entries blocked by compliance --mode clock (exit 2, closed_or_unknown_session, 2026-11-26 market_closed Thanksgiving); no risk observation published; no reconcile started.",
+  "report": "not dispatched, empty tick, heartbeat row folded by the next report stage"
+}

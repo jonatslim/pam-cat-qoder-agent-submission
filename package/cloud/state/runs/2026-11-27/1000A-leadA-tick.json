@@ -1,0 +1,114 @@
+{
+  "schema": "pam-lead-tick/1",
+  "produced_by": "pam-2-lead (inline scan + inline gate, HALF=A)",
+  "tick_label": "1000A",
+  "half": "A",
+  "session_date_et": "2026-11-27",
+  "signal_bar_time_key_ms": 1795791600000,
+  "signal_bar_et": "2026-11-27 10:00:00 ET",
+  "written_at_utc": "2026-11-27T15:19:30Z",
+  "bar_close_wait": "wait_bar_close.py --half A printed LABEL 1000A; D3 wait 30 s after close, 60 s cap, no hand-computed sleep",
+  "already_evaluated_guard": "no 1000A-scan.json on the fetched clone -> ran the tick",
+  "clock": {
+    "compliance_mode_clock": "entries allowed, window open",
+    "session_shape": "half day: close_out_et 1245 and entries_stop_et 1245 override hold_overnight=1 for this session",
+    "entry_window": "OPEN"
+  },
+  "params_used": {
+    "source": "cloud/state/inputs/pam_params.csv (fetched clone sha bac14c6, later tip c48d67f)",
+    "books_allowed": "strict",
+    "gate_max_candidates": 5,
+    "lp_pool_size": 12,
+    "pipeline_slots": 5,
+    "slot_pct_nav": 25,
+    "entry_order_type": "market",
+    "entry_max_drift_atr": 0.5,
+    "compliance_max_age_seconds": 480,
+    "sim_account_id": "5830214",
+    "market": 100
+  },
+  "scan": {
+    "mode": "inline (scripts/scan_slice.py), no pam-scan child",
+    "slice": "cloud/state/runs/2026-11-27/scan_slice_2026-11-27.csv (120 rows, frozen)",
+    "half_block": "ranks 1-60 via scan_slice.py --print-names",
+    "coverage": "scanned 60, missing 0",
+    "signals": 10,
+    "rejected_names": 50,
+    "reject_counts_note": "see 1000A-scan.json rejects block",
+    "throttle_repair": "quote_cur_kline returned ret_code -11 rate limit exceeded (retry after 54-55 s) on 30 of 60 names; repaired in three rounds of 10 names with 45/40/40 s backoff, all 30 recovered, scan then reported missing=0",
+    "shards": [
+      "cloud/state/runs/2026-11-27/1000A-scan.json",
+      "cloud/state/runs/2026-11-27/1000A-candidates.json"
+    ]
+  },
+  "lp_verify": {
+    "mode": "inline (scripts/lp_verify.py), daily+H1 pulled with quote_cur_kline (ktype 2 num 250 / ktype 9 num 370, autype 1, no start/end)",
+    "strict": 4,
+    "loose": 6,
+    "strict_symbols": ["US.NFLX", "US.KO", "US.JPM", "US.STX"],
+    "deferred_not_gated": ["US.ABBV", "US.CSCO", "US.PG", "US.WDC", "US.APP", "US.MS"],
+    "loose_reason": "no live unbreached high/low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+    "bars_zero_rounds": 0,
+    "shard": "cloud/state/runs/2026-11-27/1000A-candidates-lp.json"
+  },
+  "relay_chain_AB": {
+    "command": "python3 /data/workspace/pam_relay.py tick --half B --chain AB --tick-file /data/workspace/tick_prompt.txt",
+    "fired": "immediately after lp_verify returned, before heartbeat/gate/tick shard, ONE call, not retried",
+    "stdout_verbatim": "RELAY SENT <QCA_SESSION_ID> HTTP 200 age_m=16",
+    "saved_to": "/tmp/ticknotes_1000A.txt"
+  },
+  "gate": {
+    "mode": "inline batch (scripts/gate_batch.py --phase plan then --phase decide), no pam-gate child",
+    "attempt_1": {
+      "plan_captured_at": "2026-11-27T15:05:35.492124+00:00",
+      "plan_sha256": "5dce4829e1f0acf625455ef0160b08e9077a4d424ff831e15b45e25829acdb35",
+      "outcome": "action=no_entry, 4/4 rule_ref evidence_unavailable, dispatch_ready=false",
+      "cause": "hand-shaped quote_order_book and sim_trade_max_buy_sell payloads did not match the raw answer shapes (order_book data is a LIST of {code, books[...]} and capacity uses *_round_lot keys), so the gate read 0 of 4 order-book legs and 0 of 4 capacity answers; the cash/positions/orders/quotes legs did pair",
+      "evidence": [
+        "cloud/state/runs/2026-11-27/1000A-gate.csv (attempt 1 rows)",
+        "cloud/state/runs/2026-11-27/{nflx,ko,jpm,stx}-a1-snapshot.json"
+      ]
+    },
+    "attempt_2": {
+      "plan_captured_at": "2026-11-27T15:10:55.339458+00:00",
+      "plan_sha256": "c94e761ec9f62ff91fa50029c8c1289ca45f1827a572b0fcff8d90269cebd303",
+      "outcome": "action=dispatch, compliance_pass 4/4, dispatchable 4, displaced 0, expired_at_check 0, orders_placed_by_gate 0",
+      "valid_until": "2026-11-27T15:18:55.339458+00:00",
+      "calls": "12 plan calls issued in one turn against 5830214/market 100; all answers saved verbatim to /tmp/gate/NN_<tool>[_TICKER].json",
+      "quote_substitution_note": "the 4-name quote_market_snapshot answer was small and did not persist to /tmp/tool-outputs, so it was re-issued and transcribed whole (all 4 rows, all keys including update_time) inside the same fresh batch; the earlier 60-name snapshot file (mcp_ca9f5561aeb5d17dbde61aab.txt, 164030 B, update_time ~15:05) was tried for attempt 1 but its rows are older than attempt 2's captured_at, so it was NOT reused as attempt 2 evidence",
+      "handoff": "cloud/state/runs/2026-11-27/1000A-handoff.json",
+      "evidence": [
+        "cloud/state/runs/2026-11-27/1000A-plan.json",
+        "cloud/state/runs/2026-11-27/1000A.json",
+        "cloud/state/runs/2026-11-27/{nflx,ko,jpm,stx}-a2-snapshot.json"
+      ]
+    },
+    "slot_count": "0 open/resting names of half A at plan time -> 4 entries against 5 slots; NEM (half B) is a foreign name, not counted by lead A"
+  },
+  "executors": {
+    "mode": "one pam-3-executor per symbol, all dispatched in the same turn, FAST PATH as instructed (place right after a short pre-order check, full compliance re-check AFTER the order, disagreements flagged not undone)",
+    "count": 4,
+    "verified_all": true,
+    "positions": [
+      {"symbol": "US.NFLX", "order_id": "3315178", "side": "short", "qty": 179, "fill": 60.466, "stop": 60.94, "target": 59.88, "status": "4 filled", "watcher": "<QCA_SESSION_ID>", "thread": "sthr_00wrrsv8kjaiocwqzcfv"},
+      {"symbol": "US.KO", "order_id": "3315177", "side": "long", "qty": 255, "fill": 97.167, "stop": 97.0, "target": 97.45, "status": "4 filled", "watcher": "<QCA_SESSION_ID>", "thread": "sthr_00wrrsvcvczy8x4d44nb"},
+      {"symbol": "US.JPM", "order_id": "3315181", "side": "short", "qty": 77, "fill": 322.505, "stop": 322.925, "target": 319.945, "status": "4 filled", "watcher": "<QCA_SESSION_ID>", "thread": "sthr_00wrrsvgopeypx9m8tv8"},
+      {"symbol": "US.STX", "order_id": "3315180", "side": "short", "qty": 11, "fill": 488.06, "stop": 491.0, "target": 477.38, "status": "4 filled", "watcher": "<QCA_SESSION_ID>", "thread": "sthr_00wrrsvkn1mo0ghsuzfn"}
+    ],
+    "quantities_note": "each quantity equals the hand-off approved size, not the scan size (NFLX 179 vs scan 293, KO 255 vs 257, JPM 77, STX 11); the shrink is the 25 pct-of-nav slot plus live-price sizing",
+    "recheck_disagreements": "all four F4 post-order rechecks returned non-PASS (NFLX/JPM/STX rule_ref R6+R1+R8 = already-open/cap spent; KO evidence_unavailable x3 attempts because decide needed quote rows for the 5-name book that had grown mid-window). Per the fast-path rule these are flags, not undo authority; no cancel, reduce, close or retry was performed. Post-entry compliance --mode book was pass=true with observation_persisted=true for JPM, STX and KO.",
+    "book_note": "US.NEM -200 (lead B, tick 1000B) shares the same paper account; it is not a lead A position and was never managed by these executors"
+  },
+  "risk_state": {
+    "frozen_session_nav_at_capture": "99450.605",
+    "latest_post_entry_nav": "99500.038 (KO cycle 15:16:01Z)",
+    "daily_halted": false,
+    "portfolio_halted": false,
+    "flatten_required": false,
+    "observations": [
+      "risk-aee25ce4 (NFLX)", "risk-c9f7f975 (STX)", "risk-f41d1c1e (JPM)", "risk-5b453809 (KO)"
+    ]
+  },
+  "reconcile": "not dispatched: all four executors returned verified=true with terminal fills and clean readbacks, no halt, no flatten flag, no persistence failure; the per-position pam-watch sessions own the stops",
+  "report": "not dispatched: no halt, flatten flag, unconfirmed readback or persistence failure; the pushed shards (scan, candidates, lp, plan, gate csv, handoff, 4 executor shards + entry csvs, this tick shard) are the evidence and the EOD pam_ledger.py --fold is idempotent"
+}

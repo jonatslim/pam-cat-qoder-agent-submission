@@ -1,0 +1,170 @@
+{
+ "book": {
+  "acc_id": "5830214",
+  "flat_rows": [
+   "US.JPM qty 0",
+   "US.STX qty 0"
+  ],
+  "history": "2 pages, 91 rows, has_more=false; all rows terminal (status 4 or 5); my 1000B NEM entry 3315172 status=5 cum_qty=0 (cancelled)",
+  "market": 100,
+  "open": {
+   "US.KO": "+255 @97.167",
+   "US.NEM": "-200 @105.352",
+   "US.NFLX": "-179 @60.466"
+  },
+  "owner_note": "the three open legs are lead A's 1000A entries (NFLX/KO) and 1000A NEM; nothing from lead B is open",
+  "pending_orders": 0
+ },
+ "clock": {
+  "blackout_at_signal_bar": false,
+  "close_out_et": "1245",
+  "cmd": "python3 scripts/compliance.py --mode clock",
+  "contest_last_session": "2026-11-27",
+  "entries_allowed": true,
+  "entries_stop_et": "1245",
+  "exit": 0,
+  "market_closes_early_et": "1300",
+  "reason": "entry_window"
+ },
+ "defects": [
+  "1030B_heartbeat.csv reason text is tick_heartbeat.py boilerplate and says 'empty candidate file, flat book'; both are wrong for this tick - candidates existed (8) and the book holds NFLX -179, KO +255, NEM -200. The accurate counts are in its rejects field and here. Correction belongs in the next pam-4-report fold, not a rewritten heartbeat file (appends read as journal_reset)."
+ ],
+ "et_session_date": "2026-11-27",
+ "executor": {
+  "dispatched": false,
+  "why": "no dispatch_ready candidate; no order placed or amended this tick"
+ },
+ "gate": {
+  "dispatched": false,
+  "why": "0 strict candidates under books_allowed=strict -> nothing to gate; no plan/decide, no quote_order_book or sim_trade_max_buy_sell probes"
+ },
+ "kind": "lead_tick",
+ "lead_evidence": {
+  "captured_at": "2026-11-27T15:42:54.909808+00:00",
+  "cash_balance": "55405.188",
+  "cash_floor": "5000 (respected)",
+  "clone_rerun": {
+   "mode": "book",
+   "observation_persisted": true,
+   "pass": true,
+   "rejects": [],
+   "valid_until": "2026-11-27T15:50:54.909808+00:00"
+  },
+  "close_order_slots": 194,
+  "daily_halted": false,
+  "daily_loss_fraction": "0.0006072562353944453128",
+  "daily_loss_limit": "0.02",
+  "first_check_exit": 2,
+  "first_check_rejects": [
+   "risk_observation_not_persisted"
+  ],
+  "flatten_required": false,
+  "nav": "99390.213",
+  "note": "this is one more same-day opening-NAV baseline in the series (conflicting-opening-NAV known issue); no halt derives from it",
+  "open_positions": 3,
+  "opening_nav": "99450.605",
+  "portfolio_drawdown_fraction": "0.00665118515684393479",
+  "portfolio_drawdown_limit": "0.05",
+  "portfolio_halted": false,
+  "portfolio_peak_nav": "100055.702",
+  "risk_record": "cloud/state/risk/risk-756f4b75c65afc4d4540be17929794ea15a62941abca097e90ad16375ac43f00.json",
+  "rule": "15 collect -> publish -> refetch -> check (book mode; no gate/executor leg this tick)",
+  "snapshot": "cloud/state/runs/2026-11-27/1030B-leadB-snapshot.json",
+  "snapshot_sha256": "22605264d6f4a61e9e3cba809cf0c32f11ee0a39541b2e04caa9977147edb597"
+ },
+ "lp_verify": {
+  "all_names_tested": true,
+  "candidates_in": 8,
+  "cmd": "lp_verify.py --candidates 1030B-candidates.json",
+  "codes_with_series": [
+   "US.FCX",
+   "US.GE",
+   "US.GLW",
+   "US.IBM",
+   "US.LMT",
+   "US.NEM",
+   "US.SBUX",
+   "US.UNP"
+  ],
+  "note": "lp file reports 'mcp_14fb7911d911cb6cbec100a5.txt holds no kline rows' - that pointer is the market-snapshot payload, not a kline frame; all 8 names have series in codes_with_series, so this is a clean 0-strict result and not a data gap.",
+  "out": "cloud/state/runs/2026-11-27/1030B-candidates-lp.json",
+  "strict": 0,
+  "strict_only": true,
+  "verdicts": {
+   "FCX": "loose",
+   "GE": "loose",
+   "GLW": "loose",
+   "IBM": "loose",
+   "LMT": "loose",
+   "NEM": "loose",
+   "SBUX": "loose",
+   "UNP": "loose"
+  }
+ },
+ "produced_by": "pam-2-lead (HALF=B)",
+ "quotes": {
+  "htf": {
+   "calls": 16,
+   "daily": {
+    "ktype": 2,
+    "num": 250
+   },
+   "h1": {
+    "ktype": 9,
+    "num": 370
+   },
+   "note": "quote_history_kline not used - retired (per-target -12 quota on new names)",
+   "repair": "45 s backoff at 15:39:35Z, one retry round, 16/16 ok",
+   "throttled_ret_code_-11_first_round": 16
+  },
+  "m15": {
+   "autype": 1,
+   "calls": 60,
+   "ktype": 7,
+   "num": 370,
+   "repair": "62 s backoff at 15:38:06Z, one retry round, 30/30 recovered",
+   "throttled_ret_code_-11_first_round": 30,
+   "tool": "quote_cur_kline"
+  },
+  "snapshot": "quote_market_snapshot for the half-B block (one call)"
+ },
+ "reconcile": "not dispatched - no order placed or amended this tick; watchers own the stops (pam-watch sessions for NFLX/KO/NEM); pam-monitor stays paused",
+ "report": "not dispatched, empty tick for gating purposes; heartbeat row 1030B_heartbeat.csv folded by the next report/EOD stage (N52)",
+ "scan": {
+  "candidates": [
+   "US.GE",
+   "US.IBM",
+   "US.SBUX",
+   "US.LMT",
+   "US.UNP",
+   "US.GLW",
+   "US.FCX",
+   "US.NEM"
+  ],
+  "cmd": "scan_slice.py --tick 1030B-scan --date 2026-11-27 --half B",
+  "coverage": "screened 60 / not screened 418 of 478 orderable names",
+  "missing": 0,
+  "out": "cloud/state/runs/2026-11-27/1030B-scan.json",
+  "reject_counts": "52 no-setup; 8 signals all lp-loose (strict-only: 0 gated)",
+  "rejected_names": 52,
+  "signal_bar": 1795793400000,
+  "signals": 8
+ },
+ "schema": 1,
+ "signal_bar_et": "2026-11-27 10:30:00 ET",
+ "signal_bar_time_key_ms": 1795793400000,
+ "slice": {
+  "block_first_last": "US.GE .. US.COF (rank-ordered blocks of ceil(120/2))",
+  "file": "cloud/state/runs/2026-11-27/scan_slice_2026-11-27.csv",
+  "half": "B",
+  "names_in_block": 60,
+  "slice_size": 120
+ },
+ "tick_label": "1030B",
+ "transport": {
+  "fetch_1": "FETCHED d7de901b760054feb69e2a1c2093ad5ad90a3611 remote=d7de901b760054feb69e2a1c2093ad5ad90a3611 mode=tip kept=0",
+  "refetch": "FETCHED 6b8a9e2fb03ca506c2422cdab9b6978f86639190 remote=6b8a9e2fb03ca506c2422cdab9b6978f86639190 mode=tip kept=0",
+  "risk_push": "PUSHED 6b8a9e2fb03ca506c2422cdab9b6978f86639190"
+ },
+ "written_at_utc": "2026-11-27T15:47:25.058448+00:00"
+}

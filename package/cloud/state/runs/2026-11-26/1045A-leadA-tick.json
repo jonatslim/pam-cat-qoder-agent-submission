@@ -1,0 +1,61 @@
+{
+  "role": "pam-2-lead",
+  "half": "A",
+  "date_et": "2026-11-26",
+  "label": "1045A",
+  "signal_bar_epoch": 1795707900,
+  "ts_utc": "2026-11-26T15:45:53Z",
+  "reused_session": true,
+  "transport": {
+    "command": "sh /data/workspace/pam_state.sh --fetch-only",
+    "script_sha256": "161b56be5fee6fdf359d88fba99675380f970a43a26fc31a21893f93b4437c05",
+    "fetched_sha": "61cd316c73e3074e80e04afb89274f277cb39a43",
+    "remote_sha": "61cd316c73e3074e80e04afb89274f277cb39a43",
+    "mode": "tip",
+    "match": true
+  },
+  "label_source": "cd /data/clone && python3 scripts/wait_bar_close.py --half A -> 'WAIT 18.4 s for the 1045 bar + 30 s (now 10:45:11 ET)' / 'LABEL 1045A' (label from the script, never hand-derived)",
+  "step1_guard": "ls cloud/state/runs/2026-11-26/ | grep '^1045' -> 'no 1045 shards in clone' at fetched tip 61cd316, so the bar was not already evaluated; proceeded. (The 10:32 fire of this same session landed on the already-evaluated 1030A bar and correctly wrote and pushed nothing.)",
+  "clock": {
+    "command": "python3 scripts/compliance.py --mode clock",
+    "exit_code": 2,
+    "entries_allowed": false,
+    "flatten_due": true,
+    "reason": "closed_or_unknown_session",
+    "now_et": "2026-11-26T10:45:11.554685-05:00",
+    "session_date_et": "2026-11-26",
+    "blackout": {"status": "open", "entries_blocked": false, "events": [], "min_stars": 3, "window_minutes": 15, "error": null}
+  },
+  "decision": "NO NEW ENTRY - 2026-11-26 is market_closed in cloud/state/inputs/closed_dates.csv (Thanksgiving; no US session), so compliance returns entries_allowed=false reason=closed_or_unknown_session (exit 2). Closed-date path from step 1: heartbeat row with --entry-window CLOSED only; no kline pull, no scan, no lp_verify, no gate, no executor, no report, no reconcile.",
+  "actions_skipped": {
+    "scan": "not run (entry window CLOSED, market closed day); frozen slice cloud/state/runs/2026-11-26/scan_slice_2026-11-26.csv still 120 rows, untouched",
+    "lp_verify": "not run (no scan, no candidates)",
+    "gate": "not dispatched",
+    "executor": "not dispatched (no approved candidate; I place no orders)",
+    "report": "not dispatched, empty tick, heartbeat row folded by the next report stage",
+    "reconcile": "not dispatched, no order placed or amended this tick; book flat from the readback below"
+  },
+  "book_evidence": {
+    "acc_id": "5830214",
+    "market": 100,
+    "captured_at_utc": "2026-11-26T15:45:36Z (stamped immediately before the oldest sim_trade_* call; sim_trade_* family only, no account_* call was made)",
+    "sim_trade_cash_info": "ret_code 0 success; total_asset 99450.605, balance 99450.605, mv 0, long_mv 0, short_mv 0, hold 0, max_power_long 198901.21, realized_profit null, unrealized_profit null - byte-identical to the 1015A and 1030A reads, so no broker activity between ticks",
+    "sim_trade_position_list": "ret_code 0 success; data.positions = [] (empty)",
+    "sim_trade_history_order_list": "ret_code 0 success; every page read - page 1 = 50 rows next_key 3305495, page 2 = 34 rows pagination.has_more=false next_key 0 = 84 rows; all status 4 (filled) or 5 (canceled) = terminal, none in 1/2/3, so nothing resting; newest row order_id 3313044 NVDA side 2 create_time 1795632327000000 = 2026-11-25 13:45:27 ET 'PAM watch-NVDA deadline flatten x11 (close_out 1345 25Nov)' avg_fill 147.837",
+    "flat": true,
+    "flatten_due_note": "clock reports flatten_due=true; the fresh readback shows no residual position and no resting order, so there is nothing to flatten on a closed session and no close order was needed or sent. Open notional 0 vs the R7 min_tickers_above 70000 threshold is expected on a closed day and raised no halt. Broker NAV 99450.605 is 0.549 percent below the frozen contest opening basis 100000 (inside the 2 percent daily-loss line, no daily halt); the 5 percent peak-NAV drawdown latch was not tripped.",
+    "quota": "no order sent, modified or canceled this tick, so no executed-order quota spend; no ret_code error on any read"
+  },
+  "relay": "python3 /data/workspace/pam_relay.py tick --half B --chain AB --tick-file /data/workspace/tick_prompt.txt -> 'RELAY PREWARMED <QCA_SESSION_ID> HTTP 200 age_m=29; replacement <QCA_SESSION_ID> setup message HTTP 200' (fired ONCE, immediately after the closed-session decision and before the heartbeat; never retried). PREWARMED with HTTP 200 on the replacement setup message is a successful hand-off: lead B's aged session was reused/replaced and the 1045 prompt delivered to <QCA_SESSION_ID>.",
+  "duplicate_fire_watch": "Push diffstat is the detector: a first push of a bar shows insertions only. If the 1045A push below reports a MODIFICATION of 1045A-leadA-tick.json / its heartbeat, a duplicate lead-A fire already handled this bar and the sibling bytes are preserved verbatim in a new <LABEL>-leadA-duplicate-fire-note.json rather than re-overwritten (precedent 1015A-leadA-duplicate-fire-note.json, commits f8c8be0 then cf6d02f).",
+  "coverage_note": "Frozen 2026-11-26 slice holds 120 rows and the fetched clone params carry NO pipeline_leads row, so scan_slice --half A is a 2-lead cut (ranks 1-60 of 120); halves A+B cover the whole slice. --print-names not run: no scan executes on a closed session.",
+  "params_note": {
+    "source_of_truth": "clone cloud/state/inputs/pam_params.csv at fetched tip 61cd316 (rule 5)",
+    "values": {"books_allowed": "strict", "scan_slice_size": 120, "gate_max_candidates": 5, "lp_pool_size": 12, "pipeline_slots": 5, "slot_pct_nav": 25, "entry_order_type": "market", "entry_max_drift_atr": 0.5, "hold_overnight": 1, "exec_fast_path": 1, "executor_budget_seconds": 240, "compliance_max_age_seconds": 480, "entry_window": "0930-1530 ET", "close_out_et": "1545", "market_closes_early_et": "1300 (2026-11-27, 2026-12-24)", "contest_last_session": "2026-11-27"},
+    "mounted_copy_differs": true,
+    "drift": "unchanged from the earlier ticks of this session: mounted /data/workspace/pam_params.csv still says scan_slice_size 480, gate_max_candidates 2, lp_pool_size 20, pipeline_slots 2, slot_pct_nav 6 and carries an extra pipeline_leads=8 row; the clone tip holds 120 / 5 / 12 / 5 / 25 with no pipeline_leads. My standing prompt text ('2 slots of 6.25 percent, 8 leads') matches neither. Clone tip wins; carried again for the next health/report run."
+  },
+  "risk_observation": "none published: no entry approval and no management decision this tick, so no collect/publish/refetch/check cycle was required and nothing was written under cloud/state/risk. The fresh cash/position/history reads above are the flatness evidence.",
+  "stages_skipped_or_errored": "none - the closed session is the designed no-op path; compliance clock exit 2 is its fail-closed answer for a closed date, not a stage failure",
+  "next_session_note": "2026-11-27 is a half_day (NYSE shuts 13:00 ET; closed_dates.csv entries_stop 1245, close_out 1245) and is the last contest session (contest_last_session 2026-11-27). Closed-day heartbeats are the only rows expected today; today's pushed labels so far 0930A, 0945A, 1000A, 1015A, 1030A, 1045A."
+}

@@ -1,0 +1,48 @@
+{
+ "captured_at": "2026-11-23T17:19:34.007351+00:00",
+ "dispatch_ready": true,
+ "executor_commands": {
+  "per_symbol": {
+   "US.V": {
+    "decide": "cd /data/clone && python3 scripts/gate_batch.py --phase decide --plan /data/out/cloud/state/runs/2026-11-23/exec-1215A-V-plan.json --payload '/tmp/exec/1215A-V/*.json' --stage /data/out --clone /data/clone --day 2026-11-23 --label exec-1215A-V --exec-guard /data/out/2026-11-23/exec-1215A-V.guard.json --queue cloud/state/runs/2026-11-23/displaced_queue.csv",
+    "fast": "cd /data/clone && python3 scripts/exec_fast.py --handoff /data/out/cloud/state/runs/2026-11-23/1215A-handoff.json --plan /data/out/cloud/state/runs/2026-11-23/1215A-plan.json --symbol US.V --label 1215A-V --position-qty <signed qty you hold in US.V now, 0 if none> --resting-orders <count of non-terminal orders for US.V> --ref-price <live ask for a long / bid for a short> --max-qty <max_cash_buy_qty_round_lot for a long / max_sell_short_qty for a short>",
+    "guard": "/data/out/2026-11-23/exec-1215A-V.guard.json",
+    "plan": "cd /data/clone && python3 scripts/gate_batch.py --phase plan --candidates /data/out/cloud/state/runs/2026-11-23/1215A-plan.json --only US.V --held <OTHER open/resting symbols from your book read, or drop --held when flat> --exec-guard /data/out/2026-11-23/exec-1215A-V.guard.json --out /data/out/cloud/state/runs/2026-11-23/exec-1215A-V-plan.json",
+    "tmp_dir": "/tmp/exec/1215A-V"
+   }
+  },
+  "rules": "You own ONE symbol; use only its commands and its /tmp/exec/<tag> directory (other executors run at the same time in this sandbox). Never write a candidate file. Exit 4 = place nothing, end. Exit 3 = rewrite only the named files verbatim. Do the protection record + watch-start BEFORE any post-entry write-up.",
+  "run_verbatim": true
+ },
+ "not_dispatched": [],
+ "note": "the executor repeats the whole rule-15 cycle on its own evidence; a gate PASS is not reusable (skills/pam-risk:126)",
+ "orders": [
+  {
+   "account_id": "5830214",
+   "book": "strict",
+   "direction": "short",
+   "entry": "410.22",
+   "estimated_fill": "410.13",
+   "lp_distance_atr": 0.703,
+   "lp_level": 408.735,
+   "lp_source": "H1",
+   "lp_verified": true,
+   "market": 100,
+   "order_trade_time_type": 1,
+   "order_type": 3,
+   "planned_entry": "410.22",
+   "price": null,
+   "quantity": "24",
+   "reference_price": "410.13",
+   "setup_class": "FS-reversal",
+   "snapshot_path": "/data/clone/cloud/state/runs/2026-11-23/v-a5-snapshot.json",
+   "snapshot_sha256": "bd1663a087f2801e05cefe92587e28ba2fb9504e74871f9f458e177a9ecb7959",
+   "stop": "410.7",
+   "symbol": "US.V",
+   "target": "409.28",
+   "valid_until": "2026-11-23T17:27:34.007351+00:00"
+  }
+ ],
+ "produced_by": "gate_batch",
+ "tick_label": "1215A"
+}

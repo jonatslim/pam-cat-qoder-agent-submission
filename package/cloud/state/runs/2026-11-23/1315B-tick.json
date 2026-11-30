@@ -1,0 +1,54 @@
+{
+ "tick": "1315B",
+ "lead": "B",
+ "session_date_et": "2026-11-23",
+ "signal_bar_epoch": 1795457700000,
+ "signal_bar_et": "2026-11-23 13:15:00 ET",
+ "status": "EMPTY_AFTER_LP_STRICT_ONLY",
+ "entry_window": "OPEN",
+ "clock_entries_allowed": true,
+ "fetched_sha": "d23198fa2870141b5d0532f8b647f794953cb01f",
+ "coverage": {
+  "block_size": 60,
+  "names_scanned": 60,
+  "names_missing_bars": 0,
+  "note": "full half-B block covered; first 30 klines returned, last 30 after one 62 s retry following ret_code -11 rate limit exceeded (shared login, 8 leads on one quota)"
+ },
+ "scan_result": {
+  "candidate_count": 10,
+  "rejected_names": 50,
+  "candidates": [
+   "US.HOOD", "US.MCD", "US.NEM", "US.BLK", "US.GILD",
+   "US.UNP", "US.T", "US.TER", "US.SCHW", "US.PFE"
+  ],
+  "setup_classes": {
+   "US.HOOD": "FS-reversal short", "US.MCD": "FS-continuation long", "US.NEM": "FS-continuation long",
+   "US.BLK": "FS-continuation long", "US.GILD": "FS-continuation long", "US.UNP": "FS-continuation short",
+   "US.T": "FS-reversal long", "US.TER": "FS-reversal short", "US.SCHW": "FS-continuation long",
+   "US.PFE": "FS-reversal long"
+  },
+  "nav_usd_sizing_basis": 99935,
+  "gross_notional_usd": 247645.32,
+  "gross_risk_realized_usd": 548.19
+ },
+ "lp_verify": {
+  "strict": 0,
+  "loose": 10,
+  "books_allowed": "strict",
+  "gate_max_candidates": 5,
+  "lp_pool_size": 20,
+  "deferred_not_gated": [
+   "US.HOOD", "US.MCD", "US.NEM", "US.BLK", "US.GILD",
+   "US.UNP", "US.T", "US.TER", "US.SCHW", "US.PFE"
+  ],
+  "result": "0 strict candidates under books_allowed=strict - nothing reaches the gate",
+  "data_gap": "US.SCHW daily and H1 history pulls returned ret_code -12 history quota exceeded (no quota for a new historical target); SCHW is therefore not tested and stayed loose. All nine other candidates had both frames and were tested. Rerun once after the retry, per procedure."
+ },
+ "gate": "not dispatched (0 strict candidates; loose names are never gated under strict-only)",
+ "executor": "not dispatched (no gate hand-off)",
+ "report": "not dispatched, empty tick after lp strict-only, heartbeat row folded by the next report stage (pam_ledger.py --fold)",
+ "reconcile": "not dispatched, no order placed or amended this tick, no halt, no flatten flag, no persistence failure",
+ "book": "NOT FLAT but not mine: CRWD short 9 @205.54 and TSLA long 7 @388.46 open (both half-A names, entered 1300A); LOW, XOM, NVDA, GOOG, GOOGL, V positions all qty 0. History order list read to the last page (2 pages, has_more false) - every order terminal (status 4 or 5), no resting order.",
+ "disagreement_for_report": "N113 note: all 10 candidates were dropped solely for absent HTF liquidity-pool confluence (lp_verified=None/not strict, book=loose from classify). Under the classify rule an absent LP downgrades the label, it does not veto the trade, but books_allowed=strict in pam_params.csv (Florence 2026-11-21) is the selector and compliance.py decides it, so no loose candidate was gated. Recorded here for pam-4-report; nothing reinterpreted or overridden by this lead.",
+ "notes": "No parameter was re-read from memory: all sizing/clock/pool values came from cloud/state/inputs/pam_params.csv at FETCHED sha d23198f. No order tools exist in this session and none was attempted."
+}

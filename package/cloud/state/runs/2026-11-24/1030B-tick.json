@@ -1,0 +1,94 @@
+{
+  "role": "pam-2-lead (half B)",
+  "tick_label": "1030B",
+  "et_session_date": "2026-11-24",
+  "signal_bar_time_key_ms": 1795534200000,
+  "signal_bar_et": "2026-11-24 10:30:00 ET",
+  "fetched_sha": "4111ed2ba50da04faa0596b54bee3331988170dd",
+  "clock": {
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "blackout_status": "open",
+    "blackout_events": [],
+    "now_et": "2026-11-24T10:37:40.723494-05:00"
+  },
+  "params_source": "cloud/state/inputs/pam_params.csv (clone @ fetched sha)",
+  "params_used": {
+    "scan_kline_num": 370,
+    "scan_slice_size": 120,
+    "gate_max_candidates": 5,
+    "lp_pool_size": 12,
+    "books_allowed": "strict",
+    "pipeline_slots_per_lead": 5,
+    "slot_pct_nav": 25,
+    "entry_order_type": "market",
+    "hold_overnight": "1",
+    "compliance_max_age_seconds": 480
+  },
+  "scan": {
+    "path": "scripts/scan_slice.py run inline in this session (no pam-scan child)",
+    "half": "B",
+    "slice_file": "cloud/state/runs/2026-11-24/scan_slice_2026-11-24.csv",
+    "coverage": "screened 60 / not screened 418 of 478 orderable names",
+    "names_scanned": 60,
+    "names_missing_bars": [],
+    "signals": 14,
+    "rejects": 46,
+    "reject_breakdown": {
+      "current_bar_is_not_an_EXE_sign": 14,
+      "no_setup_pattern_completed": 32
+    },
+    "candidates_after_gate_cap": 12,
+    "deferred_by_gate_cap": ["US.RTX", "US.ADBE"],
+    "shards": [
+      "cloud/state/runs/2026-11-24/1030B-scan.json",
+      "cloud/state/runs/2026-11-24/1030B-candidates.json"
+    ],
+    "sizing_status": "PRELIMINARY (scan passed no snapshot payload; not an approval)"
+  },
+  "quote_throttle": {
+    "first_turn": "30 of 60 quote_cur_kline (ktype 7) OK; 29-30 returned ret_code=-11 rate limit exceeded (retry after ~40s); snapshot, positions and history OK",
+    "repair": "three backoff rounds of 12/12 and 6/6 calls, all ret_code=0; final coverage missing=0",
+    "impact": "no name left untested"
+  },
+  "lp_verify": {
+    "path": "scripts/lp_verify.py run inline; one quote_cur_kline daily (ktype 2, num 250, autype 1) and one H1 (ktype 9, num 370, autype 1) per candidate, all 24 ret_code=0; lp_verify run in a later turn than the pulls",
+    "strict": 0,
+    "loose": 12,
+    "of": 12,
+    "out": "cloud/state/runs/2026-11-24/1030B-candidates-lp.json",
+    "uniform_reason": "no live unbreached high swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+    "bars_zero_reported": false,
+    "all_short": true
+  },
+  "gate": "not dispatched - strict-only mode (books_allowed=strict) and lp_verify returned 0 strict candidates; the 12 loose names are in deferred_not_gated and are never gated",
+  "executor": "not dispatched - no gate hand-off",
+  "reconcile": "not dispatched - no order was placed or amended this tick; existing positions are owned by their pam-watch sessions",
+  "report": "not dispatched, empty tick (no strict candidate), heartbeat row folded by the next report stage",
+  "book": {
+    "acc_id": "5830214",
+    "market": 100,
+    "flat": false,
+    "positions": [
+      {"symbol": "US.TSLA", "qty": "7", "type": "long", "cost_price": "388.46", "cur_price": "380.985", "mv": "2666.895", "profit": "-52.325"},
+      {"symbol": "US.NVDA", "qty": "11", "type": "long", "cost_price": "164.715", "cur_price": "153.248", "mv": "1685.728", "profit": "-126.137"},
+      {"symbol": "US.CRWD", "qty": "-9", "type": "short", "cost_price": "205.54", "cur_price": "209.67", "mv": "-1887.03", "profit": "-37.17"}
+    ],
+    "resting_orders": "none - sim_trade_history_order_list returned 27 rows, pagination.has_more=false, every row status 4 (filled) or 5 (cancelled)",
+    "half_b_open_or_resting_names": 0,
+    "note": "TSLA/NVDA/CRWD are not half-B slice names; they belong to the other lead's block and to their own watch sessions. Nothing was placed, cancelled or amended by this tick, so no book evidence cycle was required for an entry decision."
+  },
+  "halts": {
+    "daily_halt_reported": false,
+    "portfolio_halt_reported": false,
+    "flatten_required": false,
+    "persistence_failure": false,
+    "note": "compliance --mode clock returned entries_allowed=true; no stage reported a halt this tick"
+  },
+  "disagreements": [
+    "tick_heartbeat.py emits fixed boilerplate ('NO CANDIDATES THIS TICK', 'scan signals 0 of 60', 'flat book') regardless of the tick facts; the real numbers for this tick are 14 signals / 12 candidates / 0 strict and a non-flat book (3 half-A positions). The heartbeat row is kept as the evaluation row only; this shard is the evidence.",
+    "scan_slice.py printed 'gate cap gate_max_candidates=12' while pam_params.csv holds gate_max_candidates=5 and lp_pool_size=12; the printed cap appears to name the LP pool rather than the gate cap. Not resolved here - the script's behaviour is authoritative for what reached lp_verify, and the difference is moot because 0 strict candidates survived."
+  ],
+  "stage_skip_reason": "gate/executor/report skipped by rule: strict-only mode with zero strict candidates",
+  "next_actions": "continue M15 ticks on half B; watch sessions own the three open positions"
+}

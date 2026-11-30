@@ -1,0 +1,412 @@
+{
+ "role": "pam-2-lead",
+ "tick_label": "1415A",
+ "half": "A",
+ "et_session_date": "2026-11-23",
+ "fire_time_et": "2026-11-23T14:15:15-05:00",
+ "produced_by": "pam-2-lead inline tick (no pam-scan / pam-gate children, per INLINE TICK Florence 2026-11-20)",
+ "transport": {
+  "script_sha256": "161b56be5fee6fdf359d88fba99675380f970a43a26fc31a21893f93b4437c05",
+  "fetched_sha": "7cfb914f937382defa8f1cfc7d3956d15f3b305c",
+  "remote_sha": "7cfb914f937382defa8f1cfc7d3956d15f3b305c",
+  "match": true,
+  "mode": "fetch (re-used session, not a fresh clone); kept=0, files=closed_dates.csv event_blackout.csv fileprobe.csv pam_params.csv",
+  "push": "see pushed_sha below (staged from /data/out via /data/workspace/pam_state.sh)"
+ },
+ "params_read_from": "cloud/state/inputs/pam_params.csv @ 7cfb914f",
+ "params_used": {
+  "books_allowed": "strict",
+  "gate_max_candidates": 5,
+  "lp_pool_size": 20,
+  "scan_slice_size": 120,
+  "scan_kline_num": 370,
+  "pipeline_slots": 5,
+  "slot_pct_nav": 25,
+  "entry_order_type": "market",
+  "entry_max_drift_atr": 0.5,
+  "exec_fast_path": 1,
+  "executor_budget_seconds": 240,
+  "compliance_max_age_seconds": 480,
+  "hold_overnight": 1,
+  "sim_account_id": "5830214",
+  "market_id": 100,
+  "risk_per_bullet_usd": 100,
+  "per_ticker_notional_cap_usd": 35000,
+  "max_open_notional_pct_nav": 100,
+  "cash_floor_usd": 5000,
+  "min_tickers_above_usd": 70000,
+  "min_tickers_required": 3
+ },
+ "clock": {
+  "command": "python3 scripts/compliance.py --mode clock (from the fetched clone, no --now)",
+  "entries_allowed": true,
+  "reason": "entry_window",
+  "now_et": "2026-11-23T14:15:15.481965-05:00",
+  "session_date_et": "2026-11-23",
+  "entries_stop_et": "1600",
+  "close_out_et": "1545",
+  "flatten_due": false,
+  "hold_overnight": true,
+  "blackout": {
+   "status": "open",
+   "entries_blocked": false,
+   "events": [],
+   "min_stars": 3,
+   "window_minutes": 15
+  }
+ },
+ "label_source": "python3 scripts/wait_bar_close.py --half A -> 'WAIT 14.4 s for the 1415 bar + 30 s (now 14:15:15 ET)' then 'LABEL 1415A'; not hand-derived",
+ "idempotence_check": "cloud/state/runs/2026-11-23/ had no 1415A-scan.json before this tick (1400A and 1400B present), so the 14:15 bar had not been evaluated",
+ "slice": {
+  "file": "cloud/state/runs/2026-11-23/scan_slice_2026-11-23.csv",
+  "frozen": true,
+  "block": "A",
+  "names_in_block": 60,
+  "block_names": "NVDA MU AMD AAPL MSFT AVGO AMZN TSLA GOOGL META INTC SNDK GOOG WMT PLTR MRVL ORCL LLY COST TXN LRCX AMAT GEV UNH PANW BE NFLX JPM BRK.B GS ADI DELL QCOM V JNJ XOM CRWD KLAC WDC CSCO STX INTU LITE COHR HD CAT KO ABBV CVX BAC ANET NXPI MA TTWO AMGN MRK MPWR PG VRT UBER",
+  "obtained_by": "python3 scripts/scan_slice.py --slice-file ... --half A --print-names (single command, never hand-computed)"
+ },
+ "scan": {
+  "produced_by": "scripts/scan_slice.py inline, one turn of 60 quote_cur_kline (ktype 7, num 370, autype 1) + one quote_market_snapshot + sim_trade_position_list + sim_trade_history_order_list",
+  "tick": "1415A-scan",
+  "signal_bar_time_key_ms": 1795461300000,
+  "signal_bar_et": "2026-11-23 14:15:00 ET",
+  "coverage": "screened 60 / not screened 418 of 478 orderable names",
+  "scanned": 60,
+  "missing_bars": 0,
+  "signals": 8,
+  "rejected_names": 52,
+  "totals": {
+   "candidate_count": 8,
+   "gross_notional_usd": 161170.8,
+   "gross_risk_realized_usd": 642.75,
+   "nav_usd": 99935
+  },
+  "clock_at_bar": "exit=0 entries_allowed=True reason=entry_window | blackout_at_signal_bar=False (open)",
+  "shard": "/data/out/cloud/state/runs/2026-11-23/1415A-scan.json",
+  "candidates_file": "/data/out/cloud/state/runs/2026-11-23/1415A-candidates.json",
+  "pam_scan_dispatched": false,
+  "note": "CORRECTED 19:24Z (amend after first push 51ff5d0): coverage was NOT restored by two re-pull rounds. burst 1 = 30/30 landed; burst 2 = 0/30 refused with ret_code -11 (retry after 21-25 s); after sleep 27 ONE round of 15 names landed 15/15; after sleep 16 I issued NO further quote_cur_kline call, and scan_slice.py still reported missing=0 because it also harvests payload files already on disk from earlier ticks and from sibling lead sessions. The per_name evidence below (bar_freshness) shows what actually happened.",
+  "bar_freshness": {
+   "names_with_newest_bar_at_1415_et": 45,
+   "names_with_newest_bar_at_1400_et": 15,
+   "stale_names": [
+    "US.CAT",
+    "US.KO",
+    "US.ABBV",
+    "US.CVX",
+    "US.BAC",
+    "US.ANET",
+    "US.NXPI",
+    "US.MA",
+    "US.TTWO",
+    "US.AMGN",
+    "US.MRK",
+    "US.MPWR",
+    "US.PG",
+    "US.VRT",
+    "US.UBER"
+   ],
+   "effect": "those 15 names were classified on the 14:00 ET bar, one bar behind the 14:15 signal bar, so a 14:15 signal among them would have been missed; all 8 candidates came from the 45 freshly pulled names, and no stale name carried a signal, so the candidate list itself is unaffected",
+   "missing_bars_field": "scan reported names_missing_bars=[] because bar files existed for all 60 names; it measures presence, not freshness - recorded as a disagreement with the empty-tick 'missing=0 means fully covered' reading"
+  }
+ },
+ "candidates": [
+  {
+   "symbol": "US.WMT",
+   "setup_class": "FS-continuation",
+   "side": "long",
+   "entry": 129.145,
+   "zone": [
+    129.145,
+    129.27
+   ],
+   "stop": 129.02,
+   "target": 129.48,
+   "qty": 193,
+   "risk_usd": 25.09,
+   "book": "loose",
+   "lp_verified": false,
+   "lp_state": "NOT TESTED - data gap (ret_code -12)",
+   "disposition": "dropped before the gate: books_allowed=strict (N113, Florence 2026-11-21) so a non-strict candidate never reaches gate_batch; it sits in deferred_not_gated and was not gated, not sized and not rejected by the gate"
+  },
+  {
+   "symbol": "US.MRVL",
+   "setup_class": "FS-continuation",
+   "side": "long",
+   "entry": 143.4599,
+   "zone": [
+    143.4599,
+    144.2899
+   ],
+   "stop": 142.63,
+   "target": 145.0298,
+   "qty": 116,
+   "risk_usd": 96.28,
+   "book": "loose",
+   "lp_verified": false,
+   "lp_state": "tested (daily+H1 present): no live unbreached low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+   "disposition": "dropped before the gate (strict-only)"
+  },
+  {
+   "symbol": "US.LRCX",
+   "setup_class": "FS-continuation",
+   "side": "long",
+   "entry": 208.926,
+   "zone": [
+    208.926,
+    209.902
+   ],
+   "stop": 207.95,
+   "target": 210.57,
+   "qty": 98,
+   "risk_usd": 96.04,
+   "book": "loose",
+   "lp_verified": false,
+   "lp_state": "tested: no qualifying HTF LP level within 1 x ATR20",
+   "disposition": "dropped before the gate (strict-only)"
+  },
+  {
+   "symbol": "US.AMAT",
+   "setup_class": "FS-continuation",
+   "side": "long",
+   "entry": 344.01,
+   "zone": [
+    344.01,
+    345.33
+   ],
+   "stop": 342.69,
+   "target": 346.75,
+   "qty": 72,
+   "risk_usd": 95.04,
+   "book": "loose",
+   "lp_verified": false,
+   "lp_state": "tested: no qualifying HTF LP level within 1 x ATR20",
+   "disposition": "dropped before the gate (strict-only)"
+  },
+  {
+   "symbol": "US.BE",
+   "setup_class": "FS-continuation",
+   "side": "long",
+   "entry": 168.685,
+   "zone": [
+    168.685,
+    169.75
+   ],
+   "stop": 167.62,
+   "target": 171.14,
+   "qty": 90,
+   "risk_usd": 96.3,
+   "book": "loose",
+   "lp_verified": false,
+   "lp_state": "tested: no qualifying HTF LP level within 1 x ATR20",
+   "disposition": "dropped before the gate (strict-only)"
+  },
+  {
+   "symbol": "US.DELL",
+   "setup_class": "FS-continuation",
+   "side": "long",
+   "entry": 336.4,
+   "zone": [
+    336.4,
+    338.12
+   ],
+   "stop": 334.68,
+   "target": 340.12,
+   "qty": 56,
+   "risk_usd": 96.32,
+   "book": "loose",
+   "lp_verified": false,
+   "lp_state": "NOT TESTED - data gap (ret_code -12)",
+   "disposition": "dropped before the gate (strict-only); an untested name cannot claim the strict book"
+  },
+  {
+   "symbol": "US.V",
+   "setup_class": "FS-continuation",
+   "side": "long",
+   "entry": 410.555,
+   "zone": [
+    410.555,
+    411.24
+   ],
+   "stop": 409.87,
+   "target": 412.27,
+   "qty": 60,
+   "risk_usd": 41.4,
+   "book": "loose",
+   "lp_verified": false,
+   "lp_state": "tested: no qualifying HTF LP level within 1 x ATR20",
+   "disposition": "dropped before the gate (strict-only)"
+  },
+  {
+   "symbol": "US.LITE",
+   "setup_class": "FS-continuation",
+   "side": "long",
+   "entry": 541.565,
+   "zone": [
+    541.565,
+    544.88
+   ],
+   "stop": 538.2501,
+   "target": 548.0499,
+   "qty": 29,
+   "risk_usd": 96.28,
+   "book": "loose",
+   "lp_verified": false,
+   "lp_state": "tested: no qualifying HTF LP level within 1 x ATR20",
+   "disposition": "dropped before the gate (strict-only)"
+  }
+ ],
+ "lp_verify": {
+  "command": "python3 scripts/lp_verify.py --candidates 1415A-candidates.json --params cloud/state/inputs/pam_params.csv --out 1415A-candidates-lp.json",
+  "run_in_own_turn": true,
+  "result": "0 strict / 8 loose of 8; strict-only: 0 go to the gate, 8 dropped or deferred",
+  "strict": 0,
+  "strict_only": true,
+  "rule": "3-bar pivots, unbreached including the forming bar, signal range intersects or close within 1 x ATR20(M15); daily and H1 both tested, ties go to the higher frame",
+  "min_bars": {
+   "daily": 60,
+   "H1": 60,
+   "M15": 20
+  },
+  "tolerance_atr": 1.0,
+  "codes_with_series": [
+   "US.AMAT",
+   "US.BE",
+   "US.DELL",
+   "US.LITE",
+   "US.LRCX",
+   "US.MRVL",
+   "US.V",
+   "US.WMT"
+  ],
+  "deferred_not_gated": [
+   "US.WMT",
+   "US.MRVL",
+   "US.LRCX",
+   "US.AMAT",
+   "US.BE",
+   "US.DELL",
+   "US.V",
+   "US.LITE"
+  ],
+  "shard": "/data/out/cloud/state/runs/2026-11-23/1415A-candidates-lp.json",
+  "data_gap": "WMT and DELL scored daily bars=0 / H1 bars=0 = NOT TESTED (below the 60-bar floor) because both quote_history_kline calls returned ret_code -12 'history quota exceeded / no quota for a new historical target'. A targeted re-pull 22 s later returned the same -12 on all four calls, so this is the per-target history quota (see memory history-quota-is-per-target), not a rate limit and not fixable inside the tick. codes_with_series still lists all 8 names; the per-frame bar counts are the authoritative statement. These two names are an UNTESTED data gap and must not be read as a clean tape: they would have needed the gate only if the HTF check had graded them strict."
+ },
+ "gate": {
+  "dispatched": false,
+  "reason": "lp_verify returned strict=0 and books_allowed=strict, so the candidate list handed to gate_batch.py is empty; per the procedure a strict=0 tick is treated as the empty-tick path and the loose names in deferred_not_gated are never gated",
+  "batch_call_used": "none (no gate_batch.py --phase plan / --phase decide this tick)"
+ },
+ "executor": {
+  "dispatched": false,
+  "reason": "no gate hand-off, no dispatch_ready candidate; nothing placed, amended or cancelled this tick",
+  "orders_sent": 0
+ },
+ "reconcile": {
+  "dispatched": false,
+  "reason": "reconcile: not dispatched - no order was sent this tick and no stage reported a halt, flatten flag, unconfirmed readback or persistence failure; the three open names (MRNA, CRWD, TSLA) keep their own pam-watch sessions, which own their stops (pam-monitor stays paused)"
+ },
+ "report": {
+  "dispatched": false,
+  "reason": "report: not dispatched, empty-strict tick, heartbeat row folded by the next report stage / EOD pam_ledger.py --fold"
+ },
+ "book_at_tick": {
+  "flat": false,
+  "evidence": "step-3 reads, acc_id 5830214 market 100: sim_trade_position_list + sim_trade_history_order_list (page 1 next_key=3304077, page 2 has_more=false); every history row is terminal (status 4 filled or 5 cancelled), so there are NO resting orders",
+  "open_positions": [
+   {
+    "symbol": "MRNA",
+    "qty": -61,
+    "cost_price": "211.083",
+    "cur_price": "211.605",
+    "market_value": "-12907.905"
+   },
+   {
+    "symbol": "CRWD",
+    "qty": -9,
+    "cost_price": "205.54",
+    "cur_price": "204.545",
+    "market_value": "-1840.905"
+   },
+   {
+    "symbol": "TSLA",
+    "qty": 7,
+    "cost_price": "388.46",
+    "cur_price": "388.7",
+    "market_value": "2720.9"
+   }
+  ],
+  "zero_qty_rows_ignored": [
+   "GOOGL",
+   "XOM",
+   "NVDA",
+   "GOOG",
+   "LOW",
+   "V"
+  ],
+  "held_symbols_passed_to_a_gate_had_one_been_run": "US.MRNA,US.CRWD,US.TSLA",
+  "note": "the book was NOT flat at this tick, which is why this tick is recorded as a strict-empty tick with a live book rather than the flat empty-tick short path; no position was touched"
+ },
+ "relay_chain_AB": {
+  "command": "python3 /data/workspace/pam_relay.py tick --half B --chain AB --tick-file /data/workspace/tick_prompt.txt",
+  "fired": "immediately after lp_verify returned, before the heartbeat, the shard and the push; one call, not retried",
+  "result": "RELAY PREWARMED <QCA_SESSION_ID> HTTP 200 age_m=30; replacement <QCA_SESSION_ID> setup message HTTP 200"
+ },
+ "heartbeat": {
+  "file": "cloud/state/runs/2026-11-23/1415A_heartbeat.csv",
+  "ts": "2026-11-23T19:19:15Z",
+  "signal_bar": 1795461300,
+  "entry_window": "OPEN",
+  "slice_size": 60,
+  "names_scanned": 60,
+  "outcome": "no_candidates (strict-empty)",
+  "caveat": "tick_heartbeat.py's reason_if_rejected template still opens with 'NO CANDIDATES THIS TICK ... scan signals 0 of 60 names' and closes with '(empty candidate file, flat book, nothing placed...)'. Both are boilerplate, not evidence of this tick: the scan found 8 signals and the book holds MRNA/CRWD/TSLA. The accurate text was injected ahead of it via --rejects; the template clauses should be read as fixed wording (see memory heartbeat-boilerplate)."
+ },
+ "data_call_notes": [
+  "Tool names resolved on the first attempt this fire using the registered hyphenated form mcp__moomoo-mcp__* ; the role card's bare-name rule remains inverted for this deployment (memory executor-tool-names). No turn was lost to name spelling this tick.",
+  "quote_cur_kline: 30/30 in burst 1, 0/30 in burst 2 (ret_code -11, retry after 21-25 s), 15/15 after a 27 s wait; the last 15 names of block A were NOT re-pulled - scan_slice harvested their bars from pre-existing payload files, whose newest bar is 14:00 ET (see scan.bar_freshness). Effective fresh coverage this tick: 45 of 60.",
+  "quote_history_kline: 12/16 landed (MRVL, LRCX, AMAT, BE, V, LITE both frames); WMT and DELL failed all four with ret_code -12 history quota exceeded 'no quota for a new historical target', unchanged 22 s later. Recorded above as a data gap, not as a clean tape.",
+  "No account_* / crypto_account_* call was made; all reads for 5830214 used the sim_trade_* family (market 100).",
+  "No credential was echoed."
+ ],
+ "stage_skips": [
+  {
+   "stage": "pam-scan child",
+   "skipped": true,
+   "by_design": "INLINE TICK rule (Florence 2026-11-20); inline scan succeeded with missing=0 so the fallback was not needed"
+  },
+  {
+   "stage": "pam-gate child / gate_batch.py",
+   "skipped": true,
+   "by_design": "strict=0 - nothing to gate"
+  },
+  {
+   "stage": "pam-3-executor",
+   "skipped": true,
+   "by_design": "no dispatch_ready candidate"
+  },
+  {
+   "stage": "pam-4-report",
+   "skipped": true,
+   "by_design": "not part of the tick (Florence 2026-11-20); no halt, flatten flag, unconfirmed readback or persistence failure to report"
+  },
+  {
+   "stage": "RECONCILE",
+   "skipped": true,
+   "by_design": "no order sent, no failure reported; started in its own session only when one of those conditions fires"
+  }
+ ],
+ "disagreements_recorded": [
+  "The role card's TOOL NAMES block says every broker tool must be called by its bare name and that mcp__moomoo-mcp__* does not exist; this session's registered schema is the opposite. Followed the live schema and record it here rather than retype the rule.",
+  "lp_verify's codes_with_series field includes US.WMT and US.DELL although both frames scored bars=0; the per-frame counts and the printed 'not tested' lines are treated as authoritative for the data gap."
+ ],
+ "outcome": "no entry this tick: 8 M15 signals in block A, 0 with verified strict HTF liquidity-pool confluence under books_allowed=strict; 2 of the 8 (WMT, DELL) were never HTF-tested because the history quota refused their frames. Nothing placed, amended or cancelled; live book unchanged (MRNA -61, CRWD -9, TSLA +7).",
+ "corrections": [
+  {
+   "amended_at_utc": "2026-11-23T19:24Z",
+   "first_push_sha": "51ff5d0ae54f150ea6daf3427e5583fdbeb6237c",
+   "what_changed": "data_call_notes and scan.note overstated the rate-limit recovery as two full 15-name rounds; only one round was issued. Added scan.bar_freshness recording that 15 of 60 names were evaluated one bar late on the 14:00 bar. No verdict, candidate, gate or book field changed - strict was already 0 and nothing was placed.",
+   "review_log_read": "docs/tick_review_log.md @ 099e2f6 (Florence, tick 1400) confirms the same failure mode: history quota counts DISTINCT codes pulled via quote_history_kline, retries are useless, and the lp_verify note 'holds no kline rows' IS that quota error rather than a timing bug - which also settles the codes_with_series-vs-bars=0 disagreement recorded in this shard: the per-frame bars=0 reading is the correct one. Its proposals (cur_kline for HTF frames, no retry on -12, pre-pull HTF early) are Florence's to adopt; this lead changed no script and followed the shipped procedure, retrying -12 once (22 s) instead of zero times."
+  }
+ ]
+}

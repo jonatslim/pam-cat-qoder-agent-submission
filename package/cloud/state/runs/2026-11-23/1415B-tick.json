@@ -1,0 +1,82 @@
+{
+  "role": "pam-2-lead",
+  "half": "B",
+  "label": "1415B",
+  "session_date_et": "2026-11-23",
+  "signal_bar_epoch_ms": 1795461300000,
+  "signal_bar_et": "2026-11-23 14:15:00 ET",
+  "tick_utc": "2026-11-23T19:25:53Z",
+  "fetched_sha": "6f62acf6f84b01c8d12d80d0c0dda2c8821c32b5",
+  "remote_sha": "6f62acf6f84b01c8d12d80d0c0dda2c8821c32b5",
+  "clock": {
+    "command": "python3 scripts/compliance.py --mode clock",
+    "exit": 0,
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "now_et": "2026-11-23T14:19:21.298499-05:00",
+    "entries_stop_et": "1600",
+    "close_out_et": "1545",
+    "flatten_due": false,
+    "blackout_status": "open",
+    "blackout_events": []
+  },
+  "scan": {
+    "mode": "inline (scan_slice.py, no pam-scan child)",
+    "slice_file": "cloud/state/runs/2026-11-23/scan_slice_2026-11-23.csv",
+    "half_block_names": 60,
+    "screened": "60 / not screened 418 of 478 orderable names",
+    "scanned": 60,
+    "missing": 0,
+    "signals": 3,
+    "rejected_names": 57,
+    "first_attempt": {
+      "scanned": 47,
+      "missing": 13,
+      "exit": 3,
+      "cause": "shared-login quote throttle ret_code -11 on 49 of 60 burst kline calls; the 13 missing names were my own un-issued re-pulls, not a broker gap; all 13 were then pulled and the same scan command re-run"
+    },
+    "shard": "cloud/state/runs/2026-11-23/1415B-scan.json"
+  },
+  "candidates": [
+    {"symbol": "US.BA", "setup": "FS-continuation", "side": "long", "entry": 162.455, "zone": [162.455, 162.66], "stop": 162.25, "target": 162.9502, "qty": 153, "risk": 32.13, "scan_pass": true, "book": "loose", "lp_verified": false, "gate": "not_gated", "reason": "strict-only: no live unbreached low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it"},
+    {"symbol": "US.GLW", "setup": "FS-continuation", "side": "long", "entry": 109.0575, "zone": [109.0575, 109.53], "stop": 108.585, "target": 109.915, "qty": 204, "risk": 96.90, "scan_pass": true, "book": "loose", "lp_verified": false, "gate": "not_gated", "reason": "strict-only: no live unbreached low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it"},
+    {"symbol": "US.BKNG", "setup": "FS-continuation", "side": "short", "entry": 146.41, "zone": [145.97, 146.41], "stop": 146.85, "target": 145.53, "qty": 170, "risk": 74.80, "scan_pass": true, "book": "loose", "lp_verified": false, "gate": "not_gated", "reason": "strict-only: no live unbreached high swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it"}
+  ],
+  "history_pulls": {
+    "per_candidate": ["daily ktype 2 num 250 autype 1 end 2026-11-23 (no start)", "H1 ktype 9 num 370 autype 1 end 2026-11-23 start 2026-08-25"],
+    "all_ret_code": 0,
+    "note": "the H1 pulls walked forward from 2026-08-25 and ended at the 2026-11-20 16:00 bar within the 370-bar cap; the daily frame covered the signal date for all three names, so no lp frame reported bars=0 and lp_verify did not need a rerun"
+  },
+  "lp_verify": {
+    "command": "python3 scripts/lp_verify.py --candidates 1415B-candidates.json --params cloud/state/inputs/pam_params.csv --out 1415B-candidates-lp.json",
+    "result": "0 strict / 3 loose of 3; strict-only: 0 go to the gate, 3 dropped or deferred",
+    "books_allowed": "strict",
+    "shard": "cloud/state/runs/2026-11-23/1415B-candidates-lp.json"
+  },
+  "gate": "not dispatched - lp_verify returned 0 strict candidates under books_allowed=strict; the 3 loose names are in deferred_not_gated and are never gated",
+  "book_read": {
+    "acc_id": "5830214",
+    "market": 100,
+    "source": "sim_trade_position_list + sim_trade_history_order_list (2 pages, page 2 has_more=false) read inline at ~14:20 ET",
+    "open_positions_nonzero_qty": [
+      {"symbol": "CRWD", "qty": -9, "cost": "205.54"},
+      {"symbol": "TSLA", "qty": 7, "cost": "388.46"},
+      {"symbol": "MRNA", "qty": -61, "cost": "211.083"}
+    ],
+    "zero_qty_position_rows": ["XOM", "LOW", "GOOGL", "NVDA", "GOOG", "V"],
+    "resting_orders": [],
+    "flat": false,
+    "note": "MRNA is a name in half B's block (opened at the 1345B tick); CRWD and TSLA belong to other halves. Nothing in this tick opened, amended or closed an order."
+  },
+  "executor": "not dispatched - no gate-approved candidate",
+  "reconcile": "not dispatched - no order was sent this tick and no stage reported a halt, flatten flag, unconfirmed readback or persistence failure; the open book is owned by its pam-watch sessions",
+  "report": "not dispatched, empty-of-gateable-candidates tick, heartbeat row folded by the next report stage",
+  "stage_failures": [],
+  "pushed_shards": [
+    "cloud/state/runs/2026-11-23/1415B-scan.json",
+    "cloud/state/runs/2026-11-23/1415B-candidates.json",
+    "cloud/state/runs/2026-11-23/1415B-candidates-lp.json",
+    "cloud/state/runs/2026-11-23/1415B_heartbeat.csv",
+    "cloud/state/runs/2026-11-23/1415B-tick.json"
+  ]
+}

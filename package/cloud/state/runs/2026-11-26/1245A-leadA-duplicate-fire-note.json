@@ -1,0 +1,49 @@
+{
+  "kind": "duplicate_fire_note",
+  "role": "pam-2-lead",
+  "half": "A",
+  "date_et": "2026-11-26",
+  "label": "1245A",
+  "bar": "M15 bar ending 2026-11-26T12:45:00-05:00, signal_bar_epoch 1795715100",
+  "sibling_fire": {
+    "commit": "74a24df",
+    "committed_at_utc": "2026-11-26T17:46:15Z",
+    "committer_template": "pam-unknown",
+    "subject": "run 2026-11-26 1245A (pam-unknown): lead A closed-session heartbeat 1245A (Thanksgiving market_closed, no entry)",
+    "files": "cloud/state/runs/2026-11-26/1245A_heartbeat.csv (2 insertions) + 1245A-leadA-tick.json (62 insertions) - first push of the bar",
+    "heartbeat_ts": "2026-11-26T17:45:48Z",
+    "recoverable_verbatim": "git show 74a24df:cloud/state/runs/2026-11-26/1245A-leadA-tick.json and git show 74a24df:cloud/state/runs/2026-11-26/1245A_heartbeat.csv"
+  },
+  "my_fire": {
+    "fetch_tip_seen_by_guard": "a2f74f0c4435f54663c88f36fd3f593ba9348275",
+    "guard": "cd /data/clone && python3 scripts/wait_bar_close.py --half A (printed 'WAIT 14.9 s for the 1245 bar + 30 s (now 12:45:15 ET)' / 'LABEL 1245A') in the SAME shell as `git ls-tree --name-only FETCH_HEAD cloud/state/runs/2026-11-26/ | grep -c 1245` -> printed 0 (explicit pattern check, not a directory tail), i.e. not yet evaluated at 12:45:15 ET",
+    "guard_miss": "I did NOT repeat the refetch+ls-tree check immediately before the push, which is the prescribed close-the-window step. The sibling landed at 17:46:15Z, one minute after my guard and 43 s before my push, so the check would have caught it.",
+    "result_push": {
+      "commit": "4f55b8b2e6e0142a569a3f003952fc1398154e32",
+      "committed_at_utc": "2026-11-26T17:46:58Z",
+      "committer_template": "pam-2-lead",
+      "heartbeat_ts": "2026-11-26T17:45:50Z",
+      "diffstat": "1245A-leadA-tick.json 60 ++++---- and 1245A_heartbeat.csv 2 +- -> MODIFICATIONS, the detector that the bar had already been pushed by the sibling",
+      "effect": "superseded 74a24df's two 1245A files by filename"
+    },
+    "inshard_correction_push": {
+      "commit": "055965812184b4dd9770465760dd16786cf77ad9",
+      "subject": "1245A lead A correction: record duplicate-fire supersession (74a24df) in tick shard",
+      "note": "I first recorded the supersession inside 1245A-leadA-tick.json, which is a third rewrite of a label already contested. The log-protocol repair is THIS separate note file; the in-shard text stays because removing it would edit evidence history, and both descriptions agree."
+    }
+  },
+  "verdict_comparison": {
+    "sibling": "NO NEW ENTRY - 2026-11-26 is market_closed (Thanksgiving, closed_dates.csv row 8); compliance --mode clock entries_allowed=false reason=closed_or_unknown_session; heartbeat row only with --entry-window CLOSED; no kline pull, no scan, no lp_verify, no gate, no executor, no report, no reconcile",
+    "mine": "identical wording, same label 1245A, same signal_bar_epoch 1795715100, same --entry-window CLOSED",
+    "divergences": "none material. Mine additionally carries this tick's fresh broker reads (positions=[], cash total_asset 99450.605, mv=0/hold=0, history page 1 all status 4/5 terminal) and the sibling-note/duplicate-fire notes."
+  },
+  "evidence_integrity": {
+    "immutable_risk_records_touched": "none - neither fire published a risk observation on this closed session, so nothing under cloud/state/risk was created, overwritten or deleted",
+    "orders": "no order was placed, amended or cancelled by either fire; the newest account order remains 3313044 (2026-11-25 13:45:27 ET NVDA deadline flatten, status 4 terminal)",
+    "double_trade_risk": "none - entries were forbidden on this date for both fires",
+    "relay": "my fire sent the chain relay exactly once (RELAY PREWARMED <QCA_SESSION_ID> age_m=30; replacement <QCA_SESSION_ID> HTTP 200); the sibling's relay call for the same bar had already gone out before its own push, which is how two B pushes appeared for 1245B"
+  },
+  "fold_consequence": "DECISION_LOG folding keys one row per bar per half, so exactly one 1245A heartbeat row (the HEAD copy, ts 2026-11-26T17:45:50Z) enters the ledger; the sibling's ts 17:45:48Z row survives only at 74a24df.",
+  "sibling_half_note": "Half B also fired 1245 twice: 0601f26 (17:46:33Z, 'broker tools still absent (2nd tick), book not re-verified') then b191b04 (17:46:48Z) modifying its own 1245B-leadB-tick.json. Half B has had no working broker read tool for 2026-11-26 1230 and 1245; my 1245A reads are the only fresh flat-book evidence on record for this part of the day, so the report stage should not treat B's 'book not re-verified' as a halt.",
+  "action_for_next_fire": "run the pre-push refetch+ls-tree guard in the same shell as the push, and if the push diffstat shows a modification for a label I created, repair with a separate <LABEL>-leadA-duplicate-fire-note.json (this file's shape), never a shard rewrite."
+}

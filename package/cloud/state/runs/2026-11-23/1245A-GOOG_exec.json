@@ -1,0 +1,107 @@
+{
+ "schema": 1,
+ "role": "pam-3-executor",
+ "tick_label": "1245A",
+ "half": "A",
+ "session_date_et": "2026-11-23",
+ "symbol": "US.GOOG",
+ "direction": "short",
+ "account_id": "5830214",
+ "market": 100,
+ "source": "fetched clone via mounted transport",
+ "handoff": "/data/out/cloud/state/runs/2026-11-23/1245A-handoff.json",
+ "handoff_orders_sha_note": "gate order snapshot_sha256 consumed verbatim: 1f8627c038644b703be3e5a867a2ad2f3bd9711ae1d299332b6f08704061b5c8 (/data/clone/cloud/state/runs/2026-11-23/goog-a3-snapshot.json)",
+ "gate_plan": "/data/out/cloud/state/runs/2026-11-23/1245A-plan.json",
+ "gate_prescreen": {
+  "verdict": "PASS",
+  "valid_until": "2026-11-23T17:57:44.636735+00:00",
+  "tickers": ["US.GOOG"],
+  "book": "strict",
+  "lp_verified": true,
+  "lp_level": "280.52",
+  "lp_source": "H1"
+ },
+ "fast_path": {
+  "exec_fast_path": true,
+  "verdict": "PLACE",
+  "drift": 0.015,
+  "collar_atr20": 1.2208,
+  "pre_order_reads": {
+   "position_qty": 0,
+   "resting_orders_goog": 0,
+   "ref_price_bid": 280.94,
+   "max_sell_short_qty": 590
+  },
+  "guard": "/data/out/2026-11-23/exec-1245A-GOOG.guard.json",
+  "approval_to_order_seconds": "order create_time 1795456517000000us; fast verdict issued same turn, well inside the 30 s bound and before valid_until 17:57:44 ET"
+ },
+ "order": {
+  "order_id": "3309365",
+  "symbol": "US.GOOG",
+  "side": "SELL (short entry)",
+  "order_type": 3,
+  "order_trade_time_type": 1,
+  "qty_requested": 35,
+  "price_sent": null,
+  "text": "PAM 1245A-GOOG fast-GOOG market entry short x35"
+ },
+ "fill": {
+  "cum_qty": 35,
+  "avg_fill_price": "280.80",
+  "status": 4,
+  "create_time_us": "1795456517000000",
+  "update_time_us": "1795456563000000",
+  "readback": "positions: GOOG qty -35, cost_price 280.8, mv -9826.6 at cur_price 280.76; history page complete (has_more false), all rows terminal"
+ },
+ "entry_basis": {
+  "mode": "market",
+  "planned_entry": "280.955",
+  "reference_price": "280.42",
+  "estimated_fill": "280.42",
+  "fill_minus_reference": "+0.38 (market-order price; measured against reference, nothing else)",
+  "atr20": "2.4416"
+ },
+ "recheck": {
+  "run": "full rule-15 cycle after fill: plan captured_at 2026-11-23T17:56:41.848011+00:00, six fresh calls, decide on refetched bytes",
+  "verdict_pass": false,
+  "rule_ref": "R6",
+  "reason_code": "symbol_already_open_or_pending_reconcile_first",
+  "reason_verbatim": "compliance F(symbol_already_open_or_pending_reconcile_first)|sizing P|basket P|book P(strict)|dispatch F",
+  "sizing_disagreement": "recheck sized size=53 notional=14878.69 risk_realized=39.22 flags=[degraded_bullet] against the gate's approved 35; the recheck ran against the book that already contained this fill, so its size is not a new authority",
+  "drawdown": {
+   "observation_persisted": true,
+   "observation_sha256": "5cd0089d97a3289f079adc2af422f64ed210165155c12af4ecacc9c19932a34a",
+   "daily_halted": false,
+   "portfolio_halted": false,
+   "flatten_required": false,
+   "opening_nav": "99486.762",
+   "portfolio_peak_nav": "100055.702",
+   "daily_net_pnl": "90.668"
+  },
+  "blackout": {"status": "open", "entries_blocked": false, "events": [], "min_stars": 3, "window_minutes": 15},
+  "snapshot_path": "/data/clone/cloud/state/runs/2026-11-23/goog-a4-snapshot.json",
+  "snapshot_sha256": "66280d7ca67f263a5e56f7b99dcc2dcd41dfd6af0ee739767571585d8348d30c",
+  "valid_until": "2026-11-23T18:04:41.848011+00:00",
+  "classification": "FLAG only - the position was NOT cancelled, reduced or closed because of it, and the entry was not retried",
+  "post_entry_nav_published": "cash total_asset 99577.43 / balance 93681.47 with GOOG -35 published inside observation 5cd0089... and pushed by decide (commit cc8c302)"
+ },
+ "friction_estimate": {
+  "note": "estimate from the checker, never verified fees",
+  "gross_risk_realized_keeping_historical_convention": 18.03
+ },
+ "protection": {
+  "open_qty": 35,
+  "direction": "short",
+  "entry_fill": "280.80",
+  "stop_trigger": "281.47",
+  "target_price": "279.43",
+  "target_order_id": null,
+  "sibling_cancelled": null,
+  "stop_mechanism": "watch_session",
+  "watch_start_line": "WATCH STARTED <QCA_SESSION_ID> first message HTTP 200",
+  "handed_off_at_et": "2026-11-23T12:57 ET (approx, after protection push)",
+  "canonical_record": "cloud/state/protection/US_GOOG.json (pushed in commit 6206756, then refetched in cc8c302)",
+  "book_after": "GOOG qty -35 (pstn_id 726083); all other symbols qty 0; no non-terminal orders (history has_more false, every row status 4)",
+  "verified": true
+ }
+}

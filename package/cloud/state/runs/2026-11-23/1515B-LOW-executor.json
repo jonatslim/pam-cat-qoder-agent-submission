@@ -1,0 +1,122 @@
+{
+ "schema": 1,
+ "role": "pam-3-executor",
+ "tick_label": "1515B",
+ "half": "B",
+ "signal_bar_ms": 1795464900000,
+ "session_date_et": "2026-11-23",
+ "symbol": "US.LOW",
+ "account": {"acc_id": "5830214", "market": 100, "name": "Moomoo x Qoder AI Paper Trading Agent Challenge"},
+ "path": "fast (exec_fast_path=1, entry_order_type=market N125)",
+ "fast_verdict": {
+  "tool": "scripts/exec_fast.py --handoff 1515B-handoff.json --plan 1515B-plan.json --symbol US.LOW --label 1515B-LOW",
+  "verdict": "PLACE",
+  "inputs_from_own_live_reads": {
+   "position_qty": 0,
+   "resting_orders_nonterminal": 0,
+   "ref_price_bid": "227.32",
+   "max_sell_short_qty": 705
+  },
+  "drift": 0.1561,
+  "collar_atr20": 0.405,
+  "atr20": "0.81",
+  "approved_valid_until": "2026-11-23T20:36:29.092434+00:00",
+  "note": "exec_fast.py prints no verdict timestamp; the verdict sits between the F1 quote_order_book read (exchange_data_time_ms 1795465840288 = 20:30:40.288Z) and the broker create_time 20:30:58Z, so approval_to_order was ~15 s, inside the 30 s bound"
+ },
+ "order": {
+  "order_id": "3309568",
+  "symbol": "US.LOW",
+  "side": "sell (short entry)",
+  "order_type": 3,
+  "price_sent": null,
+  "order_trade_time_type": 1,
+  "qty": 109,
+  "text": "PAM 1515B-LOW fast-LOW market entry short x109",
+  "create_time_us": "1795465858000000",
+  "create_time_utc": "2026-11-23T20:30:58+00:00",
+  "status": 4,
+  "cum_qty": "109",
+  "avg_fill_price": "227.37",
+  "fully_filled": true,
+  "unfilled_remainder": 0
+ },
+ "entry_basis": {
+  "mode": "market",
+  "planned_entry": "227.4761",
+  "entry_place": "227.47",
+  "reference_price": "227.48",
+  "estimated_fill": "227.48",
+  "fill_vs_reference": -0.11,
+  "fill_drift_atr20": 0.136,
+  "collar": 0.405,
+  "entry_drift_beyond_collar": false,
+  "price_of_market_order": "the 0.11 (0.136 ATR20) gap between reference 227.48 and fill 227.37; the fast-path drift at placement was 0.1561 against collar 0.405"
+ },
+ "legs": {
+  "entry": {"order_type": 3, "price": null, "resting": false, "side": "sell"},
+  "target": {"level": "226.93", "sized": "226.9277", "placed_as_order": false, "note": "Florence 2026-11-20: no target leg rests on the book; the watch session is the only exit for both levels"},
+  "stop": {"trigger": "227.79", "stop_level": "227.7923", "place": "never", "on_breach": "MARKET buy for fresh residual open qty"}
+ },
+ "protection": {
+  "open_qty": -109,
+  "entry_fill": "227.37",
+  "stop_trigger": "227.79",
+  "target_price": "226.93",
+  "target_order_id": null,
+  "sibling_cancelled": null,
+  "stop_mechanism": "watch_session",
+  "watch_session_id": "<QCA_SESSION_ID>",
+  "watch_start_line": "WATCH STARTED <QCA_SESSION_ID> first message HTTP 200",
+  "canonical_record": "cloud/state/protection/US_LOW.json",
+  "handed_off_at_et": "2026-11-23T15:31:2x-05:00",
+  "book_after": "sim_trade_position_list: LOW qty -109, cost 227.37, qty_avbl -109; sim_trade_history_order_list: 3309568 status 4 cum 109; 0 non-terminal orders; cash total_asset 99647.677",
+  "verified": true
+ },
+ "recheck": "disagreement-flagged",
+ "recheck_disagreement": {
+  "phase": "gate_batch --phase decide (attempt 1) on the post-fill batch /tmp/exec/1515B-LOW, snapshot low-a4-snapshot.json sha256 d088cdfe2e80548cd384880405dd476add85d87504a343ce0c253b3b62e9f503",
+  "verdict": "no_entry / dispatch_ready false",
+  "rule_ref": "R6 + R1",
+  "reason_codes": [
+   "symbol_already_open_or_pending_reconcile_first",
+   "fee_aware_sizing_or_book_limit",
+   "concentration_both_denominators"
+  ],
+  "interpretation": "Expected post-fill artifact: the recheck sees the position the approved entry itself just opened, so R6/R1 cannot re-authorise the same name. FLAG ONLY - per the fast-path rule nothing was cancelled, reduced, closed or retried because of it, and the entry stands on the fast verdict.",
+  "drawdown": {
+   "opening_nav": "99486.762",
+   "nav": "99647.677",
+   "daily_halted": false,
+   "portfolio_halted": false,
+   "flatten_required": false,
+   "observation_persisted": true,
+   "observation_sha256": "5880c73afee742273266856212ef68a9bd7f00f459e1c0630d2847547c94c7f2",
+   "close_order_slots": 175
+  },
+  "blackout": {"status": "open", "events": [], "min_stars": 3, "window_minutes": 15, "entries_blocked": false},
+  "clock": {"entries_allowed": true, "now_et": "2026-11-23T15:33:01.626916-05:00", "close_out_et": "1545", "entries_stop_et": "1600", "flatten_due": false, "hold_overnight": true},
+  "book_label": "strict",
+  "lp_verified": true
+ },
+ "evidence": {
+  "exec_guard": "/data/out/2026-11-23/exec-1515B-LOW.guard.json",
+  "guard_started_at": "2026-11-23T20:31:35.019425+00:00",
+  "budget_seconds": 240,
+  "budget_exhausted": false,
+  "plan": "cloud/state/runs/2026-11-23/exec-1515B-LOW-plan.json",
+  "payload_dir": "/tmp/exec/1515B-LOW",
+  "check_payload": "PAYLOAD_OK files=[]",
+  "snapshot": "cloud/state/runs/2026-11-23/low-a4-snapshot.json",
+  "snapshot_sha256": "d088cdfe2e80548cd384880405dd476add85d87504a343ce0c253b3b62e9f503",
+  "risk_observation": "cloud/state/risk/risk-5880c73afee742273266856212ef68a9bd7f00f459e1c0630d2847547c94c7f2.json",
+  "gate_prescreen": {"verdict": "PASS", "valid_until": "2026-11-23T20:36:29.092434+00:00", "tickers": ["US.LOW"]},
+  "executor_entry": {"pass": false, "rule_ref": "R6 + R1", "post_fill": true, "entry_checked_at": "2026-11-23T20:33:01.626916+00:00", "order_placed_at": "2026-11-23T20:30:58+00:00", "approval_to_order_seconds": 15}
+ },
+ "friction_estimate": {
+  "basis": "checker pre-trade estimate, NOT verified realised fees",
+  "spread": 0.12,
+  "stock_platform_fee": 0.99,
+  "sell_order_cap_count": 1,
+  "gross_stop_risk_at_placed": 33.79
+ }
+}

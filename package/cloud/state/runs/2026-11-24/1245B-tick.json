@@ -1,0 +1,104 @@
+{
+  "role": "pam-2-lead",
+  "half": "B",
+  "tick_label": "1245B",
+  "et_session_date": "2026-11-24",
+  "fetched_sha": "ed437b4ca378d652cea2b4e6eeba516d753785e9",
+  "signal_bar_et": "2026-11-24 12:45:00 ET",
+  "signal_bar_time_key_ms": 1795542300000,
+  "compliance_clock": {
+    "mode": "clock",
+    "now_et": "2026-11-24T12:50:52.581354-05:00",
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "blackout_status": "open",
+    "blackout_events": [],
+    "flatten_due": false,
+    "hold_overnight": true,
+    "entries_stop_et": "1600",
+    "close_out_et": "1545",
+    "session_date_et": "2026-11-24"
+  },
+  "scan": {
+    "script": "scripts/scan_slice.py --tick 1245B-scan --date 2026-11-24 --half B",
+    "coverage": "screened 60 / not screened 418 of 478 orderable names",
+    "names_scanned": 60,
+    "slice_size": 60,
+    "missing_bars": 0,
+    "candidate_count": 1,
+    "rejected_names": 59,
+    "clock_line": "clock: exit=0 entries_allowed=True reason=entry_window | blackout_at_signal_bar=False (open)",
+    "shard": "cloud/state/runs/2026-11-24/1245B-scan.json",
+    "candidates_file": "cloud/state/runs/2026-11-24/1245B-candidates.json",
+    "signals": [
+      {
+        "symbol": "US.CRM",
+        "setup_class": "FS-continuation",
+        "direction": "long",
+        "entry": 193.4913,
+        "zone": [193.4913, 193.84],
+        "stop": 193.1425,
+        "target": 194.5175,
+        "qty": 129,
+        "risk": 46.12,
+        "pass": true
+      }
+    ]
+  },
+  "lp_verify": {
+    "script": "scripts/lp_verify.py --candidates 1245B-candidates.json --params cloud/state/inputs/pam_params.csv",
+    "out": "cloud/state/runs/2026-11-24/1245B-candidates-lp.json",
+    "generated_at": "2026-11-24T17:58:52.173778+00:00",
+    "candidates_in": 1,
+    "strict": 0,
+    "strict_only": true,
+    "codes_with_series": ["US.CRM"],
+    "verdicts": {"CRM": "loose"},
+    "deferred_not_gated": [
+      {"symbol": "US.CRM", "book": "loose", "why": "loose"}
+    ],
+    "reason_text": "no live unbreached low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+    "htf_frames_pulled": {
+      "US.CRM": {
+        "daily": "quote_cur_kline ktype=2 num=250 autype=1 ret_code=0",
+        "h1": "quote_cur_kline ktype=9 num=370 autype=1 ret_code=0"
+      }
+    },
+    "notes": ["mcp_4c0f6772777b3d253785e9 snapshot payload file holds no kline rows (expected: it is the market snapshot)"]
+  },
+  "stages": {
+    "pam_scan": "run inline (not dispatched); 60/60 names, missing=0",
+    "pam_gate": "NOT dispatched: lp_verify returned 0 strict candidates and books_allowed=strict, so the only signal is in deferred_not_gated and per procedure is never gated",
+    "pam_3_executor": "NOT dispatched: no gate hand-off, no approved order",
+    "pam_4_report": "not dispatched, no strict candidate and no halt/flatten/unconfirmed-readback/persistence failure; heartbeat row folded by the next report stage via pam_ledger.py --fold",
+    "reconcile": "not dispatched: no order placed or amended this tick, no stage reported a halt, flatten flag, unconfirmed readback or persistence failure; pam-watch sessions own the existing stops"
+  },
+  "book_read_step3": {
+    "acc_id": "5830214",
+    "market": 100,
+    "flat": false,
+    "positions": [
+      {"symbol": "NVDA", "qty": "11", "cost_price": "164.715", "cur_price": "152.67", "profit": "-132.495"},
+      {"symbol": "CRWD", "qty": "-9", "cost_price": "205.54", "cur_price": "214.29", "profit": "-78.75"},
+      {"symbol": "TSLA", "qty": "7", "cost_price": "388.46", "cur_price": "383.4", "profit": "-35.42"}
+    ],
+    "positions_note": "none of the three held names is in the HALF=B slice block",
+    "history": "sim_trade_history_order_list page 1 (50 rows) returned; newest create_time 1795466253000000, oldest 1795191996000000 (~2026-11-20 13:26 ET), i.e. the page already reaches past the 24 h quota_lookback_hours fetch bound; every row on it is terminal (status 4 filled / 5 cancelled), so no resting order was live at read time; pagination has_more=true and older pages were not fetched because they fall outside the fetch bound",
+    "resting_orders": []
+  },
+  "data_call_health": {
+    "quote_cur_kline_m15": "60 requested; first turn 14 OK / 46 ret_code=-11 rate limit exceeded (retry after ~51s); repaired in 4 backoff rounds of 12/12/10/8/6, final coverage 60/60 with missing_bars=0",
+    "quote_market_snapshot": "1 call, 60 symbols, ret_code=0",
+    "account_calls": "sim_trade_position_list ret_code=0; sim_trade_history_order_list ret_code=0; no account_* tool called",
+    "book_throttle_note": "shared-login quote throttle observed; no fabricated data used, every retried call returned ret_code=0"
+  },
+  "policy_note": "books_allowed=strict (Florence 2026-11-21): the loose book does not trade. US.CRM was a passing scan signal (sizing pass=true, qty=129, risk=$46.12) whose only missing element is HTF liquidity-pool confluence; per the classify rule an absent LP downgrades the label rather than vetoing the trade, so this is recorded as a book-label deferral under the strict-only selector, not as a risk rejection of the setup. lp_verified=loose, book=loose.",
+  "outcome": "no new entry this tick: 0 strict candidates after lp_verify under books_allowed=strict",
+  "shards_pushed": [
+    "cloud/state/runs/2026-11-24/1245B-scan.json",
+    "cloud/state/runs/2026-11-24/1245B-candidates.json",
+    "cloud/state/runs/2026-11-24/1245B-candidates-lp.json",
+    "cloud/state/runs/2026-11-24/1245B_heartbeat.csv",
+    "cloud/state/runs/2026-11-24/1245B-tick.json"
+  ]
+}

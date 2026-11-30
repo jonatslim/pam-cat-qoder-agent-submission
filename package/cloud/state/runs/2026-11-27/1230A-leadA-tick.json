@@ -1,0 +1,181 @@
+{
+ "tick_label": "1230A",
+ "half": "A",
+ "chain": "AB (serial)",
+ "session_date_et": "2026-11-27",
+ "produced_by": "pam-2-lead (inline scan + inline gate; no pam-scan / pam-gate children)",
+ "label_source": "scripts/wait_bar_close.py --half A -> LABEL 1230A (the bar that ENDED at 12:30 ET); the same call carried the D3 wait (30 s after the close, 60 s cap). Never hand-derived, no --now used anywhere.",
+ "clock_lost_note": "the tick-open `pam_state.sh --fetch-only` FETCHED line and the wait_bar_close stdout were lost to context compaction (only /tmp/ticknotes_1230A.txt from 12:51 ET onward survives); the transport block below therefore quotes the post-publish refetch, which does match remote.",
+ "transport": {
+  "risk_observation_push": "PUSHED ada3651a098e42142b5b6e2b28511918b447573f (run 2026-11-27 1230A-bookobs: risk observation - cloud/state/risk + cloud/state/runs/2026-11-27/1230A-book-snapshot-v2.json, 11 + 120 lines)",
+  "post_publish_refetch": "FETCHED ada3651a098e42142b5b6e2b28511918b447573f remote=ada3651a098e42142b5b6e2b28511918b447573f mode=tip kept=0",
+  "fetched_remote_match": true,
+  "shard_push": "see the final pam_state.sh line quoted in the coordinator reply"
+ },
+ "clock": {
+  "command": "python3 scripts/compliance.py --mode clock (tick open) and the clock block of every --mode book call",
+  "now_et": "2026-11-27T12:53:22.061529-05:00 (last read)",
+  "entries_allowed": false,
+  "reason": "outside_entry_window",
+  "entries_stop_et": "1245",
+  "close_out_et": "1245",
+  "flatten_due": true,
+  "blackout": "status=open, entries_blocked=false, events=[], min_stars=3, window 15 min",
+  "session_date_et": "2026-11-27",
+  "note": "Nov 27 is a half day: the entry window closed at 12:45 ET, so no new entry was permitted at any point after the scan; flatten_due=true was satisfied by the per-ticker watch session, not by this tick (see residual_close_evidence)."
+ },
+ "slice": {
+  "file": "cloud/state/runs/2026-11-27/scan_slice_2026-11-27.csv",
+  "slice_size": 120,
+  "half_A_names": 60,
+  "how_derived": "scripts/scan_slice.py --half A --print-names (never computed by hand)"
+ },
+ "data_calls": {
+  "m15_klines": "quote_cur_kline ktype=7 num=370 autype=1 x60 names; first pass hit ret_code -11 'rate limit exceeded' on 30 of 60; repaired in rounds of 10 names with 33-35 s backoffs; final coverage 60/60, names_missing_bars=[]",
+  "snapshot": "one quote_market_snapshot for the half-A block",
+  "book_read": "sim_trade_position_list + sim_trade_history_order_list (all pages, has_more=false next_key=0) acc_id 5830214 market 100",
+  "stale_payload_guard": "scan signal_bar_time_key_ms 1795800600000 = 2026-11-27 12:30:00 ET matches the 1230A label, so the repaired rounds were not scanning the previous bar",
+  "htf_for_candidates": "quote_cur_kline daily ktype=2 num=250 autype=1 and H1 ktype=9 num=370 autype=1, both with no start and no end, one pair per candidate name (8 calls) in one turn; lp_verify run in the NEXT turn after all 8 answers returned",
+  "lp_verify_notes": "the lp file records two payload files that held no kline rows (mcp_9e3b416c..., mcp_d699d410...); codes_with_series lists all four names, so the daily and H1 frames were tested for every candidate"
+ },
+ "scan": {
+  "shard": "cloud/state/runs/2026-11-27/1230A-scan.json",
+  "candidates_file": "cloud/state/runs/2026-11-27/1230A-candidates.json",
+  "command": "python3 scripts/scan_slice.py --tick 1230A-scan --date 2026-11-27 --half A --slice-file ... --out /data/out/.../1230A-scan.json --candidates-out /data/out/.../1230A-candidates.json",
+  "coverage": "screened 60 / not screened 418 of 478 orderable names",
+  "signal_bar_epoch_ms": 1795800600000,
+  "signal_bar_et": "2026-11-27 12:30:00",
+  "scanned": 60,
+  "missing": 0,
+  "signals": 4,
+  "rejected_names": 56,
+  "reject_breakdown": {
+   "current_bar_is_not_an_EXE_sign": 18,
+   "no_setup_pattern_completed": 38
+  },
+  "candidates": [
+   "US.MSFT",
+   "US.SNDK",
+   "US.GOOG",
+   "US.WDC"
+  ],
+  "totals": {
+   "candidate_count": 4,
+   "gross_notional_usd": 90837.55,
+   "gross_risk_realized_usd": 236.61,
+   "nav_usd": 99935
+  }
+ },
+ "lp_verify": {
+  "file": "cloud/state/runs/2026-11-27/1230A-candidates-lp.json",
+  "command": "python3 scripts/lp_verify.py --candidates .../1230A-candidates.json --params /data/clone/cloud/state/inputs/pam_params.csv --out .../1230A-candidates-lp.json",
+  "output_line": "0 strict / 4 loose of 4; strict-only: 0 go to the gate, 4 dropped or deferred",
+  "strict": 0,
+  "loose": 4,
+  "bars_zero": false,
+  "reason_uniform": "no live unbreached low/high swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+  "deferred_not_gated": [
+   "US.MSFT",
+   "US.SNDK",
+   "US.GOOG",
+   "US.WDC"
+  ],
+  "note": "books_allowed=strict, so the lp file handed to the gate was empty; the 4 names were never gated and no order was placed. Per the HALF block this is the empty-tick path for the gate/executor stages, not a classify-rule veto - an absent HTF LP downgrades the book label, it does not veto the trade; the selector that dropped them is compliance.py's books_allowed row."
+ },
+ "relay": {
+  "command": "python3 /data/workspace/pam_relay.py tick --half B --chain AB --tick-file /data/workspace/tick_prompt.txt",
+  "fired": "the single Bash call immediately after lp_verify returned, before the heartbeat, the book observation, the gate and this shard; once, never retried",
+  "result": "RELAY PREWARMED <QCA_SESSION_ID> HTTP 200 age_m=43; replacement <QCA_SESSION_ID> setup message HTTP 200",
+  "stdout": "quoted from the turn output; it is only the chain wake for lead B"
+ },
+ "book_at_scan_time": {
+  "read": "step-3 book read at ~17:36Z",
+  "nav_total_asset": "99290.462",
+  "cash_balance": "92768.06",
+  "mv": "-10870.67",
+  "open_positions_nonzero": [
+   [
+    "US.NFLX",
+    "-179"
+   ]
+  ],
+  "flat": false,
+  "note": "the book was NOT flat at the scan, so the pure empty-tick short path (heartbeat only) did not apply and the lead collected its own rule-15 book observation instead."
+ },
+ "gate": {
+  "phase_plan": "cloud/state/runs/2026-11-27/1230A-plan.json plan_sha256=15bef458ac2d8fb46d402b64bdc90dcc2d1d2734774bd2dcaf47b5e2d17f5986 captured_at=2026-11-27T17:37:09.554251+00:00 history from 2026-11-26T16:37:09.554251+00:00 held_symbols=[\"US.NFLX\"]",
+  "plan_output_line": "gate_batch plan: 0 candidates, 0 broker calls",
+  "phase_decide": "NOT RUN - the plan printed 0 broker calls, so there was no batch to answer and nothing to decide; the lead's own raw book snapshot carries this tick's risk observation instead of /tmp/gate payloads",
+  "dispatch_ready": false,
+  "handoff": null
+ },
+ "executor": {
+  "symbols_dispatched": [],
+  "reason": "no gate-approved candidate (0 strict under books_allowed=strict) and entries_allowed=false after 12:45 ET; no order was placed, amended or cancelled by this tick"
+ },
+ "residual_close_evidence": {
+  "position_at_scan": "US.NFLX -179 (entry order 3315178, avg_fill 60.466, 1000A-NFLX)",
+  "closing_order_raw": "order_id 3315533, symbol NFLX, side 1 (buy), qty 179, cum_qty 179, avg_fill_price 60.672, order_type 3, status 4 (filled), create_time 1795801531000000 = 2026-11-27 12:45:31 ET, text 'PAM watch-NFLX flatten deadline monitored market close x179 sess <QCA_SESSION_ID>'",
+  "closed_by": "the per-ticker pam-watch session, at the 12:45 ET calendar cutoff - not by this tick and not by an executor I dispatched",
+  "confirmed_flat_by": "the fresh 17:48:04Z read: all 7 position rows qty=0 and mv=0, cash mv=0 and hold=0, no order outside status 4/5",
+  "disagreement_recorded": "cloud/state/runs/2026-11-27/1245A_heartbeat.csv (written 17:46:53Z by another fire) describes that close as 'buy-to-cover 159, filled'. The raw broker row in this snapshot says qty 179 / cum_qty 179 at avg 60.672, so the raw response wins: the residual was 179 shares. Recorded here rather than resolved, per the ground rule on stage disagreements."
+ },
+ "lead_book_observation": {
+  "snapshot": "cloud/state/runs/2026-11-27/1230A-book-snapshot-v2.json snapshot_sha256=5a7dadc9d921afff9395e130306098bce6e1093dc488b64ce6735802232e58a4",
+  "captured_at": "2026-11-27T17:48:04.533926+00:00 (taken immediately BEFORE the oldest call of the batch)",
+  "history_start": "2026-11-26T17:48:04.533926+00:00 (= captured_at - 24 h, not the order stamp)",
+  "calls": "sim_trade_cash_info + sim_trade_position_list + sim_trade_history_order_list page 1 (50 rows, has_more=true next_key=3306775) + page 2 (48 rows, has_more=false next_key=0), acc_id 5830214 market 100; the raw answers were never persisted by the harness (sim_trade payloads are below the ~100 KB threshold), so each was hand-saved verbatim",
+  "validation_of_saved_file": "7 position rows x 23 keys each (all qty=0, mv=0); 98 order rows x 17 keys each, 98 unique order ids, statuses only 4/5 (no pending leg); cash/positions/order_pages each stored as the WHOLE unmodified broker envelope",
+  "first_attempt_rejected": "1230A-book-snapshot.json (captured_at 2026-11-27T17:38:18.646765+00:00) -> compliance --mode book exit 2, pass=false, reject_reasons=['incomplete_or_invalid_evidence: cash broker read failed']. Root cause, read from scripts/compliance.py:364-370: response() requires snapshot['cash'] and snapshot['positions'] to be the entire raw response with ret_code==0 and a data dict, and I had saved only the inner data objects. The batch was discarded, not patched: a FRESH complete batch was collected and re-saved verbatim as -v2. The defective file was moved to /tmp/defective/1230A-book-snapshot.unenveloped.json and was never published.",
+  "check_sequence": [
+   "python3 scripts/compliance.py --mode book --snapshot /data/out/cloud/state/runs/2026-11-27/1230A-book-snapshot-v2.json --record-risk /data/out/cloud/state/risk -> exit 2, pass=false, reject_reasons=[risk_observation_not_persisted], risk_record_path=/data/out/cloud/state/risk/risk-8ff7f33315ec741eb93a20a07e69b7864da07f151176526fc3357e3015080436.json (an observation staged but not yet published, NOT a halt)",
+   "sh /data/workspace/pam_state.sh 2026-11-27 1230A-bookobs \"risk observation\" cloud/state/risk cloud/state/runs/2026-11-27/1230A-book-snapshot-v2.json -> PUSHED ada3651a098e42142b5b6e2b28511918b447573f",
+   "sh /data/workspace/pam_state.sh --fetch-only -> FETCHED ada3651a098e42142b5b6e2b28511918b447573f remote=ada3651a098e42142b5b6e2b28511918b447573f mode=tip kept=0; git log shows the risk observation commit at the tip and the snapshot is present in the clone",
+   "python3 scripts/compliance.py --mode book --snapshot /data/clone/cloud/state/runs/2026-11-27/1230A-book-snapshot-v2.json (SAME snapshot, from the refetched clone, no --record-risk) -> exit 0, pass=true, drawdown.observation_persisted=true, valid_until 2026-11-27T17:56:04.533926+00:00"
+  ],
+  "complete_attempts_used": "2 of the 3 allowed for this decision (the discarded first batch plus the -v2 batch); no --now was supplied in any call",
+  "result": {
+   "nav": "99298.732",
+   "opening_nav": "99450.605",
+   "daily_net_pnl": "-151.873",
+   "daily_loss_fraction": "0.00152712",
+   "daily_halted": false,
+   "portfolio_peak_nav": "100055.702",
+   "portfolio_drawdown_fraction": "0.00756549",
+   "portfolio_halted": false,
+   "flatten_required": false,
+   "baseline_eligible": false,
+   "open_positions": 0,
+   "pending_orders": 0,
+   "close_order_slots": 187,
+   "executed_orders_in_quota_day": 13,
+   "liquidity_alert": false,
+   "account_return_since_start_pct": "-0.70126800",
+   "initial_capital": "100000",
+   "static_nav_basis_note": "99935 is the params basis, not initial capital, and is kept distinct from the broker NAV 99298.732"
+  }
+ },
+ "heartbeat": {
+  "row": "cloud/state/runs/2026-11-27/1230A_heartbeat.csv (ts 2026-11-27T17:55:04Z, book loose, signal_bar 1795800600, entry_window CLOSED, 23 columns)",
+  "command": "python3 scripts/tick_heartbeat.py --date 2026-11-27 --label 1230A --signal-bar-epoch 1795800600000 --ts <UTC now> --entry-window CLOSED --slice-size 120 --names-scanned 60 --rejects 'current_bar_is_not_an_EXE_sign=18;no_setup_pattern_completed=38' --out-dir cloud/state/runs/2026-11-27",
+  "disagreement_recorded": "the script's fixed free text reads 'scan signals 0 of 60 names'; this tick's scan shard printed signals=4 (MSFT, SNDK, GOOG, WDC), all of them loose and therefore not gated under books_allowed=strict. The script's own numbers win and the row is left exactly as generated; the accurate counts are in the scan/lp blocks above and this shard, and any later correction must be a NEW row (appending to the fold is what causes journal_reset)."
+ },
+ "reconcile": {
+  "dispatched": false,
+  "command_not_run": "python3 /data/workspace/pam_relay.py recon-start --reason ...",
+  "reason": "nothing was placed, amended or cancelled by this tick, no stage reported a halt, drawdown.flatten_required stayed false, and the flatten_due calendar cutoff was already satisfied and independently confirmed flat by the fresh 17:48:04Z read (every position qty=0, mv=0, hold=0, no pending order). A post-publish book check on that same snapshot returned pass=true with observation_persisted=true, so there is no unconfirmed readback to audit; the NFLX stop was owned by the per-ticker watch session, which closed it at 12:45:31 ET (order 3315533)."
+ },
+ "report": {
+  "dispatched": false,
+  "note": "report: not dispatched, empty tick after lp_verify (0 strict candidates), heartbeat row folded by the next report stage; the lead's own risk observation was already collected, published and refetched above, so no bookkeeper's judgement was needed"
+ },
+ "halt_flags": {
+  "source": "none",
+  "daily_halt_latched": false,
+  "portfolio_halted": false,
+  "flatten_required_by_risk_engine": false,
+  "entries_blocked_by_blackout": false,
+  "entries_allowed_by_clock": false,
+  "why_no_entry": "two independent reasons, both recorded verbatim: compliance clock outside_entry_window (Nov 27 half day, entries_stop_et=1245) and books_allowed=strict with 0 strict candidates from lp_verify"
+ }
+}

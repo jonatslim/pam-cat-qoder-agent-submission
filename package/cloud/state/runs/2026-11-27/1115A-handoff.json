@@ -1,0 +1,48 @@
+{
+ "captured_at": "2026-11-27T16:22:15.640170+00:00",
+ "dispatch_ready": true,
+ "executor_commands": {
+  "per_symbol": {
+   "US.COST": {
+    "decide": "cd /data/clone && python3 scripts/gate_batch.py --phase decide --plan /data/out/cloud/state/runs/2026-11-27/exec-1115A-COST-plan.json --payload '/tmp/exec/1115A-COST/*.json' --stage /data/out --clone /data/clone --day 2026-11-27 --label exec-1115A-COST --exec-guard /data/out/2026-11-27/exec-1115A-COST.guard.json --queue cloud/state/runs/2026-11-27/displaced_queue.csv",
+    "fast": "cd /data/clone && python3 scripts/exec_fast.py --handoff /data/out/cloud/state/runs/2026-11-27/1115A-handoff.json --plan /data/out/cloud/state/runs/2026-11-27/1115A-plan.json --symbol US.COST --label 1115A-COST --position-qty <signed qty you hold in US.COST now, 0 if none> --resting-orders <count of non-terminal orders for US.COST> --ref-price <live ask for a long / bid for a short> --max-qty <max_cash_buy_qty_round_lot for a long / max_sell_short_qty for a short>",
+    "guard": "/data/out/2026-11-27/exec-1115A-COST.guard.json",
+    "plan": "cd /data/clone && python3 scripts/gate_batch.py --phase plan --candidates /data/out/cloud/state/runs/2026-11-27/1115A-plan.json --only US.COST --held <OTHER open/resting symbols from your book read, or drop --held when flat> --exec-guard /data/out/2026-11-27/exec-1115A-COST.guard.json --out /data/out/cloud/state/runs/2026-11-27/exec-1115A-COST-plan.json",
+    "tmp_dir": "/tmp/exec/1115A-COST"
+   }
+  },
+  "rules": "You own ONE symbol; use only its commands and its /tmp/exec/<tag> directory (other executors run at the same time in this sandbox). Never write a candidate file. Exit 4 = place nothing, end. Exit 3 = rewrite only the named files verbatim. Do the protection record + watch-start BEFORE any post-entry write-up.",
+  "run_verbatim": true
+ },
+ "not_dispatched": [],
+ "note": "the executor repeats the whole rule-15 cycle on its own evidence; a gate PASS is not reusable (skills/pam-risk:126)",
+ "orders": [
+  {
+   "account_id": "5830214",
+   "book": "strict",
+   "direction": "short",
+   "entry": "1095.2675",
+   "estimated_fill": "1094.97",
+   "lp_distance_atr": 0.9528,
+   "lp_level": 1098.0,
+   "lp_source": "H1",
+   "lp_verified": true,
+   "market": 100,
+   "order_trade_time_type": 1,
+   "order_type": 3,
+   "planned_entry": "1095.2675",
+   "price": null,
+   "quantity": "22",
+   "reference_price": "1094.97",
+   "setup_class": "FS-reversal",
+   "snapshot_path": "/data/clone/cloud/state/runs/2026-11-27/cost-a1-snapshot.json",
+   "snapshot_sha256": "fdb5678692d9750f9bb014db19ac9c1d2a4e3634adb2ea13025b27e9ae04e652",
+   "stop": "1096.08",
+   "symbol": "US.COST",
+   "target": "1093.27",
+   "valid_until": "2026-11-27T16:30:15.640170+00:00"
+  }
+ ],
+ "produced_by": "gate_batch",
+ "tick_label": "1115A"
+}

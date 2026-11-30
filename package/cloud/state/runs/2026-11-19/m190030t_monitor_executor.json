@@ -1,0 +1,69 @@
+{
+ "run": "2026-11-19",
+ "label": "m190030t",
+ "role": "pam-3-executor",
+ "mode": "MONITOR",
+ "captured_at": "2026-11-19T19:00:38+00:00",
+ "et_time": "2026-11-19T14:00:38",
+ "monitor": "CLEAN",
+ "open": 0,
+ "resting": 0,
+ "book_state": {
+  "positions": [],
+  "cash_total_asset": "100041.536",
+  "history_rows": 20,
+  "history_pages": 1,
+  "has_more": false,
+  "statuses": "only 4(filled)/5(cancelled) - all terminal",
+  "pending_orders": 0
+ },
+ "clock": {
+  "entries_allowed": true,
+  "reason": "entry_window",
+  "flatten_due": false,
+  "close_out_et": "1545",
+  "blackout": {
+   "status": "open",
+   "events": [],
+   "entries_blocked": false
+  }
+ },
+ "drawdown": {
+  "opening_nav": "100041.536",
+  "max_observed_nav": null,
+  "daily_halt": null,
+  "portfolio_halt": null,
+  "flatten_required": false,
+  "observation_persisted": true,
+  "nav_unchanged_since_m185645": true
+ },
+ "protection": {
+  "symbol": null,
+  "open_qty": 0,
+  "stop_trigger": null,
+  "stop_mechanism": "none",
+  "target_order_id": null,
+  "sibling_cancelled": null,
+  "handed_off_at_et": null,
+  "book_after": "sim_trade_position_list -> {\"ret_code\":0,\"ret_msg\":\"success\",\"data\":{\"positions\":[]}} at 2026-11-19T19:00Z",
+  "verified": true,
+  "shard_search": "searched *_exec.json and *_executor.json in cloud/state/runs/2026-11-19 plus the new 1315-exec-NVDA shard (approval_lapsed_at_executor, no order placed, no position); all report open_qty 0; nothing on the book needs a watcher this tick"
+ },
+ "evidence": {
+  "snapshot": "cloud/state/runs/2026-11-19/m190030t-book-snapshot.json",
+  "snapshot_sha256": "db7dae3c2e277ada13706e5aa2e875e71e1bc0e761bd1e6093a8fbec029e8fe7",
+  "risk_record": "risk-70d87037f4b9396986f382e6270e05a6b2f4058f03c6c7cd4f3c103b5e6cb0e3.json",
+  "valid_until": "2026-11-19T19:01:38+00:00",
+  "final_check_at": "2026-11-19T19:00:43+00:00",
+  "final_exit": 0,
+  "pass": true,
+  "close_order_slots": 196,
+  "attempt": 1,
+  "reuse": "relabel of m185645-book-snapshot with full-tuple set equality, max(create_time), all-terminal, cash/positions whole-response equality - patched=0"
+ },
+ "actions": {
+  "orders_placed": 0,
+  "orders_cancelled": 0,
+  "notes": "Flat healthy book; no stop breach, no missing protection, no liquidity alert; no deadline pressure (flatten 15:45 ET, now 14:00 ET). FETCHED 2fa1113 matched remote after one transport retry (first --fetch-only printed FAIL behind-remote; clone advanced to 2fa1113)."
+ }
+}

@@ -1,0 +1,3485 @@
+{
+ "tick_et": "2026-11-19T10:30 ET",
+ "tick_prefix": "1030",
+ "tf": "M15",
+ "generated_by": "pam-1-scan (entry-signal role; read-only, no order/account tools, nothing placed, cancelled or modified)",
+ "run_fired_et": "2026-11-19 10:30:15 ET",
+ "delegated_tick": true,
+ "transport": "staged only under /data/out; lead owns pam_state.sh push on a delegated tick",
+ "signal_bar": {
+  "label": "2026-11-19 10:15:00 -> 10:30:00 ET",
+  "time_key_ms": 1795101300000,
+  "time_key_s": 1795101300,
+  "session_open_s": 1795098600,
+  "forming_bar_dropped": {
+   "time_key_ms": 1795102200000,
+   "label": "10:30:00 ET open, still forming at tick"
+  },
+  "verification": "all 60 slice names returned 370 M15 rows; in every file exactly one row above the signal bar (1795102200000) was dropped and the last kept row was time_key 1795101300000; bars_kept=50 per name (prior-tick convention)"
+ },
+ "clock": {
+  "command": "python3 scripts/compliance.py --mode clock (from /data/clone at fetched sha 96c3c2565c35b2e19880aedfc276318737a5aade = remote sha)",
+  "exit": 0,
+  "verbatim": {
+   "close_out_et": "1545",
+   "entries_allowed": true,
+   "entries_stop_et": "1530",
+   "flatten_due": false,
+   "now_et": "2026-11-19T10:31:50.751021-05:00",
+   "reason": "entry_window",
+   "session_date_et": "2026-11-19"
+  },
+  "lead_supplied_verbatim": {
+   "close_out_et": "1545",
+   "entries_allowed": true,
+   "entries_stop_et": "1530",
+   "flatten_due": false,
+   "now_et": "2026-11-19T10:30:15.249343-05:00",
+   "reason": "entry_window",
+   "session_date_et": "2026-11-19"
+  },
+  "note": "entries_allowed=true at this tick; nothing suppressed by the scan on window grounds"
+ },
+ "params_file": "cloud/state/inputs/pam_params.csv (clone copy; the /data/workspace mount copy is missing the scan_slice_size row, clone is authoritative)",
+ "params_used": {
+  "risk_per_bullet": "100 USD",
+  "per_ticker_notional_cap": "35000 USD",
+  "atr_clamp_threshold": "0.29 pct_of_close (sizing clamp, not an entry filter)",
+  "max_open_notional_pct_nav": "100 pct",
+  "cash_floor": "5000 USD",
+  "min_quantity": "1 share",
+  "scan_tf": "M15",
+  "scan_slice_size": "60",
+  "static_nav_basis": "99935 USD (nav passed to sizing.py, prior-tick convention)",
+  "entry_window": "0930-1530 ET",
+  "close_out_et": "1545 ET",
+  "scan_stop_mode": "bar (scan.py default)",
+  "scan_target_rr": "2.0 (scan.py default)",
+  "tick": "0.01 (scan.py default)"
+ },
+ "universe_slice": {
+  "rule": "N12 bounded slice: base universe = cloud/universe/sp500_moomoo.csv (503) MINUS cloud/universe/untradeable_2026-11-19.csv (25 ETF-flagged REITs) = 478 orderable names; rank by LIQUIDITY ONLY, take top scan_slice_size=60; never ranked or filtered by ATR/volatility",
+  "counts": {
+   "sp500_moomoo_rows": 503,
+   "untradeable_excluded": 25,
+   "orderable": 478
+  },
+  "slice_source": "COMPUTED AT THIS FIRE (no cached scan_slice_2026-11-19.csv existed in the fetched clone; the 0930 fire on this date produced NO_CANDIDATES before a completed bar existed and never froze a slice). Written to /data/out/cloud/state/runs/2026-11-19/scan_slice_2026-11-19.csv for later fires of this date to read.",
+  "method": "quote_stock_screen: simple_field_query simple_field=1 screen_value_list=[2] (market=US) AND cumulative_property_query property name=3105 (avgTurnover) days=50 with LOWER bound only (value 100000000000, includes=true; no upper bound per CONTEST_PLAN 5.1), sorted by cumulative_property 3105 direction=2 (desc), limit 300 -> 300 items of total 3976; intersected with the 478-name base universe (237 of the 300 were members) and took the first 60 in screen rank order",
+  "screen_returned_ranked_members_first60": [
+   "US.NVDA",
+   "US.MU",
+   "US.AMD",
+   "US.META",
+   "US.AAPL",
+   "US.TSLA",
+   "US.SNDK",
+   "US.MSFT",
+   "US.INTC",
+   "US.AMZN",
+   "US.GOOGL",
+   "US.AVGO",
+   "US.GOOG",
+   "US.MRVL",
+   "US.ORCL",
+   "US.LITE",
+   "US.PLTR",
+   "US.BE",
+   "US.DELL",
+   "US.STX",
+   "US.LLY",
+   "US.WDC",
+   "US.MRNA",
+   "US.AMAT",
+   "US.LRCX",
+   "US.GEV",
+   "US.NFLX",
+   "US.V",
+   "US.BRK.B",
+   "US.JPM",
+   "US.WMT",
+   "US.CRWD",
+   "US.COST",
+   "US.QCOM",
+   "US.PANW",
+   "US.XOM",
+   "US.UNH",
+   "US.CAT",
+   "US.BAC",
+   "US.COHR",
+   "US.TXN",
+   "US.GS",
+   "US.HOOD",
+   "US.CSCO",
+   "US.CRM",
+   "US.JNJ",
+   "US.KLAC",
+   "US.NOW",
+   "US.CVX",
+   "US.MA",
+   "US.MDT",
+   "US.BA",
+   "US.APP",
+   "US.HD",
+   "US.KO",
+   "US.ADI",
+   "US.TMO",
+   "US.COIN",
+   "US.GE",
+   "US.MCD"
+  ],
+  "coverage_line": "screened 60 / not screened 418 of 478 orderable names",
+  "fallback_used": "factor 3105 (avgTurnover); 3104 avgVol fallback was not needed"
+ },
+ "tool_calls": {
+  "quote_stock_screen": 2,
+  "quote_cur_kline": 60,
+  "scan.py": 60,
+  "sizing.py": 30,
+  "compliance.py --mode clock": 1,
+  "account_or_order_calls": 0,
+  "note": "quote_cur_kline takes one symbol per call, so a 60-name slice is 60 kline calls; all completed, no wall-clock ceiling hit"
+ },
+ "headline": "A broad risk-off bar: 46 of 60 slice names closed the 10:15-10:30 ET bar with a bearish EXE sign after a +3-8% gap-up open bar, and 30 of 60 completed a qualifying setup (27 UR, 2 FS-reversal, 1 FS-continuation as primary; plus 1 DR long in WMT). All 30 were sized fee-only (preliminary, no live order book at this role). The first 8 in rank order (NVDA MU AMD META AAPL SNDK MSFT AMZN, all short) pass sizing on static basis and consume 94,870.27 of the 99,935 book cap; the remaining 22 are rejected by R3/R8 cash-floor capacity (spendable $64.73), not by volatility. All sizing carries preliminary_sizing: no spread observed, so the gate must pull the live book and rerun fee/spread-aware compliance for the exact qty.",
+ "candidates": [
+  {
+   "ticker": "NVDA",
+   "moomoo_symbol": "US.NVDA",
+   "rank": 1,
+   "direction": "short",
+   "setup_class": "UR",
+   "entry": 154.651,
+   "entry_zone": [
+    154.651,
+    155.5605
+   ],
+   "stop": 156.47,
+   "stop_candidates": {
+    "atr": 156.791,
+    "bar": 156.47,
+    "swing": null
+   },
+   "target": 153.59,
+   "atr20": 1.761,
+   "atr20_pct_of_close": 1.1359,
+   "spread_observed": null,
+   "quantity": 53,
+   "notional": 8196.5,
+   "gross_risk_realized": 96.41,
+   "friction_estimate": {
+    "basis": "Conservative pre-trade estimate; not verified realized charges",
+    "estimate_only": true,
+    "estimated_fees": 2.978798,
+    "estimated_total_loss": 99.385798,
+    "friction_order_reserve": 3,
+    "gross_stop_risk": 96.407,
+    "net_reward_risk": 0.5358331177257338,
+    "net_target_reward": 53.254202,
+    "net_target_reward_basis": "Full quantity at target less fees and scenario slippage; not a partial-fill forecast",
+    "order_reserve_basis": "Entry + target partial + residual close (default three executed orders)",
+    "sell_order_cap_count": 1,
+    "slippage_allowance": 0.0,
+    "slippage_basis": "Conservative scenario assumption; not a broker charge",
+    "spread": null,
+    "spread_known": false,
+    "stock_platform_fee": 0.99,
+    "stock_sell_fee_cap": 8.3,
+    "stock_sell_fee_per_share": 0.000166,
+    "stop_slippage_spreads": 1.0
+   },
+   "scan_signal_verbatim": {
+    "atr20": 1.761,
+    "book": {
+     "atr_pct_of_close": 1.1359
+    },
+    "class": "UR",
+    "direction": "bear",
+    "entry_zone": [
+     154.651,
+     155.5605
+    ],
+    "expansion": 7.7301,
+    "expansion_in_atr": 4.39,
+    "level": 158.1301,
+    "pivot_offset": 1,
+    "signal_bar": 1795101300,
+    "stop": 156.47,
+    "stop_candidates": {
+     "atr": 156.791,
+     "bar": 156.47,
+     "swing": null
+    },
+    "stop_mode": "bar",
+    "target": 153.59,
+    "target_rr": 2.0,
+    "trade_direction": "short"
+   },
+   "sizing_json_verbatim": {
+    "RR": 0.583,
+    "assessment": "Preliminary sizing only; not entry approval (spread or target missing)",
+    "atr20_pct_of_close": 1.1359,
+    "book": {
+     "book_cap": 99935.0,
+     "cash_floor": 5000.0,
+     "cash_spend_with_fee_reserve": 8199.481798,
+     "estimated_fee_reserve": 2.978798,
+     "nav": 99935.0,
+     "open_names": [],
+     "open_notional": 0.0,
+     "projected_cash_after_fee_reserve": 91735.518202,
+     "projected_names": 1,
+     "projected_open_notional": 8196.5,
+     "spendable_before_this": 94935.0
+    },
+    "direction": "short",
+    "entry": 154.651,
+    "flags": [
+     "preliminary_sizing"
+    ],
+    "friction": {
+     "basis": "Conservative pre-trade estimate; not verified realized charges",
+     "estimate_only": true,
+     "estimated_fees": 2.978798,
+     "estimated_total_loss": 99.385798,
+     "friction_order_reserve": 3,
+     "gross_stop_risk": 96.407,
+     "net_reward_risk": 0.5358331177257338,
+     "net_target_reward": 53.254202,
+     "net_target_reward_basis": "Full quantity at target less fees and scenario slippage; not a partial-fill forecast",
+     "order_reserve_basis": "Entry + target partial + residual close (default three executed orders)",
+     "sell_order_cap_count": 1,
+     "slippage_allowance": 0.0,
+     "slippage_basis": "Conservative scenario assumption; not a broker charge",
+     "spread": null,
+     "spread_known": false,
+     "stock_platform_fee": 0.99,
+     "stock_sell_fee_cap": 8.3,
+     "stock_sell_fee_per_share": 0.000166,
+     "stop_slippage_spreads": 1.0
+    },
+    "moomoo_symbol": "US.NVDA",
+    "notional": 8196.5,
+    "pass": true,
+    "per_name_cap_remaining": 35000.0,
+    "preliminary": true,
+    "qty_floor_shortfall_pct": 0.633,
+    "qty_raw": 53.3376,
+    "reject_reasons": [],
+    "risk_intended": 100.0,
+    "risk_realized": 96.41,
+    "risk_realized_pct_of_intended": 96.41,
+    "rule_ref": "\u00a72.1 R1-R8",
+    "size": 53,
+    "stop": 156.47,
+    "stop_distance": 1.819,
+    "target": 153.59,
+    "ticker": "NVDA"
+   },
+   "sizing_exit_code": 0
+  },
+  {
+   "ticker": "MU",
+   "moomoo_symbol": "US.MU",
+   "rank": 2,
+   "direction": "short",
+   "setup_class": "FS-reversal",
+   "entry": 740.47,
+   "entry_zone": [
+    740.47,
+    750.24
+   ],
+   "stop": 760.01,
+   "stop_candidates": {
+    "atr": 752.2375,
+    "bar": 760.01,
+    "swing": null
+   },
+   "target": 721.1908,
+   "atr20": 11.6371,
+   "atr20_pct_of_close": 1.5713,
+   "spread_observed": null,
+   "quantity": 4,
+   "notional": 2961.88,
+   "gross_risk_realized": 78.16,
+   "friction_estimate": {
+    "basis": "Conservative pre-trade estimate; not verified realized charges",
+    "estimate_only": true,
+    "estimated_fees": 2.970664,
+    "estimated_total_loss": 81.130664,
+    "friction_order_reserve": 3,
+    "gross_stop_risk": 78.16,
+    "net_reward_risk": 0.9139101339044877,
+    "net_target_reward": 74.146136,
+    "net_target_reward_basis": "Full quantity at target less fees and scenario slippage; not a partial-fill forecast",
+    "order_reserve_basis": "Entry + target partial + residual close (default three executed orders)",
+    "sell_order_cap_count": 1,
+    "slippage_allowance": 0.0,
+    "slippage_basis": "Conservative scenario assumption; not a broker charge",
+    "spread": null,
+    "spread_known": false,
+    "stock_platform_fee": 0.99,
+    "stock_sell_fee_cap": 8.3,
+    "stock_sell_fee_per_share": 0.000166,
+    "stop_slippage_spreads": 1.0
+   },
+   "scan_signal_verbatim": {
+    "book": {
+     "atr_pct_of_close": 1.5713
+    },
+    "class": "FS-reversal",
+    "direction": "bear",
+    "entry_zone": [
+     740.47,
+     750.24
+    ],
+    "group_bars": 3,
+    "k": 2,
+    "level": 753.5,
+    "signal_bar": 1795101300,
+    "stop": 760.01,
+    "stop_candidates": {
+     "atr": 752.2375,
+     "bar": 760.01,
+     "swing": null
+    },
+    "stop_mode": "bar",
+    "target": 721.1908,
+    "target_rr": 2.0,
+    "trade_direction": "short"
+   },
+   "sizing_json_verbatim": {
+    "RR": 0.987,
+    "assessment": "Preliminary sizing only; not entry approval (spread or target missing)",
+    "atr20_pct_of_close": 1.5713,
+    "book": {
+     "book_cap": 99935.0,
+     "cash_floor": 5000.0,
+     "cash_spend_with_fee_reserve": 2964.850664,
+     "estimated_fee_reserve": 2.970664,
+     "nav": 99935.0,
+     "open_names": [
+      "NVDA"
+     ],
+     "open_notional": 8196.5,
+     "projected_cash_after_fee_reserve": 88773.649336,
+     "projected_names": 2,
+     "projected_open_notional": 11158.38,
+     "spendable_before_this": 86738.5
+    },
+    "direction": "short",
+    "entry": 740.47,
+    "flags": [
+     "preliminary_sizing"
+    ],
+    "friction": {
+     "basis": "Conservative pre-trade estimate; not verified realized charges",
+     "estimate_only": true,
+     "estimated_fees": 2.970664,
+     "estimated_total_loss": 81.130664,
+     "friction_order_reserve": 3,
+     "gross_stop_risk": 78.16,
+     "net_reward_risk": 0.9139101339044877,
+     "net_target_reward": 74.146136,
+     "net_target_reward_basis": "Full quantity at target less fees and scenario slippage; not a partial-fill forecast",
+     "order_reserve_basis": "Entry + target partial + residual close (default three executed orders)",
+     "sell_order_cap_count": 1,
+     "slippage_allowance": 0.0,
+     "slippage_basis": "Conservative scenario assumption; not a broker charge",
+     "spread": null,
+     "spread_known": false,
+     "stock_platform_fee": 0.99,
+     "stock_sell_fee_cap": 8.3,
+     "stock_sell_fee_per_share": 0.000166,
+     "stop_slippage_spreads": 1.0
+    },
+    "moomoo_symbol": "US.MU",
+    "notional": 2961.88,
+    "pass": true,
+    "per_name_cap_remaining": 35000.0,
+    "preliminary": true,
+    "qty_floor_shortfall_pct": 19.4469,
+    "qty_raw": 4.9657,
+    "reject_reasons": [],
+    "risk_intended": 100.0,
+    "risk_realized": 78.16,
+    "risk_realized_pct_of_intended": 78.16,
+    "rule_ref": "\u00a72.1 R1-R8",
+    "size": 4,
+    "stop": 760.01,
+    "stop_distance": 19.54,
+    "target": 721.1908,
+    "ticker": "MU"
+   },
+   "sizing_exit_code": 0
+  },
+  {
+   "ticker": "AMD",
+   "moomoo_symbol": "US.AMD",
+   "rank": 3,
+   "direction": "short",
+   "setup_class": "UR",
+   "entry": 535.38,
+   "entry_zone": [
+    535.38,
+    540.945
+   ],
+   "stop": 546.51,
+   "stop_candidates": {
+    "atr": 543.5439,
+    "bar": 546.51,
+    "swing": null
+   },
+   "target": 524.31,
+   "atr20": 8.1339,
+   "atr20_pct_of_close": 1.5192,
+   "spread_observed": null,
+   "quantity": 8,
+   "notional": 4283.04,
+   "gross_risk_realized": 89.04,
+   "friction_estimate": {
+    "basis": "Conservative pre-trade estimate; not verified realized charges",
+    "estimate_only": true,
+    "estimated_fees": 2.971328,
+    "estimated_total_loss": 92.011328,
+    "friction_order_reserve": 3,
+    "gross_stop_risk": 89.04,
+    "net_reward_risk": 0.9301971165985128,
+    "net_target_reward": 85.588672,
+    "net_target_reward_basis": "Full quantity at target less fees and scenario slippage; not a partial-fill forecast",
+    "order_reserve_basis": "Entry + target partial + residual close (default three executed orders)",
+    "sell_order_cap_count": 1,
+    "slippage_allowance": 0.0,
+    "slippage_basis": "Conservative scenario assumption; not a broker charge",
+    "spread": null,
+    "spread_known": false,
+    "stock_platform_fee": 0.99,
+    "stock_sell_fee_cap": 8.3,
+    "stock_sell_fee_per_share": 0.000166,
+    "stop_slippage_spreads": 1.0
+   },
+   "scan_signal_verbatim": {
+    "atr20": 8.1339,
+    "book": {
+     "atr_pct_of_close": 1.5192
+    },
+    "class": "UR",
+    "direction": "bear",
+    "entry_zone": [
+     535.38,
+     540.945
+    ],
+    "expansion": 34.45,
+    "expansion_in_atr": 4.24,
+    "level": 555.01,
+    "pivot_offset": 1,
+    "signal_bar": 1795101300,
+    "stop": 546.51,
+    "stop_candidates": {
+     "atr": 543.5439,
+     "bar": 546.51,
+     "swing": null
+    },
+    "stop_mode": "bar",
+    "target": 524.31,
+    "target_rr": 2.0,
+    "trade_direction": "short"
+   },
+   "sizing_json_verbatim": {
+    "RR": 0.995,
+    "assessment": "Preliminary sizing only; not entry approval (spread or target missing)",
+    "atr20_pct_of_close": 1.5192,
+    "book": {
+     "book_cap": 99935.0,
+     "cash_floor": 5000.0,
+     "cash_spend_with_fee_reserve": 4286.011328,
+     "estimated_fee_reserve": 2.971328,
+     "nav": 99935.0,
+     "open_names": [
+      "MU",
+      "NVDA"
+     ],
+     "open_notional": 11158.38,
+     "projected_cash_after_fee_reserve": 84490.608672,
+     "projected_names": 3,
+     "projected_open_notional": 15441.42,
+     "spendable_before_this": 83776.62
+    },
+    "direction": "short",
+    "entry": 535.38,
+    "flags": [
+     "preliminary_sizing"
+    ],
+    "friction": {
+     "basis": "Conservative pre-trade estimate; not verified realized charges",
+     "estimate_only": true,
+     "estimated_fees": 2.971328,
+     "estimated_total_loss": 92.011328,
+     "friction_order_reserve": 3,
+     "gross_stop_risk": 89.04,
+     "net_reward_risk": 0.9301971165985128,
+     "net_target_reward": 85.588672,
+     "net_target_reward_basis": "Full quantity at target less fees and scenario slippage; not a partial-fill forecast",
+     "order_reserve_basis": "Entry + target partial + residual close (default three executed orders)",
+     "sell_order_cap_count": 1,
+     "slippage_allowance": 0.0,
+     "slippage_basis": "Conservative scenario assumption; not a broker charge",
+     "spread": null,
+     "spread_known": false,
+     "stock_platform_fee": 0.99,
+     "stock_sell_fee_cap": 8.3,
+     "stock_sell_fee_per_share": 0.000166,
+     "stop_slippage_spreads": 1.0
+    },
+    "moomoo_symbol": "US.AMD",
+    "notional": 4283.04,
+    "pass": true,
+    "per_name_cap_remaining": 35000.0,
+    "preliminary": true,
+    "qty_floor_shortfall_pct": 8.2332,
+    "qty_raw": 8.7177,
+    "reject_reasons": [],
+    "risk_intended": 100.0,
+    "risk_realized": 89.04,
+    "risk_realized_pct_of_intended": 89.04,
+    "rule_ref": "\u00a72.1 R1-R8",
+    "size": 8,
+    "stop": 546.51,
+    "stop_distance": 11.13,
+    "target": 524.31,
+    "ticker": "AMD"
+   },
+   "sizing_exit_code": 0
+  },
+  {
+   "ticker": "META",
+   "moomoo_symbol": "US.META",
+   "rank": 4,
+   "direction": "short",
+   "setup_class": "UR",
+   "entry": 622.31,
+   "entry_zone": [
+    622.31,
+    625.26
+   ],
+   "stop": 628.21,
+   "stop_candidates": {
+    "atr": 626.4342,
+    "bar": 628.21,
+    "swing": null
+   },
+   "target": 616.43,
+   "atr20": 4.1142,
+   "atr20_pct_of_close": 0.6611,
+   "spread_observed": null,
+   "quantity": 16,
+   "notional": 9956.96,
+   "gross_risk_realized": 94.4,
+   "friction_estimate": {
+    "basis": "Conservative pre-trade estimate; not verified realized charges",
+    "estimate_only": true,
+    "estimated_fees": 2.972656,
+    "estimated_total_loss": 97.372656,
+    "friction_order_reserve": 3,
+    "gross_stop_risk": 94.4,
+    "net_reward_risk": 0.9356563509985801,
+    "net_target_reward": 91.107344,
+    "net_target_reward_basis": "Full quantity at target less fees and scenario slippage; not a partial-fill forecast",
+    "order_reserve_basis": "Entry + target partial + residual close (default three executed orders)",
+    "sell_order_cap_count": 1,
+    "slippage_allowance": 0.0,
+    "slippage_basis": "Conservative scenario assumption; not a broker charge",
+    "spread": null,
+    "spread_known": false,
+    "stock_platform_fee": 0.99,
+    "stock_sell_fee_cap": 8.3,
+    "stock_sell_fee_per_share": 0.000166,
+    "stop_slippage_spreads": 1.0
+   },
+   "scan_signal_verbatim": {
+    "atr20": 4.1142,
+    "book": {
+     "atr_pct_of_close": 0.6611
+    },
+    "class": "UR",
+    "direction": "bear",
+    "entry_zone": [
+     622.31,
+     625.26
+    ],
+    "expansion": 16.5313,
+    "expansion_in_atr": 4.02,
+    "level": 630.0113,
+    "pivot_offset": 2,
+    "signal_bar": 1795101300,
+    "stop": 628.21,
+    "stop_candidates": {
+     "atr": 626.4342,
+     "bar": 628.21,
+     "swing": null
+    },
+    "stop_mode": "bar",
+    "target": 616.43,
+    "target_rr": 2.0,
+    "trade_direction": "short"
+   },
+   "sizing_json_verbatim": {
+    "RR": 0.997,
+    "assessment": "Preliminary sizing only; not entry approval (spread or target missing)",
+    "atr20_pct_of_close": 0.6611,
+    "book": {
+     "book_cap": 99935.0,
+     "cash_floor": 5000.0,
+     "cash_spend_with_fee_reserve": 9959.932656,
+     "estimated_fee_reserve": 2.972656,
+     "nav": 99935.0,
+     "open_names": [
+      "AMD",
+      "MU",
+      "NVDA"
+     ],
+     "open_notional": 15441.42,
+     "projected_cash_after_fee_reserve": 74533.647344,
+     "projected_names": 4,
+     "projected_open_notional": 25398.38,
+     "spendable_before_this": 79493.58
+    },
+    "direction": "short",
+    "entry": 622.31,
+    "flags": [
+     "preliminary_sizing"
+    ],
+    "friction": {
+     "basis": "Conservative pre-trade estimate; not verified realized charges",
+     "estimate_only": true,
+     "estimated_fees": 2.972656,
+     "estimated_total_loss": 97.372656,
+     "friction_order_reserve": 3,
+     "gross_stop_risk": 94.4,
+     "net_reward_risk": 0.9356563509985801,
+     "net_target_reward": 91.107344,
+     "net_target_reward_basis": "Full quantity at target less fees and scenario slippage; not a partial-fill forecast",
+     "order_reserve_basis": "Entry + target partial + residual close (default three executed orders)",
+     "sell_order_cap_count": 1,
+     "slippage_allowance": 0.0,
+     "slippage_basis": "Conservative scenario assumption; not a broker charge",
+     "spread": null,
+     "spread_known": false,
+     "stock_platform_fee": 0.99,
+     "stock_sell_fee_cap": 8.3,
+     "stock_sell_fee_per_share": 0.000166,
+     "stop_slippage_spreads": 1.0
+    },
+    "moomoo_symbol": "US.META",
+    "notional": 9956.96,
+    "pass": true,
+    "per_name_cap_remaining": 35000.0,
+    "preliminary": true,
+    "qty_floor_shortfall_pct": 2.7078,
+    "qty_raw": 16.4453,
+    "reject_reasons": [],
+    "risk_intended": 100.0,
+    "risk_realized": 94.4,
+    "risk_realized_pct_of_intended": 94.4,
+    "rule_ref": "\u00a72.1 R1-R8",
+    "size": 16,
+    "stop": 628.21,
+    "stop_distance": 5.9,
+    "target": 616.43,
+    "ticker": "META"
+   },
+   "sizing_exit_code": 0
+  },
+  {
+   "ticker": "AAPL",
+   "moomoo_symbol": "US.AAPL",
+   "rank": 5,
+   "direction": "short",
+   "setup_class": "UR",
+   "entry": 349.06,
+   "entry_zone": [
+    349.06,
+    349.51
+   ],
+   "stop": 349.96,
+   "stop_candidates": {
+    "atr": 350.6856,
+    "bar": 349.96,
+    "swing": null
+   },
+   "target": 348.54,
+   "atr20": 1.4356,
+   "atr20_pct_of_close": 0.4111,
+   "spread_observed": null,
+   "quantity": 100,
+   "notional": 34906.0,
+   "gross_risk_realized": 90.0,
+   "friction_estimate": {
+    "basis": "Conservative pre-trade estimate; not verified realized charges",
+    "estimate_only": true,
+    "estimated_fees": 2.9866,
+    "estimated_total_loss": 92.9866,
+    "friction_order_reserve": 3,
+    "gross_stop_risk": 90.0,
+    "net_reward_risk": 0.5271017544463396,
+    "net_target_reward": 49.0134,
+    "net_target_reward_basis": "Full quantity at target less fees and scenario slippage; not a partial-fill forecast",
+    "order_reserve_basis": "Entry + target partial + residual close (default three executed orders)",
+    "sell_order_cap_count": 1,
+    "slippage_allowance": 0.0,
+    "slippage_basis": "Conservative scenario assumption; not a broker charge",
+    "spread": null,
+    "spread_known": false,
+    "stock_platform_fee": 0.99,
+    "stock_sell_fee_cap": 8.3,
+    "stock_sell_fee_per_share": 0.000166,
+    "stop_slippage_spreads": 1.0
+   },
+   "scan_signal_verbatim": {
+    "atr20": 1.4356,
+    "book": {
+     "atr_pct_of_close": 0.4111
+    },
+    "class": "UR",
+    "direction": "bear",
+    "entry_zone": [
+     349.06,
+     349.51
+    ],
+    "expansion": 6.82,
+    "expansion_in_atr": 4.75,
+    "level": 355.28,
+    "pivot_offset": 2,
+    "signal_bar": 1795101300,
+    "stop": 349.96,
+    "stop_candidates": {
+     "atr": 350.6856,
+     "bar": 349.96,
+     "swing": null
+    },
+    "stop_mode": "bar",
+    "target": 348.54,
+    "target_rr": 2.0,
+    "trade_direction": "short"
+   },
+   "sizing_json_verbatim": {
+    "RR": 0.578,
+    "assessment": "Preliminary sizing only; not entry approval (spread or target missing)",
+    "atr20_pct_of_close": 0.4111,
+    "book": {
+     "book_cap": 99935.0,
+     "cash_floor": 5000.0,
+     "cash_spend_with_fee_reserve": 34908.9866,
+     "estimated_fee_reserve": 2.9866,
+     "nav": 99935.0,
+     "open_names": [
+      "AMD",
+      "META",
+      "MU",
+      "NVDA"
+     ],
+     "open_notional": 25398.38,
+     "projected_cash_after_fee_reserve": 39627.6334,
+     "projected_names": 5,
+     "projected_open_notional": 60304.38,
+     "spendable_before_this": 69536.62
+    },
+    "direction": "short",
+    "entry": 349.06,
+    "flags": [
+     "preliminary_sizing",
+     "degraded_bullet"
+    ],
+    "friction": {
+     "basis": "Conservative pre-trade estimate; not verified realized charges",
+     "estimate_only": true,
+     "estimated_fees": 2.9866,
+     "estimated_total_loss": 92.9866,
+     "friction_order_reserve": 3,
+     "gross_stop_risk": 90.0,
+     "net_reward_risk": 0.5271017544463396,
+     "net_target_reward": 49.0134,
+     "net_target_reward_basis": "Full quantity at target less fees and scenario slippage; not a partial-fill forecast",
+     "order_reserve_basis": "Entry + target partial + residual close (default three executed orders)",
+     "sell_order_cap_count": 1,
+     "slippage_allowance": 0.0,
+     "slippage_basis": "Conservative scenario assumption; not a broker charge",
+     "spread": null,
+     "spread_known": false,
+     "stock_platform_fee": 0.99,
+     "stock_sell_fee_cap": 8.3,
+     "stock_sell_fee_per_share": 0.000166,
+     "stop_slippage_spreads": 1.0
+    },
+    "moomoo_symbol": "US.AAPL",
+    "notional": 34906.0,
+    "pass": true,
+    "per_name_cap_remaining": 35000.0,
+    "preliminary": true,
+    "qty_floor_shortfall_pct": 0.2686,
+    "qty_raw": 100.2693,
+    "reject_reasons": [],
+    "risk_intended": 100.0,
+    "risk_realized": 90.0,
+    "risk_realized_pct_of_intended": 90.0,
+    "rule_ref": "\u00a72.1 R1-R8",
+    "size": 100,
+    "stop": 349.96,
+    "stop_distance": 0.9,
+    "target": 348.54,
+    "ticker": "AAPL"
+   },
+   "sizing_exit_code": 0
+  },
+  {
+   "ticker": "SNDK",
+   "moomoo_symbol": "US.SNDK",
+   "rank": 7,
+   "direction": "short",
+   "setup_class": "UR",
+   "entry": 811.492,
+   "entry_zone": [
+    811.492,
+    823.351
+   ],
+   "stop": 835.21,
+   "stop_candidates": {
+    "atr": 828.1814,
+    "bar": 835.21,
+    "swing": null
+   },
+   "target": 788.74,
+   "atr20": 16.2064,
+   "atr20_pct_of_close": 1.9959,
+   "spread_observed": null,
+   "quantity": 4,
+   "notional": 3245.97,
+   "gross_risk_realized": 94.87,
+   "friction_estimate": {
+    "basis": "Conservative pre-trade estimate; not verified realized charges",
+    "estimate_only": true,
+    "estimated_fees": 2.970664,
+    "estimated_total_loss": 97.842664,
+    "friction_order_reserve": 3,
+    "gross_stop_risk": 94.872,
+    "net_reward_risk": 0.8997847401211398,
+    "net_target_reward": 88.037336,
+    "net_target_reward_basis": "Full quantity at target less fees and scenario slippage; not a partial-fill forecast",
+    "order_reserve_basis": "Entry + target partial + residual close (default three executed orders)",
+    "sell_order_cap_count": 1,
+    "slippage_allowance": 0.0,
+    "slippage_basis": "Conservative scenario assumption; not a broker charge",
+    "spread": null,
+    "spread_known": false,
+    "stock_platform_fee": 0.99,
+    "stock_sell_fee_cap": 8.3,
+    "stock_sell_fee_per_share": 0.000166,
+    "stop_slippage_spreads": 1.0
+   },
+   "scan_signal_verbatim": {
+    "atr20": 16.2064,
+    "book": {
+     "atr_pct_of_close": 1.9959
+    },
+    "class": "UR",
+    "direction": "bear",
+    "entry_zone": [
+     811.492,
+     823.351
+    ],
+    "expansion": 79.76,
+    "expansion_in_atr": 4.92,
+    "level": 846.76,
+    "pivot_offset": 2,
+    "signal_bar": 1795101300,
+    "stop": 835.21,
+    "stop_candidates": {
+     "atr": 828.1814,
+     "bar": 835.21,
+     "swing": null
+    },
+    "stop_mode": "bar",
+    "target": 788.74,
+    "target_rr": 2.0,
+    "trade_direction": "short"
+   },
+   "sizing_json_verbatim": {
+    "RR": 0.959,
+    "assessment": "Preliminary sizing only; not entry approval (spread or target missing)",
+    "atr20_pct_of_close": 1.9959,
+    "book": {
+     "book_cap": 99935.0,
+     "cash_floor": 5000.0,
+     "cash_spend_with_fee_reserve": 3248.938664,
+     "estimated_fee_reserve": 2.970664,
+     "nav": 99935.0,
+     "open_names": [
+      "AAPL",
+      "AMD",
+      "META",
+      "MU",
+      "NVDA"
+     ],
+     "open_notional": 60304.38,
+     "projected_cash_after_fee_reserve": 36381.681336,
+     "projected_names": 6,
+     "projected_open_notional": 63550.35,
+     "spendable_before_this": 34630.62
+    },
+    "direction": "short",
+    "entry": 811.492,
+    "flags": [
+     "preliminary_sizing"
+    ],
+    "friction": {
+     "basis": "Conservative pre-trade estimate; not verified realized charges",
+     "estimate_only": true,
+     "estimated_fees": 2.970664,
+     "estimated_total_loss": 97.842664,
+     "friction_order_reserve": 3,
+     "gross_stop_risk": 94.872,
+     "net_reward_risk": 0.8997847401211398,
+     "net_target_reward": 88.037336,
+     "net_target_reward_basis": "Full quantity at target less fees and scenario slippage; not a partial-fill forecast",
+     "order_reserve_basis": "Entry + target partial + residual close (default three executed orders)",
+     "sell_order_cap_count": 1,
+     "slippage_allowance": 0.0,
+     "slippage_basis": "Conservative scenario assumption; not a broker charge",
+     "spread": null,
+     "spread_known": false,
+     "stock_platform_fee": 0.99,
+     "stock_sell_fee_cap": 8.3,
+     "stock_sell_fee_per_share": 0.000166,
+     "stop_slippage_spreads": 1.0
+    },
+    "moomoo_symbol": "US.SNDK",
+    "notional": 3245.97,
+    "pass": true,
+    "per_name_cap_remaining": 35000.0,
+    "preliminary": true,
+    "qty_floor_shortfall_pct": 2.2234,
+    "qty_raw": 4.091,
+    "reject_reasons": [],
+    "risk_intended": 100.0,
+    "risk_realized": 94.87,
+    "risk_realized_pct_of_intended": 94.87,
+    "rule_ref": "\u00a72.1 R1-R8",
+    "size": 4,
+    "stop": 835.21,
+    "stop_distance": 23.718,
+    "target": 788.74,
+    "ticker": "SNDK"
+   },
+   "sizing_exit_code": 0
+  },
+  {
+   "ticker": "MSFT",
+   "moomoo_symbol": "US.MSFT",
+   "rank": 8,
+   "direction": "short",
+   "setup_class": "UR",
+   "entry": 521.05,
+   "entry_zone": [
+    521.05,
+    522.645
+   ],
+   "stop": 524.24,
+   "stop_candidates": {
+    "atr": 524.6853,
+    "bar": 524.24,
+    "swing": null
+   },
+   "target": 518.06,
+   "atr20": 3.5353,
+   "atr20_pct_of_close": 0.6784,
+   "spread_observed": null,
+   "quantity": 30,
+   "notional": 15631.5,
+   "gross_risk_realized": 95.7,
+   "friction_estimate": {
+    "basis": "Conservative pre-trade estimate; not verified realized charges",
+    "estimate_only": true,
+    "estimated_fees": 2.97498,
+    "estimated_total_loss": 98.67498,
+    "friction_order_reserve": 3,
+    "gross_stop_risk": 95.7,
+    "net_reward_risk": 0.8788957443923475,
+    "net_target_reward": 86.72502,
+    "net_target_reward_basis": "Full quantity at target less fees and scenario slippage; not a partial-fill forecast",
+    "order_reserve_basis": "Entry + target partial + residual close (default three executed orders)",
+    "sell_order_cap_count": 1,
+    "slippage_allowance": 0.0,
+    "slippage_basis": "Conservative scenario assumption; not a broker charge",
+    "spread": null,
+    "spread_known": false,
+    "stock_platform_fee": 0.99,
+    "stock_sell_fee_cap": 8.3,
+    "stock_sell_fee_per_share": 0.000166,
+    "stop_slippage_spreads": 1.0
+   },
+   "scan_signal_verbatim": {
+    "atr20": 3.5353,
+    "book": {
+     "atr_pct_of_close": 0.6784
+    },
+    "class": "UR",
+    "direction": "bear",
+    "entry_zone": [
+     521.05,
+     522.645
+    ],
+    "expansion": 20.94,
+    "expansion_in_atr": 5.92,
+    "level": 526.49,
+    "pivot_offset": 1,
+    "signal_bar": 1795101300,
+    "stop": 524.24,
+    "stop_candidates": {
+     "atr": 524.6853,
+     "bar": 524.24,
+     "swing": null
+    },
+    "stop_mode": "bar",
+    "target": 518.06,
+    "target_rr": 2.0,
+    "trade_direction": "short"
+   },
+   "sizing_json_verbatim": {
+    "RR": 0.937,
+    "assessment": "Preliminary sizing only; not entry approval (spread or target missing)",
+    "atr20_pct_of_close": 0.6784,
+    "book": {
+     "book_cap": 99935.0,
+     "cash_floor": 5000.0,
+     "cash_spend_with_fee_reserve": 15634.47498,
+     "estimated_fee_reserve": 2.97498,
+     "nav": 99935.0,
+     "open_names": [
+      "AAPL",
+      "AMD",
+      "META",
+      "MU",
+      "NVDA",
+      "SNDK"
+     ],
+     "open_notional": 63550.35,
+     "projected_cash_after_fee_reserve": 20750.17502,
+     "projected_names": 7,
+     "projected_open_notional": 79181.85,
+     "spendable_before_this": 31384.65
+    },
+    "direction": "short",
+    "entry": 521.05,
+    "flags": [
+     "preliminary_sizing"
+    ],
+    "friction": {
+     "basis": "Conservative pre-trade estimate; not verified realized charges",
+     "estimate_only": true,
+     "estimated_fees": 2.97498,
+     "estimated_total_loss": 98.67498,
+     "friction_order_reserve": 3,
+     "gross_stop_risk": 95.7,
+     "net_reward_risk": 0.8788957443923475,
+     "net_target_reward": 86.72502,
+     "net_target_reward_basis": "Full quantity at target less fees and scenario slippage; not a partial-fill forecast",
+     "order_reserve_basis": "Entry + target partial + residual close (default three executed orders)",
+     "sell_order_cap_count": 1,
+     "slippage_allowance": 0.0,
+     "slippage_basis": "Conservative scenario assumption; not a broker charge",
+     "spread": null,
+     "spread_known": false,
+     "stock_platform_fee": 0.99,
+     "stock_sell_fee_cap": 8.3,
+     "stock_sell_fee_per_share": 0.000166,
+     "stop_slippage_spreads": 1.0
+    },
+    "moomoo_symbol": "US.MSFT",
+    "notional": 15631.5,
+    "pass": true,
+    "per_name_cap_remaining": 35000.0,
+    "preliminary": true,
+    "qty_floor_shortfall_pct": 1.3656,
+    "qty_raw": 30.4153,
+    "reject_reasons": [],
+    "risk_intended": 100.0,
+    "risk_realized": 95.7,
+    "risk_realized_pct_of_intended": 95.7,
+    "rule_ref": "\u00a72.1 R1-R8",
+    "size": 30,
+    "stop": 524.24,
+    "stop_distance": 3.19,
+    "target": 518.06,
+    "ticker": "MSFT"
+   },
+   "sizing_exit_code": 0
+  },
+  {
+   "ticker": "AMZN",
+   "moomoo_symbol": "US.AMZN",
+   "rank": 10,
+   "direction": "short",
+   "setup_class": "UR",
+   "entry": 270.49,
+   "entry_zone": [
+    270.49,
+    271.3175
+   ],
+   "stop": 272.145,
+   "stop_candidates": {
+    "atr": 272.2292,
+    "bar": 272.145,
+    "swing": null
+   },
+   "target": 268.935,
+   "atr20": 1.6892,
+   "atr20_pct_of_close": 0.6244,
+   "spread_observed": null,
+   "quantity": 58,
+   "notional": 15688.42,
+   "gross_risk_realized": 95.99,
+   "friction_estimate": {
+    "basis": "Conservative pre-trade estimate; not verified realized charges",
+    "estimate_only": true,
+    "estimated_fees": 2.979628,
+    "estimated_total_loss": 98.969628,
+    "friction_order_reserve": 3,
+    "gross_stop_risk": 95.99,
+    "net_reward_risk": 0.8811831848049383,
+    "net_target_reward": 87.210372,
+    "net_target_reward_basis": "Full quantity at target less fees and scenario slippage; not a partial-fill forecast",
+    "order_reserve_basis": "Entry + target partial + residual close (default three executed orders)",
+    "sell_order_cap_count": 1,
+    "slippage_allowance": 0.0,
+    "slippage_basis": "Conservative scenario assumption; not a broker charge",
+    "spread": null,
+    "spread_known": false,
+    "stock_platform_fee": 0.99,
+    "stock_sell_fee_cap": 8.3,
+    "stock_sell_fee_per_share": 0.000166,
+    "stop_slippage_spreads": 1.0
+   },
+   "scan_signal_verbatim": {
+    "atr20": 1.6892,
+    "book": {
+     "atr_pct_of_close": 0.6244
+    },
+    "class": "UR",
+    "direction": "bear",
+    "entry_zone": [
+     270.49,
+     271.3175
+    ],
+    "expansion": 8.27,
+    "expansion_in_atr": 4.9,
+    "level": 274.0,
+    "pivot_offset": 1,
+    "signal_bar": 1795101300,
+    "stop": 272.145,
+    "stop_candidates": {
+     "atr": 272.2292,
+     "bar": 272.145,
+     "swing": null
+    },
+    "stop_mode": "bar",
+    "target": 268.935,
+    "target_rr": 2.0,
+    "trade_direction": "short"
+   },
+   "sizing_json_verbatim": {
+    "RR": 0.94,
+    "assessment": "Preliminary sizing only; not entry approval (spread or target missing)",
+    "atr20_pct_of_close": 0.6244,
+    "book": {
+     "book_cap": 99935.0,
+     "cash_floor": 5000.0,
+     "cash_spend_with_fee_reserve": 15691.399628,
+     "estimated_fee_reserve": 2.979628,
+     "nav": 99935.0,
+     "open_names": [
+      "AAPL",
+      "AMD",
+      "META",
+      "MSFT",
+      "MU",
+      "NVDA",
+      "SNDK"
+     ],
+     "open_notional": 79181.85,
+     "projected_cash_after_fee_reserve": 5061.750372,
+     "projected_names": 8,
+     "projected_open_notional": 94870.27,
+     "spendable_before_this": 15753.15
+    },
+    "direction": "short",
+    "entry": 270.49,
+    "flags": [
+     "preliminary_sizing"
+    ],
+    "friction": {
+     "basis": "Conservative pre-trade estimate; not verified realized charges",
+     "estimate_only": true,
+     "estimated_fees": 2.979628,
+     "estimated_total_loss": 98.969628,
+     "friction_order_reserve": 3,
+     "gross_stop_risk": 95.99,
+     "net_reward_risk": 0.8811831848049383,
+     "net_target_reward": 87.210372,
+     "net_target_reward_basis": "Full quantity at target less fees and scenario slippage; not a partial-fill forecast",
+     "order_reserve_basis": "Entry + target partial + residual close (default three executed orders)",
+     "sell_order_cap_count": 1,
+     "slippage_allowance": 0.0,
+     "slippage_basis": "Conservative scenario assumption; not a broker charge",
+     "spread": null,
+     "spread_known": false,
+     "stock_platform_fee": 0.99,
+     "stock_sell_fee_cap": 8.3,
+     "stock_sell_fee_per_share": 0.000166,
+     "stop_slippage_spreads": 1.0
+    },
+    "moomoo_symbol": "US.AMZN",
+    "notional": 15688.42,
+    "pass": true,
+    "per_name_cap_remaining": 35000.0,
+    "preliminary": true,
+    "qty_floor_shortfall_pct": 1.0619,
+    "qty_raw": 58.6225,
+    "reject_reasons": [],
+    "risk_intended": 100.0,
+    "risk_realized": 95.99,
+    "risk_realized_pct_of_intended": 95.99,
+    "rule_ref": "\u00a72.1 R1-R8",
+    "size": 58,
+    "stop": 272.145,
+    "stop_distance": 1.655,
+    "target": 268.935,
+    "ticker": "AMZN"
+   },
+   "sizing_exit_code": 0
+  }
+ ],
+ "rejected_by_sizing_capacity": [
+  {
+   "ticker": "GOOGL",
+   "rank": 11,
+   "direction": "short",
+   "setup_class": "UR",
+   "entry": 292.4,
+   "stop": 294.05,
+   "target": 290.8702,
+   "atr20": 2.3314,
+   "would_be_quantity": 58,
+   "would_be_notional": 16959.2,
+   "sizing_reject_reasons_verbatim": [
+    "R3/R8 notional $16,959.20 plus estimated fee reserve $2.98 exceeds spendable $64.73 (binding limit: cash_floor)"
+   ],
+   "sizing_exit_code": 2,
+   "scan_signal_verbatim": {
+    "atr20": 2.3314,
+    "book": {
+     "atr_pct_of_close": 0.7972
+    },
+    "class": "UR",
+    "direction": "bear",
+    "entry_zone": [
+     292.4,
+     293.225
+    ],
+    "expansion": 13.2,
+    "expansion_in_atr": 5.66,
+    "level": 295.43,
+    "pivot_offset": 2,
+    "signal_bar": 1795101300,
+    "stop": 294.05,
+    "stop_candidates": {
+     "atr": 294.7915,
+     "bar": 294.05,
+     "swing": null
+    },
+    "stop_mode": "bar",
+    "target": 290.8702,
+    "target_rr": 2.0,
+    "trade_direction": "short"
+   }
+  },
+  {
+   "ticker": "GOOG",
+   "rank": 13,
+   "direction": "short",
+   "setup_class": "UR",
+   "entry": 289.49,
+   "stop": 291.3,
+   "target": 287.7,
+   "atr20": 2.3314,
+   "would_be_quantity": 53,
+   "would_be_notional": 15342.97,
+   "sizing_reject_reasons_verbatim": [
+    "R3/R8 notional $15,342.97 plus estimated fee reserve $2.98 exceeds spendable $64.73 (binding limit: cash_floor)"
+   ],
+   "sizing_exit_code": 2,
+   "scan_signal_verbatim": {
+    "atr20": 2.3314,
+    "book": {
+     "atr_pct_of_close": 0.8053
+    },
+    "class": "UR",
+    "direction": "bear",
+    "entry_zone": [
+     289.49,
+     290.395
+    ],
+    "expansion": 13.17,
+    "expansion_in_atr": 5.65,
+    "level": 292.21,
+    "pivot_offset": 1,
+    "signal_bar": 1795101300,
+    "stop": 291.3,
+    "stop_candidates": {
+     "atr": 291.8314,
+     "bar": 291.3,
+     "swing": null
+    },
+    "stop_mode": "bar",
+    "target": 287.7,
+    "target_rr": 2.0,
+    "trade_direction": "short"
+   }
+  },
+  {
+   "ticker": "LITE",
+   "rank": 16,
+   "direction": "short",
+   "setup_class": "UR",
+   "entry": 573.54,
+   "stop": 586.24,
+   "target": 560.86,
+   "atr20": 9.65,
+   "would_be_quantity": 7,
+   "would_be_notional": 4014.78,
+   "sizing_reject_reasons_verbatim": [
+    "R3/R8 notional $4,014.78 plus estimated fee reserve $2.97 exceeds spendable $64.73 (binding limit: cash_floor)"
+   ],
+   "sizing_exit_code": 2,
+   "scan_signal_verbatim": {
+    "atr20": 9.65,
+    "book": {
+     "atr_pct_of_close": 1.6825
+    },
+    "class": "UR",
+    "direction": "bear",
+    "entry_zone": [
+     573.54,
+     579.89
+    ],
+    "expansion": 42.265,
+    "expansion_in_atr": 4.38,
+    "level": 587.69,
+    "pivot_offset": 1,
+    "signal_bar": 1795101300,
+    "stop": 586.24,
+    "stop_candidates": {
+     "atr": 583.2,
+     "bar": 586.24,
+     "swing": null
+    },
+    "stop_mode": "bar",
+    "target": 560.86,
+    "target_rr": 2.0,
+    "trade_direction": "short"
+   }
+  },
+  {
+   "ticker": "PLTR",
+   "rank": 17,
+   "direction": "short",
+   "setup_class": "UR",
+   "entry": 164.05,
+   "stop": 166.9099,
+   "target": 161.2751,
+   "atr20": 2.1076,
+   "would_be_quantity": 33,
+   "would_be_notional": 5413.65,
+   "sizing_reject_reasons_verbatim": [
+    "R3/R8 notional $5,413.65 plus estimated fee reserve $2.98 exceeds spendable $64.73 (binding limit: cash_floor)"
+   ],
+   "sizing_exit_code": 2,
+   "scan_signal_verbatim": {
+    "atr20": 2.1076,
+    "book": {
+     "atr_pct_of_close": 1.2844
+    },
+    "class": "UR",
+    "direction": "bear",
+    "entry_zone": [
+     164.05,
+     165.48
+    ],
+    "expansion": 11.2095,
+    "expansion_in_atr": 5.32,
+    "level": 167.13,
+    "pivot_offset": 2,
+    "signal_bar": 1795101300,
+    "stop": 166.9099,
+    "stop_candidates": {
+     "atr": 166.2001,
+     "bar": 166.9099,
+     "swing": null
+    },
+    "stop_mode": "bar",
+    "target": 161.2751,
+    "target_rr": 2.0,
+    "trade_direction": "short"
+   }
+  },
+  {
+   "ticker": "MRNA",
+   "rank": 23,
+   "direction": "short",
+   "setup_class": "UR",
+   "entry": 194.76,
+   "stop": 197.75,
+   "target": 193.45,
+   "atr20": 2.9035,
+   "would_be_quantity": 32,
+   "would_be_notional": 6232.32,
+   "sizing_reject_reasons_verbatim": [
+    "R3/R8 notional $6,232.32 plus estimated fee reserve $2.98 exceeds spendable $64.73 (binding limit: cash_floor)"
+   ],
+   "sizing_exit_code": 2,
+   "scan_signal_verbatim": {
+    "atr20": 2.9035,
+    "book": {
+     "atr_pct_of_close": 1.4844
+    },
+    "class": "UR",
+    "direction": "bear",
+    "entry_zone": [
+     194.76,
+     196.255
+    ],
+    "expansion": 14.477,
+    "expansion_in_atr": 4.99,
+    "level": 204.457,
+    "pivot_offset": 2,
+    "signal_bar": 1795101300,
+    "stop": 197.75,
+    "stop_candidates": {
+     "atr": 198.5035,
+     "bar": 197.75,
+     "swing": 199.58
+    },
+    "stop_mode": "bar",
+    "target": 193.45,
+    "target_rr": 2.0,
+    "trade_direction": "short"
+   }
+  },
+  {
+   "ticker": "AMAT",
+   "rank": 24,
+   "direction": "short",
+   "setup_class": "UR",
+   "entry": 360.09,
+   "stop": 365.259,
+   "target": 354.941,
+   "atr20": 4.2638,
+   "would_be_quantity": 18,
+   "would_be_notional": 6481.62,
+   "sizing_reject_reasons_verbatim": [
+    "R3/R8 notional $6,481.62 plus estimated fee reserve $2.97 exceeds spendable $64.73 (binding limit: cash_floor)"
+   ],
+   "sizing_exit_code": 2,
+   "scan_signal_verbatim": {
+    "atr20": 4.2638,
+    "book": {
+     "atr_pct_of_close": 1.1841
+    },
+    "class": "UR",
+    "direction": "bear",
+    "entry_zone": [
+     360.09,
+     362.6745
+    ],
+    "expansion": 17.5,
+    "expansion_in_atr": 4.1,
+    "level": 367.53,
+    "pivot_offset": 2,
+    "signal_bar": 1795101300,
+    "stop": 365.259,
+    "stop_candidates": {
+     "atr": 364.3638,
+     "bar": 365.259,
+     "swing": null
+    },
+    "stop_mode": "bar",
+    "target": 354.941,
+    "target_rr": 2.0,
+    "trade_direction": "short"
+   }
+  },
+  {
+   "ticker": "LRCX",
+   "rank": 25,
+   "direction": "short",
+   "setup_class": "FS-reversal",
+   "entry": 218.38,
+   "stop": 221.965,
+   "target": 214.815,
+   "atr20": 2.6597,
+   "would_be_quantity": 27,
+   "would_be_notional": 5896.26,
+   "sizing_reject_reasons_verbatim": [
+    "R3/R8 notional $5,896.26 plus estimated fee reserve $2.97 exceeds spendable $64.73 (binding limit: cash_floor)"
+   ],
+   "sizing_exit_code": 2,
+   "scan_signal_verbatim": {
+    "book": {
+     "atr_pct_of_close": 1.2179
+    },
+    "class": "FS-reversal",
+    "direction": "bear",
+    "entry_zone": [
+     218.38,
+     220.1725
+    ],
+    "group_bars": 3,
+    "k": 2,
+    "level": 221.53,
+    "signal_bar": 1795101300,
+    "stop": 221.965,
+    "stop_candidates": {
+     "atr": 221.0497,
+     "bar": 221.965,
+     "swing": null
+    },
+    "stop_mode": "bar",
+    "target": 214.815,
+    "target_rr": 2.0,
+    "trade_direction": "short"
+   }
+  },
+  {
+   "ticker": "GEV",
+   "rank": 26,
+   "direction": "short",
+   "setup_class": "UR",
+   "entry": 789.99,
+   "stop": 799.89,
+   "target": 781.11,
+   "atr20": 8.4578,
+   "would_be_quantity": 9,
+   "would_be_notional": 7109.91,
+   "sizing_reject_reasons_verbatim": [
+    "R3/R8 notional $7,109.91 plus estimated fee reserve $2.97 exceeds spendable $64.73 (binding limit: cash_floor)"
+   ],
+   "sizing_exit_code": 2,
+   "scan_signal_verbatim": {
+    "atr20": 8.4578,
+    "book": {
+     "atr_pct_of_close": 1.0699
+    },
+    "class": "UR",
+    "direction": "bear",
+    "entry_zone": [
+     789.99,
+     794.94
+    ],
+    "expansion": 35.47,
+    "expansion_in_atr": 4.19,
+    "level": 806.49,
+    "pivot_offset": 2,
+    "signal_bar": 1795101300,
+    "stop": 799.89,
+    "stop_candidates": {
+     "atr": 798.9578,
+     "bar": 799.89,
+     "swing": null
+    },
+    "stop_mode": "bar",
+    "target": 781.11,
+    "target_rr": 2.0,
+    "trade_direction": "short"
+   }
+  },
+  {
+   "ticker": "WMT",
+   "rank": 31,
+   "direction": "long",
+   "setup_class": "DR",
+   "entry": 126.2094,
+   "stop": 125.1,
+   "target": 127.02,
+   "atr20": 0.9476,
+   "would_be_quantity": 87,
+   "would_be_notional": 10980.22,
+   "sizing_reject_reasons_verbatim": [
+    "R3/R8 notional $10,980.22 plus estimated fee reserve $2.98 exceeds spendable $64.73 (binding limit: cash_floor)"
+   ],
+   "sizing_exit_code": 2,
+   "scan_signal_verbatim": {
+    "atr20": 0.9476,
+    "book": {
+     "atr_pct_of_close": 0.7517
+    },
+    "class": "DR",
+    "direction": "bull",
+    "entry_zone": [
+     125.6547,
+     126.2094
+    ],
+    "expansion": 4.2193,
+    "expansion_in_atr": 4.45,
+    "level": 123.29,
+    "pivot_offset": 2,
+    "signal_bar": 1795101300,
+    "stop": 125.1,
+    "stop_candidates": {
+     "atr": 125.1124,
+     "bar": 125.1,
+     "swing": null
+    },
+    "stop_mode": "bar",
+    "target": 127.02,
+    "target_rr": 2.0,
+    "trade_direction": "long"
+   }
+  },
+  {
+   "ticker": "CRWD",
+   "rank": 32,
+   "direction": "short",
+   "setup_class": "UR",
+   "entry": 252.0426,
+   "stop": 255.51,
+   "target": 250.23,
+   "atr20": 3.7219,
+   "would_be_quantity": 27,
+   "would_be_notional": 6805.15,
+   "sizing_reject_reasons_verbatim": [
+    "R3/R8 notional $6,805.15 plus estimated fee reserve $2.97 exceeds spendable $64.73 (binding limit: cash_floor)"
+   ],
+   "sizing_exit_code": 2,
+   "scan_signal_verbatim": {
+    "atr20": 3.7219,
+    "book": {
+     "atr_pct_of_close": 1.4719
+    },
+    "class": "UR",
+    "direction": "bear",
+    "entry_zone": [
+     252.0426,
+     253.7763
+    ],
+    "expansion": 20.23,
+    "expansion_in_atr": 5.44,
+    "level": 256.73,
+    "pivot_offset": 2,
+    "signal_bar": 1795101300,
+    "stop": 255.51,
+    "stop_candidates": {
+     "atr": 256.5919,
+     "bar": 255.51,
+     "swing": null
+    },
+    "stop_mode": "bar",
+    "target": 250.23,
+    "target_rr": 2.0,
+    "trade_direction": "short"
+   }
+  },
+  {
+   "ticker": "QCOM",
+   "rank": 34,
+   "direction": "short",
+   "setup_class": "UR",
+   "entry": 168.18,
+   "stop": 170.31,
+   "target": 166.07,
+   "atr20": 2.0015,
+   "would_be_quantity": 45,
+   "would_be_notional": 7568.1,
+   "sizing_reject_reasons_verbatim": [
+    "R3/R8 notional $7,568.10 plus estimated fee reserve $2.98 exceeds spendable $64.73 (binding limit: cash_floor)"
+   ],
+   "sizing_exit_code": 2,
+   "scan_signal_verbatim": {
+    "atr20": 2.0015,
+    "book": {
+     "atr_pct_of_close": 1.19
+    },
+    "class": "UR",
+    "direction": "bear",
+    "entry_zone": [
+     168.18,
+     169.245
+    ],
+    "expansion": 12.18,
+    "expansion_in_atr": 6.09,
+    "level": 170.77,
+    "pivot_offset": 1,
+    "signal_bar": 1795101300,
+    "stop": 170.31,
+    "stop_candidates": {
+     "atr": 170.1915,
+     "bar": 170.31,
+     "swing": null
+    },
+    "stop_mode": "bar",
+    "target": 166.07,
+    "target_rr": 2.0,
+    "trade_direction": "short"
+   }
+  },
+  {
+   "ticker": "PANW",
+   "rank": 35,
+   "direction": "short",
+   "setup_class": "UR",
+   "entry": 357.32,
+   "stop": 368.37,
+   "target": 346.59,
+   "atr20": 6.8591,
+   "would_be_quantity": 8,
+   "would_be_notional": 2858.56,
+   "sizing_reject_reasons_verbatim": [
+    "R3/R8 notional $2,858.56 plus estimated fee reserve $2.97 exceeds spendable $64.73 (binding limit: cash_floor)"
+   ],
+   "sizing_exit_code": 2,
+   "scan_signal_verbatim": {
+    "atr20": 6.8591,
+    "book": {
+     "atr_pct_of_close": 1.9187
+    },
+    "class": "UR",
+    "direction": "bear",
+    "entry_zone": [
+     357.32,
+     362.845
+    ],
+    "expansion": 38.4099,
+    "expansion_in_atr": 5.6,
+    "level": 370.0,
+    "pivot_offset": 2,
+    "signal_bar": 1795101300,
+    "stop": 368.37,
+    "stop_candidates": {
+     "atr": 364.3391,
+     "bar": 368.37,
+     "swing": null
+    },
+    "stop_mode": "bar",
+    "target": 346.59,
+    "target_rr": 2.0,
+    "trade_direction": "short"
+   }
+  },
+  {
+   "ticker": "CAT",
+   "rank": 38,
+   "direction": "short",
+   "setup_class": "FS-continuation",
+   "entry": 558.82,
+   "stop": 564.6088,
+   "target": 556.1912,
+   "atr20": 3.9398,
+   "would_be_quantity": 16,
+   "would_be_notional": 8941.12,
+   "sizing_reject_reasons_verbatim": [
+    "R3/R8 notional $8,941.12 plus estimated fee reserve $2.97 exceeds spendable $64.73 (binding limit: cash_floor)"
+   ],
+   "sizing_exit_code": 2,
+   "scan_signal_verbatim": {
+    "book": {
+     "atr_pct_of_close": 0.703
+    },
+    "class": "FS-continuation",
+    "direction": "bear",
+    "entry_zone": [
+     558.82,
+     561.7144
+    ],
+    "group_bars": 5,
+    "k": 4,
+    "level": 560.64,
+    "signal_bar": 1795101300,
+    "stop": 564.6088,
+    "stop_candidates": {
+     "atr": 564.3398,
+     "bar": 564.6088,
+     "swing": null
+    },
+    "stop_mode": "bar",
+    "target": 556.1912,
+    "target_rr": 2.0,
+    "trade_direction": "short"
+   }
+  },
+  {
+   "ticker": "TXN",
+   "rank": 41,
+   "direction": "short",
+   "setup_class": "UR",
+   "entry": 295.8,
+   "stop": 299.17,
+   "target": 292.45,
+   "atr20": 2.7686,
+   "would_be_quantity": 28,
+   "would_be_notional": 8282.4,
+   "sizing_reject_reasons_verbatim": [
+    "R3/R8 notional $8,282.40 plus estimated fee reserve $2.97 exceeds spendable $64.73 (binding limit: cash_floor)"
+   ],
+   "sizing_exit_code": 2,
+   "scan_signal_verbatim": {
+    "atr20": 2.7686,
+    "book": {
+     "atr_pct_of_close": 0.9359
+    },
+    "class": "UR",
+    "direction": "bear",
+    "entry_zone": [
+     295.8,
+     297.485
+    ],
+    "expansion": 11.555,
+    "expansion_in_atr": 4.17,
+    "level": 301.0,
+    "pivot_offset": 2,
+    "signal_bar": 1795101300,
+    "stop": 299.17,
+    "stop_candidates": {
+     "atr": 298.5786,
+     "bar": 299.17,
+     "swing": null
+    },
+    "stop_mode": "bar",
+    "target": 292.45,
+    "target_rr": 2.0,
+    "trade_direction": "short"
+   }
+  },
+  {
+   "ticker": "GS",
+   "rank": 42,
+   "direction": "short",
+   "setup_class": "UR",
+   "entry": 879.3988,
+   "stop": 887.5,
+   "target": 872.06,
+   "atr20": 5.1471,
+   "would_be_quantity": 11,
+   "would_be_notional": 9673.39,
+   "sizing_reject_reasons_verbatim": [
+    "R3/R8 notional $9,673.39 plus estimated fee reserve $2.97 exceeds spendable $64.73 (binding limit: cash_floor)"
+   ],
+   "sizing_exit_code": 2,
+   "scan_signal_verbatim": {
+    "atr20": 5.1471,
+    "book": {
+     "atr_pct_of_close": 0.585
+    },
+    "class": "UR",
+    "direction": "bear",
+    "entry_zone": [
+     879.3988,
+     883.4494
+    ],
+    "expansion": 20.9949,
+    "expansion_in_atr": 4.08,
+    "level": 891.38,
+    "pivot_offset": 1,
+    "signal_bar": 1795101300,
+    "stop": 887.5,
+    "stop_candidates": {
+     "atr": 884.9271,
+     "bar": 887.5,
+     "swing": null
+    },
+    "stop_mode": "bar",
+    "target": 872.06,
+    "target_rr": 2.0,
+    "trade_direction": "short"
+   }
+  },
+  {
+   "ticker": "HOOD",
+   "rank": 43,
+   "direction": "short",
+   "setup_class": "UR",
+   "entry": 72.15,
+   "stop": 73.4,
+   "target": 71.11,
+   "atr20": 0.9949,
+   "would_be_quantity": 77,
+   "would_be_notional": 5555.55,
+   "sizing_reject_reasons_verbatim": [
+    "R3/R8 notional $5,555.55 plus estimated fee reserve $2.98 exceeds spendable $64.73 (binding limit: cash_floor)"
+   ],
+   "sizing_exit_code": 2,
+   "scan_signal_verbatim": {
+    "atr20": 0.9949,
+    "book": {
+     "atr_pct_of_close": 1.3769
+    },
+    "class": "UR",
+    "direction": "bear",
+    "entry_zone": [
+     72.15,
+     72.775
+    ],
+    "expansion": 5.21,
+    "expansion_in_atr": 5.24,
+    "level": 74.04,
+    "pivot_offset": 1,
+    "signal_bar": 1795101300,
+    "stop": 73.4,
+    "stop_candidates": {
+     "atr": 73.2499,
+     "bar": 73.4,
+     "swing": null
+    },
+    "stop_mode": "bar",
+    "target": 71.11,
+    "target_rr": 2.0,
+    "trade_direction": "short"
+   }
+  },
+  {
+   "ticker": "CSCO",
+   "rank": 44,
+   "direction": "short",
+   "setup_class": "UR",
+   "entry": 97.635,
+   "stop": 98.45,
+   "target": 97.0302,
+   "atr20": 0.7057,
+   "would_be_quantity": 119,
+   "would_be_notional": 11618.56,
+   "sizing_reject_reasons_verbatim": [
+    "R3/R8 notional $11,618.56 plus estimated fee reserve $2.99 exceeds spendable $64.73 (binding limit: cash_floor)"
+   ],
+   "sizing_exit_code": 2,
+   "scan_signal_verbatim": {
+    "atr20": 0.7057,
+    "book": {
+     "atr_pct_of_close": 0.722
+    },
+    "class": "UR",
+    "direction": "bear",
+    "entry_zone": [
+     97.635,
+     98.0425
+    ],
+    "expansion": 2.85,
+    "expansion_in_atr": 4.04,
+    "level": 99.18,
+    "pivot_offset": 2,
+    "signal_bar": 1795101300,
+    "stop": 98.45,
+    "stop_candidates": {
+     "atr": 98.4458,
+     "bar": 98.45,
+     "swing": null
+    },
+    "stop_mode": "bar",
+    "target": 97.0302,
+    "target_rr": 2.0,
+    "trade_direction": "short"
+   }
+  },
+  {
+   "ticker": "CRM",
+   "rank": 45,
+   "direction": "short",
+   "setup_class": "UR",
+   "entry": 190.94,
+   "stop": 193.13,
+   "target": 188.77,
+   "atr20": 1.6897,
+   "would_be_quantity": 44,
+   "would_be_notional": 8401.36,
+   "sizing_reject_reasons_verbatim": [
+    "R3/R8 notional $8,401.36 plus estimated fee reserve $2.98 exceeds spendable $64.73 (binding limit: cash_floor)"
+   ],
+   "sizing_exit_code": 2,
+   "scan_signal_verbatim": {
+    "atr20": 1.6897,
+    "book": {
+     "atr_pct_of_close": 0.8849
+    },
+    "class": "UR",
+    "direction": "bear",
+    "entry_zone": [
+     190.94,
+     192.035
+    ],
+    "expansion": 6.845,
+    "expansion_in_atr": 4.05,
+    "level": 195.39,
+    "pivot_offset": 2,
+    "signal_bar": 1795101300,
+    "stop": 193.13,
+    "stop_candidates": {
+     "atr": 192.6397,
+     "bar": 193.13,
+     "swing": null
+    },
+    "stop_mode": "bar",
+    "target": 188.77,
+    "target_rr": 2.0,
+    "trade_direction": "short"
+   }
+  },
+  {
+   "ticker": "KLAC",
+   "rank": 47,
+   "direction": "short",
+   "setup_class": "UR",
+   "entry": 148.68,
+   "stop": 151.11,
+   "target": 146.27,
+   "atr20": 1.8855,
+   "would_be_quantity": 39,
+   "would_be_notional": 5798.52,
+   "sizing_reject_reasons_verbatim": [
+    "R3/R8 notional $5,798.52 plus estimated fee reserve $2.98 exceeds spendable $64.73 (binding limit: cash_floor)"
+   ],
+   "sizing_exit_code": 2,
+   "scan_signal_verbatim": {
+    "atr20": 1.8855,
+    "book": {
+     "atr_pct_of_close": 1.2681
+    },
+    "class": "UR",
+    "direction": "bear",
+    "entry_zone": [
+     148.68,
+     149.895
+    ],
+    "expansion": 8.5444,
+    "expansion_in_atr": 4.53,
+    "level": 151.3344,
+    "pivot_offset": 1,
+    "signal_bar": 1795101300,
+    "stop": 151.11,
+    "stop_candidates": {
+     "atr": 150.5755,
+     "bar": 151.11,
+     "swing": null
+    },
+    "stop_mode": "bar",
+    "target": 146.27,
+    "target_rr": 2.0,
+    "trade_direction": "short"
+   }
+  },
+  {
+   "ticker": "NOW",
+   "rank": 48,
+   "direction": "short",
+   "setup_class": "FS-reversal",
+   "entry": 92.17,
+   "stop": 93.74,
+   "target": 90.62,
+   "atr20": 0.8337,
+   "would_be_quantity": 61,
+   "would_be_notional": 5622.37,
+   "sizing_reject_reasons_verbatim": [
+    "R3/R8 notional $5,622.37 plus estimated fee reserve $2.98 exceeds spendable $64.73 (binding limit: cash_floor)"
+   ],
+   "sizing_exit_code": 2,
+   "scan_signal_verbatim": {
+    "book": {
+     "atr_pct_of_close": 0.9044
+    },
+    "class": "FS-reversal",
+    "direction": "bear",
+    "entry_zone": [
+     92.17,
+     92.955
+    ],
+    "group_bars": 3,
+    "k": 2,
+    "level": 93.3225,
+    "signal_bar": 1795101300,
+    "stop": 93.74,
+    "stop_candidates": {
+     "atr": 93.0137,
+     "bar": 93.74,
+     "swing": null
+    },
+    "stop_mode": "bar",
+    "target": 90.62,
+    "target_rr": 2.0,
+    "trade_direction": "short"
+   }
+  },
+  {
+   "ticker": "ADI",
+   "rank": 56,
+   "direction": "short",
+   "setup_class": "UR",
+   "entry": 389.425,
+   "stop": 393.77,
+   "target": 385.1,
+   "atr20": 3.5303,
+   "would_be_quantity": 22,
+   "would_be_notional": 8567.35,
+   "sizing_reject_reasons_verbatim": [
+    "R3/R8 notional $8,567.35 plus estimated fee reserve $2.97 exceeds spendable $64.73 (binding limit: cash_floor)"
+   ],
+   "sizing_exit_code": 2,
+   "scan_signal_verbatim": {
+    "atr20": 3.5303,
+    "book": {
+     "atr_pct_of_close": 0.9065
+    },
+    "class": "UR",
+    "direction": "bear",
+    "entry_zone": [
+     389.425,
+     391.5975
+    ],
+    "expansion": 16.65,
+    "expansion_in_atr": 4.72,
+    "level": 394.62,
+    "pivot_offset": 1,
+    "signal_bar": 1795101300,
+    "stop": 393.77,
+    "stop_candidates": {
+     "atr": 392.9653,
+     "bar": 393.77,
+     "swing": null
+    },
+    "stop_mode": "bar",
+    "target": 385.1,
+    "target_rr": 2.0,
+    "trade_direction": "short"
+   }
+  },
+  {
+   "ticker": "MCD",
+   "rank": 60,
+   "direction": "short",
+   "setup_class": "UR",
+   "entry": 269.99,
+   "stop": 271.53,
+   "target": 269.06,
+   "atr20": 1.508,
+   "would_be_quantity": 62,
+   "would_be_notional": 16739.38,
+   "sizing_reject_reasons_verbatim": [
+    "R3/R8 notional $16,739.38 plus estimated fee reserve $2.98 exceeds spendable $64.73 (binding limit: cash_floor)"
+   ],
+   "sizing_exit_code": 2,
+   "scan_signal_verbatim": {
+    "atr20": 1.508,
+    "book": {
+     "atr_pct_of_close": 0.5579
+    },
+    "class": "UR",
+    "direction": "bear",
+    "entry_zone": [
+     269.99,
+     270.76
+    ],
+    "expansion": 7.5095,
+    "expansion_in_atr": 4.98,
+    "level": 274.98,
+    "pivot_offset": 3,
+    "signal_bar": 1795101300,
+    "stop": 271.53,
+    "stop_candidates": {
+     "atr": 271.803,
+     "bar": 271.53,
+     "swing": null
+    },
+    "stop_mode": "bar",
+    "target": 269.06,
+    "target_rr": 2.0,
+    "trade_direction": "short"
+   }
+  }
+ ],
+ "no_signal_evidence": {
+  "TSLA": {
+   "rank": 6,
+   "scan_json_verbatim": {
+    "atr20_exp": 3.0639,
+    "bars_seen": 50,
+    "close": 385.0125,
+    "close_position_in_range": 0.1891,
+    "exe_sign": "bearish",
+    "flow": "up",
+    "rejects": [
+     "no_setup_pattern_completed"
+    ],
+    "signal_bar": 1795101300,
+    "signals": [],
+    "sma50": 381.8546,
+    "ticker": "TSLA"
+   }
+  },
+  "INTC": {
+   "rank": 9,
+   "scan_json_verbatim": {
+    "atr20_exp": 0.9114,
+    "bars_seen": 50,
+    "close": 58.2119,
+    "close_position_in_range": 0.0015,
+    "exe_sign": "bearish",
+    "flow": "up",
+    "rejects": [
+     "no_setup_pattern_completed"
+    ],
+    "signal_bar": 1795101300,
+    "signals": [],
+    "sma50": 54.4245,
+    "ticker": "INTC"
+   }
+  },
+  "AVGO": {
+   "rank": 12,
+   "scan_json_verbatim": {
+    "atr20_exp": 4.3733,
+    "bars_seen": 50,
+    "close": 360.79,
+    "close_position_in_range": 0.0016,
+    "exe_sign": "bearish",
+    "flow": "up",
+    "rejects": [
+     "no_setup_pattern_completed"
+    ],
+    "signal_bar": 1795101300,
+    "signals": [],
+    "sma50": 347.0886,
+    "ticker": "AVGO"
+   }
+  },
+  "MRVL": {
+   "rank": 14,
+   "scan_json_verbatim": {
+    "atr20_exp": 2.3875,
+    "bars_seen": 50,
+    "close": 151.725,
+    "close_position_in_range": 0.1349,
+    "exe_sign": "bearish",
+    "flow": "up",
+    "rejects": [
+     "no_setup_pattern_completed"
+    ],
+    "signal_bar": 1795101300,
+    "signals": [],
+    "sma50": 145.6009,
+    "ticker": "MRVL"
+   }
+  },
+  "ORCL": {
+   "rank": 15,
+   "scan_json_verbatim": {
+    "atr20_exp": 1.2668,
+    "bars_seen": 50,
+    "close": 116.2834,
+    "close_position_in_range": 0.2187,
+    "exe_sign": "bearish",
+    "flow": "up",
+    "rejects": [
+     "no_setup_pattern_completed"
+    ],
+    "signal_bar": 1795101300,
+    "signals": [],
+    "sma50": 114.6833,
+    "ticker": "ORCL"
+   }
+  },
+  "BE": {
+   "rank": 18,
+   "scan_json_verbatim": {
+    "atr20_exp": 3.06,
+    "bars_seen": 50,
+    "close": 183.415,
+    "close_position_in_range": 0.0833,
+    "exe_sign": "bearish",
+    "flow": "up",
+    "rejects": [
+     "no_setup_pattern_completed"
+    ],
+    "signal_bar": 1795101300,
+    "signals": [],
+    "sma50": 171.6749,
+    "ticker": "BE"
+   }
+  },
+  "DELL": {
+   "rank": 19,
+   "scan_json_verbatim": {
+    "atr20_exp": 4.8235,
+    "bars_seen": 50,
+    "close": 328.84,
+    "close_position_in_range": 0.0066,
+    "exe_sign": "bearish",
+    "flow": "up",
+    "rejects": [
+     "no_setup_pattern_completed"
+    ],
+    "signal_bar": 1795101300,
+    "signals": [],
+    "sma50": 316.5533,
+    "ticker": "DELL"
+   }
+  },
+  "STX": {
+   "rank": 20,
+   "scan_json_verbatim": {
+    "atr20_exp": 9.2762,
+    "bars_seen": 50,
+    "close": 556.47,
+    "close_position_in_range": 0.0022,
+    "exe_sign": "bearish",
+    "flow": "up",
+    "rejects": [
+     "no_setup_pattern_completed"
+    ],
+    "signal_bar": 1795101300,
+    "signals": [],
+    "sma50": 506.2539,
+    "ticker": "STX"
+   }
+  },
+  "LLY": {
+   "rank": 21,
+   "scan_json_verbatim": {
+    "atr20_exp": 7.5594,
+    "bars_seen": 50,
+    "close": 1366.625,
+    "close_position_in_range": 0.499,
+    "exe_sign": "neutral",
+    "flow": "down",
+    "rejects": [
+     "current_bar_is_not_an_EXE_sign"
+    ],
+    "signal_bar": 1795101300,
+    "signals": [],
+    "sma50": 1399.0546,
+    "ticker": "LLY"
+   }
+  },
+  "WDC": {
+   "rank": 22,
+   "scan_json_verbatim": {
+    "atr20_exp": 5.0175,
+    "bars_seen": 50,
+    "close": 309.14,
+    "close_position_in_range": 0.0,
+    "exe_sign": "bearish",
+    "flow": "up",
+    "rejects": [
+     "no_setup_pattern_completed"
+    ],
+    "signal_bar": 1795101300,
+    "signals": [],
+    "sma50": 285.005,
+    "ticker": "WDC"
+   }
+  },
+  "NFLX": {
+   "rank": 27,
+   "scan_json_verbatim": {
+    "atr20_exp": 0.262,
+    "bars_seen": 50,
+    "close": 59.86,
+    "close_position_in_range": 0.0,
+    "exe_sign": "bearish",
+    "flow": "up",
+    "rejects": [
+     "no_setup_pattern_completed"
+    ],
+    "signal_bar": 1795101300,
+    "signals": [],
+    "sma50": 59.8391,
+    "ticker": "NFLX"
+   }
+  },
+  "V": {
+   "rank": 28,
+   "scan_json_verbatim": {
+    "atr20_exp": 1.6393,
+    "bars_seen": 50,
+    "close": 407.55,
+    "close_position_in_range": 0.4706,
+    "exe_sign": "neutral",
+    "flow": "down",
+    "rejects": [
+     "current_bar_is_not_an_EXE_sign"
+    ],
+    "signal_bar": 1795101300,
+    "signals": [],
+    "sma50": 416.8436,
+    "ticker": "V"
+   }
+  },
+  "BRK.B": {
+   "rank": 29,
+   "scan_json_verbatim": {
+    "atr20_exp": 1.9832,
+    "bars_seen": 50,
+    "close": 569.1305,
+    "close_position_in_range": 0.4791,
+    "exe_sign": "neutral",
+    "flow": "down",
+    "rejects": [
+     "current_bar_is_not_an_EXE_sign"
+    ],
+    "signal_bar": 1795101300,
+    "signals": [],
+    "sma50": 581.8416,
+    "ticker": "BRK.B"
+   }
+  },
+  "JPM": {
+   "rank": 30,
+   "scan_json_verbatim": {
+    "atr20_exp": 1.4232,
+    "bars_seen": 50,
+    "close": 324.485,
+    "close_position_in_range": 0.0019,
+    "exe_sign": "bearish",
+    "flow": "down",
+    "rejects": [
+     "no_setup_pattern_completed"
+    ],
+    "signal_bar": 1795101300,
+    "signals": [],
+    "sma50": 327.9242,
+    "ticker": "JPM"
+   }
+  },
+  "COST": {
+   "rank": 33,
+   "scan_json_verbatim": {
+    "atr20_exp": 4.1504,
+    "bars_seen": 50,
+    "close": 1085.785,
+    "close_position_in_range": 0.2428,
+    "exe_sign": "bearish",
+    "flow": "down",
+    "rejects": [
+     "no_setup_pattern_completed"
+    ],
+    "signal_bar": 1795101300,
+    "signals": [],
+    "sma50": 1108.449,
+    "ticker": "COST"
+   }
+  },
+  "XOM": {
+   "rank": 36,
+   "scan_json_verbatim": {
+    "atr20_exp": 0.7225,
+    "bars_seen": 50,
+    "close": 160.16,
+    "close_position_in_range": 0.42,
+    "exe_sign": "neutral",
+    "flow": "down",
+    "rejects": [
+     "current_bar_is_not_an_EXE_sign"
+    ],
+    "signal_bar": 1795101300,
+    "signals": [],
+    "sma50": 164.0551,
+    "ticker": "XOM"
+   }
+  },
+  "UNH": {
+   "rank": 37,
+   "scan_json_verbatim": {
+    "atr20_exp": 4.0395,
+    "bars_seen": 50,
+    "close": 339.91,
+    "close_position_in_range": 0.1133,
+    "exe_sign": "bearish",
+    "flow": "down",
+    "rejects": [
+     "no_setup_pattern_completed"
+    ],
+    "signal_bar": 1795101300,
+    "signals": [],
+    "sma50": 372.1751,
+    "ticker": "UNH"
+   }
+  },
+  "BAC": {
+   "rank": 39,
+   "scan_json_verbatim": {
+    "atr20_exp": 0.2146,
+    "bars_seen": 50,
+    "close": 48.845,
+    "close_position_in_range": 0.0136,
+    "exe_sign": "bearish",
+    "flow": "down",
+    "rejects": [
+     "no_setup_pattern_completed"
+    ],
+    "signal_bar": 1795101300,
+    "signals": [],
+    "sma50": 49.1215,
+    "ticker": "BAC"
+   }
+  },
+  "COHR": {
+   "rank": 40,
+   "scan_json_verbatim": {
+    "atr20_exp": 4.6075,
+    "bars_seen": 50,
+    "close": 234.88,
+    "close_position_in_range": 0.0034,
+    "exe_sign": "bearish",
+    "flow": "up",
+    "rejects": [
+     "no_setup_pattern_completed"
+    ],
+    "signal_bar": 1795101300,
+    "signals": [],
+    "sma50": 211.6311,
+    "ticker": "COHR"
+   }
+  },
+  "JNJ": {
+   "rank": 46,
+   "scan_json_verbatim": {
+    "atr20_exp": 1.3328,
+    "bars_seen": 50,
+    "close": 266.7766,
+    "close_position_in_range": 0.6565,
+    "exe_sign": "neutral",
+    "flow": "down",
+    "rejects": [
+     "current_bar_is_not_an_EXE_sign"
+    ],
+    "signal_bar": 1795101300,
+    "signals": [],
+    "sma50": 276.5131,
+    "ticker": "JNJ"
+   }
+  },
+  "CVX": {
+   "rank": 49,
+   "scan_json_verbatim": {
+    "atr20_exp": 0.9114,
+    "bars_seen": 50,
+    "close": 206.51,
+    "close_position_in_range": 0.4286,
+    "exe_sign": "neutral",
+    "flow": "down",
+    "rejects": [
+     "current_bar_is_not_an_EXE_sign"
+    ],
+    "signal_bar": 1795101300,
+    "signals": [],
+    "sma50": 210.9542,
+    "ticker": "CVX"
+   }
+  },
+  "MA": {
+   "rank": 50,
+   "scan_json_verbatim": {
+    "atr20_exp": 2.3083,
+    "bars_seen": 50,
+    "close": 633.87,
+    "close_position_in_range": 0.3625,
+    "exe_sign": "neutral",
+    "flow": "down",
+    "rejects": [
+     "current_bar_is_not_an_EXE_sign"
+    ],
+    "signal_bar": 1795101300,
+    "signals": [],
+    "sma50": 644.6116,
+    "ticker": "MA"
+   }
+  },
+  "MDT": {
+   "rank": 51,
+   "scan_json_verbatim": {
+    "atr20_exp": 0.4145,
+    "bars_seen": 50,
+    "close": 101.04,
+    "close_position_in_range": 0.8205,
+    "exe_sign": "bullish",
+    "flow": "down",
+    "rejects": [
+     "no_setup_pattern_completed"
+    ],
+    "signal_bar": 1795101300,
+    "signals": [],
+    "sma50": 101.7371,
+    "ticker": "MDT"
+   }
+  },
+  "BA": {
+   "rank": 52,
+   "scan_json_verbatim": {
+    "atr20_exp": 0.6444,
+    "bars_seen": 50,
+    "close": 163.15,
+    "close_position_in_range": 0.1364,
+    "exe_sign": "bearish",
+    "flow": "down",
+    "rejects": [
+     "no_setup_pattern_completed"
+    ],
+    "signal_bar": 1795101300,
+    "signals": [],
+    "sma50": 163.7412,
+    "ticker": "BA"
+   }
+  },
+  "APP": {
+   "rank": 53,
+   "scan_json_verbatim": {
+    "atr20_exp": 4.5499,
+    "bars_seen": 50,
+    "close": 385.0,
+    "close_position_in_range": 0.8342,
+    "exe_sign": "bullish",
+    "flow": "down",
+    "rejects": [
+     "no_setup_pattern_completed"
+    ],
+    "signal_bar": 1795101300,
+    "signals": [],
+    "sma50": 396.7578,
+    "ticker": "APP"
+   }
+  },
+  "HD": {
+   "rank": 54,
+   "scan_json_verbatim": {
+    "atr20_exp": 1.752,
+    "bars_seen": 50,
+    "close": 336.115,
+    "close_position_in_range": 0.5523,
+    "exe_sign": "neutral",
+    "flow": "down",
+    "rejects": [
+     "current_bar_is_not_an_EXE_sign"
+    ],
+    "signal_bar": 1795101300,
+    "signals": [],
+    "sma50": 338.6326,
+    "ticker": "HD"
+   }
+  },
+  "KO": {
+   "rank": 55,
+   "scan_json_verbatim": {
+    "atr20_exp": 0.5202,
+    "bars_seen": 50,
+    "close": 95.266,
+    "close_position_in_range": 0.8284,
+    "exe_sign": "bullish",
+    "flow": "down",
+    "rejects": [
+     "no_setup_pattern_completed"
+    ],
+    "signal_bar": 1795101300,
+    "signals": [],
+    "sma50": 98.2971,
+    "ticker": "KO"
+   }
+  },
+  "TMO": {
+   "rank": 57,
+   "scan_json_verbatim": {
+    "atr20_exp": 3.541,
+    "bars_seen": 50,
+    "close": 697.84,
+    "close_position_in_range": 0.6831,
+    "exe_sign": "bullish",
+    "flow": "up",
+    "rejects": [
+     "no_setup_pattern_completed"
+    ],
+    "signal_bar": 1795101300,
+    "signals": [],
+    "sma50": 690.0008,
+    "ticker": "TMO"
+   }
+  },
+  "COIN": {
+   "rank": 58,
+   "scan_json_verbatim": {
+    "atr20_exp": 1.4343,
+    "bars_seen": 50,
+    "close": 113.035,
+    "close_position_in_range": 0.0989,
+    "exe_sign": "bearish",
+    "flow": "down",
+    "rejects": [
+     "no_setup_pattern_completed"
+    ],
+    "signal_bar": 1795101300,
+    "signals": [],
+    "sma50": 113.9035,
+    "ticker": "COIN"
+   }
+  },
+  "GE": {
+   "rank": 59,
+   "scan_json_verbatim": {
+    "atr20_exp": 1.4463,
+    "bars_seen": 50,
+    "close": 327.64,
+    "close_position_in_range": 0.4675,
+    "exe_sign": "neutral",
+    "flow": "up",
+    "rejects": [
+     "current_bar_is_not_an_EXE_sign"
+    ],
+    "signal_bar": 1795101300,
+    "signals": [],
+    "sma50": 327.1115,
+    "ticker": "GE"
+   }
+  }
+ },
+ "per_name_bar_provenance": {
+  "NVDA": {
+   "rank": 1,
+   "source_file": "mcp_23127245b4679304e159ea37.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 155.03
+  },
+  "MU": {
+   "rank": 2,
+   "source_file": "mcp_73265e5f35f39efd55aa38b5.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 740.6004
+  },
+  "AMD": {
+   "rank": 3,
+   "source_file": "mcp_d826066b15133c190405a9c7.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 535.41
+  },
+  "META": {
+   "rank": 4,
+   "source_file": "mcp_f2fc9617e11cb654f91a2bd5.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 622.32
+  },
+  "AAPL": {
+   "rank": 5,
+   "source_file": "mcp_c1475fed6d64c687e207667d.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 349.25
+  },
+  "TSLA": {
+   "rank": 6,
+   "source_file": "mcp_a6a33dc242db51025963d16f.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 385.0125
+  },
+  "SNDK": {
+   "rank": 7,
+   "source_file": "mcp_4ff80adbdc45c0c67aa94874.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 811.975
+  },
+  "MSFT": {
+   "rank": 8,
+   "source_file": "mcp_40bdcc9a69d6a3f393b53d5c.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 521.15
+  },
+  "INTC": {
+   "rank": 9,
+   "source_file": "mcp_d6ccbfe565475cd2ec5f7a2c.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 58.2119
+  },
+  "AMZN": {
+   "rank": 10,
+   "source_file": "mcp_33445818c2d005c32a3ec34b.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 270.54
+  },
+  "GOOGL": {
+   "rank": 11,
+   "source_file": "mcp_bd674fd1919890df8cb76e38.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 292.4601
+  },
+  "AVGO": {
+   "rank": 12,
+   "source_file": "mcp_52c29707a484e21305d70322.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 360.79
+  },
+  "GOOG": {
+   "rank": 13,
+   "source_file": "mcp_6094d1d6e2b28131680c5ca5.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 289.5
+  },
+  "MRVL": {
+   "rank": 14,
+   "source_file": "mcp_0da4806cda7e0491e79f9985.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 151.725
+  },
+  "ORCL": {
+   "rank": 15,
+   "source_file": "mcp_7fcffb6e1ea585bd068baf48.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 116.2834
+  },
+  "LITE": {
+   "rank": 16,
+   "source_file": "mcp_7fad0167d6cb673ecac542ce.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 573.55
+  },
+  "PLTR": {
+   "rank": 17,
+   "source_file": "mcp_992c9f9f86c376f872f9769f.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 164.0925
+  },
+  "BE": {
+   "rank": 18,
+   "source_file": "mcp_efda3738844f282e6c879218.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 183.415
+  },
+  "DELL": {
+   "rank": 19,
+   "source_file": "mcp_491713dddc41b9e01cb3d155.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 328.84
+  },
+  "STX": {
+   "rank": 20,
+   "source_file": "mcp_05eccefe2112247b47d3dda5.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 556.47
+  },
+  "LLY": {
+   "rank": 21,
+   "source_file": "mcp_eb91d49df61507097bd9281c.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 1366.625
+  },
+  "WDC": {
+   "rank": 22,
+   "source_file": "mcp_a04d4fa1f704b0da7e019725.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 309.14
+  },
+  "MRNA": {
+   "rank": 23,
+   "source_file": "mcp_f69bed55b9c729638cc8d61a.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 195.6
+  },
+  "AMAT": {
+   "rank": 24,
+   "source_file": "mcp_3e800ff8cd7a356668365052.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 360.1
+  },
+  "LRCX": {
+   "rank": 25,
+   "source_file": "mcp_27b50744305046edfc56060d.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 218.39
+  },
+  "GEV": {
+   "rank": 26,
+   "source_file": "mcp_996a3775df1ea3014e359f29.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 790.5
+  },
+  "NFLX": {
+   "rank": 27,
+   "source_file": "mcp_b923fd4a20787cfbb0c7d641.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 59.86
+  },
+  "V": {
+   "rank": 28,
+   "source_file": "mcp_d3f5974fe30822c0d887325f.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 407.55
+  },
+  "BRK.B": {
+   "rank": 29,
+   "source_file": "mcp_3023217ba971ce86244dfe9a.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 569.1305
+  },
+  "JPM": {
+   "rank": 30,
+   "source_file": "mcp_0e1861c5dd392cc09f2f90af.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 324.485
+  },
+  "WMT": {
+   "rank": 31,
+   "source_file": "mcp_8988a5f355e862c5c25555e6.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 126.06
+  },
+  "CRWD": {
+   "rank": 32,
+   "source_file": "mcp_ee9d93d8b85ba7582ce64212.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 252.87
+  },
+  "COST": {
+   "rank": 33,
+   "source_file": "mcp_3a53de2250704722163904b6.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 1085.785
+  },
+  "QCOM": {
+   "rank": 34,
+   "source_file": "mcp_bd35cc4e51ab312d1be19c33.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 168.19
+  },
+  "PANW": {
+   "rank": 35,
+   "source_file": "mcp_1127ccc9bcef3a2a240bfe0d.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 357.48
+  },
+  "XOM": {
+   "rank": 36,
+   "source_file": "mcp_3f28c7b35a154149669ea6bb.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 160.16
+  },
+  "UNH": {
+   "rank": 37,
+   "source_file": "mcp_84a9fc92d44886061c9521c7.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 339.91
+  },
+  "CAT": {
+   "rank": 38,
+   "source_file": "mcp_6561dea3e24c65bd3774dd73.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 560.4
+  },
+  "BAC": {
+   "rank": 39,
+   "source_file": "mcp_694c6081b4af92cf714debe5.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 48.845
+  },
+  "COHR": {
+   "rank": 40,
+   "source_file": "mcp_114dbbdf75d41e62f82acf93.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 234.88
+  },
+  "TXN": {
+   "rank": 41,
+   "source_file": "mcp_3610abc244bb3e553d2ad68d.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 295.81
+  },
+  "GS": {
+   "rank": 42,
+   "source_file": "mcp_0c30c0f949037adf4e1bd35e.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 879.78
+  },
+  "HOOD": {
+   "rank": 43,
+   "source_file": "mcp_d8f68e9590a910fd82fd04ef.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 72.255
+  },
+  "CSCO": {
+   "rank": 44,
+   "source_file": "mcp_7daa51effa451fedc815fc8f.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 97.7401
+  },
+  "CRM": {
+   "rank": 45,
+   "source_file": "mcp_12d40ee56c76f33245b50e56.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 190.95
+  },
+  "JNJ": {
+   "rank": 46,
+   "source_file": "mcp_0b204ea3bc0aa4f923bcb590.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 266.7766
+  },
+  "KLAC": {
+   "rank": 47,
+   "source_file": "mcp_7680f0ee79f74251314d742c.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 148.69
+  },
+  "NOW": {
+   "rank": 48,
+   "source_file": "mcp_e04381087e0f7e05e265532d.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 92.18
+  },
+  "CVX": {
+   "rank": 49,
+   "source_file": "mcp_bff7b7a52c8a5a298e5c9761.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 206.51
+  },
+  "MA": {
+   "rank": 50,
+   "source_file": "mcp_280a8d596d694e879936aae6.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 633.87
+  },
+  "MDT": {
+   "rank": 51,
+   "source_file": "mcp_a94561dcb0cc868442b6afc4.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 101.04
+  },
+  "BA": {
+   "rank": 52,
+   "source_file": "mcp_e96ab05450502904a68bd6d4.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 163.15
+  },
+  "APP": {
+   "rank": 53,
+   "source_file": "mcp_a3165b242cbb02f1a087a364.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 385
+  },
+  "HD": {
+   "rank": 54,
+   "source_file": "mcp_cece499e708e62905275748c.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 336.115
+  },
+  "KO": {
+   "rank": 55,
+   "source_file": "mcp_3629702bfb5e1e19988cee46.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 95.266
+  },
+  "ADI": {
+   "rank": 56,
+   "source_file": "mcp_5aa7dc29be9d8d8ae881fc7b.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 389.435
+  },
+  "TMO": {
+   "rank": 57,
+   "source_file": "mcp_c22c98755bd94e0f71c5d0dd.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 697.84
+  },
+  "COIN": {
+   "rank": 58,
+   "source_file": "mcp_674239e7f9650b6945b4dcd8.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 113.035
+  },
+  "GE": {
+   "rank": 59,
+   "source_file": "mcp_135b47af1cbc5880c7bc151e.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 327.64
+  },
+  "MCD": {
+   "rank": 60,
+   "source_file": "mcp_210104c5fb85f43cd697fb46.txt",
+   "rows_total": 370,
+   "forming_dropped": [
+    1795102200000
+   ],
+   "signal_bar_last": 1795101300000,
+   "bars_kept": 50,
+   "first_time": 1794931200,
+   "close": 270.295
+  }
+ },
+ "account_context": {
+  "live_read": "UNAVAILABLE - this session exposes no moomoo account/order/sim_trade tools at all (only market-data quote_* tools), so no NAV, position, quota or order-book read was taken; acc_id 5830214 was not touched",
+  "last_committed_book_state_for_reference_only": "cloud/state/runs/2026-11-19/102249_monitor_executor.json (10:22 ET): positions 0, pending_orders 0, broker_total_asset 100041.536, daily/portfolio halted false, close_order_slots 196. Not a live read by this role.",
+  "nav_basis_used_in_sizing": "static_nav_basis 99935 from pam_params.csv (prior-tick convention); broker NAV in the last committed shard was 100041.536 - the gate must rerun against its own fresh snapshot NAV/book"
+ },
+ "convention_notes": [
+  "entry = trigger edge of scan.py entry_zone (short -> zone low, long -> zone high); zone edges already embed one --tick (0.01) beyond the signal-bar extreme",
+  "stop = scan.py --stop-mode bar value; target = --target-rr 2.0 value, measured off the signal-bar CLOSE, so sizing's delivered RR is below nominal 2.0 (reported verbatim, not corrected)",
+  "R2 atr_clamp_threshold 0.29 is a sizing clamp flag, not an entry filter; nothing was vetoed on volatility grounds at this role",
+  "candidates sized in slice rank order; each subsequent call carried --open-name TICKER:NOTIONAL for all earlier passing candidates",
+  "all sizing carries flags=[preliminary_sizing] because no spread was observed; fee-only sizing is never approval",
+  "AAPL sizing additionally flagged degraded_bullet (risk_realized 90.00 of 100.00 intended, qty_floor_shortfall_pct 0.2686)"
+ ],
+ "errors": [],
+ "result": "CANDIDATES",
+ "out_files": [
+  "cloud/state/runs/2026-11-19/1030_scan.json",
+  "cloud/state/runs/2026-11-19/scan_slice_2026-11-19.csv"
+ ]
+}

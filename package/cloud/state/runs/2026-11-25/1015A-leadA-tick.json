@@ -1,0 +1,180 @@
+{
+  "role": "lead-A tick shard (inline scan + inline lp_verify, no gate, no executor, no reconcile)",
+  "tick_label": "1015A",
+  "et_session_date": "2026-11-25",
+  "half": "A",
+  "chain": "AB",
+  "ts_utc": "2026-11-25T15:25:01+00:00",
+  "transport": {
+    "tick_start": "FETCHED e6864550 (prefix recorded from the fetch output; re-used session, --fetch-only)",
+    "risk_cycle": "PUSHED 5902af372b6143c12ab147d83e1fe137f8857535 (risk observation + raw snapshot), then --fetch-only returned FETCHED 5902af372b6143c12ab147d83e1fe137f8857535 - equal, journal record and snapshot present in the clone"
+  },
+  "clock": {
+    "compliance_clock": "scripts/compliance.py --mode clock exit=0 entries_allowed=True reason=entry_window",
+    "now_et_at_book_check": "10:22:31 ET",
+    "entries_stop_et": "1300",
+    "close_out_et": "1345",
+    "hold_overnight": "1",
+    "blackout_at_signal_bar": "False (status open, events [])"
+  },
+  "params_source": "cloud/state/inputs/pam_params.csv in the fetched clone",
+  "params_used": {
+    "books_allowed": "strict",
+    "lp_pool_size": 12,
+    "gate_max_candidates": 5,
+    "scan_kline_num": 370,
+    "scan_slice_size": 120,
+    "entry_order_type": "market",
+    "entry_max_drift_atr": 0.5,
+    "compliance_max_age_seconds": 480,
+    "per_ticker_notional_cap": 35000,
+    "cash_floor": 5000,
+    "pipeline_slots": 5,
+    "slot_pct_nav": 25,
+    "exec_fast_path": "1"
+  },
+  "signal_bar": {
+    "time_key_ms": 1795619700000,
+    "et": "2026-11-25 10:15:00 ET",
+    "epoch_s": 1795619700,
+    "matches_label": true
+  },
+  "slice": {
+    "file": "cloud/state/runs/2026-11-25/scan_slice_2026-11-25.csv",
+    "slice_size": 120,
+    "half_A_names": 60,
+    "names_scanned": 60,
+    "missing_bars": 0,
+    "coverage": "scan_slice: screened 60 / not screened 418 of 478 orderable names",
+    "note": "no pam-scan dispatched - the frozen slice existed and the inline scan covered all 60 names of block A"
+  },
+  "scan": {
+    "stdout_verbatim_lines": [
+      "scan_slice: screened 60 / not screened 418 of 478 orderable names",
+      "  signal_bar=1795619700000 (2026-11-25 10:15:00 ET) scanned=60 missing=0 signals=7 rejected_names=53",
+      "  clock: exit=0 entries_allowed=True reason=entry_window | blackout_at_signal_bar=False (open)"
+    ],
+    "candidate_count": 7,
+    "candidates": [
+      {"ticker": "TSLA", "setup_class": "DR", "side": "long", "entry": "364.09", "zone": "[364.09, 365.71]", "stop": "362.47", "target": "367.55", "qty": 59, "risk": 95.58, "pass": true},
+      {"ticker": "GOOGL", "setup_class": "DR", "side": "long", "entry": "267.7301", "stop": "266.9501", "target": "269.1299", "qty": 93, "risk": 73.46},
+      {"ticker": "GOOG", "setup_class": "DR", "side": "long", "entry": "265.635", "stop": "264.79", "target": "267.46", "qty": 94, "risk": 79.90},
+      {"ticker": "XOM", "setup_class": "DR", "side": "long", "entry": "159.2699", "stop": "158.93", "target": "159.89", "qty": 156, "risk": 53.04},
+      {"ticker": "APP", "setup_class": "DR", "side": "long", "entry": "368.8388", "stop": "365.4775", "target": "376.4225", "qty": 28, "risk": 94.15},
+      {"ticker": "CRM", "setup_class": "DR", "side": "long", "entry": "194.15", "stop": "193.03", "target": "196.3", "qty": 86, "risk": 96.32},
+      {"ticker": "CVX", "setup_class": "DR", "side": "long", "entry": "210.985", "stop": "210.55", "target": "212.27", "qty": 118, "risk": 51.92}
+    ],
+    "files": [
+      "cloud/state/runs/2026-11-25/1015A-scan.json",
+      "cloud/state/runs/2026-11-25/1015A-candidates.json"
+    ]
+  },
+  "htf_frames": {
+    "method": "quote_cur_kline per candidate, daily {ktype 2, num 250, autype 1} and H1 {ktype 9, num 370, autype 1}, no start / no end (history quota -12 workaround kept from 0945A)",
+    "calls": 14,
+    "errors": "none",
+    "lp_verify_frames": "all 7 candidates returned non-zero bars on both frames (no bars=0 re-run needed)"
+  },
+  "lp_verify": {
+    "file": "cloud/state/runs/2026-11-25/1015A-candidates-lp.json",
+    "strict": 0,
+    "loose": 7,
+    "of": 7,
+    "stdout": "0 strict / 7 loose of 7; strict-only: 0 go to the gate, 7 dropped or deferred",
+    "per_name_reason": "no live unbreached low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+    "deferred_not_gated": [
+      {"ticker": "TSLA", "book": "loose", "lp_verified": false, "side": "long"},
+      {"ticker": "GOOGL", "book": "loose", "lp_verified": false, "side": "long"},
+      {"ticker": "GOOG", "book": "loose", "lp_verified": false, "side": "long"},
+      {"ticker": "XOM", "book": "loose", "lp_verified": false, "side": "long"},
+      {"ticker": "APP", "book": "loose", "lp_verified": false, "side": "long"},
+      {"ticker": "CRM", "book": "loose", "lp_verified": false, "side": "long"},
+      {"ticker": "CVX", "book": "loose", "lp_verified": false, "side": "long"}
+    ]
+  },
+  "relay": {
+    "command": "python3 /data/workspace/pam_relay.py tick --half B --chain AB --tick-file /data/workspace/tick_prompt.txt",
+    "when": "immediately after lp_verify returned, before heartbeat / gate / push",
+    "calls": 1,
+    "retried": false,
+    "answer_verbatim": "RELAY PREWARMED <QCA_SESSION_ID> HTTP 200 age_m=26; replacement <QCA_SESSION_ID> setup message HTTP 200",
+    "note": "differs from 0945A (SKIPPED_BUSY): this tick B's session was pre-warmed, so the wake was accepted"
+  },
+  "gate": "not dispatched - lp_verify returned 0 strict candidates for a strict-only book (books_allowed=strict), so the gate list is empty; deferred_not_gated names above were never gated",
+  "executor": "none dispatched",
+  "orders": "no order placed, amended or cancelled this tick",
+  "reconcile": "not dispatched, no order placed; the per-trade pam-watch session owns the existing stops",
+  "book_evidence": {
+    "source": "step-3 sim_trade read plus a fresh compliance --mode book snapshot this tick",
+    "snapshot": "cloud/state/runs/2026-11-25/1015A-book-snapshot.json",
+    "snapshot_sha256": "a7c6596d75058fa4ca94ee090dacb20fec1050b316e93c790080594bdfbe694d",
+    "captured_at": "2026-11-25T15:19:52+00:00",
+    "history_start": "2026-11-24T15:19:52+00:00",
+    "nav": "99383.661",
+    "total_asset": "99383.661",
+    "balance": "94196.904",
+    "open_positions": 3,
+    "open_symbols": ["US.NVDA qty 11 @144.03 mv 1584.33", "US.CRWD qty -9 @196.48 mv -1768.32", "US.TSLA qty 7 @363.145 mv 2542.015"],
+    "pending_orders": 0,
+    "close_order_slots": 200,
+    "history_pages": "2 pages, 50 + 31 rows, has_more false on the last",
+    "valid_until": "2026-11-25T15:27:52+00:00",
+    "risk_record": "cloud/state/risk/risk-0bb41ac5d71879a421665321b458be1c07e36fd84c427daf9f54f493c466f23c.json",
+    "book_flat": false
+  },
+  "compliance_book": {
+    "attempts": 2,
+    "pass": false,
+    "reject_reasons_verbatim": ["risk_state_unavailable: conflicting persisted opening NAV"],
+    "detail": "run 1 against the fresh snapshot, run 2 against the SAME snapshot from the refetched clone after publish (procedure order collect -> publish -> refetch -> check). Both fail closed with the same reason, so this is not a stale-clone artefact.",
+    "initial_capital": "100000",
+    "account_return_since_start_pct": "-0.61633900",
+    "daily_halt": "not tripped (2% band from the session opening NAV not reached; NAV 99383.661 vs initial 100000)",
+    "portfolio_halt": "not latched (5% drawdown peak not reached)",
+    "quota_day": "2026-11-25, executed_orders_lookback 0",
+    "effect": "NO NEW ENTRY is approvable this session regardless of candidate quality - the entry approval cannot pass the book check. The book is NOT called healthy or CLEAN: the risk state is unavailable, which is a fail-closed condition, not a pass.",
+    "census_of_today": {
+      "records_on_2026-11-25": 8,
+      "carrying_opening_nav": [
+        {"captured_at": "2026-11-25T14:36:08+00:00", "opening_nav": "99303.696", "nav": "99303.696", "record": "risk-802c1848f15eeea47...", "origin": "0930A fire (lead A)"},
+        {"captured_at": "2026-11-25T14:40:39+00:00", "opening_nav": "99288.746", "nav": "99288.746", "record": "risk-fb4ca30f4e9890acd...", "origin": "0930B fire (lead B)"}
+      ],
+      "without_opening_nav": [
+        {"captured_at": "2026-11-25T14:53:28+00:00", "nav": "99299.026"},
+        {"captured_at": "2026-11-25T14:57:26+00:00", "nav": "99317.611"},
+        {"captured_at": "2026-11-25T14:59:05+00:00", "nav": "99338.37", "origin": "0945A (lead A)"},
+        {"captured_at": "2026-11-25T15:05:51+00:00", "nav": "99355.024"},
+        {"captured_at": "2026-11-25T15:06:10+00:00", "nav": "99359.876"},
+        {"captured_at": "2026-11-25T15:19:52+00:00", "nav": "99383.661", "origin": "1015A (lead A, this tick)"}
+      ],
+      "total_journal_records": 539,
+      "diagnosis": "two different opening_nav values were persisted for the same session by the two parallel 0930 fires (A 99303.696, B 99288.746); the checker cannot pick a single session baseline, so it fails closed. Journal records are immutable (rule 14) - not repairable by a lead; it needs a bookkeeper decision on which record is the session baseline for 2026-11-25."
+    }
+  },
+  "evidence_integrity_defect": {
+    "severity": "raw-evidence field is not verbatim; no effect on NAV or on any compliance decision",
+    "record": "cloud/state/runs/2026-11-25/0945A-book-snapshot.json (pushed at 14:59:05Z by the 0945A fire of this session)",
+    "finding": "order_id 3309528 (PSX watch-PSX stop monitored market close, side 2, avg_fill_price 237.825) carries price \"285.408\" in the committed snapshot, while the fresh broker answer for the same row read this tick carries price \"198.188\".",
+    "cause": "my own hand transcription of a small broker answer; the earlier 0945A \"correction\" of a stray \"44\" used the wrong value (copied from sibling order 3309522).",
+    "scope": "the other 80 order rows are byte-identical, ids align, 81/81 rows present; cash and positions unaffected",
+    "handling": "reported verbatim and NOT repaired - the journal and pushed snapshots are immutable (rule 14); no rebootstrap, no edit, no delete. Future small-payload saves must be diffed against a re-issued call before writing.",
+    "observation": "this also confirms sim market-order price fields are synthetic bounds around avg_fill_price (x1.2 / /1.2), so a mis-copied price is detectable arithmetically"
+  },
+  "recorded_disagreements": [
+    {
+      "topic": "lp veto vs classify rule",
+      "detail": "books_allowed=strict and lp_verify dropped all 7 scan candidates as loose; the pam-exe-classify rule says an absent HTF liquidity pool downgrades the LABEL, it does not veto the trade. Carried as the params decide (strict-only gate) plus this flag; candidate book and lp_verified values listed above. No gate or executor cited an absent LP as a veto, so no gate-side contradiction this tick."
+    },
+    {
+      "topic": "broker tool names",
+      "detail": "the TICK PROCEDURE's first rule demands bare tool names (quote_cur_kline, sim_trade_cash_info, ...); this session registers them only as mcp__moomoo-mcp__*. Bare names are not callable here, so the registered names were used; the procedure text and the session schema disagree and the script/tool answers are unaffected."
+    },
+    {
+      "topic": "heartbeat template vs reality",
+      "detail": "scripts/tick_heartbeat.py wrote the boilerplate reason \"scan signals 0 of 60 names ... flat book\". Real numbers for 1015A: scan signals 7 of 60, lp strict 0, book NOT flat (US.NVDA, US.CRWD, US.TSLA open). Row left untouched per the documented fix; the truth is this shard. Do not cite the heartbeat row as evidence."
+    }
+  ],
+  "report": "not dispatched as a child: no halt, no flatten flag, no unconfirmed readback and no persistence failure occurred this tick, and the two bookkeeper-relevant facts above are already in pushed evidence (this shard + 1015A-book-snapshot.json + the risk record), so the EOD pam_ledger.py --fold of the session shards carries them. Escalation candidate for the next pam-4-report run: (1) the conflicting persisted opening NAV that blocks entries for the whole 2026-11-25 session, and (2) the non-verbatim price field in the immutable 0945A snapshot.",
+  "heartbeat": "cloud/state/runs/2026-11-25/1015A_heartbeat.csv (one row, signal_bar 1795619700; template reason text contradicts reality - see recorded_disagreements)",
+  "outcome": "tick complete: 60/60 names scanned, 7 signals, 0 strict candidates after lp_verify, gate/executor/reconcile not dispatched, no order, risk observation persisted and pushed, entries blocked session-wide by an unavailable risk state (fail closed)"
+}

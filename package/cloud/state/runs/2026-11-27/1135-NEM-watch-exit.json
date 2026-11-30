@@ -1,0 +1,101 @@
+{
+ "action": "exit",
+ "mode": "WATCH",
+ "symbol": "US.NEM",
+ "direction": "short",
+ "entry_fill": "105.352",
+ "open_qty_before": 200,
+ "residual_after": "0 (pstn_type 0, realized -40.60)",
+ "session_id": "<QCA_SESSION_ID>",
+ "tick_label": "1135-NEM-watch-exit",
+ "breach_detection": {
+  "driver": "stop_trigger_breach",
+  "trigger": "105.58",
+  "target": "104.2",
+  "target_reached": false,
+  "at_or_through": true,
+  "source": "quote_cur_kline US.NEM ktype=1: bar time_key 1795796880000 (11:28:00 ET) high_price 105.59 >= trigger; spot quote_stock_quote polls printed 105.40-105.56 before the switch",
+  "market_snapshot_confirm": {
+   "last_price": "105.4",
+   "bid": "105.33",
+   "ask": "105.50",
+   "update_time": 1795797202005
+  },
+  "clock": {
+   "close_out_et": "1245",
+   "flatten_due_at_check": false,
+   "reason": "entry_window"
+  },
+  "n50_directive": {
+   "mode": "none",
+   "close_all_positions": false,
+   "deadline_flatten_applies": true,
+   "exits_never_blocked": true,
+   "suppress_unmanaged_position_close": false
+  }
+ },
+ "race_check": {
+  "history_windowed": "time_begin 1795755600000000, 10 rows, has_more false",
+  "nem_close_pending_or_recent": false,
+  "entry_order": "3315172 status 5 (cancelled, 200 filled)"
+ },
+ "pre_close_chain": {
+  "snapshot": "/data/out/cloud/state/runs/2026-11-27/1133-NEM-watch-snapshot.json",
+  "captured_at": "2026-11-27T16:32:15Z",
+  "snapshot_sha256": "edc36ea7833a340394209182e14ffc2635e90514d31b790ffd14a38a6e03cf54",
+  "observation_sha256": "5e15dec1752f574752af920507b746489f0f2951f1677609c4c0af07fbd66f49",
+  "first_run": "exit 2 risk_observation_not_persisted, close_order_slots 191",
+  "push": "PUSHED 956072c9",
+  "refetch": "FETCHED 956072c9 remote equal",
+  "recheck": "pass=true persisted=true slots 191 valid_until 16:40:15Z",
+  "nav_before_close": "99361.185"
+ },
+ "order": {
+  "close_order_id": "3315365",
+  "side": "buy (close short)",
+  "qty": "200",
+  "order_type": 3,
+  "price_sent": null,
+  "order_trade_time_type": 1,
+  "ret_code": 0,
+  "ret_msg": "success",
+  "create_time_us": 1795797281000000,
+  "update_time_us": 1795797285000000,
+  "status": 4,
+  "status_text": "FILLED",
+  "cum_qty": "200",
+  "avg_fill_price": "105.555"
+ },
+ "exit_reason": "stop",
+ "exit_price": "105.555",
+ "gross_pnl": "-40.60",
+ "post_exit_chain": {
+  "snapshot": "cloud/state/runs/2026-11-27/1135-NEM-postexit-snapshot.json",
+  "captured_at": "2026-11-27T16:33:50Z",
+  "push": "PUSHED bbd121ce",
+  "refetch": "FETCHED bbd121ce",
+  "recheck": "pass=true persisted=true close_order_slots 190 pending_orders 0",
+  "nav_after_close": "99314.08",
+  "open_symbols": [
+   "US.COST",
+   "US.LIN",
+   "US.NFLX"
+  ]
+ },
+ "protection": {
+  "open_qty": "-200 -> 0",
+  "stop_trigger": "105.58",
+  "stop_mechanism": "watch_session",
+  "target_order_id": null,
+  "sibling_cancelled": "none rested",
+  "canonical_record": "cloud/state/protection/US_NEM.json closed via protection.py close --reason stop --session-id <QCA_SESSION_ID>",
+  "book_after": "NEM qty 0, pstn_type 0, today_turnover -40.6",
+  "verified": true
+ },
+ "notes": [
+  "exit_reason stop: this pam-watch session detected the breach (1-min bar high through the trigger) and submitted the market close; the 105.58 level traded, so this is a monitored stop, not a flatten (N91)",
+  "no entry, target or stop leg was filed this session; the only order sent is the market close 3315365",
+  "date-specific close_out deadline today is 12:45 ET; the stop fired at 11:34:41 ET, well before it",
+  "fallback monitor schedule <QCA_SCHEDULE_ID> paused at watch=DONE (COST/LIN/NFLX each own pam-watch sessions per their shards)"
+ ]
+}

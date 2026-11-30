@@ -1,0 +1,72 @@
+{
+ "role": "pam-3-executor/WATCH",
+ "session_id": "<QCA_SESSION_ID>",
+ "symbol": "US.NVDA",
+ "date_et": "2026-11-24",
+ "cycle": 180,
+ "written_at_et": "2026-11-24T13:03:42",
+ "protection": {
+  "open_qty": 11,
+  "stop_trigger": "142.63",
+  "stop_mechanism": "watch_session",
+  "target_order_id": null,
+  "sibling_cancelled": null,
+  "handed_off_at_et": null,
+  "book_after": "sim_trade_position_list 12:26 ET: NVDA long 11 @164.715 (qty_avbl 11); CRWD short 9; TSLA long 7",
+  "verified": true,
+  "target_price": "212.92"
+ },
+ "levels": {
+  "last_quotes": [
+   {
+    "et": "1215",
+    "px": 153.33
+   },
+   {
+    "et": "1222",
+    "px": 152.675
+   },
+   {
+    "et": "1229",
+    "px": 152.545
+   },
+   {
+    "et": "1236",
+    "px": 153.34
+   },
+   {
+    "et": "1243",
+    "px": 153.715
+   },
+   {
+    "et": "1250",
+    "px": 153.065
+   },
+   {
+    "et": "1257",
+    "px": 153.47
+   },
+   {
+    "et": "1302",
+    "px": 153.41
+   }
+  ],
+  "stop_trigger": "142.63",
+  "proximity_full_cycle": "<=143.058",
+  "target_price": "212.92",
+  "min_distance_to_stop_pct": 7.2,
+  "breach": false
+ },
+ "checks": {
+  "clock": "--mode clock at 12:19, 12:36, 12:57 ET: close_out_et 1545, entries_allowed true, flatten_due false, hold_overnight true, blackout status open (entries_blocked false)",
+  "journal": "--mode book on newest committed sibling snapshot: watch-crwd-c125 (17:19Z) -> stale_or_future reject at 12:29 ET (no fresh observation at that moment); watch-tsla-c10 (17:43:40Z) -> pass=true close_order_slots=200 observation_persisted=true daily_halted=false flatten_required=false",
+  "protection_match": "protection.py match --position US.NVDA:11 -> COVERED stop 142.63 target 212.92 target_order_id null",
+  "own_published_observation": "w101057-nvda-watch (15:10:50Z, commit 175bdb06) remains this session's own published chain; sibling watch sessions keep the journal fresh every few minutes; this session re-runs the full chain before any close"
+ },
+ "actions": [
+  "No order placed or cancelled this period; NVDA long 11 remains protected by this watch session (stop 142.63 / target 212.92, watcher-only exits per N125).",
+  "pam_relay.py watch-start --symbol US.TSLA -> 'WATCH STARTED <QCA_SESSION_ID> first message HTTP 200' at ~12:30 ET: US.TSLA had a protection record (long 7, stop 354.97, target 454.33, opened 2026-11-23) and an open broker position but NO live watcher, and the fallback pam-monitor schedule is PAUSED (status confirmed via forward API, token never printed); last observation of any kind was 15:39Z, so the journal was stale too. Starting the per-trade watcher restored both. No TSLA order was touched by this session.",
+  "Flagged for pam-monitor/pam-reconcile (not this symbol's owner, not acted on): protection records US_GOOG, US_LOW, US_PSX, US_DELL, US_NXPI, US_WMT are open while the 12:26 ET position list shows no such broker positions - stale records per MONITOR step 3; and <QCA_SCHEDULE_ID> remains paused while NVDA/CRWD/TSLA are open."
+ ],
+ "next": "Continue 60s quote cycles vs stop 142.63 (full cycle at <=143.058) and target 212.92; clock every ~10 cycles; sibling-journal verification every ~15 cycles; on breach read history first (skip if a close is pending or filled within 5 min), then full MONITOR step-1 chain, verify close_order_slots>=1, market-close only the residual 11, publish post-exit NAV, protection.py close --reason stop|target --session-id <QCA_SESSION_ID>, push, then watch=DONE <reason> on a proven-flat NVDA book."
+}

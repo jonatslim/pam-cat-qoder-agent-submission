@@ -1,0 +1,71 @@
+{
+  "role": "pam-3-executor",
+  "mode": "MONITOR",
+  "action": "CLEAN",
+  "decided_at_et": "2026-11-19T11:27:02-05:00",
+  "account": {"acc_id": "5830214", "market": 100, "family": "sim_trade_*"},
+  "clock": {
+    "script": "python3 scripts/compliance.py --mode clock",
+    "session_date_et": "2026-11-19",
+    "now_et": "2026-11-19T11:24:20.721016-05:00",
+    "entries_allowed": true,
+    "entries_stop_et": "1530",
+    "close_out_et": "1545",
+    "flatten_due": false,
+    "blackout_status": "open",
+    "reason": "entry_window"
+  },
+  "book": {
+    "positions": "empty (sim_trade_position_list ret_code 0, data.positions [])",
+    "resting_orders": "none - all 20 history rows in ONE page (pagination.has_more=false) are status 4 filled or 5 cancelled; newest create_time 1795098362000000 = order 3301097, cancelled probe",
+    "cash_total_asset": "100041.536",
+    "max_power_long": "200083.072",
+    "close_order_slots": 196,
+    "open_qty": 0
+  },
+  "risk": {
+    "opening_nav_frozen": "100041.536",
+    "daily_halted": false,
+    "daily_loss_fraction": "0",
+    "daily_net_pnl": "0.000",
+    "portfolio_halted": false,
+    "portfolio_peak_nav": "100041.536",
+    "portfolio_drawdown_fraction": "0",
+    "flatten_required": false,
+    "observation_persisted": true,
+    "observation_sha256": "268659efd744b41e6cb6d940c69178f9b6676a64c5c37bcc7a0bbdf01db034f8"
+  },
+  "evidence": {
+    "captured_at": "2026-11-19T16:26:35+00:00",
+    "history_start": "2026-11-18T15:26:35+00:00 (computed captured_at-25h; actual query time_begin 1794859560000000 = 2026-11-16T16:26Z, time_end 1795107000000000; 20 rows, one page, has_more=false)",
+    "snapshot": "cloud/state/runs/2026-11-19/20261119-162635-m-book-snapshot.json",
+    "risk_observation": "cloud/state/risk/risk-268659efd744b41e6cb6d940c69178f9b6676a64c5c37bcc7a0bbdf01db034f8.json",
+    "attempts": 1,
+    "reuse": "order rows/cash/positions rebuilt programmatically from committed prior blob 20261119-162137-m-book-snapshot.json and asserted equal to the fresh 16:26:35Z reads on (order_id,status,cum_qty) as a SET, row count 20, max(create_time), all-terminal statuses, epoch-year sanity, cash total_asset 100041.536 and empty positions; prior-blob page objects kept whole including ret_code/ret_msg/pagination",
+    "post_publish_check": {
+      "exit": 0,
+      "pass": true,
+      "observation_persisted": true,
+      "valid_until": "2026-11-19T16:27:35+00:00",
+      "check_at_utc": "2026-11-19T16:27:02+00:00 (27s into the 60s window)",
+      "pushed": "cb3ff840599366ade29f0c0168bd679657929b22",
+      "fetched": "cb3ff840599366ade29f0c0168bd679657929b22",
+      "remote_sha_equal": true
+    }
+  },
+  "protection": {
+    "open_qty": 0,
+    "stop_trigger": null,
+    "stop_mechanism": "none",
+    "target_order_id": null,
+    "sibling_cancelled": null,
+    "handed_off_at_et": null,
+    "book_after": "{\"ret_code\":0,\"ret_msg\":\"success\",\"data\":{\"positions\":[]}}",
+    "verified": true,
+    "shard_scan": "no open position exists, so no protection record is required; prior ticks' shards (161605, 162137) also recorded open_qty 0 / stop_mechanism none"
+  },
+  "orders_submitted": [],
+  "orders_cancelled": [],
+  "friction_estimate": {"note": "no position, no open risk; friction estimates are script-derived assumptions, not verified broker fees"},
+  "decision": "monitor=CLEAN open=0 resting=0 halt=none. No entries, no target legs, no closes and no loop/sleep in MONITOR mode. Next watching belongs to the one-minute clock."
+}

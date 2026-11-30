@@ -1,0 +1,116 @@
+{
+ "session_id": "pam-watch-2026-11-20-NXPI",
+ "role": "pam-watch",
+ "mode": "WATCH",
+ "symbol": "US.NXPI",
+ "date_et": "2026-11-20",
+ "protection_record": "cloud/state/protection/US_NXPI.json",
+ "stop_trigger": "240.46",
+ "target_price": "244.82",
+ "direction": "long",
+ "entry": {
+  "order_id": "3306612",
+  "qty": 67,
+  "fill": "241.791"
+ },
+ "exit": {
+  "action": "stop",
+  "exit_reason": "stop",
+  "order_id": "3306655",
+  "order_type": "market",
+  "qty": 67,
+  "fill": "240.491",
+  "status": 4,
+  "placed_et": "15:07:03",
+  "filled_et": "15:07:12",
+  "gross_realized": "-87.10",
+  "broker_position_turnover": "-87.1",
+  "friction_estimate": "market close filled 240.491 vs trigger 240.46 (-0.031/sh, ~-2.08 gross on 67); checker friction estimate only, not verified fees",
+  "mechanism": "watch session read quote_stock_quote last_price 240.46 at 15:06 ET, AT the recorded stop_trigger; no close-side limit filed; no sibling target leg existed (target_order_id null)"
+ },
+ "watcher_cycles": [
+  {
+   "cycle": 1,
+   "et": "14:56",
+   "type": "full",
+   "price": "242.385",
+   "state": "healthy"
+  },
+  {
+   "cycle": 2,
+   "et": "14:58",
+   "type": "price",
+   "price": "242.3375",
+   "state": "healthy"
+  },
+  {
+   "cycle": 3,
+   "et": "14:59",
+   "type": "price",
+   "price": "241.74",
+   "state": "healthy"
+  },
+  {
+   "cycle": 4,
+   "et": "15:00",
+   "type": "full",
+   "price": "241.37",
+   "state": "healthy (0.38% above stop)"
+  },
+  {
+   "cycle": 5,
+   "et": "15:01",
+   "type": "full+risk-chain",
+   "price": "241.625",
+   "state": "book pass=true observation_persisted=true close_order_slots=181 override=none",
+   "snapshot": "cloud/state/runs/2026-11-20/watch-us-nxpi-c5-book-snapshot.json",
+   "snapshot_sha256": "60ffca4f623bcc1ef3458445cbac276a10f4f2a60701981b392fc05696af1143",
+   "pushed": "7d1a3299bbf6dc2b00e6e7e994204b9bf4a6f54a"
+  },
+  {
+   "cycle": 6,
+   "et": "15:06",
+   "type": "price",
+   "price": "240.46",
+   "state": "STOP BREACHED (at trigger)"
+  }
+ ],
+ "book_after": "sim_trade_position_list 15:07:30: US.NXPI qty 0 qty_avbl 0 realized -87.1; only open book US.INTC 326 (other watcher)",
+ "protection": {
+  "open_qty": 0,
+  "stop_trigger": "240.46",
+  "stop_mechanism": "watch_session",
+  "target_order_id": null,
+  "sibling_cancelled": null,
+  "handed_off_at_et": null,
+  "book_after": "NXPI qty 0; INTC 326 open",
+  "verified": true
+ },
+ "post_exit_book_check": {
+  "pass": false,
+  "reject_reasons": [
+   "risk_observation_not_persisted"
+  ],
+  "nav": "99736.036",
+  "close_order_slots": 180,
+  "peak": "100055.702",
+  "flatten_required": false,
+  "snapshot": "/data/out/cloud/state/runs/2026-11-20/watch-us-nxpi-exit-book-snapshot.json",
+  "snapshot_sha256": "4ae35cac7ae614c91af44d6dfe4ff76ee4dafbbca9576ae5bac3b7abdf9d29e5",
+  "risk_record_path": "/data/out/cloud/state/risk/risk-3f1a7cc9b8ac49621d68e034868f6afb5a07578592e2e1f9c0418bf5a3e31fda.json",
+  "note": "pass=false is only risk_observation_not_persisted; publish+refetch recheck follows in the next commit"
+ },
+ "evidence": {
+  "snapshot_path": "cloud/state/runs/2026-11-20/watch-us-nxpi-exit-book-snapshot.json",
+  "snapshot_sha256": "4ae35cac7ae614c91af44d6dfe4ff76ee4dafbbca9576ae5bac3b7abdf9d29e5",
+  "raw_payloads": "/tmp/nxpost/{cash,positions,orders}.json (verbatim broker answers)",
+  "decision_log_row": "see pam-log row for 3306655"
+ },
+ "watch": "DONE stop",
+ "final_flat_read": {
+  "positions": "sim_trade_position_list 15:07:30 ET: US.NXPI qty 0, qty_avbl 0, realized -87.1",
+  "history": "sim_trade_history_order_list page_size 50 has_more=false, 47 rows; NXPI rows 3306612 and 3306655 both status 4 (terminal); no live order on the book for NXPI",
+  "book_recheck": "--mode book on the refetched clone: pass=true observation_persisted=true flatten_required=false nav 99736.036",
+  "intc_check": "pam_relay watch-start --symbol US.INTC printed WATCH ALREADY <QCA_SESSION_ID> status=running, so the fallback monitor pause leaves no position unprotected"
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "role": "pam-2-lead",
+ "half": "B",
+ "tick_label": "1430B",
+ "et_session_date": "2026-11-24",
+ "signal_bar_time_key_ms": 1795548600000,
+ "signal_bar_et": "2026-11-24 14:30:00 ET",
+ "ts_utc": "2026-11-24T19:42:03Z",
+ "fetched_sha": "8b4ec8da740b0032c0f43fe30b0e098f06031c89",
+ "clock": {
+  "entries_allowed": true,
+  "reason": "entry_window",
+  "blackout_status": "open",
+  "flatten_due": false,
+  "now_et": "2026-11-24T14:36:28-05:00"
+ },
+ "scan": {
+  "names_scanned": 60,
+  "missing": 0,
+  "signals": 2,
+  "reject_breakdown": {
+   "current_bar_is_not_an_EXE_sign": 26,
+   "no_setup_pattern_completed": 32,
+   "scan_signals": 2
+  },
+  "shard": "cloud/state/runs/2026-11-24/1430B-scan.json",
+  "note": "first pass hit the shared-login quote throttle: 30 of 60 quote_cur_kline calls returned ret_code=-11 rate limit exceeded; repaired in two rounds (35 s / 32 s backoff) to scanned=60 missing=0 before classifying"
+ },
+ "candidates": [
+  {
+   "symbol": "US.GLW",
+   "direction": "short",
+   "setup_class": "FS-continuation",
+   "entry": 102.0175,
+   "stop": 102.27,
+   "target": 101.37,
+   "qty": 244,
+   "risk": 63.44,
+   "lp_verified": "loose"
+  },
+  {
+   "symbol": "US.TTWO",
+   "direction": "long",
+   "setup_class": "FS-continuation",
+   "entry": 223.0,
+   "stop": 222.49,
+   "target": 223.97,
+   "qty": 112,
+   "risk": 57.12,
+   "lp_verified": "loose"
+  }
+ ],
+ "lp_verify": {
+  "out": "cloud/state/runs/2026-11-24/1430B-candidates-lp.json",
+  "strict": 0,
+  "loose": 2,
+  "reasons": {
+   "GLW": "no live unbreached high swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+   "TTWO": "no live unbreached low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it"
+  },
+  "books_allowed": "strict"
+ },
+ "gate": "not dispatched - books_allowed=strict and lp_verify returned 0 strict candidates; the 2 loose names are deferred_not_gated and are never gated under strict-only",
+ "executor": "not dispatched - no candidate reached the gate",
+ "reconcile": "not dispatched - no order placed or amended this tick; watcher sessions own the existing stops",
+ "report": "not dispatched, empty-candidate tick, heartbeat row folded by the next report stage",
+ "book": {
+  "flat": false,
+  "open_symbols": [
+   "US.CRWD",
+   "US.NVDA",
+   "US.TSLA"
+  ],
+  "pending_orders": 0,
+  "evidence": "own step-3 read plus lead's book snapshot; positions non-empty (NVDA +11, CRWD -9, TSLA +7, TTWO qty 0), every history row in the 24 h window terminal (status 4 or 5)",
+  "snapshot": "cloud/state/runs/2026-11-24/1430B-book-snapshot.json",
+  "captured_at": "2026-11-24T19:40:55.970491+00:00",
+  "nav": "99570.052",
+  "opening_nav": "99562.854",
+  "snapshot_sha256": "11dba14dcadecbbe9db65836e6720233a55c3896f77095173d306f570b0779be",
+  "risk_record": "cloud/state/risk/risk-499dc044741b80f4fb9712018477538f85d16a0f61ff9016b16d29f03b796fb6.json",
+  "book_check": {
+   "first_run_pass": false,
+   "first_run_reject": "risk_observation_not_persisted",
+   "after_publish_refetch_pass": true,
+   "observation_persisted": true,
+   "daily_halted": false,
+   "portfolio_halted": false,
+   "flatten_required": false,
+   "entry_allowed": true,
+   "daily_net_pnl": "7.198",
+   "valid_until": "2026-11-24T19:48:55.970491+00:00"
+  },
+  "note": "book pass=true is an observation check on a book this tick did not trade; it is not a candidate approval and no entry was available for it"
+ },
+ "disagreements": "none recorded; both scan signals were dropped by lp_verify as loose under books_allowed=strict, which is the configured selector, not a confluence veto dispute",
+ "persistence": {
+  "push": "PUSHED 8b4ec8da740b0032c0f43fe30b0e098f06031c89 for the risk observation + book snapshot; refetch FETCHED 8b4ec8da = remote",
+  "final_push": "see below"
+ },
+ "heartbeat_note": "tick_heartbeat.py writes template reason text (book=loose, 'flat book', 'scan signals 0'); this tick's real state is books_allowed=strict, 2 scan signals dropped to 0 strict by lp_verify, and a NON-flat book (NVDA +11, CRWD -9, TSLA +7). The shard fields, not the boilerplate, are the evidence for the fold."
+}

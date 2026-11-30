@@ -1,0 +1,115 @@
+{
+ "label": "1115A-COST",
+ "session_date": "2026-11-27",
+ "role": "pam-3-executor",
+ "symbol": "US.COST",
+ "clock_et": "2026-11-27T16:32:50.490555+00:00",
+ "gate_prescreen": {
+  "verdict": "dispatch_ready",
+  "valid_until": "2026-11-27T16:30:15.640170+00:00",
+  "tickers": [
+   "US.COST"
+  ],
+  "source": "/data/out/cloud/state/runs/2026-11-27/1115A-handoff.json",
+  "snapshot_sha256": "fdb5678692d9750f9bb014db19ac9c1d2a4e3634adb2ea13025b27e9ae04e652"
+ },
+ "fast_path": {
+  "command": "scripts/exec_fast.py",
+  "verdict": "PLACE",
+  "drift_atr": 1.3775,
+  "collar_atr20": 1.7449,
+  "approved_valid_until": "2026-11-27T16:30:15.640170+00:00",
+  "f1_reads": {
+   "position_qty": 0,
+   "resting_orders_cost": 0,
+   "best_bid": 1093.89,
+   "max_sell_short_qty": 122,
+   "et_time": "11:26:58"
+  },
+  "authority": "executor fast-path pre-order check on my own live reads; gate PASS was advisory only"
+ },
+ "entry_basis": {
+  "mode": "market",
+  "planned_entry": "1095.2675",
+  "reference_price": "1094.97",
+  "estimated_fill": "1094.97",
+  "drift_atr": 1.3775,
+  "entry_max_drift_atr": 1.7449,
+  "price_sent": null
+ },
+ "order": {
+  "order_id": "3315352",
+  "create_time_us": 1795796844000000,
+  "create_time_utc": "2026-11-27T16:27:24Z",
+  "side": "SELL",
+  "qty": "22",
+  "order_type": 3,
+  "order_trade_time_type": 1,
+  "status": 4,
+  "cum_qty": "22",
+  "avg_fill_price": "1093.93",
+  "market_price_at_order_bid": 1093.89,
+  "market_order_price_of": {
+   "fill_minus_reference": -1.0399999999999636,
+   "fill_minus_planned_entry": -1.3374999999998636
+  }
+ },
+ "position_after_readback": "COST qty -22, qty_avbl -22, cost_price 1093.93",
+ "book_after_cash": {
+  "total_asset": "99345.35",
+  "balance": "65711.912",
+  "mv": "-56055.73"
+ },
+ "protection": {
+  "open_qty": 22,
+  "direction": "short",
+  "stop_trigger": "1096.08",
+  "target_price": "1093.27",
+  "stop_mechanism": "watch_session",
+  "watch_start_line": "WATCH STARTED <QCA_SESSION_ID> first message HTTP 200",
+  "target_order_id": null,
+  "sibling_cancelled": null,
+  "handed_off_at_et": "11:28:35",
+  "canonical_record": "cloud/state/protection/US_COST.json pushed PUSHED 8369156846ace050528658382d31b03fdf9172c5",
+  "book_after": "sim_trade_position_list: COST -22 @1093.93",
+  "verified": true
+ },
+ "recheck": {
+  "verdict": "not_run",
+  "reason_codes": [
+   "recheck_budget_exhausted",
+   "hand_saved_payload_defect",
+   "quote_staleness_at_decide"
+  ],
+  "detail": "gate_batch --phase plan succeeded (exec-1115A-COST-plan.json, captured_at 2026-11-27T16:28:58Z); all 6 planned calls were issued and saved to /tmp/exec/1115A-COST/. The saved batch was then DISCARDED, not decided: (a) I detected a transcription defect in 04_quote_market_snapshot.json (COST after_price recorded 1090.7182 vs the venue's 1088.08), and publishing it would have written false raw data into the immutable risk journal (rule 14); (b) exec guard budget 240 s from 16:28:58 expires 16:32:58Z, and quotes taken 16:29:24-16:29:29Z already exceed the 60 s freshness bound at the only feasible decide time. Per the fast-path contract the recheck is a FLAG only: no unwind, no retry, no second entry. signal_bar recovered from exec-1115A-COST-plan.json candidate (1795796100000 ms = 11:15 ET label).",
+  "disagreement_with_fast_path": "none known - the recheck did not complete; nothing was contradicted"
+ },
+ "evidence_paths": {
+  "guard": "/data/out/2026-11-27/exec-1115A-COST.guard.json",
+  "plan": "/data/out/cloud/state/runs/2026-11-27/exec-1115A-COST-plan.json",
+  "post_entry_reads": "inline in this session transcript (cash/positions/ALL history pages, has_more=false on the 24 h window)",
+  "discarded_batch": "/tmp/exec/1115A-COST (deleted, never published)"
+ },
+ "signal_bar_epoch_seconds": 1795796100,
+ "signal_bar_time_key_ms": 1795796100000,
+ "candidate_rationale_flags": [
+  "preliminary_sizing",
+  "degraded_bullet"
+ ],
+ "clock_verdict_after_fill": {
+  "entries_allowed": true,
+  "entries_stop_et": "1245",
+  "close_out_et": "1245",
+  "flatten_due": false,
+  "blackout": {
+   "status": "open",
+   "entries_blocked": false,
+   "events": [],
+   "min_stars": 3,
+   "window_minutes": 15
+  },
+  "checked_at_et": "2026-11-27T11:32:50-05:00",
+  "source": "compliance.py --mode clock"
+ },
+ "post_entry_observation_gap": "Post-entry risk observation was NOT published by this executor: the only batch available was the discarded defective one and the exec guard expired at 16:32:58Z. Covered by pam-watch <QCA_SESSION_ID> (every-5th-cycle book chain) and the lead's tick/reconcile record."
+}

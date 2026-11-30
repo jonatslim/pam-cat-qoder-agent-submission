@@ -1,0 +1,154 @@
+{
+  "role": "lead",
+  "half": "B",
+  "label": "1000B",
+  "date": "2026-11-24",
+  "tick_end_utc": "2026-11-24T15:33:30Z",
+  "transport": {
+    "fetched_sha_start": "eabaf889b4afd65800e181ed331af08fa20affb2",
+    "remote_sha_seen_from_children": "2469a13c26a02d694b1d09d5604b9e40c2919e0f"
+  },
+  "clock": {
+    "entry_window": "OPEN (09:30-15:30 ET, compliance --mode clock pass)",
+    "hold_overnight": 1,
+    "event_blackout": "none"
+  },
+  "label_vs_signal_bar_discrepancy": {
+    "tick_label": "1000B (from wait_bar_close.py --half B, bar ending 10:00 ET)",
+    "scan_signal_bar_epoch_ms": 1795533300000,
+    "scan_signal_bar_et": "2026-11-24 10:15:00 ET",
+    "note": "RECORDED, not resolved: the kline rounds took ~7 minutes after the 10:12 wait, so the tape advanced one bar before scan_slice ran. The scripts evaluated the bar the broker returned; no re-derivation, no re-sleep."
+  },
+  "params_used": {
+    "books_allowed": "strict",
+    "scan_slice_size": 120,
+    "scan_kline_num": 370,
+    "lp_pool_size": 20,
+    "pipeline_slots": 5,
+    "slot_pct_nav": 25,
+    "entry_order_type": "market",
+    "entry_max_drift_atr": 0.5,
+    "compliance_max_age_seconds": 480,
+    "sim_account_id": 5830214,
+    "market": 100
+  },
+  "slice": {
+    "file": "cloud/state/runs/2026-11-24/scan_slice_2026-11-24.csv",
+    "half_B_names": 60,
+    "names_source": "scan_slice.py --half B --print-names"
+  },
+  "data_calls": {
+    "m15_klines": "60 calls (ktype 7, num 370, autype 1) in 4 rounds of 15 with 28 s backoff",
+    "throttled": 0,
+    "htf_calls": "32 quote_cur_kline (daily num 250 + H1 num 370) in 2 rounds of 16, 0 failures",
+    "note": "bare tool names, market/num as numbers; no account_* or crypto_* call was made all tick"
+  },
+  "book": {
+    "flat": false,
+    "positions": [
+      {"symbol": "US.NVDA", "qty": 11, "cost": 164.715, "cur": 153.554},
+      {"symbol": "US.CRWD", "qty": -9, "cost": 205.54, "cur": 210.45},
+      {"symbol": "US.TSLA", "qty": 7, "cost": 388.46, "cur": 381.1}
+    ],
+    "resting_orders": 0,
+    "history": "27 rows, all terminal (status 4/5), has_more false",
+    "cash": {"total_asset": 99484.282, "balance": 93990.893, "max_power_long": 192338.745},
+    "held_passed_to_gate_plan": "US.CRWD,US.TSLA,US.NVDA"
+  },
+  "scan": {
+    "command": "scan_slice.py --tick 1000B-scan --date 2026-11-24 --half B --slice-file ... --out /data/out/.../1000B-scan.json --candidates-out /data/out/.../1000B-candidates.json",
+    "scanned": 60,
+    "missing": 0,
+    "signals": 16,
+    "rejected_names": 44,
+    "clean_tape": true
+  },
+  "lp_verify": {
+    "strict": 2,
+    "loose": 14,
+    "strict_names": [
+      {"symbol": "US.DHR", "lp_level": 230.78, "frame": "H1", "dist": 0.8068},
+      {"symbol": "US.RTX", "lp_level": 196.78, "frame": "H1", "dist": 0.0}
+    ],
+    "deferred_not_gated": 14,
+    "note": "books_allowed=strict: the 14 loose names were never gated"
+  },
+  "gate": {
+    "plan": "1000B-plan.json, captured_at 2026-11-24T15:21:06.023148+00:00, plan_sha256 c258624adc5c03ee24d18ede84e68126403fd5573e2ab4b996c1b556281431f3, 8 broker calls",
+    "payload_handling": "all 8 small broker answers hand-saved verbatim to /tmp/gate/01..08 (harness does not persist sub-100 KB payloads); max_buy_sell files named by ticker",
+    "decide": {
+      "dispatch_ready": true,
+      "candidates": 2,
+      "compliance_pass": 2,
+      "dispatchable": 2,
+      "displaced": 0,
+      "evidence_not_persisted": 0,
+      "expired_at_check": 0,
+      "orders_placed_by_gate": 0,
+      "verdicts": [
+        "PASS approved_order US.DHR x64 at 229.14, valid_until 2026-11-24T15:29:06.023148+00:00; the gate places nothing",
+        "PASS approved_order US.RTX x95 at 196.42, valid_until 2026-11-24T15:29:06.023148+00:00"
+      ]
+    }
+  },
+  "executors": {
+    "dispatch": "one pam-3-executor per approved symbol, both same turn, fast path",
+    "US.DHR": {
+      "verdict": "REFUSE",
+      "reason": "entry_drift_beyond_collar",
+      "drift": 0.9801,
+      "collar_atr20": 0.74055,
+      "live_bid": 228.87,
+      "planned_entry": 229.8501,
+      "max_sell_short_qty": 700,
+      "position_before": 0,
+      "resting_before": 0,
+      "order_placed": false,
+      "verified": false,
+      "shard": "cloud/state/runs/2026-11-24/1000B-DHR_exec.json",
+      "reject_row": "cloud/state/runs/2026-11-24/1000B-DHR-tick.csv",
+      "pushed_sha": "f1e2281b88cc568344c59edebd90a23c897947fa"
+    },
+    "US.RTX": {
+      "verdict": "REFUSE",
+      "reason": "entry_drift_beyond_collar",
+      "drift": 1.4267,
+      "collar_atr20": 0.44265,
+      "live_bid": 195.35,
+      "planned_entry": 196.7767,
+      "max_sell_short_qty": 820,
+      "position_before": 0,
+      "resting_before": 0,
+      "order_placed": false,
+      "verified": true,
+      "shard": "cloud/state/runs/2026-11-24/1000B-RTX_executor.json",
+      "reject_row": "cloud/state/runs/2026-11-24/1000B-RTX-executor.csv",
+      "pushed_sha": "fe6dcea49d7d16c9fa7632ec434712dcac284296 / 2469a13c26a02d694b1d09d5604b9e40c2919e0f"
+    }
+  },
+  "stage_disagreement_recorded": {
+    "what": "gate PASSed both candidates against evidence captured 15:21:06Z; ~6 minutes later both executors' own live quotes tripped the direction-blind entry_max_drift_atr=0.5 collar, so exec_fast.py refused. In both cases price had moved FAVOURABLY for the short (DHR 229.14->228.87, RTX 196.42->195.35) and the collar still tripped, because it measures |ref - planned_entry| regardless of sign.",
+    "disposition": "the script's answer wins: no trade, and nothing was re-gated, re-sized or re-approved to chase the fills (rule: never change the candidate to evade a compliance rejection)",
+    "classification": "entry_drift_beyond_collar appears in none of dashboard.py's strategy/infrastructure/broker lists, so both reject rows carry it bare and UNCLASSIFIED - both executors said so; flagged for the EOD review rather than classified here",
+    "root_cause_candidate_for_review": "stage latency, not market: the collar is measured against the gate's planned_entry from a capture that is already minutes old by the time an executor quotes the tape; with inline scan+gate at ~10 min for a 15-min bar the collar is effectively a latency detector"
+  },
+  "reconcile": {
+    "dispatched": true,
+    "mode": "relay recon-start in its own session (not a child thread of this session)",
+    "session": "<QCA_SESSION_ID>",
+    "reason": "US.DHR executor reported verified:false on an incomplete history read (page 1 only, has_more true) after two gate PASS approvals lapsed into refusals - rule 15 treats an unconfirmed readback as a recon trigger",
+    "orders_placed_this_tick": 0
+  },
+  "report": "not dispatched, no halt, no flatten flag, no persistence failure; both reject rows and both executor shards are already pushed and the EOD pam_ledger.py --fold owns appending them to DECISION_LOG.csv",
+  "watcher": "no new watch-start; the refusals placed nothing, so the pre-existing NVDA/CRWD/TSLA watchers own those legs",
+  "shards_pushed_by_lead": [
+    "cloud/state/runs/2026-11-24/1000B-scan.json",
+    "cloud/state/runs/2026-11-24/1000B-candidates.json",
+    "cloud/state/runs/2026-11-24/1000B-candidates-lp.json",
+    "cloud/state/runs/2026-11-24/1000B-plan.json",
+    "cloud/state/runs/2026-11-24/1000B-gate.csv",
+    "cloud/state/runs/2026-11-24/1000B.json",
+    "cloud/state/runs/2026-11-24/1000B-handoff.json",
+    "cloud/state/runs/2026-11-24/1000B-tick.json"
+  ]
+}

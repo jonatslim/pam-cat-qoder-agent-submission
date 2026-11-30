@@ -1,0 +1,63 @@
+{
+ "kind": "tick",
+ "role": "pam-2-lead",
+ "tick_label": "1530A",
+ "half": "A",
+ "et_session_date": "2026-11-20",
+ "signal_bar_time_key_ms": 1795206600000,
+ "produced_at_utc": "2026-11-20T20:39:30Z",
+ "fetched_sha": "17acd7d4aea053572e74172720831579e1516681",
+ "label_source": "wait_bar_close.py --half A (WAIT 12.7 s, LABEL 1530A)",
+ "compliance_clock": {"entries_allowed": true, "reason": "entry_window", "close_out_et": "1545", "entries_stop_et": "1600", "flatten_due": false, "hold_overnight": true, "blackout": "open, events []"},
+ "dedup": "no 1530A-scan.json in clone at start",
+ "slice": {"file": "cloud/state/runs/2026-11-20/scan_slice_2026-11-20.csv", "half_rows": 60},
+ "scan": {
+  "signals": 5,
+  "names_scanned": 60,
+  "missing": 0,
+  "coverage": "screened 60 / not screened 418 of 478 orderable names",
+  "signal_names": ["US.INTU", "US.V", "US.HD", "US.MA", "US.MS"],
+  "reject_breakdown_counts": {"current_bar_is_not_an_EXE_sign": 16, "no_setup_pattern_completed": 39}
+ },
+ "lp_verify": {
+  "strict": 1,
+  "loose": 4,
+  "gated": ["US.HD"],
+  "deferred_not_gated": ["US.INTU", "US.V", "US.MA", "US.MS"],
+  "verdicts": {"US.HD": "strict, H1 LP 340.62, distance 0.0 ATR", "US.INTU/US.V/US.MA/US.MS": "no live unbreached high swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it"},
+  "history_pulls": "10/10 persisted to /tmp/tool-outputs; no bars=0 frame reported"
+ },
+ "gate": {
+  "dispatched": false,
+  "shard": "cloud/state/runs/2026-11-20/1530A.json",
+  "csv": "cloud/state/runs/2026-11-20/1530A-gate.csv",
+  "plan": "cloud/state/runs/2026-11-20/1530A-plan.json (plan_sha256 28664be3c23067c8a111854e498c72a80220ad548008d9a2d9f19c68e306df77)",
+  "captured_at": "2026-11-20T20:35:02.785241+00:00",
+  "payload": "6 broker answers saved verbatim to /tmp/gate (01 cash, 02 positions, 03 history 1 page has_more=false, 04 snapshot HD+SNPS, 05 order_book HD, 06 max_buy_sell HD); all JSON-parsed clean before decide; decide exit 2 = verdict no_entry, not a stage failure",
+  "nav": "99486.802",
+  "verdicts": [{
+    "symbol": "US.HD",
+    "book": "strict",
+    "lp_verified": true,
+    "dispatchable": false,
+    "rule_ref": "entry_drift_beyond_collar + R1",
+    "reject_reasons": ["entry_drift_beyond_collar", "fee_aware_sizing_or_book_limit"],
+    "numbers": {"entry": "341.485", "quote_last": 339.2, "bid_ask": [339.08, 339.35], "spread": 0.27, "atr20": "1.5972", "drift_collar_atr": 0.5, "scan_quantity": 29, "sized_quantity": "26", "gross_stop_risk": 89.7, "net_target_reward": -5.964316, "net_reward_risk": -0.0598, "fees_est": "2.974316"},
+    "drawdown": {"daily_halted": false, "portfolio_halted": false, "flatten_required": false, "daily_net_pnl": "-554.734"}
+  }],
+  "queue_expired": ["GOOG", "GOOGL"],
+  "risk_journal": "observation 2c019cbb2d89538fddff7a2b1ee951e6bc9e305e9f817e583d34ee01198731e1 + hd-a1-snapshot.json pushed by gate_batch itself (transport_log PUSHED 3fde5ca477c10ecb9e8cc21eac9d7117b5f480fd, refetch FETCHED equal)"
+ },
+ "executor": {"dispatched": false, "reason": "dispatch_ready false; hand-off per_symbol empty"},
+ "book_at_step3": {
+  "flat": false,
+  "open": [{"symbol": "US.SNPS", "qty": "24", "buy_avg": "400.3", "cur": "396.13", "mv": "9507.12"}],
+  "resting_orders": [],
+  "history_read": "2026-11-19T19:35 ET -> now, 1 page, has_more=false, all rows terminal (status 4/5); INTC 326 closed by watch session (order 3306775, realized -195.926); SNPS 24 opened by 1515B executor (order 3306745)",
+  "slot_count_note": "half A open-or-resting names in the gate count: US.SNPS (held, all halves counted against my 5-slot book view per gate); US.HD did not consume a slot (no_entry)"
+ },
+ "reconcile": "not dispatched: no order placed or amended this tick, no stage halt, gate no_entry is a verdict not a failure",
+ "report": "not dispatched, no candidate cleared; gate shard + gate CSV carry the ledger rows (3), heartbeat not written because this is not the empty-tick path (5 signals, 1 gated, gate ran)",
+ "books_note": "books_allowed=strict unchanged; the 4 loose FS names are recorded as deferred_not_gated and were not argued (N113)",
+ "stages_run": ["clock", "wait_bar_close", "dedup", "klines+snapshot+positions+history (one turn)", "scan_slice", "history pulls (one turn)", "lp_verify (next turn)", "gate_batch plan", "6 broker calls (one turn)", "verbatim payload saves + gate_batch decide (one shell)", "tick shard", "push"]
+}

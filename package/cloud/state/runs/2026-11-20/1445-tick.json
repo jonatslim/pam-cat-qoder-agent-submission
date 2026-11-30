@@ -1,0 +1,103 @@
+{
+  "role": "lead-tick",
+  "tick_label": "1445",
+  "et_session_date": "2026-11-20",
+  "signal_bar_time_key_ms": 1795203900000,
+  "signal_bar_et": "2026-11-20 14:45:00 ET",
+  "producer": "pam-2-lead (inline scan + inline gate per 2026-11-20 INLINE TICK amendment)",
+  "transport": {
+    "fetched_sha": "97500985b90d784360c0834b32935aade30f4d98",
+    "remote_sha": "97500985b90d784360c0834b32935aade30f4d98",
+    "source": "mounted File transport /data/workspace/pam_state.sh --fetch-only"
+  },
+  "clock": {
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "blackout_status": "open",
+    "blackout_at_signal_bar": false,
+    "hold_overnight": true,
+    "entries_stop_et": "1600",
+    "flatten_due": false
+  },
+  "scan": {
+    "file": "cloud/state/runs/2026-11-20/1445-scan.json",
+    "slice_file": "cloud/state/runs/2026-11-20/scan_slice_2026-11-20.csv",
+    "slice_size": 120,
+    "names_scanned": 120,
+    "names_missing_bars": 0,
+    "signals": 16,
+    "rejected_names": 104,
+    "coverage_line": "scan_slice: screened 120 / not screened 358 of 478 orderable names",
+    "clock_line": "clock: exit=0 entries_allowed=True reason=entry_window | blackout_at_signal_bar=False (open)"
+  },
+  "candidates": {
+    "file": "cloud/state/runs/2026-11-20/1445-candidates.json",
+    "count": 16,
+    "names": ["US.MSFT","US.INTC","US.GEV","US.COHR","US.LITE","US.VRT","US.TTWO","US.GLW","US.NXPI","US.FCX","US.MCHP","US.T","US.ACN","US.KEYS","US.TGT","US.HPE"],
+    "lp_file": "cloud/state/runs/2026-11-20/1445-candidates-lp.json",
+    "lp_strict": ["US.MSFT","US.INTC","US.NXPI"],
+    "lp_loose_deferred": ["US.GEV","US.COHR","US.LITE","US.VRT","US.TTWO","US.GLW","US.FCX","US.MCHP","US.T","US.ACN","US.KEYS","US.TGT","US.HPE"],
+    "lp_reason_for_loose": "no live unbreached low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+    "lp_verify_bars_zero_frames": 0
+  },
+  "book_before_tick": {
+    "flat": true,
+    "evidence": "step-3 sim_trade_position_list: every row qty=0/qty_avbl=0/mv=0 (GOOGL, DELL, META, AAPL, WMT, V zero-qty residue); sim_trade_history_order_list single page pagination.has_more=false, all statuses terminal (4/5); lead placed nothing itself",
+    "gate_held_flag": "omitted (book flat)"
+  },
+  "gate": {
+    "phase_plan": "cloud/state/runs/2026-11-20/1445-plan.json",
+    "plan_sha256": "b8174497b6463940d53abe494af1f35802eb2ac84c49102a6beae8d03716775b",
+    "captured_at": "2026-11-20T19:49:41.802301+00:00",
+    "broker_calls": 10,
+    "payload_dir": "/tmp/gate/*.json (lead-saved verbatim: small broker answers are not persisted by the harness)",
+    "shard": "cloud/state/runs/2026-11-20/1445.json",
+    "csv": "cloud/state/runs/2026-11-20/1445-gate.csv",
+    "hand_off": "cloud/state/runs/2026-11-20/1445-handoff.json",
+    "dispatch_ready": true,
+    "verdicts": {
+      "US.MSFT": "PASS approved_order US.MSFT x48 at 487.97, valid_until 2026-11-20T19:57:41.802301+00:00",
+      "US.INTC": "PASS approved_order US.INTC x199 at 52.76, valid_until 2026-11-20T19:57:41.802301+00:00",
+      "US.NXPI": "PASS approved_order US.NXPI x51 at 242.09, valid_until 2026-11-20T19:57:41.802301+00:00"
+    },
+    "summary": {"candidates": 3, "compliance_pass": 3, "dispatchable": 3, "displaced": 0, "evidence_not_persisted": 0, "expired_at_check": 0, "orders_placed_by_gate": 0},
+    "evidence_integrity_note": "the first saved copy of 04_quote_market_snapshot.json carried one extra null field (overnight_change_rate_note) that the broker answer did not return; it was removed before the deciding run, so the verdict below rests on the unmodified response. Recorded here rather than silently fixed."
+  },
+  "executor": {
+    "thread": "sthr_00w3hkhzlu3uo2ytnyqc",
+    "shard": "cloud/state/runs/2026-11-20/1445-executor.json",
+    "authority": "own evidence round, plan_sha256 4a3d06a4fbadb2472f547789b72c732d38ea8200ce521681b92e600679aa4625, captured_at 2026-11-20T19:52:33.851984+00:00, valid_until 2026-11-20T20:00:33.851984+00:00, gate pre-screen NOT used as authority",
+    "quantities_divergence": {
+      "note": "gate decide vs executor fresh decide; expected, a gate PASS is not reusable and spread became known only in the executor round",
+      "US.MSFT": {"gate": 48, "executor": 71},
+      "US.INTC": {"gate": 199, "executor": 326},
+      "US.NXPI": {"gate": 51, "executor": 67}
+    },
+    "fills": {
+      "US.INTC": {"verified": true, "order_id": "3306610", "qty": 326, "fill_price": "52.861", "reference_price": "52.57", "slip": "+0.554%", "status": 4, "stop_trigger": "52.2826", "target_price": "53.4776", "watch": "<QCA_SESSION_ID>", "record": "cloud/state/protection/US_INTC.json"},
+      "US.NXPI": {"verified": true, "order_id": "3306612", "qty": 67, "fill_price": "241.791", "reference_price": "241.62", "slip": "+0.071%", "status": 4, "stop_trigger": "240.46", "target_price": "244.82", "watch": "<QCA_SESSION_ID>", "record": "cloud/state/protection/US_NXPI.json"}
+    },
+    "refusals": {
+      "US.MSFT": {"verified": false, "placed": false, "order_id": null, "refusal_code": "-5", "ret_msg": "backend business error", "error_code": "backend_biz_error", "readback": "no MSFT row in positions or history", "resend": "none - no silent resizing after PASS"}
+    },
+    "nav": {"pre_entry": "99865.563", "post_entry": "99971.135", "long_mv": "33540.235", "cash": "66430.9"},
+    "resting_orders_on_book": 0,
+    "positions_open": ["US.INTC x326", "US.NXPI x67"]
+  },
+  "risk_state": {
+    "daily_halt": false,
+    "portfolio_halt": false,
+    "flatten_required": false,
+    "post_entry_observation_persisted": false,
+    "note": "executor exec guard expired (exit 4) before its second full publish/refetch/check round; handed to reconcile"
+  },
+  "reconcile": {
+    "dispatched": true,
+    "form": "own session via python3 /data/workspace/pam_relay.py recon-start (never a child thread of this session)",
+    "reason": "two fills verified but the post-entry evidence round did not complete, and MSFT met a venue refusal; publish the fresh cash/positions/history observation and audit the book",
+    "watchers": "pam-watch sessions own the INTC and NXPI stops; the sim API cannot rest a stop order"
+  },
+  "report": "not dispatched, per 2026-11-20 amendment; shards in this commit (scan, candidates, lp, plan, gate json+csv, handoff, executor, this tick shard) are the session evidence and the EOD pam_ledger.py --fold writes DECISION_LOG.csv idempotently",
+  "books_allowed_disagreements": [],
+  "stage_skips_or_errors": ["executor post-entry evidence round skipped on exec-budget expiry (exit 4); recovered by reconcile"]
+}

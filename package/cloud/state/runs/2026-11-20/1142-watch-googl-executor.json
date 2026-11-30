@@ -1,0 +1,141 @@
+{
+ "shard_label": "1142-watch-googl",
+ "date_et": "2026-11-20",
+ "session_id": "<QCA_SESSION_ID>",
+ "role": "pam-3-executor",
+ "mode": "WATCH US.GOOGL",
+ "watch_start": {
+  "relay": "per-trade watch session dispatched by the 1115 executor (Template step 4c); no watch-start line was printed into this session's own context",
+  "fallback_schedule": "not touched by this session; the pam-monitor one-minute clock is left in whatever state the 1115 run set it to"
+ },
+ "protection_record_read": {
+  "path": "cloud/state/protection/US_GOOGL.json",
+  "direction": "long",
+  "open_qty": 61,
+  "entry_fill": "276.705",
+  "stop_trigger": "275.40",
+  "target_price": "281.60",
+  "target_order_id": "3305481",
+  "written_by_session": "<QCA_SESSION_ID>",
+  "opened_session_date": "2026-11-20"
+ },
+ "cycle_log": [
+  {
+   "cycle": 1,
+   "et": "11:35",
+   "kind": "FULL",
+   "position": "GOOGL long 61",
+   "last": "276.37",
+   "target_order": "3305481 status2 live",
+   "note": "1m bars since the 11:14:07 fill all held low >= 276.30; the day low 272.83 and the 11:07 275.50 low predate the entry, so no missed breach",
+   "nav": "99935.026"
+  },
+  {
+   "cycles": "2-4",
+   "et": "11:37-11:38",
+   "last": [
+    "276.39",
+    "276.24"
+   ],
+   "note": "quote-only healthy cycles, no level reached"
+  },
+  {
+   "cycle": 5,
+   "et": "11:39",
+   "kind": "FULL",
+   "nav": "99784.386",
+   "last": "276.13",
+   "stop_distance_pct": 0.272,
+   "note": "inside the 0.3% band -> tightened cadence to 22-25s quote polls; newest committed risk observation 16:34:35Z, no halt, clock flatten_due=false close_out_et=1545"
+  },
+  {
+   "cycle": 6,
+   "et": "11:41",
+   "last": [
+    "275.595",
+    "275.97"
+   ],
+   "note": "whipsaw at the trigger, still above"
+  },
+  {
+   "cycle": 7,
+   "et": "11:42:02",
+   "last": "275.335",
+   "verdict": "AT/THROUGH stop_trigger 275.40 -> close sequence"
+  }
+ ],
+ "close_sequence": {
+  "precheck": "fresh sim_trade_position_list (GOOGL 61) + ALL sim_trade_history_order_list pages (16 rows, has_more=false): no GOOGL close order pending and none filled in the last 5 minutes, so no other session was closing it (the DELL duplicate-fill failure mode)",
+  "cancel_target": {
+   "order_id": "3305481",
+   "result": "ret_code 0 success",
+   "readback": "status 5 CANCELLED, cum_qty 0, avg_fill_price 0 - the target never traded"
+  },
+  "close_order": {
+   "order_id": "3305516",
+   "symbol": "US.GOOGL",
+   "side": "SELL",
+   "order_type": 3,
+   "qty": 61,
+   "order_trade_time_type": 1,
+   "text": "PAM watch-GOOGL stop monitored market close x61 (trigger 275.40)",
+   "readback": "status 4 FILLED cum_qty 61 avg_fill_price 275.097 create 1795192948 update 1795192953"
+  },
+  "trigger_vs_fill": {
+   "stop_trigger": "275.40",
+   "fill": "275.097",
+   "slippage_per_share": "0.303",
+   "slippage_total": "18.48",
+   "note": "market close crossed 0.226 below the level between the breach quote and the fill; measured, not assumed"
+  }
+ },
+ "evidence_chain": {
+  "captured_at": "2026-11-20T16:43:02+00:00",
+  "stamped_from": "the printed UTC second in the same message as the post-exit cash/positions/history reads",
+  "snapshot": "cloud/state/runs/2026-11-20/watch-goo-gl-close-164302-snapshot.json",
+  "snapshot_rows": 16,
+  "record_risk": "RR_EXIT 2 with risk_record_path cloud/state/risk/risk-c003f4571dede487165e6b8d30ad979c41e620716f552b6bdc7f514fc255946d.json (exit 2 expected pre-publish: risk_observation_not_persisted)",
+  "publish": "PUSHED c5263cfe57396224f84b204d78fa5d374569f182",
+  "refetch": "FETCHED c5263cfe57396224f84b204d78fa5d374569f182 kept=0",
+  "recheck_on_clone": {
+   "pass": true,
+   "valid_until": "2026-11-20T16:47:02+00:00",
+   "reject_reasons": [],
+   "close_order_slots": 190,
+   "observation_persisted": true,
+   "daily_halted": false,
+   "portfolio_halted": false,
+   "flatten_required": false,
+   "opening_nav": "100041.536",
+   "nav_after": "99782.078"
+  }
+ },
+ "protection": {
+  "open_qty": 0,
+  "stop_trigger": "275.40",
+  "stop_mechanism": "watch_session",
+  "target_order_id": "3305481",
+  "sibling_cancelled": "3305481 -> status 5, 0 filled",
+  "handed_off_at_et": "2026-11-20 11:42",
+  "book_after": "positions: META 50 long (another session), GOOGL 0, V 0, DELL 0; only live order 3305495 META target 50@582.60",
+  "verified": true,
+  "record_close": "protection.py close --symbol US.GOOGL --reason stop --session-id <QCA_SESSION_ID> -> CLOSED status=closed closed_reason=stop"
+ },
+ "exit_accounting": {
+  "entry_fill": "276.705",
+  "exit_price": "275.097",
+  "qty": 61,
+  "gross_pnl": "-98.09",
+  "broker_realized_today_turnover": "-98.088",
+  "R_realized": "-1.232",
+  "risk_realized": "79.61",
+  "pf_contrib": "-98.08"
+ },
+ "book_after_state": "GOOGL flat and unprotected-by-design (no position). The watch session ends here because ITS symbol is closed; it does not own META, which is the 1115 executor's position with target 3305495 live and NO protection record yet at cloud/state/protection (US_META.json absent at both the 11:39 and 11:43 clone reads) - reported as a fact for whoever owns it, not acted on by this session.",
+ "notes": [
+  "sim_trade_* family only; acc_id 5830214 / market 100 throughout; no account_* tool called, no trading_order_* tool called",
+  "no entry, no target leg and no native/stop order was ever filed by this session; protection was carried as a watched duty and executed as one market close, per STRATEGY.md 11.1",
+  "close_order_slots 190 came from the post-exit publish, after the close; the close itself rested on fresh complete history (16 rows, one page, has_more false) and the recorded trigger breach",
+  "friction is not booked: verified_fees null; the 0.303/share gap between trigger and fill is measured slippage, and one full spread remains a scenario only"
+ ]
+}

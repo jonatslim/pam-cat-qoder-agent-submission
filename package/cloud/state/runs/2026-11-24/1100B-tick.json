@@ -1,0 +1,149 @@
+{
+ "role": "pam-2-lead (half B)",
+ "tick_label": "1100B",
+ "et_session_date": "2026-11-24",
+ "signal_bar_time_key_ms": 1795536000000,
+ "signal_bar_epoch": 1795536000,
+ "signal_bar_et": "2026-11-24 11:00:00 ET",
+ "written_at_utc": "2026-11-24T16:09:56Z",
+ "fetched_sha": "3e990be1384d614b7b7a78f52c688de8a0feb52e",
+ "session_reused": true,
+ "label_source": "scripts/wait_bar_close.py --half B printed NOWAIT (bar closed >30 s ago) + LABEL 1100B",
+ "clock": {
+  "cmd": "python3 /data/clone/scripts/compliance.py --mode clock",
+  "exit": 0,
+  "entries_allowed": true,
+  "reason": "entry_window",
+  "now_et": "2026-11-24T11:05:43.547978-05:00",
+  "close_out_et": "1545",
+  "entries_stop_et": "1600",
+  "flatten_due": false,
+  "hold_overnight": true,
+  "blackout_status": "open",
+  "blackout_events": [],
+  "blackout_at_signal_bar": false
+ },
+ "params_source": "cloud/state/inputs/pam_params.csv (clone @ fetched sha 3e990be1)",
+ "params_used": {
+  "scan_kline_num": 370,
+  "scan_slice_size": 120,
+  "gate_max_candidates": 5,
+  "lp_pool_size": 12,
+  "books_allowed": "strict",
+  "pipeline_slots_per_lead": 5,
+  "slot_pct_nav": 25,
+  "entry_order_type": "market",
+  "entry_max_drift_atr": 0.5,
+  "hold_overnight": "1",
+  "exec_fast_path": "1",
+  "executor_budget_seconds": 240,
+  "compliance_max_age_seconds": 480,
+  "per_ticker_notional_cap": 35000,
+  "cash_floor": 5000,
+  "risk_per_bullet": 100
+ },
+ "scan": {
+  "path": "scripts/scan_slice.py run inline in this session (no pam-scan child)",
+  "half": "B",
+  "slice_file": "cloud/state/runs/2026-11-24/scan_slice_2026-11-24.csv (120 rows; --half B block = 60 names, printed by --print-names)",
+  "coverage": "screened 60 / not screened 418 of 478 orderable names",
+  "names_scanned": 60,
+  "names_missing_bars": [],
+  "signals": 3,
+  "rejects": 57,
+  "reject_breakdown": {
+   "current_bar_is_not_an_EXE_sign": 25,
+   "no_setup_pattern_completed": 32
+  },
+  "candidates": [
+   {"symbol": "US.NEE", "setup": "FS-continuation", "side": "long", "entry": "84.6595", "zone": [84.6595, 84.779], "stop": "84.54", "target": "84.9", "qty": 295, "risk_realized_usd": 35.40},
+   {"symbol": "US.COP", "setup": "FS-reversal", "side": "long", "entry": "134.3875", "zone": [134.3875, 134.66], "stop": "134.115", "target": "134.935", "qty": 185, "risk_realized_usd": 50.88},
+   {"symbol": "US.MPC", "setup": "FS-reversal", "side": "long", "entry": "352.955", "zone": [352.955, 354.195], "stop": "351.715", "target": "355.115", "qty": 70, "risk_realized_usd": 87.15}
+  ],
+  "totals": {"candidate_count": 3, "gross_notional_usd": 74544.05, "gross_risk_realized_usd": 173.43, "nav_usd": 99935},
+  "deferred_by_gate_cap": [],
+  "shards": [
+   "cloud/state/runs/2026-11-24/1100B-scan.json",
+   "cloud/state/runs/2026-11-24/1100B-candidates.json"
+  ],
+  "sizing_status": "PRELIMINARY (scan passed no snapshot payload; not an approval)"
+ },
+ "quote_throttle": {
+  "turn_1": "20 of 20 quote_cur_kline (ktype 7) ret_code=0; snapshot, positions, history page 1 ret_code=0",
+  "turn_2": "all 20 calls rejected ret_code=-11 rate limit exceeded (too many requests, retry after 30-34s); history page 2 OK",
+  "repair": "backoff 37 s -> 12/12 OK, backoff 33 s -> 12/12 OK, backoff 33 s -> 16/16 OK; final coverage missing=0",
+  "impact": "no name left untested"
+ },
+ "lp_verify": {
+  "path": "scripts/lp_verify.py run inline in the turn AFTER the HTF pulls",
+  "frames": "one quote_cur_kline daily (ktype 2, num 250, autype 1) and one H1 (ktype 9, num 370, autype 1) per candidate; no start, no end; all 6 ret_code=0",
+  "codes_with_series": ["US.COP", "US.MPC", "US.NEE"],
+  "strict": 0,
+  "loose": 3,
+  "of": 3,
+  "out": "cloud/state/runs/2026-11-24/1100B-candidates-lp.json",
+  "reasons": {
+   "NEE": "no live unbreached low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+   "COP": "no live unbreached low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+   "MPC": "no live unbreached low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it"
+  },
+  "bars_zero_reported": false,
+  "rerun_needed": false,
+  "notes_verbatim": [
+   "mcp_fa0d7b8f9c6517ea4291c8a5.txt holds no kline rows",
+   "mcp_18f074bea126890bd53945e8.txt holds no kline rows",
+   "mcp_3e23224713ba8065bac0a25c.txt holds no kline rows"
+  ],
+  "notes_assessed": "the three flagged payloads are non-kline tool outputs swept up by the glob (last one is this tick's quote_market_snapshot); all 3 candidate codes resolved both HTF frames, so no frame was tested with 0 bars",
+  "all_long": true
+ },
+ "gate": "not dispatched - strict-only mode (books_allowed=strict) and lp_verify returned 0 strict of 3; the 3 loose names are in deferred_not_gated and are never gated",
+ "executor": "not dispatched - no gate hand-off",
+ "reconcile": "not dispatched - no order was placed or amended this tick; the account book is non-flat but holds only other-half names (US.NVDA, US.CRWD, US.TSLA), each already owned by its pam-watch session",
+ "report": "not dispatched, empty tick, heartbeat row folded by the next report stage",
+ "book": {
+  "acc_id": "5830214",
+  "market": 100,
+  "read_via": "sim_trade_position_list + sim_trade_history_order_list (page 1, then page 2 with next_key 3305417, has_more=false) in the step-3 turns",
+  "flat": false,
+  "positions": [
+   {"symbol": "US.NVDA", "qty": "11", "type": "long", "cost": "164.715", "market_value": "1665.07", "unrealized": "-146.795"},
+   {"symbol": "US.CRWD", "qty": "-9", "type": "short", "cost": "205.54", "market_value": "-1894.86", "unrealized": "-45"},
+   {"symbol": "US.TSLA", "qty": "7", "type": "long", "cost": "388.46", "market_value": "2653.945", "unrealized": "-65.275"}
+  ],
+  "history": "2 pages (page_size 50, has_more=false on the last page); every row status 4 (filled) or 5 (cancelled) - no resting order in the account",
+  "half_B_open_or_resting_names": 0,
+  "half_B_slots": "0 of 5 used",
+  "note": "none of the three positions is a half-B slice name; this read is the flatness evidence for the tick and corrects the 1045B shard, which reported 'history_rows: 27' when the account actually returns two pages (50 + 27 rows)"
+ },
+ "risk_state": {
+  "compliance_book_run_this_tick": false,
+  "why": "no entry was approved, so no collect/publish/refetch/check cycle was required; the empty-tick short path does not gate against the journal",
+  "latest_persisted_observation": {
+   "file": "cloud/state/risk/risk-ef2c2e6b0853da18a2a505c563d95772cd7d0a920b14477ae23c4fc870c1315f.json",
+   "captured_at": "2026-11-24T15:57:56+00:00",
+   "nav": "99456.958",
+   "opening_nav": "99562.854",
+   "daily_halt_latched": false,
+   "baseline_eligible": true
+  },
+  "daily_loss_from_opening_nav_usd": "105.896 (0.106% of opening NAV; 2% halt not approached)",
+  "drawdown_flatten_flag": "not reported by any stage this tick",
+  "portfolio_halt": "no stage reported a trip; not re-evaluated this tick"
+ },
+ "disagreements_recorded": [
+  "tick_heartbeat.py reason text is boilerplate again: it prints 'scan signals 0 of 60 names' and 'flat book' although this tick's scan recorded 3 signals of 60 names and the account book holds NVDA/CRWD/TSLA. The script's row was kept verbatim; the facts are here instead.",
+  "scan_slice printed 'gate_max_candidates 12' in the candidates file while the params row says gate_max_candidates=5 (12 is lp_pool_size); no cap applied by me - all 3 signals were handed to lp_verify with deferred_by_gate_cap empty.",
+  "1045B tick shard understated the order-history size as 27 rows; the correct reading is two pages (50 + 27). No decision changed: both reads show every row terminal."
+ ],
+ "halt_or_flatten_flags": false,
+ "persistence_failure": false,
+ "stages_skipped_or_errored": "gate, executor, report not dispatched per the empty-tick short path (0 strict candidates, nothing placed); no stage errored or timed out",
+ "shards": [
+  "cloud/state/runs/2026-11-24/1100B-scan.json",
+  "cloud/state/runs/2026-11-24/1100B-candidates.json",
+  "cloud/state/runs/2026-11-24/1100B-candidates-lp.json",
+  "cloud/state/runs/2026-11-24/1100B_heartbeat.csv",
+  "cloud/state/runs/2026-11-24/1100B-tick.json"
+ ]
+}

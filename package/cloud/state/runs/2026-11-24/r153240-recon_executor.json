@@ -1,0 +1,51 @@
+{
+  "role": "pam-3-executor",
+  "mode": "RECONCILE",
+  "tick": "1035A-2026-11-24",
+  "session_date_et": "2026-11-24",
+  "account_id": "5830214",
+  "market": 100,
+  "captured_at": "2026-11-24T15:32:40+00:00",
+  "snapshot": "cloud/state/runs/2026-11-24/r153240-recon-snapshot.json",
+  "snapshot_sha256": "37e3468896cd5b79b2621b3445ce4e18f4b3fce35609377caea6f19253f9b467",
+  "risk_observation_sha256": "0a1c07b8a6d8b37dbedd1dfe7b80459906cd4973df65fd53e725c1e338ee2803",
+  "publish": "PUSHED d8ca8651a72af043ce81559d0b5602d8d32dcf77",
+  "refetch": "FETCHED d8ca8651a72af043ce81559d0b5602d8d32dcf77 = remote tip; journal has this observation and its raw snapshot",
+  "book_pre_publish": {"pass": false, "reject_reasons": ["risk_observation_not_persisted"]},
+  "book_post_refetch": {
+    "pass": true, "reject_reasons": [], "close_order_slots": 200, "pending_orders": 0,
+    "open_positions": 3, "open_symbols": ["US.CRWD", "US.NVDA", "US.TSLA"],
+    "nav": "99478.945", "opening_nav": "99562.854", "daily_net_pnl": "-83.909",
+    "daily_loss_fraction": "0.000843", "portfolio_drawdown_fraction": "0.005764",
+    "daily_halted": false, "portfolio_halted": false, "flatten_required": false,
+    "observation_persisted": true, "liquidity_alert": false, "valid_until": "2026-11-24T15:40:40+00:00"
+  },
+  "clock": {"now_et": "2026-11-24T10:34:48-05:00", "entries_allowed": true, "blackout_status": "open", "blackout_events": [], "flatten_due": false, "close_out_et": "1545", "hold_overnight": true},
+  "override_directive": "none (override_state.py directive returned no human directive; no halt, no close_all_positions)",
+  "readback_completeness": "sim_trade_history_order_list pages followed to pagination.has_more=false (2 pages, 77 orders); every row status 4 or 5 -> 0 live/resting orders. This completes the 1000B/HALF-B DHR readback, which had cited page 1 only with has_more=true and therefore could not prove flatness.",
+  "positions": [
+    {"symbol": "US.NVDA", "qty": 11, "direction": "long", "entry_fill": "164.715", "last": "153.19", "stop_trigger": "142.63", "target_price": "212.92", "distance_to_stop_pct": "6.90 above stop", "distance_to_target_pct": "39.0 above last", "protection_state": "COVERED", "watch_session": "<QCA_SESSION_ID> status=running (WATCH ALREADY)"},
+    {"symbol": "US.CRWD", "qty": -9, "direction": "short", "entry_fill": "205.54", "last": "209.405", "stop_trigger": "232.2", "target_price": "156.95", "distance_to_stop_pct": "10.89 above stop (adverse for short)", "distance_to_target_pct": "25.05 above target", "protection_state": "COVERED", "watch_session": "<QCA_SESSION_ID> status=running (WATCH ALREADY)"},
+    {"symbol": "US.TSLA", "qty": 7, "direction": "long", "entry_fill": "388.46", "last": "380.8599", "stop_trigger": "354.97", "target_price": "454.33", "distance_to_stop_pct": "6.80 below stop", "distance_to_target_pct": "19.3 above target", "protection_state": "COVERED", "watch_session": "<QCA_SESSION_ID> status=running (WATCH ALREADY)"}
+  ],
+  "watcher_ownership": "All three open symbols are owned by live pam-watch sessions: no close, no target re-arm, no entry from this reconcile.",
+  "stale_records": [
+    {"symbol": "US.XOM", "finding": "record status=open qty=62 while broker holds no XOM; history 3309323 watch-XOM stop monitored market close x62 filled 157.759 on 2026-11-23", "action": "protection.py close --reason closed_elsewhere", "result": "CLOSED /data/out/cloud/state/protection/US_XOM.json", "pushed": true}
+  ],
+  "lead_findings_checked": {
+    "US.DHR": "no DHR position and no DHR order in the complete history -> entry_drift_beyond_collar REFUSE (drift 0.9801 vs collar 0.74055) placed nothing, as reported",
+    "US.RTX": "no RTX position and no RTX order in the complete history -> REFUSE (drift 1.4267 vs 0.44265) placed nothing, as reported"
+  },
+  "actions": {"entries_placed": 0, "target_legs_placed": 0, "closes_placed": 0, "cancels_placed": 0, "orders_now_live": 0},
+  "protection": {
+    "open_qty": "NVDA 11 long / CRWD 9 short / TSLA 7 long",
+    "stop_trigger": "142.63 / 232.2 / 354.97",
+    "stop_mechanism": "watch_session",
+    "target_order_id": null,
+    "sibling_cancelled": null,
+    "handed_off_at_et": "2026-11-24T10:35ET",
+    "book_after": "positions: NVDA +11, CRWD -9, TSLA +7; 0 resting orders",
+    "verified": true
+  },
+  "verdict": "recon=MANAGED open=3 resting=0 stale=1-closed halts=none"
+}

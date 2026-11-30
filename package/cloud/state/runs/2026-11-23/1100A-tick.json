@@ -1,0 +1,62 @@
+{
+  "tick": "1100A",
+  "date_et": "2026-11-23",
+  "half": "A",
+  "ts_utc": "2026-11-23T16:10:31Z",
+  "clock": {
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "checked_et": "2026-11-23T11:06:36-05:00",
+    "blackout_status": "open",
+    "flatten_due": false,
+    "hold_overnight": true,
+    "entries_stop_et": "1600"
+  },
+  "fetched_sha": "bffb5682c9d406009f2b80c22b08c9174c1a04c5",
+  "signal_bar_epoch_ms": 1795449600000,
+  "signal_bar_et": "2026-11-23 11:00:00",
+  "scan": {
+    "source": "inline scan_slice.py (lead A, no scan child)",
+    "names_scanned": 30,
+    "slice_size": 480,
+    "coverage": "screened 30 / not screened 448 of 478 orderable names",
+    "missing": 0,
+    "signals": 2,
+    "rejected_names": 28,
+    "shard": "cloud/state/runs/2026-11-23/1100A-scan.json",
+    "candidates": "cloud/state/runs/2026-11-23/1100A-candidates.json"
+  },
+  "candidates_after_lp": {
+    "file": "cloud/state/runs/2026-11-23/1100A-candidates-lp.json",
+    "strict": 0,
+    "loose": 0,
+    "codes_with_series": [
+      "US.AAPL",
+      "US.COST"
+    ],
+    "deferred_not_gated": [
+      "US.AAPL (FS-reversal short, book=loose, lp_verified=no live unbreached high swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it)",
+      "US.COST (FS-reversal long, book=loose, lp_verified=no live unbreached low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it)"
+    ],
+    "policy": "books_allowed=strict (Florence 2026-11-21): loose book does not trade; lp_verify hands 0 to the gate, so this tick follows the empty-tick short path",
+    "lp_verify_note": "shard note 'mcp_be0db982fc5785c6157f8c16.txt holds no kline rows' is the 30-name market_snapshot payload being read as a candidate frame source, not a missing daily/H1 series - both candidates show bars in codes_with_series and no bars=0 verdict"
+  },
+  "gate": "not dispatched: lp_verify reported 0 strict candidates (inline gate had nothing to gate)",
+  "executor": "not dispatched: no strict candidate",
+  "book": {
+    "flat": false,
+    "evidence": "step-3 sim_trade_position_list at acc_id 5830214 market 100: US.NVDA qty -36 cost 168.67 (PAM 1045A-NVDA fast market entry short), US.V qty -15 cost 410.503 (PAM 1045B-V fast market entry short); GOOG and GOOGL rows carry qty 0 (closed today by their watch stops); sim_trade_history_order_list pages 1-2 (has_more=false on page 2): every row terminal status 4 or 5, no resting order",
+    "held_for_gate": "US.NVDA,US.V (block A counts NVDA against its 2 slots; lead B owns V)"
+  },
+  "reconcile": "not dispatched: nothing placed or amended this tick, no stage reported a halt/flatten flag/unconfirmed readback/persistence failure; the two open shorts were verified by their own 1045 executors and each keeps its pam-watch session, which owns its stop",
+  "report": "not dispatched, empty tick, heartbeat row folded by the next report stage",
+  "relay": "fired exactly ONCE: python3 /data/workspace/pam_relay.py tick --half B --chain ABCDEFGH --tick-file /data/workspace/tick_prompt.txt -> verbatim: 'RELAY CHAIN_END - too late: 636s after the bar close, deadline 600s' (chain_start_deadline_s=600, scripts' answer wins, not retried; lead B was NOT woken this tick and the chain ended here)",
+  "shards_pushed": [
+    "1100A-scan.json",
+    "1100A-candidates.json",
+    "1100A-candidates-lp.json",
+    "1100A_heartbeat.csv",
+    "1100A-tick.json"
+  ],
+  "relay_reason": "inline scan+lp took ~3.5 min of wall clock after the 11:00 bar close (label from wait_bar_close NOWAIT path, first data turn started 11:07 ET); no executor time was involved"
+}

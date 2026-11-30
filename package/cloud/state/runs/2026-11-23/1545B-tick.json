@@ -1,0 +1,58 @@
+{
+  "lead": "B",
+  "tick": "1545B",
+  "date_et": "2026-11-23",
+  "signal_bar_epoch_ms": 1795466700000,
+  "signal_bar_et": "2026-11-23 15:45:00 ET",
+  "transport": {
+    "fetched_sha": "4cb500726a995e42c5c8396ec80e40e31c620553",
+    "mode": "fetch-only (re-used session), kept=0"
+  },
+  "clock": {
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "now_et": "2026-11-23T15:50:48-05:00",
+    "close_out_et": 1545,
+    "entries_stop_et": 1600,
+    "hold_overnight": true,
+    "flatten_due": false,
+    "blackout": "status=open events=[]"
+  },
+  "scan": {
+    "names_block": 60,
+    "coverage": "60/60",
+    "signals": 2,
+    "rejected_names": 58,
+    "rate_limit_note": "first batch -11 rate_limited 30/60 (names 31-60, ROST..VST); repaired in rounds of 8/1(NEE)/6/7/8 with 35-50 s backoffs (shared-login throttle, siblings pulling same ids); final coverage 60/60, missing=0",
+    "shard": "cloud/state/runs/2026-11-23/1545B-scan.json"
+  },
+  "candidates": [
+    {"symbol": "US.MS", "setup": "FS-reversal", "side": "short", "entry": 173.42, "zone": [172.92, 173.42], "stop": 173.92, "target": 172.19, "qty": 144, "risk": 72.00},
+    {"symbol": "US.SBUX", "setup": "FS-continuation", "side": "long", "entry": 106.101, "zone": [106.101, 106.36], "stop": 105.842, "target": 106.738, "qty": 235, "risk": 62.98}
+  ],
+  "lp": {
+    "file": "cloud/state/runs/2026-11-23/1545B-candidates-lp.json",
+    "strict": 0,
+    "loose_deferred": ["US.MS", "US.SBUX"],
+    "reasons": {
+      "US.MS": "no live unbreached high swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+      "US.SBUX": "no live unbreached low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it"
+    },
+    "history_note": "daily (num 250, end 2026-11-23, no start) and H1 (start 2026-08-25, num 370) pulled cleanly for both names this tick; no ret_code -12 gaps for the candidate names (unlike C/HWM/SMCI/AXP/SNPS earlier; SNPS M15 pulled fine this tick)"
+  },
+  "gate": "not dispatched - books_allowed=strict, lp_verify strict=0; both candidates deferred_not_gated (loose), never gated",
+  "executor": "not dispatched - no strict candidate, nothing placed or amended this tick",
+  "reconcile": "not dispatched - no order sent this tick",
+  "report": "not dispatched, empty (strict) tick; heartbeat row folded by the next report stage via pam_ledger.py --fold. NOTE for report: the heartbeat reason text is the script template ('scan signals 0 ... flat book, nothing placed') and is inaccurate boilerplate for this tick - actual state was 2 loose signals and a 3-position book; the truth is this shard.",
+  "book_after_tick": {
+    "positions": [
+      {"symbol": "US.NVDA", "side": "long", "qty": 11, "cost": 164.715, "cur": 164.275},
+      {"symbol": "US.TSLA", "side": "long", "qty": 7, "cost": 388.46, "cur": 386.37},
+      {"symbol": "US.CRWD", "side": "short", "qty": 9, "cost": 205.54, "cur": 208.18}
+    ],
+    "closed_this_window": "US.LOW short x109 @227.37 (1515B entry) was closed by its watcher at target: order 3309576 BUY x109 filled avg 226.82, create 15:37:33 ET, status 4; position list shows LOW qty 0",
+    "history": "both pages read, has_more=false, every row terminal (status 4/5); no resting orders",
+    "note": "NVDA/TSLA/CRWD belong to sibling leads' blocks; my half-B slots: none of my block names open"
+  },
+  "params_digest": "books_allowed=strict, gate_max_candidates=5, lp_pool_size=20, pipeline_slots=5, slot_pct_nav=25, entry_order_type=market, entry_max_drift_atr=0.5, hold_overnight=1, compliance_max_age_seconds=480, sim_account_id=5830214"
+}

@@ -1,0 +1,40 @@
+{
+ "resources": [],
+ "initial_events_version": 1,
+ "source": "api",
+ "source_session_id": null,
+ "id": "<QCA_SCHEDULE_ID>",
+ "identity_id": "<QCA_IDENTITY_ID>",
+ "template_id": "<QCA_TEMPLATE_ID>",
+ "name": "pam-5-flatten-final",
+ "description": "",
+ "status": "active",
+ "paused_reason": null,
+ "initial_events": [
+  {
+   "type": "user.message",
+   "content": "Flatten. Fetch and run compliance.py --mode clock for the ET date; the one-minute monitor owns earlier date-specific deadlines. FINAL FLATTEN, ordered by Florence 2026-11-20 for the last session (Fri 27 Nov half day, NYSE closes 13:00 ET): this fire is NOT conditional on flatten_due or hold_overnight - flatten the WHOLE paper account 5830214 now. If the clock is closed, unknown or errors, say so verbatim but still close what the broker shows is open, because the contest ends with a flat book. Everything below runs. If the book is already flat and nothing rests, write the flat proof (positions [] and no status-2 order) and end. CONTEST_CONTROL_V2. Follow skills/pam-risk/SKILL.md. Gate, executor (all modes), monitor and report each fetch and collect fresh raw cash, positions and ALL history, even flat. Timestamp captured_at before the oldest call; never fabricate raw data. Save an immutable unique snapshot at /data/out/cloud/state/runs/<ET-date>/<unique>-snapshot.json. From /data/clone run `python3 scripts/compliance.py --mode book --snapshot <absolute-snapshot-path> --record-risk /data/out/cloud/state/risk`. Inspect JSON despite nonzero: halt or not-yet-persisted observations can cause it. If risk_record_path is returned, IMMEDIATELY push BOTH explicit paths: `sh /data/workspace/pam_state.sh <ET-date> <unique-label> \"risk observation\" cloud/state/risk cloud/state/runs/<ET-date>/<unique>-snapshot.json` (substitute the exact filename, not a directory). Require PUSHED or remote-verified NO_LOCAL_CHANGES, then run mounted pam_state.sh --fetch-only again: FETCHED SHA must match remote and the clone must include the latest journal and this raw snapshot/observation. Rerun the same snapshot from the clone with --mode entry/book/report as appropriate; default --risk-dir is the clone journal, NEVER staging. Entry requires exit 0, pass=true, drawdown.observation_persisted=true and valid_until unexpired, within 60 seconds of oldest evidence/quotes. If expired, collect/publish/refetch/check a NEW batch, at most three total attempts per decision including resize; otherwise no entry or healthy claim. No production --now. Only scripts produce immutable hash-named risk records; preserve bootstrap and every observation. 2% session-opening broker NAV loss halts the day; reset only next valid session with new baseline. 5% maximum observed broker NAV drawdown latches portfolio halt: manual review, NO auto reset by rollover, NAV recovery or schedule resume; never delete/edit records or add a reset tool. On drawdown.flatten_required OR known daily/portfolio halt: cancel-confirm-reread-close residual, no targets/entries. Persist the trip first when possible; failure forbids entry, not safe reduction. Do NOT require book pass for closes: fresh validated history and close_order_slots can still be available under daily/portfolio/missing-baseline or persistence refusal. Unverified/exhausted quota permits cancels only. Collect/publish updated NAV/book immediately after entry/exit readbacks. Cancel all resting orders, confirm terminal, reread actual positions and close only residual quantities within fresh verified close_order_slots, even if book pass=false because of drawdown/baseline/persistence. Never open/reverse, place targets or bypass quota refusal. Verify flat or report unclosed quantity/error. Persist post-exit NAV, record actual exit_reason (eod or drawdown halt), push shards via mounted pam_state.sh. Keep regular-session execution and Efficient mode unchanged."
+  }
+ ],
+ "execution": {
+  "session_mode": "new_session",
+  "max_concurrent_runs": 1,
+  "max_attempts": 1,
+  "timeout_ms": 1800000
+ },
+ "trigger_policy": {
+  "type": "cron",
+  "expression": "45 12 27 11 *",
+  "timezone": "America/New_York",
+  "upcoming_runs_at": [
+   "2026-11-27T17:45:00Z"
+  ],
+  "last_run_at": null
+ },
+ "environment_id": "<QCA_ENVIRONMENT_ID>",
+ "sinks": [],
+ "metadata": {},
+ "archived_at": null,
+ "created_at": "2026-11-20T13:57:17Z",
+ "updated_at": "2026-11-20T13:57:31Z"
+}

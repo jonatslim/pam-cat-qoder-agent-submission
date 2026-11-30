@@ -1,0 +1,186 @@
+{
+ "role": "pam-3-executor",
+ "tick_label": "1045B",
+ "shard_label": "exec-1045B-V",
+ "session_date_et": "2026-11-23",
+ "symbol": "US.V",
+ "direction": "short",
+ "mode": "entry",
+ "path_taken": "fast_path (exec_fast_path=1)",
+
+ "fast_precheck": {
+  "tool": "scripts/exec_fast.py",
+  "verdict": "PLACE",
+  "inputs_from_fresh_reads": {
+   "position_qty": 0,
+   "resting_orders_us_v": 0,
+   "ref_price_live_bid": 410.58,
+   "max_sell_short_qty": 388,
+   "f1_book_read_utc": "2026-11-23T15:58:41.798Z"
+  },
+  "drift": 0.2925,
+  "collar_entry_max_drift_atr": 0.5,
+  "collar_atr20": 1.067,
+  "order_args_returned": {
+   "acc_id": "5830214",
+   "market": 100,
+   "symbol": "US.V",
+   "order_side": 2,
+   "order_type": 3,
+   "order_trade_time_type": 1,
+   "qty": "15",
+   "price": null,
+   "text": "PAM 1045B-V fast-V market entry short x15"
+  },
+  "no_full_compliance_entry_run_before_place": true
+ },
+
+ "approval_provenance": {
+  "gate_prescreen": {
+   "verdict": "PASS",
+   "valid_until": "2026-11-23T16:03:35.953420+00:00",
+   "captured_at": "2026-11-23T15:55:35.953420+00:00",
+   "snapshot_path": "/data/clone/cloud/state/runs/2026-11-23/v-a2-snapshot.json",
+   "snapshot_sha256": "a3b61af18ce33ac20da931d42bf250215beb8e4d37937deadb294e537bd113b2",
+   "book": "strict",
+   "lp_verified": true,
+   "authority_used": false,
+   "note": "gate PASS is an advisory pre-screen and does not travel; the fast path placed on it under exec_fast_path=1"
+  },
+  "executor_entry": {
+   "fast_verdict": "PLACE",
+   "entry_checked_at": "2026-11-23T15:58:5xZ (fast call, one turn after the F1 reads at 15:58:41.798Z)",
+   "order_placed_at": "2026-11-23T15:59:02Z",
+   "approval_to_order_seconds": "<=21 (bounded: F1 read 15:58:41.798Z -> order create_time 15:59:02Z; verdict turn and order turn are adjacent)",
+   "placed_within_gate_valid_until": true,
+   "recheck_valid_until": "2026-11-23T16:07:52.285639+00:00"
+  }
+ },
+
+ "order": {
+  "order_id": "3308996",
+  "status": 4,
+  "status_text": "filled",
+  "side": "sell (short entry)",
+  "order_type": 3,
+  "order_trade_time_type": 1,
+  "qty_ordered": "15",
+  "cum_qty": "15",
+  "avg_fill_price": "410.503",
+  "create_time_us": "1795449542000000",
+  "update_time_us": "1795449546000000",
+  "unfilled_remainder": "0 - fully filled, nothing to cancel",
+  "quantity_match": "EXACT match to sizing.size 15 from the plan; not resized",
+  "price_sent": null,
+  "price_sent_note": "market entry: legs.entry.price is null by design; no price was sent and no entry price invented"
+ },
+
+ "entry_basis": {
+  "mode": "market",
+  "planned_entry": "410.2875",
+  "reference_price": "410.77",
+  "estimated_fill": "410.77",
+  "fill_vs_reference": "-0.267 (fill 410.503 better than the 410.77 reference for a short, 0.065%); this difference is the measured price of the market order",
+  "drift_atr_at_place": 0.2925
+ },
+
+ "protection": {
+  "open_qty": -15,
+  "direction": "short",
+  "entry_fill": "410.503",
+  "stop_trigger": "411.26",
+  "stop_mechanism": "watch_session",
+  "watch_session": "WATCH STARTED <QCA_SESSION_ID> first message HTTP 200",
+  "target_price": "407.9",
+  "target_order_id": null,
+  "target_leg_note": "no target order placed - the watcher is the only exit for stop and target; nothing rests on the book after the entry",
+  "sibling_cancelled": null,
+  "canonical_record": "cloud/state/protection/US_V.json",
+  "canonical_record_pushed": "PUSHED 625967499d1b226deaea60c772f99afce1bf504e",
+  "handed_off_at_et": "1101",
+  "book_after": "sim_trade_position_list: V qty -15 @ cost 410.503 (pstn_id 725972); NVDA qty -36; GOOG 0; GOOGL 0. sim_trade_history_order_list both pages, pagination.has_more=false, no non-terminal order for US.V",
+  "verified": true
+ },
+
+ "post_entry_book": {
+  "captured_at": "2026-11-23T15:59:52.285639+00:00",
+  "nav": "99442.185",
+  "cash_balance": "92105.529",
+  "short_mv": "-12227.76",
+  "opening_nav": "99486.762",
+  "daily_net_pnl": "-44.577",
+  "daily_loss_fraction": "0.0004480696637809963098407002130",
+  "daily_halted": false,
+  "portfolio_peak_nav": "100055.702",
+  "portfolio_drawdown_fraction": "0.006131754490113916746094090670",
+  "portfolio_halted": false,
+  "flatten_required": false,
+  "close_order_slots": 194,
+  "observation_persisted": true,
+  "observation_sha256": "3290b5d364b8bad09e7d591cba0e6d3f852be31f4a176c6573b03860d21d0357",
+  "snapshot_file": "cloud/state/runs/2026-11-23/v-a3-snapshot.json",
+  "snapshot_sha256": "9a5ad1e8f99dcd5c2d16ae0070a25eee62baf5190e6f686eddeaa1babcd4791d",
+  "max_sell_short_qty_after_fill": "373",
+  "max_buy_back_qty_after_fill": "15"
+ },
+
+ "recheck": {
+  "phase": "F4 post-order independent recheck (gate_batch --phase plan + --phase decide, then compliance --mode book / --mode entry on the same refetched snapshot)",
+  "fast_vs_recheck": "recheck_disagreement",
+  "reason": "the recheck was necessarily run AFTER the fill, so its entry-mode verdict sees the position this very order created",
+  "decide_verdict": {
+   "action": "no_entry",
+   "exit_code": 2,
+   "pass": false,
+   "rule_ref": "R6 + R1",
+   "reject_reasons_verbatim": ["symbol_already_open_or_pending_reconcile_first", "fee_aware_sizing_or_book_limit"],
+   "reason_if_rejected": "",
+   "sizing": {"pass": false, "size": 0, "risk_intended": 100.0, "risk_realized": 0.0, "notional": 0.0, "flags": ["degraded_bullet"]},
+   "expired_at_check": false,
+   "published": true,
+   "observation_persisted": true,
+   "valid_until": "2026-11-23T16:07:52.285639+00:00",
+   "shard": "cloud/state/runs/2026-11-23/exec-1045B-V.json"
+  },
+  "compliance_book": {"exit": 0, "pass": true, "reject_reasons": [], "close_order_slots": 194, "open_symbols": ["US.NVDA", "US.V"], "pending_orders": 0},
+  "compliance_entry": {"exit": 2, "pass": false, "reject_reasons_verbatim": ["symbol_already_open_or_pending_reconcile_first", "fee_aware_sizing_or_book_limit"], "open_positions": 2},
+  "action_taken": "FLAG ONLY - no cancel, no reduction, no close, no retry of the entry (fast-path rule F4)",
+  "budget": "exec guard started_at 2026-11-23T15:59:52.285213+00:00, budget_seconds 240, no EXEC_BUDGET_EXHAUSTED; exit 4 never returned"
+ },
+
+ "blackout": {
+  "checked_at_et": "2026-11-23T11:01:24.338270-05:00",
+  "status": "open",
+  "entries_blocked": false,
+  "events": [],
+  "min_stars": 3,
+  "window_minutes": 15,
+  "conclusion": "no star>=3 window around the 10:59 ET place; block present in the verdict, so the clone carries the aa664a3 check"
+ },
+ "clock": {"now_et": "2026-11-23T11:01:24.338270-05:00", "entries_allowed": true, "entries_stop_et": "1600", "close_out_et": "1545", "flatten_due": false, "hold_overnight": true, "reason": "entry_window"},
+ "override_directive": "not consulted at place time on the fast path; fast pre-check reported no human_override_halt and no held-symbol block",
+
+ "decision_log_row": {
+  "ts": "2026-11-23T15:59:02+00:00",
+  "ticker": "V",
+  "tf": "M15",
+  "signal_bar": "1795448700000",
+  "setup_class": "FS-reversal",
+  "direction": "short",
+  "entry": "410.2875",
+  "stop": "411.26",
+  "target": "407.9",
+  "RR": "2.455",
+  "size": "15",
+  "order_id": "3308996",
+  "fill_price": "410.503",
+  "exit_price": "",
+  "exit_reason": "",
+  "book": "strict",
+  "gate_results": "fast PLACE(drift 0.2925<=0.5)|recheck F(symbol_already_open_or_pending_reconcile_first|fee_aware_sizing_or_book_limit)|book P|drawdown P",
+  "reason_if_rejected": "",
+  "risk_intended": "",
+  "risk_realized": "",
+  "friction_estimate": "estimated_fees 0.0, spread 0.15, stock_platform_fee 0.99, stock_sell_fee_cap 8.3, friction_order_reserve 3 - scenario estimate, NOT verified realized charges"
+ }
+}

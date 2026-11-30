@@ -1,0 +1,156 @@
+{
+  "role": "pam-2-lead",
+  "tick_label": "1500B",
+  "half": "B",
+  "et_session_date": "2026-11-24",
+  "signal_bar_time_key_ms": 1795550400000,
+  "signal_bar_et": "2026-11-24 15:00:00 ET",
+  "produced_at_utc": "2026-11-24T20:13:30Z",
+  "transport": {
+    "fetched_sha_tick_start": "861f1f96ddeb63d2ab9b6f6c2b77020aab40beb3",
+    "fetched_sha_after_risk_publish": "d653461694f8313dd19e3d9c6848fe2f93658ac5",
+    "remote_sha": "d653461694f8313dd19e3d9c6848fe2f93658ac5",
+    "fetch_match": true,
+    "risk_publish": "PUSHED d653461694f8313dd19e3d9c6848fe2f93658ac5",
+    "note": "re-used session, --fetch-only (fetch, not a fresh clone)"
+  },
+  "compliance_clock": {
+    "mode": "clock",
+    "verbatim": "clock: exit=0 entries_allowed=True reason=entry_window | blackout_at_signal_bar=False (open)",
+    "checked_at_et": "2026-11-24 15:05 ET (standalone) and re-printed inside the scan at 20:10:06Z",
+    "entries_allowed": true,
+    "close_out_et": "1545",
+    "entries_stop_et": "1600",
+    "hold_overnight": true,
+    "flatten_due": false
+  },
+  "slice": {
+    "file": "cloud/state/runs/2026-11-24/scan_slice_2026-11-24.csv",
+    "slice_size": 120,
+    "names_in_half": 60,
+    "names_source": "scan_slice.py --half B --print-names (one call, not computed by the lead)"
+  },
+  "bars_pull": {
+    "kline_tool": "quote_cur_kline",
+    "ktype": 7,
+    "num": 370,
+    "autype": 1,
+    "calls": 60,
+    "rounds": [
+      {"names": 15, "ok": 15},
+      {"names": 15, "ok": 15},
+      {"names": 15, "ok": 15},
+      {"names": 15, "ok": 15}
+    ],
+    "rate_limited": 0,
+    "rate_limit_note": "no -11 this tick; 25-32 s backoff between 15-name bursts only",
+    "snapshot": "quote_market_snapshot for all 60 codes (round 2), last row KEYS update_time 1795550817150",
+    "forming_bar_present": false,
+    "names_missing_bars": []
+  },
+  "scan": {
+    "shard": "cloud/state/runs/2026-11-24/1500B-scan.json",
+    "candidates_file": "cloud/state/runs/2026-11-24/1500B-candidates.json",
+    "coverage": "screened 60 / not screened 418 of 478 orderable names",
+    "signal_bar_verified": "printed signal_bar=1795550400000 (2026-11-24 15:00:00 ET), matches the label; stale-payload trap checked, no --payload rerun needed",
+    "candidate_count": 5,
+    "candidates": [
+      {"symbol": "US.MRK", "setup_class": "FS-continuation", "side": "long", "entry": 141.6275, "zone": [141.6275, 141.85], "stop": 141.405, "target": 142.215, "qty": 176, "risk": 39.6},
+      {"symbol": "US.CL", "setup_class": "FS-continuation", "side": "long", "entry": 98.885, "zone": [98.885, 98.96], "stop": 98.81, "target": 99.09, "qty": 252, "risk": 20.16},
+      {"symbol": "US.HWM", "setup_class": "FS-continuation", "side": "short", "entry": 210.7966, "zone": [210.2534, 210.7966], "stop": 211.3399, "target": 209.5401, "qty": 118, "risk": 64.89},
+      {"symbol": "US.ISRG", "setup_class": "FS-continuation", "side": "long", "entry": 431.835, "zone": [431.835, 432.98], "stop": 430.69, "target": 433.905, "qty": 57, "risk": 65.55},
+      {"symbol": "US.TMUS", "setup_class": "FS-reversal", "side": "short", "entry": 168.27, "zone": [168.08, 168.27], "stop": 168.46, "target": 167.82, "qty": 148, "risk": 28.12}
+    ],
+    "reject_breakdown": {
+      "current_bar_is_not_an_EXE_sign": 19,
+      "no_setup_pattern_completed": 36
+    },
+    "totals": {
+      "candidate_count": 5,
+      "gross_notional_usd": 124239.22,
+      "gross_risk_realized_usd": 218.32,
+      "nav_usd": 99935
+    }
+  },
+  "htf_pulls": {
+    "tool": "quote_cur_kline (replaces quote_history_kline; no history quota, same autype-1 basis)",
+    "per_candidate": [{"daily": {"ktype": 2, "num": 250, "autype": 1}}, {"H1": {"ktype": 9, "num": 370, "autype": 1}}],
+    "calls": 10,
+    "all_persisted": true,
+    "note": "every answer externalised to /tmp/tool-outputs (84 KB - 132 KB); lp_verify run in the NEXT turn, never the same turn"
+  },
+  "lp_verify": {
+    "shard": "cloud/state/runs/2026-11-24/1500B-candidates-lp.json",
+    "verbatim": "0 strict / 5 loose of 5; strict-only: 0 go to the gate, 5 dropped or deferred",
+    "candidates_in": 5,
+    "strict": 0,
+    "codes_with_series": ["US.CL", "US.HWM", "US.ISRG", "US.MRK", "US.TMUS"],
+    "data_gap": false,
+    "bars_zero_frames": 0,
+    "verdicts": {"MRK": "loose", "CL": "loose", "HWM": "loose", "ISRG": "loose", "TMUS": "loose"},
+    "reasons": "all five: no live unbreached swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it (low swings for the longs, high swings for the shorts)",
+    "deferred_not_gated": ["US.MRK", "US.CL", "US.HWM", "US.ISRG", "US.TMUS"],
+    "deferred_book": "loose",
+    "selector": "books_allowed=strict, so the 5 loose names are deferred and never gated (N113)"
+  },
+  "gate": {
+    "dispatched": false,
+    "plan": "cloud/state/runs/2026-11-24/1500B-plan.json",
+    "plan_verbatim": "gate_batch plan: 0 candidates, 0 broker calls, captured_at 2026-11-24T20:11:29.556827+00:00, history from 2026-11-23T19:11:29.556827+00:00",
+    "held_passed": ["US.NVDA", "US.CRWD", "US.TSLA"],
+    "decide": "skipped - an empty plan issues no broker calls, so there is nothing to decide and no /tmp/gate payload to hand-save",
+    "substitute_evidence": "the lead's own book snapshot + compliance --mode book instead (see risk_journal)",
+    "dispatch_ready": false
+  },
+  "executor": {
+    "dispatched": false,
+    "why": "no strict candidate survived lp_verify, so the gate produced no approved_order; nothing was placed, amended or cancelled this tick"
+  },
+  "report": "not dispatched, no halt, no flatten flag, no unconfirmed readback, no persistence failure; the scan, candidates, lp, plan, book-snapshot, risk journal and heartbeat shards are the evidence and the EOD pam_ledger.py --fold gives this evaluation its DECISION_LOG row (N52)",
+  "reconcile": "not dispatched - no order was sent this tick; the per-trade pam-watch sessions own the NVDA/CRWD/TSLA stops",
+  "book_at_tick": {
+    "source": "sim_trade_position_list + sim_trade_history_order_list for acc_id 5830214 market 100, read at 20:09:45Z / 20:10:00Z and re-read at 20:11:55Z",
+    "flat": false,
+    "positions": [
+      {"symbol": "US.NVDA", "qty": 11, "cost": 164.715, "cur": 152.4, "unrealised": -135.465},
+      {"symbol": "US.CRWD", "qty": -9, "cost": 205.54, "cur": 209.105, "unrealised": -32.085},
+      {"symbol": "US.TSLA", "qty": 7, "cost": 388.46, "cur": 382.07, "unrealised": -44.73},
+      {"symbol": "US.TTWO", "qty": 0, "cur": 219.75, "note": "closed position row, qty 0; entry 3311247 and exit 3311293 both status 4"}
+    ],
+    "resting_orders": "none - every history row in the window (2026-11-23T20:11:55Z to 2026-11-24T20:12Z, has_more=false) is status 4 (filled)",
+    "held_names_are_from_other_halves": true
+  },
+  "slots": {
+    "pipeline_slots": 5,
+    "slot_pct_nav": 25,
+    "open_or_resting_names_in_half_B": 0,
+    "used": 0
+  },
+  "risk_journal": {
+    "snapshot": "cloud/state/runs/2026-11-24/1500B-book-snapshot.json",
+    "captured_at": "2026-11-24T20:11:55Z",
+    "collect": "sim_trade_cash_info + sim_trade_position_list + sim_trade_history_order_list (1 page, has_more=false) in one turn, captured_at taken immediately before",
+    "first_check": "pass=false reject=risk_observation_not_persisted (expected before publication); risk_record_path returned",
+    "published": "sh /data/workspace/pam_state.sh 2026-11-24 1500B-book ... cloud/state/risk cloud/state/runs/2026-11-24/1500B-book-snapshot.json -> PUSHED d653461694f8313dd19e3d9c6848fe2f93658ac5",
+    "refetch": "FETCHED d653461694f8313dd19e3d9c6848fe2f93658ac5 remote=d653461694f8313dd19e3d9c6848fe2f93658ac5 (match)",
+    "recheck_same_snapshot_from_clone": {"pass": true, "reject_reasons": [], "nav": "99576.998", "opening_nav": "99562.854", "daily_halt_latched": false, "open_positions": 3, "pending_orders": 0, "valid_until": "2026-11-24T20:19:55+00:00", "snapshot_sha256": "1c0aa1b28b65106bdd49a416c5df6ddb0d12238e11957845e86682caa9f15d10"},
+    "observation": "risk-a57b988b829f98a3dac824bb668510a9e86ea884880fe0e1593b3d682d0dd41b.json",
+    "daily_halt_distance": "NAV 99576.998 vs opening_nav 99562.854 = +0.014 percent; 2 percent daily-loss line not approached",
+    "attempts": 1
+  },
+  "disagreements_recorded": [
+    "tick_heartbeat.py boilerplate for 1500B says 'scan signals 0 of 60 names' and 'flat book'; the scan printed signals=5 (MRK, CL, HWM, ISRG, TMUS) and the book holds NVDA/CRWD/TSLA. The script row is left byte-for-byte (no hand-edit of evidence); the accurate facts are the reject counts above, this shard, and the lp/gate shards.",
+    "Procedure line 'if lp_verify prints 0 go to the gate, treat the tick as the empty-tick short path' vs the short path's flat-book precondition: with 0 strict candidates under books_allowed=strict there is nothing to gate, so the gate ran in plan-only form (0 calls, no decide) and the tick was otherwise completed as an empty tick. No candidate was gated, no approval was sought, and no loose name was promoted."
+  ],
+  "tool_names": "this session registers mcp__moomoo-mcp__<tool>; the bare-name rule of 2026-11-23 does not match the registered definitions here and every call above succeeded",
+  "shards_pushed": [
+    "cloud/state/runs/2026-11-24/1500B-scan.json",
+    "cloud/state/runs/2026-11-24/1500B-candidates.json",
+    "cloud/state/runs/2026-11-24/1500B-candidates-lp.json",
+    "cloud/state/runs/2026-11-24/1500B-plan.json",
+    "cloud/state/runs/2026-11-24/1500B-book-snapshot.json",
+    "cloud/state/risk/risk-a57b988b829f98a3dac824bb668510a9e86ea884880fe0e1593b3d682d0dd41b.json",
+    "cloud/state/runs/2026-11-24/1500B_heartbeat.csv",
+    "cloud/state/runs/2026-11-24/1500B-tick.json"
+  ]
+}

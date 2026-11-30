@@ -1,0 +1,139 @@
+{
+  "role": "pam-2-lead (half A)",
+  "tick_label": "1430A",
+  "et_session_date": "2026-11-23",
+  "fire_time_et": "2026-11-23T14:30:19-05:00",
+  "produced_at_utc": "2026-11-23T19:35Z",
+  "transport": {
+    "script": "/data/workspace/pam_state.sh",
+    "script_sha256": "161b56be5fee6fdf359d88fba99675380f970a43a26fc31a21893f93b4437c05",
+    "fetched_sha": "d6b5363496d29eb6077d5ed398d49c24ff2ee4f0",
+    "remote_sha": "d6b5363496d29eb6077d5ed398d49c24ff2ee4f0",
+    "mode": "deepened",
+    "fetch_verified": true
+  },
+  "clock": {
+    "command": "python3 scripts/compliance.py --mode clock",
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "now_et": "2026-11-23T14:30:19.402997-05:00",
+    "blackout_status": "open",
+    "blackout_entries_blocked": false,
+    "blackout_events": [],
+    "close_out_et": "1545",
+    "entries_stop_et": "1600",
+    "flatten_due": false,
+    "hold_overnight": true
+  },
+  "params_used": {
+    "source": "cloud/state/inputs/pam_params.csv (clone, sha d6b5363)",
+    "books_allowed": "strict",
+    "scan_slice_size": 120,
+    "scan_kline_num": 370,
+    "lp_pool_size": 20,
+    "gate_max_candidates": 5,
+    "pipeline_slots": 5,
+    "slot_pct_nav": 25,
+    "entry_order_type": "market",
+    "entry_max_drift_atr": 0.5,
+    "exec_fast_path": 1,
+    "executor_budget_seconds": 240,
+    "compliance_max_age_seconds": 480,
+    "hold_overnight": "1",
+    "sim_account_id": "5830214",
+    "market": 100
+  },
+  "label_source": "python3 scripts/wait_bar_close.py --half A -> WAIT 8.3 s for the 1430 bar + 30 s (now 14:30:21 ET); LABEL 1430A",
+  "already_evaluated": false,
+  "block": {
+    "half": "A",
+    "names": 60,
+    "names_source": "scripts/scan_slice.py --slice-file cloud/state/runs/2026-11-23/scan_slice_2026-11-23.csv --half A --print-names"
+  },
+  "scan": {
+    "shard": "cloud/state/runs/2026-11-23/1430A-scan.json",
+    "candidates_file": "cloud/state/runs/2026-11-23/1430A-candidates.json",
+    "signal_bar_et": "2026-11-23 14:30:00 ET",
+    "signal_bar_time_key_ms": 1795462200000,
+    "coverage": "screened 60 / not screened 418 of 478 orderable names",
+    "names_scanned": 60,
+    "missing_bars": 0,
+    "signals": 1,
+    "rejected_names": 59,
+    "candidate_count": 1,
+    "nav_usd": 99935,
+    "gross_notional_usd": 24959.62,
+    "gross_risk_realized_usd": 54.88
+  },
+  "kline_quota": {
+    "first_turn": "30 of 60 quote_cur_kline returned ret_code -11 rate limit exceeded (retry after 46-49 s); ADI,DELL,QCOM,V,JNJ,XOM,CRWD,KLAC,WDC,CSCO,STX,INTU,LITE,COHR,HD,CAT,KO,ABBV,CVX,BAC,ANET,NXPI,MA,TTWO,AMGN,MRK,MPWR,PG,VRT,UBER",
+    "repair": "three rounds of 10 names with 40-50 s backoff (sim history page 2 fetched during the first backoff); all 10 of each round returned ret_code 0",
+    "final_coverage": "60/60, missing_bars=0, no dispatch of pam-scan needed"
+  },
+  "candidate": {
+    "symbol": "US.NXPI",
+    "setup_class": "FS-reversal",
+    "direction": "short",
+    "entry": 254.695,
+    "entry_zone": [254.14, 254.695],
+    "stop_trigger": 255.25,
+    "target": 253.31,
+    "qty": 98,
+    "risk_usd": 54.88,
+    "atr20": 2.168,
+    "book_from_scan": "loose",
+    "flags": ["preliminary_sizing", "degraded_bullet"],
+    "sizing_pass": true
+  },
+  "lp_verify": {
+    "shard": "cloud/state/runs/2026-11-23/1430A-candidates-lp.json",
+    "command": "python3 scripts/lp_verify.py --candidates /data/out/cloud/state/runs/2026-11-23/1430A-candidates.json --params cloud/state/inputs/pam_params.csv",
+    "strict": 0,
+    "loose": 0,
+    "candidates_in": 1,
+    "verdicts": {"NXPI": "loose"},
+    "deferred_not_gated": [{"symbol": "US.NXPI", "book": "loose", "why": "loose"}],
+    "codes_with_series": ["US.NXPI"],
+    "strict_only": true,
+    "tolerance_atr": 1.0,
+    "rule": "3-bar pivots, unbreached including the forming bar, signal range intersects or close within 1 x ATR20(M15); daily and H1 both tested, ties go to the higher frame",
+    "why_text": "no live unbreached high swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+    "history_pulls": "US.NXPI daily ktype 2 num 250 autype 1 end 2026-11-23 with NO start, and H1 ktype 9 num 370 autype 1 end 2026-11-23 start 2026-08-25, both in one turn, lp_verify run in the NEXT turn; no bars=0 frame reported",
+    "no_frames_missing": true
+  },
+  "gate": {
+    "dispatched": false,
+    "reason": "lp_verify left 0 strict candidates and books_allowed=strict (N113 Florence 2026-11-21), so there is nothing to gate; the procedure states the loose names sit in deferred_not_gated and are never gated. gate_batch plan/decide were not run, so no entry evidence was collected, published, refetched or checked this tick."
+  },
+  "n113_disagreement_note": {
+    "recorded": true,
+    "candidate": "US.NXPI",
+    "book": "loose",
+    "lp_verified": false,
+    "note": "The drop is the books_allowed=strict selector plus lp_verify, not a gate or executor veto; classify treats an absent HTF LP as a label downgrade rather than a trade veto, so per N113 the disagreement is recorded here for pam-4-report instead of being argued away. No gate or executor rejected it on LP grounds."
+  },
+  "executor": {"dispatched": false, "reason": "no candidate cleared the gate; nothing approved, nothing placed"},
+  "order_activity_this_tick": "none placed, amended or cancelled",
+  "book_read": {
+    "account": "5830214 market 100",
+    "positions_open": [
+      {"symbol": "CRWD", "qty": -9, "cost": 205.54, "block": "A"},
+      {"symbol": "TSLA", "qty": 7, "cost": 388.46, "block": "A"},
+      {"symbol": "MRNA", "qty": -61, "cost": 211.083, "block": "B (not a half-A name)"}
+    ],
+    "closed_zero_qty_rows": ["NVDA", "GOOG", "LOW", "XOM", "V", "GOOGL"],
+    "resting_orders": "none - sim_trade_history_order_list page 1 (50 rows, has_more true, next_key 3304077) and page 2 (21 rows, has_more false); every row status 4 (filled) or 5 (cancelled)",
+    "flat": false,
+    "flatness_evidence": "this step-3 read, not a monitor shard"
+  },
+  "reconcile": "not dispatched - no order was sent this tick, no stage reported a halt, flatten flag, unconfirmed readback or persistence failure, and no stage errored after an order might have been sent; the three open names each keep their own pam-watch session, which owns their stops",
+  "report": "not dispatched, empty-strict-tick; heartbeat row cloud/state/runs/2026-11-23/1430A_heartbeat.csv folded by the next report stage with pam_ledger.py --fold (idempotent, N52)",
+  "chain_relay": {
+    "command": "python3 /data/workspace/pam_relay.py tick --half B --chain AB --tick-file /data/workspace/tick_prompt.txt",
+    "result": "RELAY SENT <QCA_SESSION_ID> HTTP 200 age_m=15",
+    "run_at": "immediately after lp_verify returned, before heartbeat, shard and push; once, not retried"
+  },
+  "data_call_notes": "broker tools were called under their registered session names (mcp__moomoo-mcp__quote_cur_kline, ...sim_trade_position_list, mcp__moomoo-mcp__quote_market_snapshot); sim_trade_cash_info was not needed because no entry evidence was gathered. No account_* tool was called. The large kline/snapshot payloads were left on disk by the harness and read by the driver; no candle was transcribed.",
+  "halt_state": "no halt, flatten flag or persistence failure reported by any stage this tick; no fresh risk attestation was collected this tick because no approval was sought against it",
+  "verdict": "NO TRADE THIS TICK - 1 scan signal, 0 strict after lp_verify, nothing gated, nothing placed; book carries CRWD short 9 and TSLA long 7 (block A) plus MRNA short 61 (block B) under their watcher sessions"
+}

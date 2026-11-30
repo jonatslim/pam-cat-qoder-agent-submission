@@ -1,0 +1,54 @@
+{
+  "tick_label": "1230",
+  "et_session_date": "2026-11-20",
+  "role": "pam-2-lead",
+  "phase": "tick",
+  "clock": {
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "now_et": "2026-11-20T12:30:13.521842-05:00"
+  },
+  "scan": {
+    "slice_size": 60,
+    "scanned": 60,
+    "signals": 1,
+    "candidate": {
+      "symbol": "US.KO",
+      "setup_class": "FS-reversal",
+      "direction": "short",
+      "book": "loose",
+      "entry": "97.5957",
+      "stop": "97.79",
+      "target": "97.18",
+      "quantity": 358,
+      "lp_verified": false
+    }
+  },
+  "gate": {
+    "candidates": 1,
+    "compliance_pass": 1,
+    "dispatchable": 1,
+    "approved_order": {
+      "symbol": "US.KO",
+      "quantity": 262,
+      "order_type": 3,
+      "reference_price": "97.44",
+      "valid_until": "2026-11-20T17:40:22.331866+00:00"
+    },
+    "handoff_path": "/data/out/cloud/state/runs/2026-11-20/1230-handoff.json"
+  },
+  "executor": {
+    "dispatched": true,
+    "thread_id": "sthr_00w356ovxa0w0tnegfqa",
+    "result": "no_entry",
+    "rule_ref": "entry_drift_beyond_collar",
+    "reason": "market moved below short-entry collar before order could be placed (planned_entry 97.5957 vs fresh bid 97.41 / ask 97.42)",
+    "sizing_size": 248,
+    "order_placed": false,
+    "observation_persisted": true,
+    "snapshot": "cloud/state/runs/2026-11-20/ko-a2-snapshot.json",
+    "executor_shard": "1230-executor.json"
+  },
+  "reconcile": "not dispatched, executor verified clean reject, no order placed, watcher owns stops",
+  "report": "not dispatched, empty tick after reject, heartbeat row folded by next report stage"
+}

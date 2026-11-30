@@ -1,0 +1,80 @@
+{
+ "captured_at": "2026-11-23T15:19:42.145574+00:00",
+ "dispatch_ready": true,
+ "executor_commands": {
+  "per_symbol": {
+   "US.GOOG": {
+    "decide": "cd /data/clone && python3 scripts/gate_batch.py --phase decide --plan /data/out/cloud/state/runs/2026-11-23/exec-1015A-GOOG-plan.json --payload '/tmp/exec/1015A-GOOG/*.json' --stage /data/out --clone /data/clone --day 2026-11-23 --label exec-1015A-GOOG --exec-guard /data/out/2026-11-23/exec-1015A-GOOG.guard.json --queue cloud/state/runs/2026-11-23/displaced_queue.csv",
+    "fast": "cd /data/clone && python3 scripts/exec_fast.py --handoff /data/out/cloud/state/runs/2026-11-23/1015A-handoff.json --plan /data/out/cloud/state/runs/2026-11-23/1015A-plan.json --symbol US.GOOG --label 1015A-GOOG --position-qty <signed qty you hold in US.GOOG now, 0 if none> --resting-orders <count of non-terminal orders for US.GOOG> --ref-price <live ask for a long / bid for a short> --max-qty <max_cash_buy_qty_round_lot for a long / max_sell_short_qty for a short>",
+    "guard": "/data/out/2026-11-23/exec-1015A-GOOG.guard.json",
+    "plan": "cd /data/clone && python3 scripts/gate_batch.py --phase plan --candidates /data/out/cloud/state/runs/2026-11-23/1015A-plan.json --only US.GOOG --held <OTHER open/resting symbols from your book read, or drop --held when flat> --exec-guard /data/out/2026-11-23/exec-1015A-GOOG.guard.json --out /data/out/cloud/state/runs/2026-11-23/exec-1015A-GOOG-plan.json",
+    "tmp_dir": "/tmp/exec/1015A-GOOG"
+   },
+   "US.GOOGL": {
+    "decide": "cd /data/clone && python3 scripts/gate_batch.py --phase decide --plan /data/out/cloud/state/runs/2026-11-23/exec-1015A-GOOGL-plan.json --payload '/tmp/exec/1015A-GOOGL/*.json' --stage /data/out --clone /data/clone --day 2026-11-23 --label exec-1015A-GOOGL --exec-guard /data/out/2026-11-23/exec-1015A-GOOGL.guard.json --queue cloud/state/runs/2026-11-23/displaced_queue.csv",
+    "fast": "cd /data/clone && python3 scripts/exec_fast.py --handoff /data/out/cloud/state/runs/2026-11-23/1015A-handoff.json --plan /data/out/cloud/state/runs/2026-11-23/1015A-plan.json --symbol US.GOOGL --label 1015A-GOOGL --position-qty <signed qty you hold in US.GOOGL now, 0 if none> --resting-orders <count of non-terminal orders for US.GOOGL> --ref-price <live ask for a long / bid for a short> --max-qty <max_cash_buy_qty_round_lot for a long / max_sell_short_qty for a short>",
+    "guard": "/data/out/2026-11-23/exec-1015A-GOOGL.guard.json",
+    "plan": "cd /data/clone && python3 scripts/gate_batch.py --phase plan --candidates /data/out/cloud/state/runs/2026-11-23/1015A-plan.json --only US.GOOGL --held <OTHER open/resting symbols from your book read, or drop --held when flat> --exec-guard /data/out/2026-11-23/exec-1015A-GOOGL.guard.json --out /data/out/cloud/state/runs/2026-11-23/exec-1015A-GOOGL-plan.json",
+    "tmp_dir": "/tmp/exec/1015A-GOOGL"
+   }
+  },
+  "rules": "You own ONE symbol; use only its commands and its /tmp/exec/<tag> directory (other executors run at the same time in this sandbox). Never write a candidate file. Exit 4 = place nothing, end. Exit 3 = rewrite only the named files verbatim. Do the protection record + watch-start BEFORE any post-entry write-up.",
+  "run_verbatim": true
+ },
+ "not_dispatched": [],
+ "note": "the executor repeats the whole rule-15 cycle on its own evidence; a gate PASS is not reusable (skills/pam-risk:126)",
+ "orders": [
+  {
+   "account_id": "5830214",
+   "book": "strict",
+   "direction": "short",
+   "entry": "280.94",
+   "estimated_fill": "281.31",
+   "lp_distance_atr": 0.6888,
+   "lp_level": 283.15,
+   "lp_source": "H1",
+   "lp_verified": true,
+   "market": 100,
+   "order_trade_time_type": 1,
+   "order_type": 3,
+   "planned_entry": "280.94",
+   "price": null,
+   "quantity": "22",
+   "reference_price": "281.31",
+   "setup_class": "UR",
+   "snapshot_path": "/data/clone/cloud/state/runs/2026-11-23/googl-a1-snapshot.json",
+   "snapshot_sha256": "8076276bd22e0824bf7172cb5c19e98f9de54bcb1082587e8cbdbcc32aa811e8",
+   "stop": "281.82",
+   "symbol": "US.GOOGL",
+   "target": "279.32",
+   "valid_until": "2026-11-23T15:27:42.145574+00:00"
+  },
+  {
+   "account_id": "5830214",
+   "book": "strict",
+   "direction": "short",
+   "entry": "278.905",
+   "estimated_fill": "279.16",
+   "lp_distance_atr": 0.5543,
+   "lp_level": 280.52,
+   "lp_source": "H1",
+   "lp_verified": true,
+   "market": 100,
+   "order_trade_time_type": 1,
+   "order_type": 3,
+   "planned_entry": "278.905",
+   "price": null,
+   "quantity": "22",
+   "reference_price": "279.16",
+   "setup_class": "UR",
+   "snapshot_path": "/data/clone/cloud/state/runs/2026-11-23/goog-a1-snapshot.json",
+   "snapshot_sha256": "fa0fb03ccde00a5a0c1d8794b3c884d10cb07c1520f6e57b53d80300d4cded44",
+   "stop": "279.87",
+   "symbol": "US.GOOG",
+   "target": "277.11",
+   "valid_until": "2026-11-23T15:27:42.145574+00:00"
+  }
+ ],
+ "produced_by": "gate_batch",
+ "tick_label": "1015A"
+}

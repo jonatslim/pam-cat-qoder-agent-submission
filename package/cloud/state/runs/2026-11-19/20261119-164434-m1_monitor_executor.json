@@ -1,0 +1,89 @@
+{
+ "role": "pam-3-executor",
+ "mode": "MONITOR",
+ "session_date_et": "2026-11-19",
+ "captured_at": "2026-11-19T16:44:34+00:00",
+ "published_at_utc": "2026-11-19T16:45:21+00:00",
+ "et": "2026-11-19T11:44:39.132201-05:00",
+ "account_id": "5830214",
+ "market": 100,
+ "action": "none_no_orders_placed",
+ "monitor": "CLEAN",
+ "open_positions": 0,
+ "resting_orders": 0,
+ "new_fills_since_et_midnight": 0,
+ "clock": {
+  "entries_allowed": true,
+  "reason": "entry_window",
+  "entries_stop_et": "1530",
+  "close_out_et": "1545",
+  "flatten_due": false,
+  "blackout_status": "open",
+  "blackout_events": []
+ },
+ "cash": {
+  "total_asset": "100041.536",
+  "balance": "100041.536",
+  "mv": "0",
+  "hold": "0",
+  "max_power_long": "200083.072"
+ },
+ "book_after": "sim_trade_position_list data.positions [] (ret_code 0)",
+ "history": {
+  "rows": 20,
+  "pages": 1,
+  "has_more": false,
+  "statuses": "all terminal (4 filled / 5 cancelled)",
+  "max_create_time": "1795098362000000",
+  "latest_row": "3301097 DOC probe cancelled 16:26Z",
+  "prior_blob_rowset_diff": [
+   "20261119-162137-m/162635-m/163241-m/m4c-163716 blobs: 20 rows each, identical (order_id,status,cum_qty,create_time,price,qty,symbol) to this batch",
+   "3 non-trade-field disagreements vs every prior blob, fresh 16:44Z broker read authoritative: 3299772 side prior 1 -> now 2, 3299774 side prior 2 -> now 1, 3299829 avg_fill_price prior 0.000 -> now 615.472",
+   "status/cum_qty agree in every case, so both readings describe the same terminal book: WMT 158 short opened and closed, META 56 long opened and closed, target 3299829 cancelled at zero fill"
+  ],
+  "empty_window_check": "non-empty 20-row history; bounds decoded 2026-11-01..2026-11-19"
+ },
+ "drawdown": {
+  "opening_nav": "100041.536",
+  "peak_nav": "100041.536",
+  "daily_net_pnl": "0.000",
+  "daily_loss_fraction": "0",
+  "daily_limit": "0.02",
+  "portfolio_drawdown_fraction": null,
+  "portfolio_limit": "0.05",
+  "daily_halted": false,
+  "portfolio_halted": false,
+  "flatten_required": false,
+  "observation_persisted": true
+ },
+ "compliance_book": {
+  "exit": 0,
+  "pass": true,
+  "reject_reasons": [],
+  "executed_orders_lookback": 4,
+  "close_order_slots": 196,
+  "valid_until": "2026-11-19T16:45:34+00:00"
+ },
+ "protection": {
+  "open_qty": 0,
+  "stop_trigger": null,
+  "stop_mechanism": "none",
+  "target_order_id": null,
+  "sibling_cancelled": null,
+  "handed_off_at_et": null,
+  "book_after": "sim_trade_position_list data.positions []",
+  "verified": true,
+  "note": "flat book, no resting legs; nothing to watch. Prior shards 162227/162635/163241/163820 also open_qty 0."
+ },
+ "evidence": {
+  "snapshot": "cloud/state/runs/2026-11-19/20261119-164434-m1-book-snapshot.json",
+  "snapshot_sha256": "dd4d4c91e4664fda6a1ec5f3f645729c9b3b8757a49143aba14c0a47b190a7ba",
+  "risk_observation": "cloud/state/risk/risk-23a3fe1f0acaac91bda97ca564f1265414b68cfc81d42946297b134285d87219.json",
+  "risk_observation_sha256": "332d8be346ccebe4137bf1fe7512c07804aa9748b498f24ef555d3be2662baee"
+ },
+ "attempt_1_reject": "chain build KeyError PAM_UTC (export PAM_UTC without assignment); no evidence consumed, broker reads re-issued",
+ "quota_note": "execution quota read as raw microsecond bounds 1793491200000000..1795106700000000; decoded to 2026-11-01..2026-11-19 (20 rows, none empty)",
+ "no_entry_placed": true,
+ "no_target_placed": true,
+ "no_orders_sent": true
+}

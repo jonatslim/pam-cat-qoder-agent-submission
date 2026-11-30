@@ -1,0 +1,86 @@
+{
+ "kind": "watch_action",
+ "session_id": "<QCA_SESSION_ID>",
+ "symbol": "US.COST",
+ "et_time": "2026-11-27T11:50:23",
+ "cycle": 20,
+ "action": "stop_close",
+ "exit_reason": "stop",
+ "stop": {
+  "trigger": "1096.08",
+  "breach_quote_last": "1096.21",
+  "quote_data_time_ms": 1795798195488,
+  "confirmed_at_last": "1096.155",
+  "close_order_id": "3315412",
+  "close_side": "BUY",
+  "order_type": "market",
+  "qty_closed": "22",
+  "avg_fill_price": "1096.155",
+  "status": 4
+ },
+ "protection": {
+  "open_qty": -22,
+  "entry_fill": "1093.93",
+  "stop_trigger": "1096.08",
+  "target_price": "1093.27",
+  "target_order_id": null,
+  "sibling_cancelled": null,
+  "stop_mechanism": "watch_session",
+  "book_after": "COST qty 0 (pstn_id 727356, realized -48.95)",
+  "verified": true,
+  "handed_off_at_et": null
+ },
+ "realized": {
+  "gross_price_delta_per_share": -2.225,
+  "gross_delta_22_shares": -48.95,
+  "friction_estimate": "not verified \u2014 venue did not return fees; realized_profit field null"
+ },
+ "quota": {
+  "close_order_slots_post_exit": 188,
+  "pending_orders": 0,
+  "open_symbols_after": [
+   "US.NFLX"
+  ]
+ },
+ "evidence": {
+  "cycle20_snapshot_sha256": "98c764d4be7a7e5ccbd581f51b865538e0b4e5452b1cf58c7a3d943392a1973c",
+  "post_exit_snapshot": "cloud/state/runs/2026-11-27/watch-cost-postexit-snapshot.json",
+  "post_exit_risk": "cloud/state/risk/risk-2290d4ea81002be95addf07b37709e6d8bec233fe7de787a84096cbdeb3a05a8.json",
+  "protection_record": "cloud/state/protection/US_COST.json (status closed, reason stop)"
+ },
+ "notes": "WATCH mode cycle 20 full read: position -22 open, no pending close in complete history (13 rows, has_more false); target 1093.27 never reached, stop 1096.08 breached at 1096.21; market close sent same turn, filled 1096.155. No target leg rests on the book (record had target_order_id null). Cycle-10 book check pass=true, observation_persisted=true, close_order_slots=191, no halt, flatten_due false, close_out_et 1245.",
+ "final_flat_proof": {
+  "et_time": "2026-11-27T11:52:14",
+  "cost_qty": "0",
+  "pstn_type": 0,
+  "history_complete": true,
+  "history_rows": 13,
+  "has_more": false,
+  "cost_orders": [
+   {
+    "order_id": "3315352",
+    "status": 4,
+    "side": "SELL",
+    "cum": "22",
+    "fill": "1093.93"
+   },
+   {
+    "order_id": "3315412",
+    "status": 4,
+    "side": "BUY",
+    "cum": "22",
+    "fill": "1096.155"
+   }
+  ],
+  "post_exit_book_check": {
+   "pass": true,
+   "observation_persisted": true,
+   "close_order_slots": 188,
+   "nav": "99292.252",
+   "pending_orders": 0,
+   "remote_sha": "334a91f2947e13f7cf90af090262f269471e96ff"
+  },
+  "fallback_schedule": "already paused (left paused; US.NFLX -179 still open under pam-watch-NFLX)"
+ },
+ "note_session_id": "Order text carries label pam-watch-2026-11-27-COST; the acting session id is <QCA_SESSION_ID> (env SESSION_ID), which is what protection.py recorded as closed_by_session."
+}

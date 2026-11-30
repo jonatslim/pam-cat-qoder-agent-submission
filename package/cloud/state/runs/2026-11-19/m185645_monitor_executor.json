@@ -1,0 +1,98 @@
+{
+ "role": "pam-3-executor",
+ "mode": "MONITOR",
+ "tick": "m185645",
+ "created_at_utc": "2026-11-19T18:57:12+00:00",
+ "now_et": "2026-11-19T13:57:12.720377-05:00",
+ "account": "5830214",
+ "market": 100,
+ "monitor": "CLEAN",
+ "account_state": {
+  "nav": "100041.536",
+  "open_positions": 0,
+  "pending_orders": 0,
+  "positions_read": "{\"ret_code\":0,\"ret_msg\":\"success\",\"data\":{\"positions\":[]}}",
+  "history_rows": 20,
+  "history_statuses": [
+   "4",
+   "5"
+  ],
+  "has_more": false,
+  "readable": "all 20 rows terminal; no resting leg on the book; no position to watch"
+ },
+ "clock": {
+  "session_date_et": "2026-11-19",
+  "entries_allowed": true,
+  "entries_stop_et": "1530",
+  "close_out_et": "1545",
+  "flatten_due": false,
+  "blackout": {
+   "status": "open",
+   "entries_blocked": false,
+   "events": [],
+   "window_minutes": 15,
+   "min_stars": 3
+  }
+ },
+ "drawdown": {
+  "daily_halted": false,
+  "daily_loss_fraction": "0",
+  "daily_loss_limit": "0.02",
+  "daily_net_pnl": "0.000",
+  "daily_trip": null,
+  "portfolio_halted": false,
+  "portfolio_drawdown_fraction": "0",
+  "portfolio_drawdown_limit": "0.05",
+  "portfolio_trip": null,
+  "portfolio_peak_nav": "100041.536",
+  "opening_nav": "100041.536",
+  "flatten_required": false,
+  "liquidity_alert": false,
+  "observation_persisted": true,
+  "observation_sha256": "8824040f2d3fd4bf4eefb02a666144dcfc078280b22e737f358abff82b10f024",
+  "entry_allowed": true,
+  "close_order_slots": 196,
+  "executed_orders_lookback": 4,
+  "reset_policy": "daily: next valid session with verified opening NAV; portfolio: no automatic reset"
+ },
+ "protection": {
+  "symbol": null,
+  "open_qty": 0,
+  "stop_trigger": null,
+  "stop_mechanism": "none",
+  "target_order_id": null,
+  "sibling_cancelled": null,
+  "handed_off_at_et": null,
+  "book_after": "sim_trade_position_list data.positions == [] (13:56:45 ET read)",
+  "verified": true,
+  "protection_shard_scan": "searched *_exec.json and *_executor.json in cloud/state/runs/2026-11-19; newest shards (m185312, m184609) report open_qty 0; fresh flat read confirms nothing open, so no trigger to quote-compare and no unmanaged position",
+  "quote_reads": "none issued - no open position and no resting leg, so no live level to compare"
+ },
+ "evidence": {
+  "attempts": 1,
+  "captured_at": "2026-11-19T18:56:45+00:00",
+  "history_start": "2026-11-18T17:56:45+00:00 (captured_at-25h computed in chain)",
+  "history_query_begin_us": "1794614400000000",
+  "history_query_end_us": "1795116000000000",
+  "snapshot": "cloud/state/runs/2026-11-19/m185645-book-snapshot.json",
+  "snapshot_sha256_staged": "7ca4bbe8759bc525430be0d50be743180a30ec51e492e34a0268e2c109fd5de4",
+  "snapshot_sha256_compliance": "bb12b315c1eb55f4a403fa5e6fd422d955c9a76960925be8823b2fb68d092623",
+  "risk_record": "cloud/state/risk/risk-8824040f2d3fd4bf4eefb02a666144dcfc078280b22e737f358abff82b10f024.json",
+  "pushed": "07039aef490a5a12ecce0e4771e8e7189e483e57",
+  "refetched": "07039aef490a5a12ecce0e4771e8e7189e483e57",
+  "fetch_before": "b6b0542513fbd2b678034e0403fb6fb1884fad2b",
+  "valid_until": "2026-11-19T18:57:45+00:00",
+  "checked_at": "2026-11-19T18:57:12+00:00",
+  "window_used_seconds": 27,
+  "book_verdict": "--record-risk exit 2 risk_observation_not-persisted (expected, record emitted); post-publish --mode book FINAL_EXIT:0 pass=true observation_persisted=true reject_reasons []",
+  "reuse_base": "m185312-book-snapshot.json (BUILD OK patched=0 rows=20 cash_whole_equal=True pos_whole_equal=True statuses=4,5 max_create=1795098362000000)"
+ },
+ "actions": {
+  "orders_placed": 0,
+  "orders_cancelled": 0,
+  "entries": 0,
+  "targets": 0,
+  "closes": 0,
+  "note": "MONITOR never opens a position or places a target leg; healthy unbreached flat book -> no order"
+ }
+}

@@ -1,0 +1,92 @@
+{
+  "kind": "lead_tick",
+  "role": "pam-2-lead (half A)",
+  "tick_label": "0930A",
+  "et_session_date": "2026-11-24",
+  "fire_time_et": "2026-11-24T09:30:15-05:00",
+  "produced_by": "pam-2-lead A, inline tick",
+  "transport": {
+    "fetched_sha": "3cde1d700c58c5971191446a4dabc2966ed697f3",
+    "remote_sha": "3cde1d700c58c5971191446a4dabc2966ed697f3",
+    "match": true
+  },
+  "compliance_clock": {
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "blackout_status": "open",
+    "blackout_at_signal_bar": false,
+    "close_out_et": "1545",
+    "entries_stop_et": "1600",
+    "flatten_due": false,
+    "hold_overnight": true
+  },
+  "scan": {
+    "shard": "cloud/state/runs/2026-11-24/0930A-scan.json",
+    "candidates_file": "cloud/state/runs/2026-11-24/0930A-candidates.json",
+    "lp_file": "cloud/state/runs/2026-11-24/0930A-candidates-lp.json",
+    "signal_bar_time_key_ms": 1795467600000,
+    "signal_bar_et": "2026-11-23 16:00:00 ET",
+    "names_scanned": 60,
+    "slice_size": 120,
+    "missing": 0,
+    "signals": 1,
+    "rejected_names": 59,
+    "first_pass_note": "first scan_slice run reported MISSING BARS for the 10 names (MPWR CVX VRT ANET PG MRNA BAC APP NXPI SMCI) whose quote_cur_kline round had not been issued yet (shared-login -11 rate limit after the first 30 pulls, repaired in 30s-backoff rounds); rerun gave 60/60, missing=0. Not a short scan.",
+    "quotes": {
+      "account": 5830214,
+      "market": 100,
+      "tools": "quote_cur_kline x60 (ktype 7, num 370, autype 1), quote_market_snapshot x1 (60 codes), quote_history_kline daily (ktype 2, num 250, no start) + H1 (ktype 9, num 370, start 2026-08-26) for XOM only"
+    }
+  },
+  "candidate_disposition": {
+    "gate_max_candidates": 5,
+    "lp_pool_size": 20,
+    "books_allowed": "strict",
+    "strict": 0,
+    "gated": 0,
+    "deferred_not_gated": [
+      {
+        "symbol": "US.XOM",
+        "setup_class": "FS-continuation",
+        "side": "short",
+        "entry": 157.275,
+        "zone": [156.82, 157.275],
+        "stop": 157.73,
+        "target": 156.07,
+        "qty": 158,
+        "risk": 72.68,
+        "book": "loose",
+        "lp_verdict": "loose",
+        "why": "no live unbreached high swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it; books_allowed=strict so a loose candidate is deferred, never gated"
+      }
+    ],
+    "note": "lp_verify codes_with_series=[US.XOM] (daily 250 bars and H1 370 bars both present), so the loose verdict is a data-backed verdict, not a history gap. Its note 'mcp_108ce5adfa7860b3ec5249a2.txt holds no kline rows' refers to the market-snapshot payload file, which correctly has no kline rows."
+  },
+  "book": {
+    "flat": false,
+    "positions": [
+      {"symbol": "NVDA", "qty": 11, "cost": 164.715, "cur": 156.815, "profit": -86.90, "side": "long"},
+      {"symbol": "CRWD", "qty": -9, "cost": 205.54, "cur": 212.13, "profit": -59.31, "side": "short"},
+      {"symbol": "TSLA", "qty": 7, "cost": 388.46, "cur": 382.14, "profit": -44.24, "side": "long"}
+    ],
+    "resting_orders": [],
+    "evidence": "sim_trade_position_list + sim_trade_history_order_list (acc 5830214, market 100, window 2026-11-23 00:00Z..2026-11-24 15:00Z, has_more=false) read in this tick; every history row is terminal (status 4 or 5), so the three positions above are overnight carries with no live order attached.",
+    "owner": "each position keeps its own pam-watch session, which owns its stop; nothing was placed, amended or cancelled by this tick"
+  },
+  "stages": {
+    "gate": "not dispatched - lp_verify returned 0 strict candidates, nothing to gate",
+    "executor": "not dispatched - no gate hand-off, no candidate ready",
+    "report": "not dispatched, empty tick, heartbeat row folded by the next report stage",
+    "reconcile": "not dispatched - no order placed or amended this tick and no stage reported a halt, flatten flag, unconfirmed readback or persistence failure; watch sessions own the three carried stops"
+  },
+  "chain_relay": {
+    "command": "pam_relay.py tick --half B --chain AB",
+    "result": "RELAY SENT <QCA_SESSION_ID> HTTP 200 age_m=18",
+    "fired_at": "immediately after lp_verify returned, before heartbeat/shard/push"
+  },
+  "caveats": [
+    "The heartbeat reason text is a fixed template: it claims a flat book. That is wrong for this tick - the book carries NVDA +11, CRWD -9, TSLA +7 from 2026-11-23. The empty-candidate claim is true; the flat-book claim is boilerplate only (see memory: heartbeat boilerplate).",
+    "Signal bar is yesterday's 16:00 ET close bar (first tick of the 2026-11-24 session), so any entry built on it now trades against a gapped open (NVDA 165.05 -> ~156.8, XOM 156.90 -> ~157.1). No entry was sought this tick, so the drift collar was not exercised.",
+    "No risk observation was collected this tick: no entry approval was sought (0 strict candidates), no order was placed or amended, and no stage reported a halt. If the next stage needs NAV evidence it must collect fresh, not reuse this tick."
+  ]
+}

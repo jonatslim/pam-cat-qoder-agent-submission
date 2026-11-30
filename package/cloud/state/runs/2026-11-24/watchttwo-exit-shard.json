@@ -1,0 +1,48 @@
+{
+  "session_id": "<QCA_SESSION_ID>",
+  "mode": "WATCH",
+  "symbol": "US.TTWO",
+  "date_et": "2026-11-24",
+  "action": "exit",
+  "exit_reason": "target",
+  "mechanism": "watcher polled quote in-cycle; price 222.19 <= recorded target_price 222.45 at 13:55:50 ET; MONITOR/WATCH breach sequence executed at 13:57 ET",
+  "levels": {"entry_fill": "223.5", "stop_trigger": "225.09", "target_price": "222.45"},
+  "close_order": {
+    "order_id": "3311293",
+    "order_type": 3,
+    "side": "BUY",
+    "qty": "63",
+    "status": 4,
+    "avg_fill_price": "222.1",
+    "placed_at_et": "2026-11-24 13:57:48",
+    "price_vs_target": "filled 222.1, target 222.45, favorable 0.35"
+  },
+  "gross_realized_estimate": "88.2 (broker position turnover; (223.5-222.1)*63)",
+  "anti_double_close": "history reread before send: no pending TTWO close, no live orders (all rows status 4/5)",
+  "pre_close_risk_chain": {
+    "snapshot": "cloud/state/runs/2026-11-24/watchttwo-exit-snapshot.json",
+    "risk_record": "cloud/state/risk/risk-7c56c1f78dccf3ed8eef79a449ef8e1776c6991566e3cf00f907d5e29e963514.json",
+    "published": "PUSHED fea3b5e6d57af26eec60f41198f8a370dfe58202",
+    "refetch_verified_rerun": "rc=0 pass=true slots=199 persisted=true"
+  },
+  "post_exit_nav": {
+    "snapshot": "cloud/state/runs/2026-11-24/watchttwo-postexit-snapshot.json",
+    "risk_record": "cloud/state/risk/risk-8e5139efd185d49088ea417322c751fcd28c8d45ce2cd771923be54cfcfc21df.json",
+    "published": "PUSHED 95a8d779ff100cdfda29a6ff2205d60cd82cc921",
+    "refetch_verified_rerun": "rc=0 pass=true slots=198 persisted=true",
+    "nav_before_close": "99561.516",
+    "nav_after_close": "99567.979"
+  },
+  "protection": {
+    "open_qty": 0,
+    "stop_trigger": "225.09",
+    "stop_mechanism": "watch_session",
+    "target_order_id": null,
+    "sibling_cancelled": null,
+    "handed_off_at_et": null,
+    "book_after": "TTWO qty 0 (pstn_id 726605 zeroed, turnover 88.2); NVDA +11; CRWD -9; TSLA +7 (other symbols, other watchers)",
+    "verified": true
+  },
+  "protection_record": "closed via scripts/protection.py close --reason target; /data/out/cloud/state/protection/US_TTWO.json status closed, pushed this shard push",
+  "watch_cycles": "c1 discovered missing canonical record; c2-c5 quote-only (223.6->222.66); c6 full+risk chain, record reconstructed from ttwo-a1-snapshot candidate and pushed; c7-c9 quote-only; c10 full+risk chain; c11+ quote-only; breach at price 222.19; close filled; no entries or target legs placed this session"
+}

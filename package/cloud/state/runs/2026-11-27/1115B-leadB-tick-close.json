@@ -1,0 +1,34 @@
+{
+  "produced_by": "pam-2-lead (inline, half B) close-out",
+  "schema": 1,
+  "tick_label": "1115B",
+  "half": "B",
+  "session_date_et": "2026-11-27",
+  "written_at_utc": "2026-11-27T16:36:00Z",
+  "supersedes": "1115B-leadB-tick.json fields reconcile/report (written before the executor readback arrived); that shard stands as the scan/lp/gate record",
+  "executor_result": {
+    "symbol": "US.LIN",
+    "thread": "sthr_00wryyix1p62odqs81va",
+    "verified": true,
+    "fast_verdict": "PLACE - drift 0.305 vs collar_atr20 0.8467, inputs from its own live reads (position qty 0, resting 0, bid 530.49, max_sell_short 206)",
+    "order": "3315362 SELL short 46 US.LIN, order_type 3 market (no price sent), order_trade_time_type 1",
+    "approval_to_order": "quote->broker create ~10.7 s",
+    "fill": "status 4, cum 46 @ 530.525; gate reference_price 530.44, slippage +0.085/sh (~$3.91 market-order cost); no unfilled remainder",
+    "quantity_check": "placed 46 == gate approved 46 exactly; scan sizing 47 was not used",
+    "levels": "stop_trigger 530.70, target 529.15, no target order filed (legs.stop place=never; sim API cannot rest a stop)",
+    "protection": "cloud/state/protection/US_LIN.json PUSHED 98834bc70232343c596ce706b123d6830ecabcdd",
+    "watcher": "WATCH STARTED <QCA_SESSION_ID> (first message HTTP 200); stop_mechanism=watch_session owns the 530.70 stop and 529.15 target exits",
+    "recheck": "post-fill decide: action no_entry, pass false, rule_ref R6 + R1 + R8 - it fires on the position this very order opened; flagged only, no cancel/reduce/close/retry performed",
+    "recheck_evidence": "plan captured_at 2026-11-27T16:33:40.186299+00:00, payload PAYLOAD_OK, snapshot cloud/state/runs/2026-11-27/lin-a3-snapshot.json published, refetch FETCHED b6e34b066d0d079dc8a93e27e8ec4b5d8a516035 = remote, 590 risk records",
+    "blackout": "no star>=3 row and no LIN row in event_blackout.csv today (only 2026-11-27T13:00 star 1); 11:15 ET entry outside any blackout window",
+    "book_after": {"total_asset": "99353.335", "balance": "51082.798", "open": {"US.LIN": -46, "US.COST": -22, "US.NFLX": -179, "US.NEM": -200}},
+    "shard": "cloud/state/runs/2026-11-27/1115B-LIN-exec.json PUSHED 2be01e04eda4198fcc05781e6bd24c964ebeb01b"
+  },
+  "reconcile": "not dispatched, executor verified:true with its own post-fill readback; the pam-watch session owns the stops",
+  "report": "not dispatched, empty of any halt/flatten/unconfirmed-readback/persistence failure; shards 1115B-scan, 1115B-candidates, 1115B-candidates-lp, 1115B-plan, 1115B-gate.csv, 1115B gate shard, 1115B-handoff, this tick shard pair and the executor shard are the evidence, folded by the next pam-4-report run and the EOD report with pam_ledger.py --fold",
+  "flags": [
+    "the post-fill recheck no_entry (R6+R1+R8) is an artifact of re-testing a name that is already open, not a rejection of the entry; recorded rather than resolved",
+    "books held at gate time included US.COST, filled by sibling lead A mid-tick; attempt 1 was refused for omitting it from --held",
+    "in this session broker tools resolve only under their registered mcp__moomoo-mcp__* names; bare and moomoo-mcp__ forms returned 'does not exist in this session's tool set'"
+  ]
+}

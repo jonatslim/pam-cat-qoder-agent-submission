@@ -1,0 +1,76 @@
+{
+ "role": "executor",
+ "mode": "entry",
+ "tick_label": "1245",
+ "et_session_date": "2026-11-20",
+ "ts": "2026-11-20T17:51:15.573991+00:00",
+ "symbol": "US.LLY",
+ "ticker": "LLY",
+ "setup_class": "FS-reversal",
+ "book": "loose",
+ "direction": "long",
+ "gate_prescreen": {
+  "verdict": "PASS",
+  "valid_until": "2026-11-20T17:55:38.431874+00:00",
+  "tickers": [
+   "LLY"
+  ],
+  "note": "handoff provided approved_order quantity 25; executor runs independent rule-15 cycle"
+ },
+ "executor_entry": {
+  "pass": false,
+  "valid_until": "2026-11-20T17:57:37.626948+00:00",
+  "snapshot_sha256": "d7706c88f4ad5cf6c86e39e2871160cae9b6b1f069729c5f441ab590aba59bc1",
+  "snapshot_path": "/data/out/cloud/state/runs/2026-11-20/1245-exec-LLY-snapshot.json",
+  "entry_checked_at": "2026-11-20T17:51:15.573991+00:00",
+  "order_placed_at": null,
+  "approval_to_order_seconds": null,
+  "reject_reasons": [
+   "fee_aware_sizing_or_book_limit"
+  ],
+  "sizing_mismatch": {
+   "candidate_quantity": 25,
+   "compliance_sizing_size": 20,
+   "compliance_pass_for_size_20": true,
+   "note": "quantity 25 exceeds fee-aware R1 limit; gross stop risk 81.33 + fees/slippage > 100 USD. No order placed."
+  }
+ },
+ "approved_order_from_gate": {
+  "account_id": "5830214",
+  "symbol": "US.LLY",
+  "direction": "long",
+  "quantity": "25",
+  "order_type": 3,
+  "order_trade_time_type": 1,
+  "price": null,
+  "reference_price": "1352.62",
+  "stop": "1350.2467",
+  "target": "1355.9733",
+  "book": "loose"
+ },
+ "risk_observation": {
+  "pushed": true,
+  "observation_sha256": "04057658d211cd44e4953a43d86404317a9f2072d484734554e26a56f7e85b10",
+  "risk_record_path": "/data/out/cloud/state/risk/risk-04057658d211cd44e4953a43d86404317a9f2072d484734554e26a56f7e85b10.json"
+ },
+ "drawdown": {
+  "daily_halted": false,
+  "portfolio_halted": false,
+  "entry_allowed": true,
+  "observation_persisted": true
+ },
+ "override": {
+  "mode": "none",
+  "status": "ok"
+ },
+ "blackout": {
+  "status": "open",
+  "entries_blocked": false,
+  "events": []
+ },
+ "order_id": null,
+ "fill_price": null,
+ "position_after": null,
+ "protection": null,
+ "note": "No order placed. Executor independent compliance rejects quantity 25 (fee_aware_sizing_or_book_limit). Return to gate for resized candidate (sizing.size=20) and fresh cycle."
+}

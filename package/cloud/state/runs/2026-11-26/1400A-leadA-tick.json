@@ -1,0 +1,60 @@
+{
+  "role": "pam-2-lead",
+  "half": "A",
+  "date_et": "2026-11-26",
+  "label": "1400A",
+  "signal_bar_epoch": 1795720800,
+  "signal_bar_et": "2026-11-26T14:00:00-05:00 (clock label only - no US session exists on this date)",
+  "ts_utc": "2026-11-26T19:00:42Z",
+  "transport": {
+    "command": "sh /data/workspace/pam_state.sh --fetch-only (fetch, not a fresh clone - session re-used)",
+    "script_sha256": "161b56be5fee6fdf359d88fba99675380f970a43a26fc31a21893f93b4437c05",
+    "fetched_sha": "5869dbbb223286d118ecea4e272743f1380e94c9",
+    "remote_sha": "5869dbbb223286d118ecea4e272743f1380e94c9",
+    "match": true,
+    "mode": "ff",
+    "kept": 0,
+    "files": "closed_dates.csv event_blackout.csv fileprobe.csv pam_params.csv",
+    "note": "FETCHED = remote = 5869dbbb at tick start and again in the pre-push check (mode=tip, kept=1 = my own unstaged 1400A_heartbeat.csv). The tip has moved three times since my 1345A push (55d6f23 -> 172bdc2 -> 83b2b27 -> ... -> 5869dbbb): other lead-A fires and lead B keep pushing on this shared branch, so FETCHED=remote equality, not equality with my own last SHA, is the persistence test; content is proved by listing files at the fetched tip."
+  },
+  "tick_start": "2026-11-26T19:00:14Z (14:00:14 ET). Fetch and compliance --mode clock were the first calls of the tick, in one shell invocation.",
+  "label_source": "cd /data/clone && python3 scripts/wait_bar_close.py --half A -> 'WAIT 12.9 s for the 1400 bar + 30 s (now 14:00:17 ET)' / 'LABEL 1400A'. Label from the script, never hand-derived; the same call is the D3 wait (it slept 12.9 s + 30 s itself, no hand-computed sleep).",
+  "signal_bar_epoch_note": "1795720800 = 14:00:00 EST. Derived by explicit UTC offset, not by zoneinfo: python3 with ZoneInfo('America/New_York') in this sandbox returned 1795719600 for 14:00, i.e. it silently fell back to UTC, so the tz database is unreliable here and hand-offset arithmetic was used. Cross-checked against the committed series: 1795717800 = 13:30 (1330A) and 1795719600 = 13:45 (1345A), step 900 s. The 1345A shard's epoch was therefore correct; only this probe was wrong, and it was not used in any pushed artifact.",
+  "step1_guard": "the fetched tree lists 1345A/1345B/1330... shards and NO 1400 row; the pre-push re-check printed '1400 NOT_PRESENT on remote' at the unchanged tip 5869dbbb, so bar 1400 was unevaluated at tick start. No 1400A-scan.json either.",
+  "pre_push_guard": "after writing the heartbeat and before any push, ONE shell invocation re-ran 'sh /data/workspace/pam_state.sh --fetch-only' (FETCHED 5869dbbb = remote) plus the grep for 1400 -> NOT_PRESENT, so this push lands insertions-only and cannot supersede a sibling fire's shard. This guard exists because bar 1345 WAS evaluated by two lead-A fires: the sibling's note 1345A-leadA-duplicate-fire-note.json records that its push 172bdc2 replaced my 1345A-leadA-tick.json (29 insertions / 29 deletions) while 1345A_heartbeat.csv stayed byte-identical, so the fold still emits one row per bar.",
+  "clock": {
+    "command": "cd /data/clone && python3 scripts/compliance.py --mode clock",
+    "exit_code": 2,
+    "entries_allowed": false,
+    "flatten_due": true,
+    "reason": "closed_or_unknown_session",
+    "now_et": "2026-11-26T14:00:14.028898-05:00",
+    "session_date_et": "2026-11-26",
+    "blackout": {"status": "open", "entries_blocked": false, "events": [], "min_stars": 3, "window_minutes": 15, "error": null},
+    "closed_dates_row": "2026-11-26,market_closed,,,Thanksgiving; no US session; SGT cron mask 2-6 already skips Fri 22:30 Sat 04:45"
+  },
+  "decision": "NO NEW ENTRY - 2026-11-26 is market_closed (Thanksgiving, cloud/state/inputs/closed_dates.csv) and compliance --mode clock returns entries_allowed=false reason=closed_or_unknown_session. Closed-window path per step 1: heartbeat row only with --entry-window CLOSED; no kline pull, no scan, no lp_verify, no gate, no executor, no report, no reconcile. Exit code 2 with entries_allowed=false is the expected closed-session answer, not an outage.",
+  "flatten_due_handling": "flatten_due=true on a closed venue, and inert as at every prior 2026-11-26 tick: the 2026-11-25 close_out 1345 deadline flatten (NVDA 3313044 / TSLA 3313032 / CRWD 3313026, all status 4) is terminal and no residual quantity exists to reduce. Nothing cancelled, placed or amended; no close_order_slots requested; no quote_order_book pulled; this session holds no order tools.",
+  "actions_skipped": {
+    "scan": "not run (entry window CLOSED on a closed session); frozen slice cloud/state/runs/2026-11-26/scan_slice_2026-11-26.csv left untouched, so half A's --print-names block was never pulled",
+    "lp_verify": "not run - no scan, therefore no candidates to verify; the relay trigger fired straight after the closed-session decision, per this chain's instruction",
+    "gate": "not run inline, nothing to approve against; no sizing, capacity or order-book probes issued",
+    "executor": "not dispatched (no approved candidate)",
+    "report": "not dispatched, empty tick - heartbeat row folded by the next report stage with the idempotent pam_ledger.py --fold (N52)",
+    "reconcile": "not dispatched, no order placed or amended this tick, no halt action, no stage error, no persistence failure; nothing started in this session (RECONCILE is never a child of the lead)"
+  },
+  "heartbeat_template_note": "1400A_heartbeat.csv is the fixed script template (written once, exit 0, never appended to or edited). Its clauses 'scan signals 0 of ? names', 'empty candidate file', 'flat book' and 'the minute monitor owns stops' are boilerplate, NOT observations: no scan ran, no candidate file exists at all, and no position is outstanding for a pam-watch session to own a stop for. --names-scanned 0 is refused on a no-scan tick, so the documented '?' spelling for 'no scan run' was used.",
+  "book_evidence": {
+    "acc_id": "5830214",
+    "market": 100,
+    "family": "sim_trade_* only; no broker call was needed this tick and no account_* / crypto_account_* tool was touched",
+    "freshness": "NOT re-read by this fire. On a market_closed date there is no venue and no fill clock, no entry decision is possible and no management decision was taken, so no collect/publish/refetch/check cycle was required (precedent 0930A/1300A/1315A/1330A/1345A on this date). The newest independent read on this branch is the other lead-A fire's 1345A duplicate note (1345A-leadA-duplicate-fire-note-2.json, ts_utc 2026-11-26T18:55:30Z): book FLAT on its own fresh read - positions [], mv/hold/long_mv/short_mv all 0, total_asset 99450.605, 87 history rows all terminal, newest 3313044 at 2026-11-25 13:45:27 ET. My own last full read is 1330A (18:30:22Z-18:31:10Z), which reported the same numbers.",
+    "nav_note": "broker total_asset 99450.605 across the 1215A/1230A/1245A/1300A/1315A/1330A and the sibling 1345 reads - unchanged, itself evidence that nothing traded on this closed venue. -0.549% against contest_initial_capital 100000: inside the 2% session-opening collar and far inside the 5% peak-drawdown latch. Not calling the book healthy or CLEAN beyond that: there is no 2026-11-26 opening baseline because there is no 2026-11-26 session."
+  },
+  "relay": "python3 /data/workspace/pam_relay.py tick --half B --chain AB --tick-file /data/workspace/tick_prompt.txt -> 'RELAY SENT <QCA_SESSION_ID> HTTP 200 age_m=15'. Fired exactly ONCE, immediately after the closed-session decision and before heartbeat, shard and push, never retried. SENT (HTTP 200): lead B's session (15 min old, idle after its 1345B fire) took this tick, so bar 1400 is handed to half B. Contrast 1345A, where the same call returned SKIPPED_BUSY because B was already running that bar.",
+  "risk_observation": "none published: no entry approval and no management decision this tick, so no immutable snapshot was staged and nothing was written under cloud/state/risk. Existing journal records untouched (rule 14).",
+  "stages_skipped_or_errored": "no stage errored, no persistence failure, no unconfirmed readback, and no duplicate fire detected for bar 1400 (pre-push check NOT_PRESENT at the unchanged tip). Scan, gate, executor, report and reconcile were skipped BY DESIGN on the closed-session path, not by failure.",
+  "params_note": "cloud/state/inputs/pam_params.csv at this FETCHED tip (head 40 rows read this tick): risk_per_bullet=100, daily_loss_fraction=0.02, portfolio_drawdown_fraction=0.05, per_ticker_notional_cap=35000, cash_floor=5000, max_open_notional_pct_nav=100, min_tickers_above=70000, min_tickers_required=3, static_nav_basis=99935, contest_initial_capital=100000, sim_account_id=5830214 (market_id 100; 5809095 a decoy), entry_window 0930-1530, close_out_et 1545, market_closes_early_et 1300, compliance_max_age_seconds=480, quota_day_reset_sgt=1700, contest_first_session=2026-11-17, contest_last_session=2026-11-27.",
+  "next_session_note": "every remaining 2026-11-26 fire is a closed-session heartbeat. The book is flat into 2026-11-27, the contest's last session: half_day, entries stop 1245 ET, close_out 1245 ET (NYSE shuts 13:00 ET). The first live tick there must re-run the full step-1 sequence (fetch, clock, wait_bar_close label) and re-read cash/positions/history fresh for any entry approval, with the 480 s evidence window respected.",
+  "report": "not dispatched, empty tick, heartbeat row folded by the next report stage"
+}

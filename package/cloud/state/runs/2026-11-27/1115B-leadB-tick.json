@@ -1,0 +1,89 @@
+{
+  "produced_by": "pam-2-lead (inline, half B)",
+  "schema": 1,
+  "tick_label": "1115B",
+  "half": "B",
+  "session_date_et": "2026-11-27",
+  "written_at_utc": "2026-11-27T16:33:30Z",
+  "transport": {
+    "fetch": "FETCHED 348d0b1f706a84ee9a4f62d4b63d5a95cfd196be remote=348d0b1f706a84ee9a4f62d4b63d5a95cfd196be mode=tip",
+    "fetch_before_gate": "FETCHED f064ac733721ea8ef6153c82efd84e3796a0e3a4 remote=f064ac733721ea8ef6153c82efd84e3796a0e3a4 kept=0"
+  },
+  "clock": {
+    "entries_allowed": true,
+    "now_et": "2026-11-27T11:22:20-05:00",
+    "entries_stop_et": "1245",
+    "close_out_et": "1245",
+    "flatten_due": false,
+    "note": "half-day session 2026-11-27"
+  },
+  "label_source": "scripts/wait_bar_close.py --half B printed NOWAIT + LABEL 1115B (bar already closed >30 s, no sleep taken)",
+  "scan": {
+    "slice_file": "cloud/state/runs/2026-11-27/scan_slice_2026-11-27.csv",
+    "names_in_block": 60,
+    "scanned": 60,
+    "missing": 0,
+    "signals": 6,
+    "rejected_names": 54,
+    "signal_bar_time_key_ms": 1795796100000,
+    "signal_bar_et": "11:15",
+    "throttle": "ret_code -11 rate limit on 30 of 60 quote_cur_kline calls; repaired with three backoff rounds of 10 names (62 s, 60 s, 60 s); final coverage missing=0",
+    "signals_named": ["US.HPE short", "US.LIN short", "US.NKE short", "US.SBUX long", "US.VZ short", "US.MPC short"]
+  },
+  "lp_verify": {
+    "strict": 1,
+    "loose": 5,
+    "strict_only": "books_allowed=strict, so only US.LIN went to the gate; the 5 loose names are recorded in deferred_not_gated and were never gated",
+    "strict_candidate": {
+      "symbol": "US.LIN",
+      "direction": "short",
+      "lp_level": 530.35,
+      "lp_source": "H1",
+      "entry": "530.185",
+      "stop": "530.7",
+      "target": "529.15",
+      "scan_qty": 47,
+      "atr20": "1.6934"
+    }
+  },
+  "gate": {
+    "attempts": 2,
+    "attempt_1": {
+      "plan_sha256": "e0f167440048c76c72b55f9b407c6f49fc747ce83284e5b2c5e5a92d35eb6455",
+      "held_passed": "US.NFLX,US.NEM",
+      "verdict": "refetch_quotes / dispatch_ready=false",
+      "reason_verbatim": "evidence_unavailable: no quote row for US.COST - fetch exactly those codes and try again (attempt limit still applies)",
+      "why": "sibling lead A filled a COST short (order 3315352, 22 @1093.93, create_time 1795796844000000) between my step-3 book read and my plan, so US.COST was a held name that my --held list omitted and the plan snapshot had no quote row for it"
+    },
+    "attempt_2": {
+      "plan_sha256": "f1f9830b2985029d1262a30e3f6cda9de7e3b9b7966afbad15fdc30a1baec8f5",
+      "held_passed": "US.COST,US.NFLX,US.NEM",
+      "captured_at": "2026-11-27T16:30:43.630715+00:00",
+      "history_start": "2026-11-26T15:30:43.630715+00:00",
+      "history_pages": "one page, pagination.has_more=false",
+      "payloads": "6 answers saved verbatim under /tmp/gate (01 cash, 02 positions, 03 history, 04 snapshot COST/LIN/NEM/NFLX, 05 order_book_LIN, 06 max_buy_sell_LIN); a stray key added while saving 05 was corrected by re-saving that file verbatim before decide",
+      "verdict": "action=dispatch, dispatch_ready=true, compliance_pass=1, dispatchable=1, displaced=0, evidence_not_persisted=0, expired_at_check=0, orders_placed_by_gate=0",
+      "approved_order": "US.LIN short x46 at 530.44 (market entry, order_type 3, price null, order_trade_time_type 1), valid_until 2026-11-27T16:38:43.630715+00:00",
+      "risk_snapshot": "cloud/state/runs/2026-11-27/lin-a2-snapshot.json sha256 6d7759338fe7cd34132f72604e0a7fd3f216ef7861e3cace25fe4328d97cbeef - already persisted on remote (publish returned NO_LOCAL_CHANGES HEAD=f064ac733721ea8ef6153c82efd84e3796a0e3a4 remote_verified same)",
+      "book_at_gate": {
+        "total_asset": "99362.43",
+        "balance": "65739.24",
+        "mv": "-56038.65",
+        "open": {"US.COST": -22, "US.NFLX": -179, "US.NEM": -200}
+      }
+    }
+  },
+  "executor": {
+    "dispatched": ["US.LIN"],
+    "thread": "sthr_00wryyix1p62odqs81va",
+    "mode": "fast path (exec_fast_path=1): place the gate's approved market entry right after a short pre-order check using its own live ref-price/max-qty reads, then run the full independent compliance re-check AFTER the order and flag any disagreement instead of declining",
+    "handoff": "cloud/state/runs/2026-11-27/1115B-handoff.json"
+  },
+  "reconcile": "not dispatched yet - will be started via pam_relay.py recon-start in its own session only if the executor result is not a clean verified:true (or a stage reports a halt/flatten/persistence failure); otherwise the per-trade pam-watch session owns the stop",
+  "report": "not dispatched, no halt and no persistence failure this tick; executor shard is the entry evidence, the EOD report folds every shard of the session with pam_ledger.py --fold",
+  "notes": [
+    "broker tool names in THIS session are the mcp__moomoo-mcp__-qualified names; the bare names and the moomoo-mcp__ form both returned 'does not exist in this session's tool set' (first call of this tick), so the registered names were used for all quote/sim reads",
+    "quantity: scan sizing said 47, the gate approved 46 on live spread/fee-aware sizing; the gate number governs",
+    "no HTF-confluence veto was used against any loose candidate; the 5 loose names were deferred per books_allowed=strict, which is the params rule, not a classify-rule disagreement"
+  ]
+}

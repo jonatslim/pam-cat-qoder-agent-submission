@@ -1,0 +1,67 @@
+{
+  "kind": "lead_tick",
+  "tick_label": "1030A",
+  "half": "A",
+  "et_session_date": "2026-11-24",
+  "ts_utc": "2026-11-24T15:43:30+00:00",
+  "serial_chain": "AB (lead A ran this tick inline; relay to lead B fired once immediately after lp_verify, before gate/heartbeat/shard/push)",
+  "transport": {
+    "step1_fetch": "FETCHED f8dd6d78 = remote f8dd6d78 (re-used session, fetch not fresh clone)",
+    "risk_publish": "PUSHED d6288a340b40f45c3168d75cbfc895ed0211ba4f (cloud/state/risk + cloud/state/runs/2026-11-24/1030A-book-snapshot.json)",
+    "risk_refetch": "FETCHED d6288a340b40f45c3168d75cbfc895ed0211ba4f remote=d6288a340b40f45c3168d75cbfc895ed0211ba4f",
+    "final_push": "pending in this shard's push step; result recorded in the reply"
+  },
+  "label_source": "python3 scripts/wait_bar_close.py --half A -> 'WAIT 3.7 s for the 1030 bar + 30 s (now 10:30:26 ET)' then 'LABEL 1030A'; that label is used in every filename and --label. The same call is the D3 wait; no hand-computed sleep.",
+  "compliance_clock": "python3 scripts/compliance.py --mode clock -> exit 0, entries_allowed=true, reason=entry_window (10:30:21 ET), blackout_at_signal_bar=false (open), hold_overnight=1, flatten_due=false",
+  "params": "read from /data/clone/cloud/state/inputs/pam_params.csv: scan_slice_size=120, scan_kline_num=370, books_allowed=strict, lp_pool_size=12, gate_max_candidates=5, pipeline_leads=2, pipeline_slots=2 (half A), slot_pct_nav=25, entry_order_type=market, entry_max_drift_atr=0.5, hold_overnight=1, compliance_max_age_seconds=480, executor_budget_seconds=240, exec_fast_path=1",
+  "slice": "cloud/state/runs/2026-11-24/scan_slice_2026-11-24.csv (frozen, 120 names); half A block = first 60 by rank, obtained with scripts/scan_slice.py --print-names --half A",
+  "scan": {
+    "command": "python3 scripts/scan_slice.py --tick 1030A-scan --date 2026-11-24 --half A --slice-file .../scan_slice_2026-11-24.csv --out .../1030A-scan.json --candidates-out .../1030A-candidates.json",
+    "coverage": "screened 60 / not screened 418 of 478 orderable names",
+    "signal_bar_time_key_ms": 1795534200000,
+    "signal_bar_et": "2026-11-24 10:30:00 ET",
+    "names_scanned": 60,
+    "names_missing_bars": [],
+    "candidate_count": 7,
+    "rejected_names": 53,
+    "reject_breakdown": {"current_bar_is_not_an_EXE_sign": 15, "no_setup_pattern_completed": 38},
+    "totals": {"gross_notional_usd": "161809.86", "gross_risk_realized_usd": "489.02", "nav_usd": "99935"},
+    "throttle_note": "the first step-3 turn took -11 rate limit exceeded on 30 of 60 quote_cur_kline calls (retry-after 34-42 s, shared login with lead B); repaired in two 10-name rounds after 40 s / 30 s backoff. Final coverage 60/60 with missing=0 on the first scan_slice run, so the --payload retry and the pam-scan fallback were both unnecessary. NOT a short scan."
+  },
+  "candidates": ["US.AAPL UR short", "US.GOOG FS-reversal short", "US.V UR short", "US.NFLX UR short", "US.MA UR short", "US.CVX UR short", "US.BAC UR short"],
+  "lp_verify": {
+    "command": "python3 scripts/lp_verify.py --candidates .../1030A-candidates.json --params /data/clone/cloud/state/inputs/pam_params.csv --out .../1030A-candidates-lp.json",
+    "frames": "14 quote_cur_kline calls in one turn before it (daily ktype 2 num 250 autype 1, H1 ktype 9 num 370 autype 1, no start/end), all ret_code 0, all persisted; lp_verify ran only in the NEXT turn",
+    "result": "0 strict / 7 loose of 7; strict-only: 0 go to the gate, 7 dropped or deferred",
+    "reason_all_7": "no live unbreached high swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+    "bars_zero": "none reported"
+  },
+  "chain_relay": "python3 /data/workspace/pam_relay.py tick --half B --chain AB --tick-file /data/workspace/tick_prompt.txt -> 'RELAY ROTATED <QCA_SESSION_ID> newest <QCA_SESSION_ID> status=idle age_m=45; first message HTTP 200'. Exactly one call, fired the instant lp_verify returned, never retried.",
+  "gate": {
+    "phase_plan": "python3 scripts/gate_batch.py --phase plan --candidates .../1030A-candidates-lp.json --half A --slice-file .../scan_slice_2026-11-24.csv --held US.TSLA,US.NVDA,US.CRWD --out .../1030A-plan.json -> 'gate_batch plan: 0 candidates, 0 broker calls, captured_at 2026-11-24T15:38:01.950317+00:00, history from 2026-11-23T14:38:01.950317+00:00', plan_sha256 5e0e25ab433ae64d31e5605262c9cc7ca6a6793c96c3b8a390391bd0d4405c22",
+    "phase_decide": "NOT run: the plan printed 0 broker calls, so there is no fresh 1030A payload set. /tmp/gate still holds the 1000A payloads; feeding them to a 1030A decide would have been stale evidence, so decide was deliberately skipped.",
+    "verdict": "no candidate reached the gate - books_allowed=strict and lp_verify kept 0 strict; the 7 loose names are deferred_not_gated and were never gated (procedure: never gate them)",
+    "dispatch_ready": false
+  },
+  "book": {
+    "flat": false,
+    "evidence": "step-3 read plus a fresh collect at 15:38:33 UTC (cash + positions + history to has_more=false, next_key empty, time_begin 1795419513330749 time_end 1795535913330749): NVDA long 11 @ cost 164.715 cur 153.12 (-7.039%), CRWD short 9 @ 205.54 cur 209.75 (-2.048%), TSLA long 7 @ 388.46 cur 380.86 (-1.956%); 0 resting orders - every one of the 27 history rows is terminal (status 4 or 5)",
+    "risk_journal": "compliance --mode book --snapshot /data/out/cloud/state/runs/2026-11-24/1030A-book-snapshot.json --record-risk /data/out/cloud/state/risk -> pass=false with reject_reasons=['risk_observation_not_persisted'] only, risk_record_path risk-718ba610a1611bb28007e21787dddddd3c571167c919b7d7caa3e833f168ce74.json; published (PUSHED d6288a3), refetched (FETCHED d6288a3 = remote), rerun on the SAME snapshot from the clone WITHOUT --record-risk -> pass=true, reject_reasons=[], drawdown.observation_persisted=true, valid_until 2026-11-24T15:46:33.330749+00:00",
+    "drawdown": {"nav": "99484.323", "opening_nav": "99562.854", "daily_loss_fraction": "0.0007887580", "daily_halted": false, "portfolio_peak_nav": "100055.702", "portfolio_drawdown_fraction": "0.0057106091", "portfolio_halted": false, "flatten_required": false, "entry_allowed": true},
+    "snapshot_sha256": "d666262299b0e93d4d21b550c934b6d999141af89bc4fb2d22735669c73c032f"
+  },
+  "stages": {
+    "pam_scan_child": "not dispatched - inline scan succeeded (60/60, missing=0)",
+    "pam_gate_child": "not dispatched - gate run inline; 0 strict candidates",
+    "pam_3_executor": "not dispatched - no dispatch_ready, nothing placed or amended this tick",
+    "reconcile": "not dispatched - no order sent, clean broker read, no halt, no flatten flag, no unconfirmed readback",
+    "pam_4_report": "not dispatched - no halt/flatten/persistence failure needing bookkeeping judgement; heartbeat row 1030A_heartbeat.csv is folded by the next report stage / EOD pam_ledger.py --fold",
+    "stop_watcher": "unchanged - the per-trade pam-watch sessions own the NVDA/TSLA/CRWD stops; this API cannot rest a stop order"
+  },
+  "caveats": [
+    "heartbeat boilerplate tail: tick_heartbeat.py always appends 'gate, executor and reconcile not dispatched (empty candidate file, flat book, nothing placed; the minute monitor owns stops)' and always prints 'scan signals 0 of 60 names'. For THIS tick that template is wrong on two counts - the candidate file held 7 names (0 after strict filtering) and the book was NOT flat (3 open positions). The accurate detail was written into --rejects; the template tail stays in the row as produced by the script and is recorded here rather than silently edited.",
+    "1030A-plan.json carries tick_label 'gate' and signal_bar_et null - gate_batch stamps its own label in the plan body even though --label was passed to decide only; recorded, not argued.",
+    "the shared-login -11 throttle delayed this tick by roughly two minutes versus an unthrottled pull; no signal bar was skipped.",
+    "scan totals.nav_usd 99935 (scan shard) vs broker total_asset 99484.323 (fresh cash_info) - the scan's NAV is its own sizing basis snapshot, the broker number is the journal evidence; the script answers stand as printed."
+  ]
+}

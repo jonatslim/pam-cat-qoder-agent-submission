@@ -1,0 +1,265 @@
+{
+ "kind": "report",
+ "schema": 1,
+ "role": "pam-4-report",
+ "tick_label": "0945A",
+ "half": "A",
+ "et_session_date": "2026-11-25",
+ "produced_at_utc": "2026-11-25T15:04:00+00:00",
+ "why_dispatched": "The lead's risk book check FAILED CLOSED (attempt 2 of 3, both pre- and post-publish) with the verbatim reject reason \"risk_state_unavailable: conflicting persisted opening NAV\". A bookkeeper judgement was requested. No trading authority exists in this role.",
+ "authority_and_limits": {
+  "orders_placed": 0,
+  "orders_amended": 0,
+  "orders_cancelled": 0,
+  "journal_records_edited": 0,
+  "journal_records_deleted": 0,
+  "rebootstrap_attempted": false,
+  "portfolio_reset_tool_created": false,
+  "new_entries_this_session": "FORBIDDEN while the book check fails closed (decision, not a halt)",
+  "risk_reducing_management": "separate duty, remains with the pam-watch sessions; close_order_slots=200 on this snapshot"
+ },
+ "transport": [
+  "FETCHED de1c8261035761d30c49445b3e99e5c0e8065830 remote=de1c8261035761d30c49445b3e99e5c0e8065830 mode=tip kept=0 (initial fetch; equals the expected SHA)",
+  "PUSHED 9d3e11332a01c6b8d488acd41d77f25108e2a38c 9d3e113 run 2026-11-25 0945A-report-obs (pam-unknown): risk observation  ...4eedd6087d2ee6abaae64fe3d0a4880f88a697df3e1087434acde2cc.json | 9 +++++++++  cloud/state/runs/2026-11-25/0945A-report-snapshot.json",
+  "FETCHED 9d3e11332a01c6b8d488acd41d77f25108e2a38c remote=9d3e11332a01c6b8d488acd41d77f25108e2a38c mode=tip kept=0 (post-publish refetch; observation + snapshot both present in the clone)",
+  "SCRIPT 161b56be5fee6fdf359d88fba99675380f970a43a26fc31a21893f93b4437c05 /data/workspace/pam_state.sh  (pam_state.sh sha256 as printed, verbatim)",
+  "FETCHED f4d56511390e4332a94d1110a8f3ab88fcdff92f remote=f4d56511390e4332a94d1110a8f3ab88fcdff92f mode=ff kept=0 (pre-push re-check: the remote had moved past my observation commit, but cloud/state/logs/DECISION_LOG.csv in the new tree is byte-identical to my fold base - 240708 bytes, 235 lines - so no other role had appended a log row and my fold stays a clean append)",
+  "FETCHED 165532ac20f5b45942aa6945cc1cc7b811858a0b remote=165532ac20f5b45942aa6945cc1cc7b811858a0b mode=ff (before the addendum: remote DECISION_LOG.csv blob 21d8f8810d905e7e964aa7e99cfcec502c627704 == my staged fold blob, so lead B's pushes 3aebd83/ca007cc/165532a touched no log row)",
+  "PUSHED 82454569602e3822890d2293f002c39f089e77ad 8245456 run 2026-11-25 0945A-report-eod (pam-unknown): report addendum: EOD daily eval headlines, append-only 0930A disposition correction, unfolded-shard census  cloud/state/logs/DECISION_LOG.csv | 1 +  cloud/state/runs/2026-11-25/0945A-report.json | 395 ++--",
+  "FETCHED 82454569602e3822890d2293f002c39f089e77ad remote=82454569602e3822890d2293f002c39f089e77ad mode=tip",
+  "SCRIPT 161b56be5fee6fdf359d88fba99675380f970a43a26fc31a21893f93b4437c05 /data/workspace/pam_state.sh (re-checked on every call)",
+  "PUSHED bff489393a043878786af5ecf278c8c1d2211330 bff4893 run 2026-11-25 0945A-report-verify (pam-unknown): report shard transport lines + remote-tree verification  cloud/state/runs/2026-11-25/0945A-report.json | 17 +++++++",
+  "FETCHED bff489393a043878786af5ecf278c8c1d2211330 remote=bff489393a043878786af5ecf278c8c1d2211330 mode=tip; remote DECISION_LOG.csv blob 010ddc3219a77121cb9cd666488ff926129bf99b == staged, remote 0945A-report.json blob c6d5d9ccadac63feae5576f12135fcf581242522 == staged",
+  "log_history_check: blob 21d8f8810d905e7e964aa7e99cfcec502c627704 at commits 165532a AND 2d31c54 (lead B 'tick review log 0945B/1000' added no DECISION_LOG row) -> blob 010ddc32 at 8245456/bff4893 = the same file plus exactly ONE appended line (2026-11-25T15:09:50Z / NONE / 1795554000); first 249 physical lines byte-identical"
+ ],
+ "report_leg_risk_routine": {
+  "acc_id": "5830214",
+  "market": 100,
+  "tool_family": "sim_trade_* only (this session registers mcp__moomoo-mcp__sim_trade_cash_info / _position_list / _history_order_list; bare names are not registered; no account_* or crypto_* call was made)",
+  "captured_at": "2026-11-25T14:57:26+00:00",
+  "history_start": "2026-11-24T14:00:00+00:00 (time_begin 1795528800000000, time_end 1795619100000000)",
+  "history_pages": 1,
+  "has_more": false,
+  "snapshot": "/data/out/cloud/state/runs/2026-11-25/0945A-report-snapshot.json",
+  "snapshot_sha256": "906fc133792807154f9894be4a053f2d08c33cef3049bf1e7887b7ec34eef555",
+  "step1_pre_publish": "python3 scripts/compliance.py --mode report --snapshot <abs> --record-risk /data/out/cloud/state/risk -> exit 0, pass=false, reject_reasons=[risk_state_unavailable: conflicting persisted opening NAV], risk_record_path=/data/out/cloud/state/risk/risk-d8b354804eedd6087d2ee6abaae64fe3d0a4880f88a697df3e1087434acde2cc.json",
+  "step2_publish": "pushed journal dir + that exact snapshot file -> PUSHED 9d3e11332a01c6b8d488acd41d77f25108e2a38c",
+  "step3_refetch": "FETCHED 9d3e11332a01c6b8d488acd41d77f25108e2a38c = remote SHA; journal 534 records incl. risk-d8b3548..., snapshot present in clone",
+  "step4_rerun_same_snapshot": "python3 scripts/compliance.py --mode report --snapshot <same abs path> (no --record-risk), run 2026-11-25T14:58:43Z from the refetched clone, valid_until 2026-11-25T15:05:26+00:00 -> exit 0, pass=false, same single reject reason; --mode book on the same snapshot from the same clone -> exit 0 (tee /tmp/ticknotes/0945A-report-book.txt), pass=false, same reject",
+  "leg_verdict": "FAILED LEG (journal-state conflict), NOT a halt, NOT a healthy/CLEAN claim",
+  "observation_persisted": "the report-mode and book-mode outputs contain no drawdown and no daily object (both null) and no observation_persisted field, so drawdown.observation_persisted is UNREPORTED under this conflict; this role does not substitute its own arithmetic for the missing block"
+ },
+ "book_state_this_report_batch": {
+  "source": "own fresh raw batch captured_at 2026-11-25T14:57:26+00:00",
+  "broker_nav_total_asset": "99317.611",
+  "balance": "94087.608",
+  "mv": "2291.395",
+  "long_mv": "4128.025",
+  "short_mv": "-1836.63",
+  "max_power_long": "192303.241",
+  "open_positions": 3,
+  "positions": [
+   "US.NVDA +11 @164.715 cur 144.539 unrealised -221.936 (-12.249036214066722%)",
+   "US.CRWD -9 @205.54 cur 204.07 unrealised +13.23 (+0.7151892575654375%)",
+   "US.TSLA +7 @388.46 cur 362.42 unrealised -182.28 (-6.7033928847242965%)"
+  ],
+  "pending_orders": 0,
+  "history_rows_in_window": 4,
+  "history_statuses": "all terminal (status 4): DASH 3311366 buy x155 @159.95, DASH 3311378 sell x155 @159.44 (stop-monitored close, trigger 159.52, sess <QCA_SESSION_ID>), TTWO 3311247 sell x63 @223.5, TTWO 3311293 buy x63 @222.1 (target-monitored close, target 222.45, sess <QCA_SESSION_ID>) - all created 2026-11-24 ET",
+  "book_is_flat": false,
+  "quota_day": "2026-11-25",
+  "executed_orders_lookback": 0,
+  "close_order_slots": 200,
+  "initial_margin_requirement_estimate": "3165.99050",
+  "maintenance_requirement_estimate": "2569.52500",
+  "maintenance_headroom_estimate": "96748.08600"
+ },
+ "capital_and_pnl_separation": {
+  "contest_initial_capital_USD": "100000 (from pam_params.csv contest_initial_capital; distinct from static_nav_basis 99935, which is NOT initial capital)",
+  "broker_account_view": "account_net_change_since_start -682.389 USD, account_return_since_start_pct -0.68238900% on the checker's own output for NAV 99317.611",
+  "strategy_log_pnl_this_session": "0.00 R and 0.00 USD pf_contrib - book_compare --since 2026-11-25 reports closed=0 for both books",
+  "gross_fill_pnl": "not computed by this role; no fill occurred on 2026-11-25 up to this shard",
+  "daily_net_pnl": "null from the checker (no agreed frozen opening NAV this session)",
+  "verified_fees": null,
+  "verified_interest": null,
+  "corporate_action_adjustments": null,
+  "broker_remaining_liquidity": null,
+  "note": "Financing assumptions (4.8% long / 6.0% short annualised) and the per-shard fee/spread figures are scenario estimates, not broker charges; a residual is not verified fees. NAV change is NOT attributable wholly to this strategy."
+ },
+ "governance_item_a_conflicting_opening_NAV": {
+  "status": "OPEN, FAIL CLOSED, needs Florence",
+  "verbatim_reject_reason": "risk_state_unavailable: conflicting persisted opening NAV",
+  "hit_by": "lead A tick 0945A (both attempts), lead B tick 0930B (recorded in its own shard), and this report leg (attempt 1 pre-publish and the post-publish rerun)",
+  "baseline_eligible_records_for_2026-11-25_in_cloud_state_risk": [
+   {
+    "file": "risk-802c1848f15eeea47341bf294dee629525b04022592e9b36a7e2bd2da7a0ac46.json",
+    "nav": "99303.696",
+    "captured_at": "2026-11-25T14:36:08+00:00",
+    "author": "lead A, tick 0930A"
+   },
+   {
+    "file": "risk-fb4ca30f4e9890acd0b3c3764d38ad5a39d9a918f519c1262154d7afbba400bb.json",
+    "nav": "99288.746",
+    "captured_at": "2026-11-25T14:40:39+00:00",
+    "author": "lead B, tick 0930B"
+   },
+   {
+    "file": "risk-eceaf457258f5decb7074fab62bcb55f280b7255cf853116501c4666ff67b2ee.json",
+    "nav": "99299.026",
+    "captured_at": "2026-11-25T14:53:28+00:00",
+    "author": "lead A, tick 0945A",
+    "snapshot_sha256": "b65740651a0128259482a8b13467c242a8c5ac559da7d5e6523919aabaff7028"
+   },
+   {
+    "file": "risk-d8b354804eedd6087d2ee6abaae64fe3d0a4880f88a697df3e1087434acde2cc.json",
+    "nav": "99317.611",
+    "captured_at": "2026-11-25T14:57:26+00:00",
+    "author": "pam-4-report, this leg",
+    "snapshot_sha256": "906fc133792807154f9894be4a053f2d08c33cef3049bf1e7887b7ec34eef555"
+   }
+  ],
+  "reading": "Four distinct NAVs, all stamped baseline_eligible=true, minutes apart across a large gap-down open. Per pam-risk the FIRST persisted qualifying baseline freezes and conflicting persisted baselines fail closed, so the daily 2% test has no agreed denominator and the 5% portfolio latch state is unreported rather than absent. The published observation was produced by compliance.py from an unmodified raw broker snapshot, which rule 15 requires; the bookkeeper did not edit, delete, rewrite or re-bootstrap anything, and did not choose a NAV.",
+  "side_finding_for_florence": "The fourth record is baseline_eligible=true although the same snapshot reports 3 open positions and 4 terminal fills since ET midnight; pam-risk's baseline preconditions are flat positions, no pending orders and no fills since ET midnight. Either the eligibility predicate in scripts/risk_state.py is looser than the skill text or the parallel-lead window is unguarded. Not acted on - reporting only.",
+  "recommended_resolution_owner": "Florence. Options that are NOT available to this role: picking one baseline, deleting a record, or re-bootstrapping the journal.",
+  "consequence_now": "No new entry for the remainder of the 2026-11-25 session on either half until a human review resolves the conflict; review itself grants no reset. Risk-reducing management by the watchers is unaffected (close_order_slots 200).",
+  "corrected_census_at_final_fetch": {
+   "commit": "bff489393a043878786af5ecf278c8c1d2211330 (full tree read of cloud/state/risk from origin/main, 536 risk-* records; no record edited or deleted)",
+   "finding": "7 records carry baseline_eligible=true with captured_at on 2026-11-25, not the 4 listed above - the list above was the census at the time of writing (before lead B's later ticks landed).",
+   "opening_nav_is_non_null_on_only_two_of_them": [
+    "risk-802c1848f15eeea47... captured_at 2026-11-25T14:36:08+00:00 opening_nav 99303.696 nav 99303.696 (lead A, 0930A)",
+    "risk-fb4ca30f4e9890acd... captured_at 2026-11-25T14:40:39+00:00 opening_nav 99288.746 nav 99288.746 (lead B, 0930B)"
+   ],
+   "opening_nav_null_nav_only": [
+    "risk-eceaf457258f5decb... 2026-11-25T14:53:28+00:00 nav 99299.026 (lead A, 0945A book)",
+    "risk-d8b354804eedd6087... 2026-11-25T14:57:26+00:00 nav 99317.611 (this report leg)",
+    "risk-c82fb0a3bda2be3a3... 2026-11-25T14:59:05+00:00 nav 99338.370 (lead B)",
+    "risk-083cf5a3e46a4da98... 2026-11-25T15:05:51+00:00 nav 99355.024 (lead B)",
+    "risk-90571ca00d00b03ad... 2026-11-25T15:06:10+00:00 nav 99359.876 (lead B)"
+   ],
+   "precision": "the reject reason 'conflicting persisted opening NAV' is therefore evidenced by exactly TWO distinct non-null opening_nav baselines (99303.696 vs 99288.746), not by seven; the other five records are nav-only observations that also carry baseline_eligible=true. Earlier wording in this shard ('four distinct NAVs, all stamped baseline_eligible') is retained un-rewritten and is superseded by this line.",
+   "side_finding_now_wider": "all 7 baseline_eligible stamps were written while the account held 3 open positions (US.NVDA +11, US.CRWD -9, US.TSLA +7), so the eligibility-predicate gap flagged for Florence applies to every one of them, not only to the fourth record.",
+   "no_action_taken": "nothing frozen, chosen, deleted or re-bootstrapped by this role; the conflict remains OPEN and entries remain forbidden for 2026-11-25."
+  }
+ },
+ "governance_item_b_N113_strict_veto": {
+  "status": "DISAGREEMENT RECORDED, not resolved by this role",
+  "params_row": "books_allowed,strict,books,N113,Florence 2026-11-21: STRICT ONLY (loose book no longer trades)",
+  "classify_rule": "pam-log: strict = the setup was confirmed against an independently-found LP level; loose = the structural criteria fired with no LP confluence verified. Absence of LP downgrades the LABEL; it is not written as a failure anywhere in the classify rule.",
+  "observed_effect_tick_0945A": "scan produced 29 signals (all short); lp_pool_size 12 carried 12 names into lp_verify and deferred 17 by the pool cap; lp_verify returned strict 0 and verdict loose for all 12 (NVDA, MU, AMD, MSFT, TSLA, GOOGL, AVGO, AMZN, SNDK, INTC, META, GOOG); books_allowed=strict converted the absent HTF LP confluence into a VETO for 12 of 12, so the gate received 0 candidates and issued 0 broker calls.",
+  "observed_effect_tick_0930A": "3 loose (PLTR long, WDC short, MDT short) of 3 signals -> 0 gated.",
+  "observed_effect_tick_0930B": "1 loose (TTWO) of 1 signal -> 0 gated.",
+  "consequence_for_the_deck": "Under N113 the strict filter is currently selecting 0 of 33 evaluated signals across the three logged ticks, so it cannot be evaluated on live outcomes while it also removes the sample; book_compare shows 198 loose rows / 49 strict rows and both books INCONCLUSIVE.",
+  "note": "The two items interact: even a strict verdict on this tick could not have been approved, because the book check fails closed."
+ },
+ "fold": {
+  "tool": "python3 scripts/pam_ledger.py --fold --log /data/out/cloud/state/logs/DECISION_LOG.csv --shard ... [--write]",
+  "base": "log copied from the REFETCHED clone at HEAD 9d3e11332a01c6b8d488acd41d77f25108e2a38c; orig 240708 bytes / 235 lines / sha256 fec91a931de3de67e371a21d485b5cad008cdc09ce87d32314c95d918b6f7e5c",
+  "line_endings": "the committed log is LF (0 CRLF, 235 LF lines) and the fragments are LF, so rows were serialised LF; the stored note that the log is CRLF does not match the current remote tree",
+  "shards_folded": [
+   "cloud/state/runs/2026-11-25/0945A-report-rows.csv (this role: 12 lp-dropped reject rows + 1 corrected tick disposition)",
+   "cloud/state/runs/2026-11-25/0930A_heartbeat.csv (lead A tick 0930A, previously unfolded, folded verbatim)"
+  ],
+  "shards_deliberately_not_folded": [
+   "cloud/state/runs/2026-11-25/0945A_heartbeat.csv - superseded by this role's corrected disposition row at the SAME key (2026-11-25T14:55:35Z / NONE / '' / loose); its template line 'scan signals 0 of 60 names' contradicts the numbers in the same cell, and heartbeat boilerplate is not evidence; the fragment file is left untouched",
+   "cloud/state/runs/2026-11-25/0930B_heartbeat.csv - lead B wrote a writer-corrected row at the identical key 2026-11-25T14:42:12Z, already pushed",
+   "cloud/state/runs/2026-11-25/0930B-report-rows.csv - already folded and pushed by lead B; re-passing it produced two LEDGER CONFLICT lines (printed below) and would have appended duplicate-key rows"
+  ],
+  "result": "WROTE 14 row(s); log now 276268 bytes / 249 lines, 23 columns, 0 ragged rows, 0 CRLF; APPEND-ONLY PROVEN: the first 240708 bytes are byte-identical to the refetched remote log",
+  "conflicts_in_final_fold": "none",
+  "refused_rows_in_final_fold": "none",
+  "verbatim_conflict_block_from_the_excluded_shard_rerun": "LEDGER CONFLICT (N89): 2 row(s) already in DECISION_LOG.csv were folded against an executor shard that disagrees; nothing was picked silently and no pushed row was rewritten; each conflict is resolved by the named owner and corrected by an appended row.\n  key=2026-11-25T14:39:37Z / TTWO / FS-reversal / loose\n    rule_ref: log='... (unbreached + daily/H1 + 1 x ATR20); gate R1-R8 not evaluated (decide skipped + 0 candidates); pam-risk: first persisted qualifying baseline is frozen + conflicting persisted baselines fail closed' shard='... (unbreached, daily/H1, 1 x ATR20); gate R1-R8 not evaluated (decide skipped, 0 candidates); pam-risk: first persisted qualifying baseline is frozen, conflicting persisted baselines fail closed' -> report wins (canonical form)\n  key=2026-11-25T14:42:12Z / NONE /  / loose\n    rule_ref: log='... no journal record edited + deleted or re-bootstrapped' shard='... no journal record edited, deleted or re-bootstrapped' -> report wins (canonical form)",
+  "fold_behaviour_noted": "the normaliser rewrites intra-field commas to the canonical '+' separator in rule_ref/gate_results, so pushed prose inside those fields reads 'edited + deleted'; observed on already-pushed rows and left as the fold's canonical form rather than patched",
+  "ownership_respected": "prices, sizes and risk figures copied verbatim from the scan/candidates shards (no re-rounding, no re-derivation, gross risk_realized untouched); this role wrote only RR, risk_intended/risk_realised formatting, gate_results rollup, book, tf, setup_class, reason_if_rejected and rule_ref",
+  "append_row_accounting_verified_after_write": "CORRECTION to 'shards_folded'/result as first written: the 14 appended rows are 13 rows from 0945A-report-rows.csv PLUS the previously-unfolded TICK DISPOSITION row of cloud/state/runs/2026-11-25/0930A_heartbeat.csv (ts 2026-11-25T14:37:49Z, signal_bar 1795554000), verified by re-reading the folded file: base had no row at that ts and the folded log does. 0945A_heartbeat.csv itself was NOT appended - its key 2026-11-25T14:55:35Z / NONE / 1795617900 is occupied by this role's corrected disposition row, so the fragment stays on disk untouched. The 0930A row that did land is raw heartbeat boilerplate (it asserts 'scan signals 0 of 60 names' and 'flat book'); it is superseded by the append-only correction row recorded below, not rewritten."
+ },
+ "session_stats_from_scripts": {
+  "book_compare_session": "python3 scripts/book_compare.py --json --log <folded log> --since 2026-11-25 -> rows 16, loose rows 16 closed 0 wins 0 total_R 0.0 avg_R None profit_factor None total_pf_contrib 0.0 gross_profit 0.0 gross_loss 0.0 rejects 13 tick_notes 3 rejects_without_known_code 13; strict rows 0; comparison note 'no rows carry strict yet, nothing to compare'",
+  "R_realized_session": "0.00 (no closed trade this session)",
+  "profit_factor_session": "n/a - no gross loss and no gross profit recorded",
+  "reject_mix_session": "13 lp_verify rejects, ALL of them unclassified under N114 (the code lp_verify_no_strict_confluence is in no REASON_CODES list) plus 3 tick-note rows; no strategy R1-R8 reject was evaluated at all this session because the gate received 0 candidates",
+  "book_compare_full_log_table": "see 0945A-book-compare.json; strict rows=49 closed=16 open=10 rejected=21 win_rate=37.5% avg_R=-0.198 profit_factor=1.190 total_R=-3.170 total_pf_contrib=62.79 gross_profit=393.77 gross_loss=330.98 (INCONCLUSIVE under 30 closed trades); loose rows=198 closed=2 open=2 passed_no_order=9 awaiting_gate=6 rejected=87 tick_notes=92 win_rate=100.0% avg_R=0.345 profit_factor=n/a total_R=0.690 total_pf_contrib=65.36 gross_profit=65.36 gross_loss=0.00 (INCONCLUSIVE under 30 closed trades); strict vs loose (loose minus strict): win_rate 62.5 pp, avg_R 0.543, profit_factor -1.190",
+  "sample_warning": "Both books are under §2.6's dashboard.INCONCLUSIVE_N=30 closed trades, so every profit factor above is a sample, not a result; the loose book's 100.0% win rate rests on 2 closed trades."
+ },
+ "data_quality_flags": [
+  "lp_verify internal tension reported as-is, not reconciled: candidates_in 12, strict 0, deferred_not_gated 12 each with book=loose, verdicts all 'loose', yet its top-level 'loose' counter prints 0",
+  "lp_verify notes: mcp_5cae86f736db959d2fa4fc57.txt and mcp_576f48cbbf4a6ff8f1f0ed5a.txt hold no kline rows (2 of the 12 HTF pulls) - a data gap, not a clean tape; codes_with_series still lists all 12 names",
+  "scan sizing ran with open_names_at_check=[] while the book held NVDA/CRWD/TSLA; the gate plan did carry held_symbols [US.CRWD, US.NVDA, US.TSLA]. The scanner's per-name gross is therefore not R6-netted; nothing bound because nothing was gated",
+  "short signals on NVDA and TSLA while the book is long both - would have been a reversal/reduction, not a new risk",
+  "sizing.py priced the basket on static_nav_basis 99935, not the live NAV 99317.611; both figures kept distinct from initial capital 100000",
+  "0930A and 0945A heartbeat rows use rule_ref no_candidates, which the classifier reports as 'none' (not a reject), so the two early ticks contribute 0 to the reject count while contributing 3 tick notes"
+ ],
+ "clock_and_calendar": {
+  "compliance_clock": "entries_allowed true, entries_stop_et 1300, close_out_et 1345, flatten_due false, session_date_et 2026-11-25, blackout status open with no events, reason entry_window (as returned at 09:58:51 ET)",
+  "special_session": "2026-11-25 early_flatten 1300/1345 per the clock output; hold_overnight=1 does not apply to special sessions",
+  "weekly_friday_2200_et": "a separate valuation convention, not permission to trade then",
+  "final_contest_valuation": "final competition day's REGULAR close, not after-hours fills; Nov 27 13:00 ET remains the provisional last-session mapping until the organiser confirms it",
+  "quota_day": "resets 17:00 SGT = 04:00 ET (N97); the rolling-24h basis is superseded",
+  "options": "disabled; expiry trading and reset features not added"
+ },
+ "unknowns": [
+  "which NAV is this session's frozen daily opening NAV - undefined while the conflict stands",
+  "drawdown.observation_persisted, daily halt flag and portfolio latch flag for this snapshot: not emitted by the checker under the conflict",
+  "realised broker fees, interest, corporate actions, remaining liquidity",
+  "unobserved intraday NAV peaks between ticks",
+  "lead B's 0930B baseline record is present in the journal (534 records) but its own report leg's numbers were not re-derived here"
+ ],
+ "post_push_correction_row": {
+  "row_key": "ts 2026-11-25T15:09:50Z / ticker NONE / setup_class '' / book loose / signal_bar 1795554000",
+  "supersedes_text_of": "the pushed row at ts 2026-11-25T14:37:49Z (0930A heartbeat disposition), which is left byte-identical in the log",
+  "why": "the 0930A fragment's boilerplate claims 'flat book' and 'scan signals 0 of 60 names'; the 0930A lead shards and the broker readback show the book was NOT flat (US.NVDA +11 @164.715, US.CRWD -9 @205.54, US.TSLA +7 @388.46 carried overnight from 2026-11-23 under hold_overnight=1, 0 resting orders) and lp_verify recorded strict 0 / loose 3 (PLTR long, WDC short, MDT short). Append-only forbids rewriting a pushed row, so the correction is a new row citing the old one.",
+  "append_only_proof": "bytes 276268 -> 278222; the first 276268 bytes are byte-identical to the previously pushed fold output; 0 CRLF, 250 LF lines, 248 parsed data rows (header excluded), 23 columns, 0 ragged"
+ },
+ "unfolded_shard_census_after_lead_B_pushes": {
+  "as_of": "fetch at 2026-11-25T15:07Z: FETCHED 165532ac20f5b45942aa6945cc1cc7b811858a0b remote=165532ac... (commits 3aebd83 0945B-risk, ca007cc 0945B-book, 165532a 0945B tick arrived after my eod push e7f7047)",
+  "remote_log_identity": "remote cloud/state/logs/DECISION_LOG.csv blob 21d8f8810d905e7e964aa7e99cfcec502c627704 == my staged fold blob 21d8f8810d905e7e964aa7e99cfcec502c627704, i.e. lead B's three pushes did not touch the log and my fold is the live log",
+  "dry_fold_command": "python3 scripts/pam_ledger.py --fold --log /data/out/cloud/state/logs/DECISION_LOG.csv --shard-dir cloud/state/runs/2026-11-25   (read-only, no --write)",
+  "verbatim_headline": "skipped, not decision-log shards (1): cloud/state/runs/2026-11-25/scan_slice_2026-11-25.csv | LEDGER CONFLICT (N89): 5 row(s) already in DECISION_LOG.csv were folded against an executor shard that disagrees ... | APPEND (6 row(s))",
+  "append_candidates_reviewed": "5 of the 6 APPEND candidates are duplicate-key re-offers of rows already in the log from already-folded shards (0930B-report-rows TTWO 14:39:37Z, the 14:42:12Z 0930B pair, the 14:55:35Z 0945A pair) whose only difference is canonical form / field ownership - appending them would duplicate a disposition, so they were NOT written. The 5 LEDGER CONFLICT lines are the fold saying the same thing: report wins (canonical form) / report wins (ownership) / executor shard wins (ownership) on gate_results.",
+  "genuinely_new_unfolded_row_left_for_lead_B": "2026-11-25T15:07:34Z / NONE / loose / signal_bar 1795617900 - the 0945B heartbeat TICK DISPOSITION, verbatim reason: 'NO CANDIDATES THIS TICK - M15 tick 0945B ET on 2026-11-25: scan signals 0 of 60 names (slice 120; rejects rejected_names=42; no_setup_pattern_completed=31 current_bar_is_not_an_EXE_sign=11); gate, executor and reconcile not dispatched (empty candidate file, flat book, nothing placed; the minute monitor owns stops)', rule_ref no_candidates. NOT folded by this role: it is lead B's tick and the template again asserts 'flat book' while the account holds NVDA/CRWD/TSLA, so B's own bookkeeper should fold a writer-corrected row (as it did for 0930B at 14:42:12Z) rather than have this role author B's disposition text. Flagged to the coordinator.",
+  "lead_B_shards_present_unfolded": [
+   "0945B-scan.json",
+   "0945B-candidates.json",
+   "0945B-candidates-lp.json",
+   "0945B-plan.json",
+   "0945B-tick.json",
+   "0945B-book-snapshot.json",
+   "0945B_heartbeat.csv"
+  ],
+  "pre_existing_duplicate_keys_not_touched": "the base log carries 7 duplicate (ts, ticker, signal_bar) groups / 8 extra rows, all dated 2026-11-20T12:35:07Z NONE, 2026-11-23 XOM 17:05:20Z, TSLA 17:36:18Z, LOW 18:03:34Z (x3), GOOG 17:55:17Z, PSX 19:53:30Z, LOW 20:30:58Z. Pre-existing history from earlier sessions, cited here rather than silently changed; none of my rows collide."
+ },
+ "eod_daily_eval_n127": {
+  "status": "COMPLETED best-effort, after all report artifacts were pushed; it changes no duty above",
+  "step1_symbols": "python3 scripts/eod_daily_eval.py symbols --date 2026-11-25 --log /data/out/cloud/state/logs/DECISION_LOG.csv --out /data/out/symbols.txt -> 13 symbols: US.TTWO US.NVDA US.MU US.AMD US.MSFT US.TSLA US.GOOGL US.AVGO US.AMZN US.SNDK US.INTC US.META US.GOOG",
+  "step2_kline": "ONE assistant turn, 13 calls quote_cur_kline (ktype 7, num 370, autype 1, extended_time 0), answers persisted by the harness to /tmp/tool-outputs/mcp_*.txt and collected by the script itself - never transcribed; eod_status.json bars.collected=13 missing=[]",
+  "step3_run": "python3 scripts/eod_daily_eval.py run --date 2026-11-25 --log <same folded log> --stage /data/out -> 'eod daily eval 2026-11-25: report WRITTEN | steps shadow_replay=0, book_compare=0, d4_check=0, daily_report=0' (EXIT=0)",
+  "step4_push": "sh /data/workspace/pam_state.sh 2026-11-25 eod-daily \"daily eval\" _temp/daily/2026-11-25 cloud/state/risk/d4_status.json -> PUSHED e7f70478473b6a426b4dc9980bd58265c796307c, then FETCHED e7f7047... remote=e7f7047...; git ls-tree origin/main shows _temp/daily/2026-11-25/{aggregate.json,book_compare.json,eod_status.json,report.md,results.csv,shadow_table.md,summary.json,symbols.txt,bars/US.*.json x13}; cloud/state/risk/d4_status.json is the rolling D4 status file (family keys + meta), overwritten by the script, NOT an immutable risk-<sha>.json journal record - no journal record was edited or deleted",
+  "step5_headlines_verbatim": {
+   "report_header": "log: ../out/cloud/state/logs/DECISION_LOG.csv (247 rows) | params: books_allowed=strict, entry_order_type=market",
+   "strict_vs_loose_table": "| metric | strict | loose |\n| rows logged | 49 | 198 |\n| closed trades | 16 | 2 |\n| wins | 6 | 2 |\n| win rate | 37.5% | 100.0% |\n| avg R | -0.198 | 0.345 |\n| profit factor | 1.19 | n/a |\n| net PF contrib | $62.79 | $65.36 |\n| gross profit | $393.77 | $65.36 |\n| gross loss | $330.98 | $0.00 |\n| rejects | 21 | 87 |\n| rejects w/ unknown code | 7 | 15 |\n| PF printable? | no | no |",
+   "delta_line": "loose minus strict: win rate +62.5 pp, avg R +0.543, PF -1.19; strict conclusive: False, loose conclusive: False",
+   "conclusiveness": "both books are BELOW the repo's own dashboard.INCONCLUSIVE_N=30 closed-trade threshold (strict 16, loose 2) - the report's own words: 'not enough data on strict results: 16 closed trades (below the repo's own 30 display threshold) - win rate 37.5% and avg R -0.198 are not a verdict' and 'not enough data on loose results: 2 closed trades ... win rate 100.0% and avg R 0.345 are not a verdict'. Neither profit factor is a result; both are samples.",
+   "shadow_variant_table": "| variant | cand | fills | tgt/stop/flat | no-fill | unres | fill % | win % | avg R | PF | net (booked) | net (combined) | RR@work | open-thru |\n| LT0 | 12 | 7 | 0/7/0 | 0 | 5 | 58.3 | 0.0 | -1.02 | 0.0 | 0.0 | -696.31 | 2.672 | 0 |\n| MT0 | 12 | 7 | 0/7/0 | 0 | 5 | 58.3 | 0.0 | -1.802 | 0.0 | 0.0 | -1230.14 | 1.003 | 0 |\n| BT0 | 12 | 4 | 0/4/0 | 0 | 8 | 33.3 | 0.0 | -2.021 | 0.0 | 0.0 | -782.49 | 0.836 | 0 |\n| LT1 | 12 | 7 | 0/7/0 | 0 | 5 | 58.3 | 0.0 | -1.02 | 0.0 | 0.0 | -696.31 | 2.0 | 0 |\n| MT1 | 12 | 7 | 0/7/0 | 0 | 5 | 58.3 | 0.0 | -1.802 | 0.0 | 0.0 | -1230.14 | 2.0 | 0 |\n| BT1 | 12 | 4 | 0/4/0 | 0 | 8 | 33.3 | 0.0 | -2.021 | 0.0 | 0.0 | -782.49 | 2.0 | 0 |",
+   "shadow_reading_verbatim": "shadow variants: live-equivalent net n/a on n/a candidates - they test the ENTRY MECHANICS (limit vs market vs both sides, logged vs 2R target) that the book cannot answer; they are not a P&L claim about the live account. live-equivalent variant is per row: L for 0 limit-era candidates, M for 72 market-era ones, switch at 2026-11-19T19:43:25Z",
+   "d4_table": "| family | setups | samples n/floor | PF | status | closed | open fills | rejects | net PF contrib | avg R | as of |\n| FS-continuation | FS-continuation | 1/50 | n/a | WATCH | 1 | 1 | 10 | $52.14 | 0.524 | 2026-11-18T19:37:38+00:00 |\n| FS-reversal | FS-reversal | 14/50 | 0.98 | WATCH | 14 | 8 | 17 | -$6.10 | -0.261 | 2026-11-24T20:31:17+00:00 |\n| FS-sideways | FS-sideways | 0/50 | n/a | WATCH | 0 | 1 | 0 | $0.00 | n/a | 2026-11-23T18:15:06+00:00 |\n| UR1/DR1 | DR+DR1+UR+UR1 | 3/50 | 3.15 | WATCH | 3 | 0 | 73 | $82.11 | 0.216 | 2026-11-23T15:54:10+00:00 |",
+   "d4_reading_verbatim": "floors: 50 realized samples per family to adjudicate, PF < 1.0 to retire. Below the floor a family is WATCH and inconclusive - inconclusive is not a pass. | D4: nothing retired, all families below or at the floor with PF>=1.0. | log rows read: 247 (18 realized outcomes, 94 rows without a setup_class) | compliance hook: armed, nothing to refuse - entry-only, fails open on a missing or unreadable file ... no published snapshot carries candidate.setup_class yet, so today the hook reports unattributed rather than refusing",
+   "running_totals_verbatim": "1 day(s), 18 closed trades, gross profit $459.13 vs gross loss $330.98, PF n/a; shadow net -$696.31",
+   "rr_at_entry_verbatim": "RR as logged vs RR at the worked price: 12 candidates, mean 2.67 -> 2.67 (gap 0.00); 0 rows are UNDERSTATED and 0 OVERSTATED, so the gap is not a constant to subtract",
+   "absences_verbatim": "none: all three engines published for this day",
+   "extra_data_note": "the report flags two loose reject codes not in REASON_CODES (15 loose / 7 strict rejects with unknown reason) - 'that is a log vocabulary gap, not a strategy signal', plus d4_check printed 'setup_class values outside the family map: CAT-catalyst'"
+  },
+  "headline_for_the_deck": "the LP filter is NOT yet demonstrably earning its keep: strict 16 closed trades vs loose 2, both inconclusive under INCONCLUSIVE_N=30, and the day's own delta line reads 'PF -1.19' for loose minus strict. Quoted as the engine wrote it; no verdict is claimed by this role."
+ },
+ "content_verification_on_remote_tree": {
+  "why": "origin/main gets force-moved mid-run, so blob identity on the remote tree is the evidence, not commit ancestry",
+  "commit": "82454569602e3822890d2293f002c39f089e77ad",
+  "DECISION_LOG.csv": "at commit 82454569602e3822890d2293f002c39f089e77ad the remote blob was 010ddc3219a77121cb9cd666488ff926129bf99b == staged blob; first 276268 bytes byte-identical to the previously pushed blob 21d8f8810d905e7e964aa7e99cfcec502c627704; +1 row only (278222 bytes, 248 data rows, 23 columns, 0 CRLF, 0 ragged). This final shard-only push adds no log row, so that hash is the live log content and was re-checked after this push.",
+  "earlier_verified": [
+   "9d3e11332a01c6b8d488acd41d77f25108e2a38c (risk observation + exact raw snapshot)",
+   "bc05061c2e027fa4ed56461f46f7b169fe55b70e (report fold)",
+   "e7f70478473b6a426b4dc9980bd58265c796307c (EOD daily eval artifacts)",
+   "82454569602e3822890d2293f002c39f089e77ad (this addendum)"
+  ],
+  "self_reference_note": "this shard cannot quote its own post-push blob hash (writing it changes the file); verification of THIS file is by git ls-tree origin/main after the push, recorded in the push stdout appended to the transport array by the follow-up check, and reported to the coordinator."
+ },
+ "final_state_of_this_leg": "all four duties pushed and tree-verified (9d3e113 risk observation + exact snapshot, bc05061 report fold, e7f7047 EOD daily eval, 8245456 correction row + addendum, bff4893 verification lines, plus this commit). No order placed, amended or cancelled; no journal record edited, deleted or re-bootstrapped. Entries stay forbidden for 2026-11-25 while the conflicting-opening-NAV fail-closed stands; the baseline decision belongs to Florence."
+}

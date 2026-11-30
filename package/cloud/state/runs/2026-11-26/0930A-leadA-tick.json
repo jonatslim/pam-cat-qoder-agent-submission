@@ -1,0 +1,49 @@
+{
+  "role": "pam-2-lead",
+  "half": "A",
+  "date_et": "2026-11-26",
+  "label": "0930A",
+  "ts_utc": "2026-11-26T14:31:16Z",
+  "transport": {
+    "fetched_sha": "940ed0f04ed39dabfef936f7034942a0973bff26",
+    "remote_sha": "940ed0f04ed39dabfef936f7034942a0973bff26",
+    "mode": "ff",
+    "match": true
+  },
+  "clock": {
+    "command": "python3 scripts/compliance.py --mode clock",
+    "entries_allowed": false,
+    "flatten_due": true,
+    "reason": "closed_or_unknown_session",
+    "now_et": "2026-11-26T09:30:25.866177-05:00",
+    "session_date_et": "2026-11-26",
+    "blackout_status": "open",
+    "blackout_entries_blocked": false
+  },
+  "decision": "NO NEW ENTRY - closed session. closed_dates.csv row 2026-11-26 = market_closed (Thanksgiving; no US session). Per procedure step 1: no kline pull, no scan, no gate, no executor.",
+  "actions_skipped": {
+    "scan": "not run (entry window CLOSED, market closed)",
+    "lp_verify": "not run (no candidates)",
+    "gate": "not dispatched",
+    "executor": "not dispatched",
+    "report": "not dispatched, empty tick, heartbeat row folded by the next report stage",
+    "reconcile": "not dispatched, no order placed or amended this tick; book flat from the readback below"
+  },
+  "book_evidence": {
+    "acc_id": "5830214",
+    "market": 100,
+    "sim_trade_position_list": "ret_code 0, data.positions = [] (empty)",
+    "sim_trade_history_order_list": "ret_code 0, 35 rows returned in one page, pagination.has_more=false; every row status 4 (filled) or 5 (canceled) = terminal; newest row create_time 1795632327000000 = 2026-11-25 13:45:27 ET (PAM watch-NVDA deadline flatten x11, close_out 1345 25Nov)",
+    "flat": true,
+    "flatten_due_note": "clock reported flatten_due=true; the readback shows no residual position and no resting order, so there is nothing to flatten on the closed session. No close order was needed or sent."
+  },
+  "relay": "python3 /data/workspace/pam_relay.py tick --half B --chain AB -> RELAY SENT <QCA_SESSION_ID> HTTP 200 age_m=13",
+  "params_note": {
+    "source_of_truth": "clone cloud/state/inputs/pam_params.csv at fetched tip 940ed0f",
+    "values_used": {"books_allowed": "strict", "scan_slice_size": 120, "gate_max_candidates": 5, "lp_pool_size": 12, "pipeline_slots": 5, "slot_pct_nav": 25, "entry_order_type": "market", "hold_overnight": 1, "exec_fast_path": 1, "compliance_max_age_seconds": 480},
+    "mounted_copy_differs": true,
+    "drift": "mounted /data/workspace/pam_params.csv carries scan_slice_size=480, gate_max_candidates=2, lp_pool_size=20, pipeline_slots=2, slot_pct_nav=6 and an extra row pipeline_leads=8; the fetched clone tip does NOT carry pipeline_leads and holds 120/5/12/5/25. Clone wins per rule 5; flagged for the next health/report run."
+  },
+  "coverage_note": "scan_slice.py --half A --print-names returned 20 of the 120 slice rows (a 6-block cut) while the clone params holds no pipeline_leads row. If only halves A and B fire, ranks 41-120 are unscanned. Not acted on this tick (closed session); recorded for confirmation of the lead count.",
+  "risk_observation": "none published: no entry approval and no management decision was made this tick, so no collect/publish/refetch/check cycle was required. Fresh cash/position/history reads are recorded above."
+}

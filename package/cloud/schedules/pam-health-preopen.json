@@ -1,0 +1,23 @@
+{
+  "name": "pam-health-preopen",
+  "identity_id": "<QCA_IDENTITY_ID>",
+  "template_id": "<QCA_TEMPLATE_ID>",
+  "environment_id": "<QCA_ENVIRONMENT_ID>",
+  "initial_events": [
+    {
+      "type": "user.message",
+      "content": "CONTEST_CONTROL_V2. Run the read-only pre-open health check. Prove the five things in order and report each OK or FAIL: a live quote answering ret_code 0, the account with its NAV and cash, the active-order list, cloud/universe/ plus cloud/state/inputs/pam_params.csv in a fresh clone, and a git fetch using the vault credential. Put which of the five broke in the first line. Repair nothing and place no order."
+    }
+  ],
+  "trigger_policy": {
+    "type": "cron",
+    "expression": "15 9 * * 1-5",
+    "timezone": "America/New_York"
+  },
+  "execution": {
+    "timeout_ms": 720000,
+    "max_concurrent_runs": 1,
+    "max_attempts": 1,
+    "session_mode": "new_session"
+  }
+}

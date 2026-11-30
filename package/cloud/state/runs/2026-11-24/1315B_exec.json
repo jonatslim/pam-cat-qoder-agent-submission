@@ -1,0 +1,105 @@
+{
+  "tick": "1315B",
+  "label": "1315B-TTWO",
+  "role": "pam-3-executor",
+  "session_id": "exec-1315B-TTWO",
+  "symbol": "US.TTWO",
+  "et_date": "2026-11-24",
+  "clone_head": "7e380de93ecd086a0401a4e84dcf271c7af6d95d",
+  "gate_prescreen": {
+    "verdict": "pass",
+    "valid_until": "2026-11-24T18:34:54.428910+00:00",
+    "tickers": [
+      "US.TTWO"
+    ],
+    "snapshot_sha256": "db6c3932d35627461cda52fbb7d7af290cdff9886553c7a2bbdf365a4a941e4c",
+    "book": "strict",
+    "lp_verified": true,
+    "note": "advisory only; authority is the executor's own entry verdict (recheck below)"
+  },
+  "fast_path": {
+    "enabled": true,
+    "verdict": "PLACE",
+    "position_qty_before": 0,
+    "resting_orders_before": 0,
+    "ref_price_used": 223.57,
+    "ref_price_kind": "best_bid_short",
+    "max_qty_used": 716,
+    "drift": 0.58,
+    "collar_atr20": 1.1299,
+    "approved_valid_until": "2026-11-24T18:34:54.428910+00:00",
+    "f1_reads_et": "13:29:33",
+    "verdict_et": "13:29:47"
+  },
+  "order": {
+    "order_id": "3311247",
+    "account_id": "5830214",
+    "market": 100,
+    "symbol": "US.TTWO",
+    "side": "SELL(short)",
+    "order_type": 3,
+    "order_trade_time_type": 1,
+    "qty": 63,
+    "price_sent": null,
+    "create_time_et": "13:29:56",
+    "status": 4,
+    "status_text": "FILLED"
+  },
+  "entry_basis": {
+    "mode": "market",
+    "planned_entry": "224.15",
+    "reference_price": "223.63",
+    "estimated_fill": "223.63",
+    "fill_price": "223.50",
+    "fill_qty": 63,
+    "slippage_vs_reference": -0.13,
+    "slippage_note": "market order improved on the 223.63 reference by 0.13/share; favourability, not cost"
+  },
+  "approval_to_order_seconds": 13,
+  "protection": {
+    "open_qty": -63,
+    "entry_fill": "223.50",
+    "stop_trigger": "225.09",
+    "stop_mechanism": "watch_session",
+    "target_price": "222.45",
+    "target_order_id": null,
+    "sibling_cancelled": null,
+    "handed_off_at_et": "13:31",
+    "book_after": "TTWO -63 @ 223.50; NVDA +11; CRWD -9; TSLA +7",
+    "verified": true,
+    "watch_session_id": "<QCA_SESSION_ID>"
+  },
+  "legs_note": "No stop order and no target order rests on the book by design: this API holds only LIMIT/MARKET, and a close-side limit at market is the N84 flatten. Levels stay the approved 225.09 stop / 222.45 target; the pam-watch session is the only exit.",
+  "recheck": {
+    "verdict": "pass=false",
+    "rule_ref": "evidence_unavailable + risk-observation-not-persisted-remote",
+    "reason": "",
+    "exit_code": 0,
+    "summary": {
+      "candidates": 1,
+      "compliance_pass": 0,
+      "dispatchable": 0,
+      "evidence_not_persisted": 1,
+      "expired_at_check": 0,
+      "orders_placed_by_gate": 0
+    },
+    "captured_at": "2026-11-24T18:30:58.974392+00:00",
+    "plan_sha256": "1110d09cb36d7a94b91c820d069c3e42208d279949a7ac7dfcc7076877b7261e",
+    "classification": "INFRASTRUCTURE, not strategy: the three risk observations were produced locally (cloud/state/risk) but could not be confirmed on the remote because every pam_state.sh push is returning GitHub 500 'Internal Server Error'. Not an expired window (expired_at_check=0) and not a rule reject of the setup.",
+    "disagreement": "recheck did NOT re-affirm the entry (it could not prove remote persistence); it raised no halt, no blackout, no drift or capacity objection. Per FAST PATH F4 this is a FLAG only: the position stands, no cancel, no retry, and it is managed to the approved stop 225.09 / target 222.45.",
+    "fast_verdict": "PLACE",
+    "authority_note": "order 3311247 was authorised by the fast path (exec_fast.py PLACE on live 13:29:33 reads, drift 0.58 vs collar 1.1299, approval valid_until 18:34:54Z unexpired at order time 18:29:56Z)"
+  },
+  "errors": [],
+  "push_1": "STALE push_rejected_twice remote 500 (Request ID F43E:1A9AF2 / 7B02:B1529) at 18:30:33Z",
+  "push_final": "PUSHED 4a7f81a41eb74d17e897430cb7b42c3455aa68fe (remote_verified); risk dir + protection record confirmed present on refetched clone",
+  "verification": {
+    "protection_match": "COVERED (broker_qty -63, record_qty 63, direction short)",
+    "stop_trigger": "225.09",
+    "target_price": "222.45",
+    "target_order_id": null,
+    "watcher": "WATCH ALREADY <QCA_SESSION_ID> status=running",
+    "final_position_read": "TTWO -63 @ cost 223.50, cur 223.608, unrealised -6.804",
+    "verified": true
+  }
+}

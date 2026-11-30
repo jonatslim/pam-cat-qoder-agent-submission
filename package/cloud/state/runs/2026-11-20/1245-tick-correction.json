@@ -1,0 +1,19 @@
+{
+  "tick_label": "1245",
+  "et_session_date": "2026-11-20",
+  "role": "pam-2-lead",
+  "phase": "tick-correction",
+  "note": "Executor sthr_00w36m18yvbwg9xurvqk reported after lead timeout; actual result was clean reject, not timeout.",
+  "executor": {
+    "thread_id": "sthr_00w36m18yvbwg9xurvqk",
+    "result": "no_entry",
+    "rule_ref": "fee_aware_sizing_or_book_limit",
+    "reason": "gate-approved quantity 25, but fresh fee-aware sizing.size=20; quantity 25 would put gross stop risk + fees/slippage above $100 R1 envelope. Fresh reference_price=1353.50, spread=1.48.",
+    "order_placed": false,
+    "observation_persisted": true,
+    "snapshot": "cloud/state/runs/2026-11-20/1245-exec-LLY-snapshot.json",
+    "reject_shard": "cloud/state/runs/2026-11-20/1245-exec-LLY-reject.json"
+  },
+  "reconcile": "started prematurely by lead due to executor latency; executor eventually reported clean no-order reject. Reconcile session will confirm flat book and terminate.",
+  "lesson": "Wait longer for executor readback before assuming timeout; this executor took significantly longer than the 1230 tick but produced a valid clean reject."
+}

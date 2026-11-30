@@ -1,0 +1,115 @@
+{
+ "role": "pam-3-executor",
+ "mode": "MONITOR",
+ "tick_label": "0904",
+ "et_session_date": "2026-11-19",
+ "now_et": "2026-11-19T09:04:10-05:00",
+ "account": "5830214",
+ "market": 100,
+ "monitor": "CLEAN",
+ "open": 0,
+ "resting": 0,
+ "book_read": {
+  "cash_info": {
+   "ret_code": 0,
+   "ret_msg": "success",
+   "data": {"balance": "100041.536", "hold": "0", "long_mv": "0", "max_power_long": "200083.072", "mv": "0", "realized_profit": null, "short_mv": "0", "total_asset": "100041.536", "unrealized_profit": null}
+  },
+  "position_list": {"ret_code": 0, "ret_msg": "success", "data": {"positions": []}},
+  "history_pages": "1 page, pagination.has_more=false, next_key=0, 19 orders, all terminal (status 4 filled / 5 cancelled), zero NEW/PARTIAL_FILLED legs",
+  "last_filled_order_ids_et": [
+   "3299828 META SELL 56 filled 2026-11-18 14:59:51 ET avg 615.472 (recorded stop exit)",
+   "3299829 META target SELL-limit cancelled 2026-11-18 15:00:19 ET cum_qty 0",
+   "3299774 WMT target BUY 158 filled 2026-11-18 14:36:27 ET avg 126.82 (short cover)"
+  ],
+  "fills_since_et_midnight_2026_11_19": 0
+ },
+ "nav_report": {
+  "broker_nav_total_asset": "100041.536",
+  "initial_capital": "100000",
+  "account_net_change_since_start": "41.536",
+  "account_return_since_start_pct": "0.04153600",
+  "daily_opening_nav_frozen": "100041.536",
+  "daily_net_pnl": "0.000",
+  "daily_loss_fraction": "0",
+  "daily_loss_limit": "0.02",
+  "daily_halted": false,
+  "daily_trip": null,
+  "portfolio_peak_nav": "100041.536",
+  "portfolio_drawdown_fraction": "0",
+  "portfolio_drawdown_limit": "0.05",
+  "portfolio_halted": false,
+  "portfolio_trip": null,
+  "peak_basis": "maximum observed broker NAV; unobserved historical intraday peaks are unknown",
+  "baseline_eligible": true,
+  "observation_persisted": true,
+  "static_nav_basis_note": "100000 initial capital is distinct from broker NAV 100041.536; no static NAV substitute was used"
+ },
+ "clock": {
+  "close_out_et": "1545",
+  "entries_allowed": false,
+  "entries_stop_et": "1530",
+  "flatten_due": false,
+  "reason": "outside_entry_window",
+  "session_date_et": "2026-11-19",
+  "date_specific_deadline": "2026-11-19 is not Nov 25 (13:45) or Nov 27 (12:45); normal 15:45 close-out applies"
+ },
+ "quota": {
+  "close_order_slots": 196,
+  "executed_orders_lookback": 4,
+  "quota_basis": "unique filled order IDs updated in conservative rolling lookback; partial cancellations count once"
+ },
+ "halt_and_alert_state": {
+  "flatten_required": false,
+  "daily_halted": false,
+  "portfolio_halted": false,
+  "liquidity_alert": false,
+  "maintenance_headroom_estimate": "100041.536",
+  "broker_remaining_liquidity": null
+ },
+ "protection": {
+  "open_qty": 0,
+  "stop_trigger": null,
+  "stop_mechanism": "none",
+  "target_order_id": null,
+  "sibling_cancelled": null,
+  "handed_off_at_et": null,
+  "book_after": "sim_trade_position_list -> positions: [] (2026-11-19 09:03:16 ET batch); sim_trade_history_order_list -> 19 orders, no NEW/PARTIAL leg",
+  "verified": true,
+  "note": "Nothing is open, so no protection record is required and nothing is unmanaged. stop_mechanism none is stated plainly, not a resting stop."
+ },
+ "shard_search": {
+  "paths_searched": ["cloud/state/runs/2026-11-18/*_exec*.json", "cloud/state/runs/2026-11-19/*_exec*.json"],
+  "latest": "cloud/state/runs/2026-11-18/1545_executor.json (FLATTEN, executed=false, moomoo MCP tools absent that fire; 1530 reconcile reported flat)",
+  "conclusion": "No open-position protection record exists; the broker read this fire independently confirms flat, so the 11-18 unverified-book warning is now cleared."
+ },
+ "orders_placed": [],
+ "orders_cancelled": [],
+ "orders_modified": [],
+ "exits": [],
+ "evidence": {
+  "raw_snapshot": "cloud/state/runs/2026-11-19/20261119-090316-m4-book-snapshot.json",
+  "snapshot_sha256": "eba35c21e2ce2b3b367d7ab687fed27b2e16e3033828868c15a606262b7dbcec",
+  "risk_observation": "cloud/state/risk/risk-88ee11a2795da3cb28075da712cfaf014c2f4f0bf55808591a1257192e55cf00.json",
+  "observation_sha256": "88ee11a2795da3cb28075da712cfaf014c2f4f0bf55808591a1257192e55cf00",
+  "captured_at": "2026-11-19T09:03:16-05:00",
+  "history_start": "2025-01-01T00:00:00Z",
+  "valid_until": "2026-11-19T14:04:16+00:00",
+  "post_publish_check": "compliance.py --mode book on the refetched clone snapshot: pass=true, reject_reasons=[], drawdown.observation_persisted=true at 09:04:10 ET",
+  "transport": "PUSHED 4fc2bc5267a81d977f529f5c17d255a71f4ec8b6; FETCHED 4fc2bc5267a81d977f529f5c17d255a71f4ec8b6 remote=4fc2bc5267a81d977f529f5c17d255a71f4ec8b6"
+ },
+ "attempts": [
+  "attempt 1: batch captured 09:00:17 ET, checked 09:01:35 ET -> exit 2, reject incomplete_or_invalid_evidence: stale or future broker snapshot (78s > 60s window), no risk_record_path returned, nothing published",
+  "attempt 2: batch captured 09:01:57 ET, superseded before check by reading pam_state.sh and prior shards; never published",
+  "attempt 3: batch captured 09:03:16 ET -> record-risk, PUSHED, refetch FETCHED SHA = remote SHA, post-publish book pass=true within the window"
+ ],
+ "unused_draft_note": "cloud/state/runs/2026-11-19/20261119-090017-m2-book-snapshot.json exists in the staging area only (never committed, never used for any claim). It records the attempt-1 batch honestly; one order text field was mis-transcribed first and was restored to the exact broker value before publication. No journal record was created from it. Left in place rather than deleted.",
+ "actions_not_taken": [
+  "No entry, no target leg, no close, no cancel — nothing to manage on a flat book.",
+  "No position opened, no loop or sleep; the one-minute clock is the loop.",
+  "No account_* tool called; those address the real FUTUSG margin account and are denied for this book.",
+  "No trading_order_place / _replace / _cancel / _confirm called.",
+  "No --now supplied to compliance.py; no fabricated baseline, no journal edit, no rebootstrap."
+ ],
+ "run_state": "OK monitor=CLEAN"
+}

@@ -1,0 +1,75 @@
+{
+  "run": "2026-11-19",
+  "label": "tick-1400-lead",
+  "role": "pam-lead",
+  "tick": "1400",
+  "et_session_date": "2026-11-19",
+  "lead_clock": {
+    "checked_at_et": "2026-11-19T14:00:16-05:00",
+    "cmd": "python3 scripts/compliance.py --mode clock (from fetched clone /data/clone, no --now)",
+    "exit": 0,
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "now_et": "2026-11-19T14:00:16.189773-05:00",
+    "session_date_et": "2026-11-19",
+    "entries_stop_et": "1530",
+    "close_out_et": "1545",
+    "flatten_due": false,
+    "blackout_status": "open",
+    "blackout_events": [],
+    "blackout_entries_blocked": false
+  },
+  "transport": {
+    "lead_fetch": "FETCHED fcbf1a59649ba82c9d34ddbe40fcdc8b6d0e8cbd remote=fcbf1a5 (equal)",
+    "scan_reported_head_after": "868e5dedf5b70f9b43a641fbaadd02f4bab15a21 remote=868e5de (equal; origin/main advanced mid-run by pam-monitor commits 96675dc + 868e5de - content verified on the remote tree, not assumed)",
+    "stale_mount_note": "/data/workspace/pam_params.csv is stale: it lacks scan_slice_size/scan_bars_keep/scan_kline_num/scan_calls_per_turn/scan_readback_turns/books_allowed/capacity_hold_bars. Clone copy used as authoritative: books_allowed=strict|loose, scan_slice_size=60, static_nav_basis=99935."
+  },
+  "stage_1_scan": {
+    "child": "pam-1-scan sthr_00vzsktkrn11c372d7pq",
+    "status": "complete",
+    "driver": "python3 scripts/scan_slice.py --slice-file cloud/state/runs/2026-11-19/scan_slice_2026-11-19.csv --tick 1400",
+    "driver_exit": 0,
+    "signal_bar_time_key": "1795114800000 (2026-11-19 14:00:00 ET, 13:45->14:00 M15)",
+    "names_scanned": 60,
+    "names_missing_bars": 0,
+    "signals": 0,
+    "rejected_names": 60,
+    "reject_breakdown_verbatim": {
+      "current_bar_is_not_an_EXE_sign": ["MU","AAPL","AVGO","PANW","INTC","LLY","COHR","CRWD","PLTR","MRVL","LITE","CVX","DELL","KO","V","WDC","QCOM","JNJ","CAT","LRCX","AES","OKTA","KLAC","TXN","ANET","PG","JPM","PEP","TGT"],
+      "no_setup_pattern_completed": ["NVDA","AMD","SNDK","MSFT","GOOGL","AMZN","GOOG","TSLA","META","WMT","BE","UNH","TTWO","ORCL","STX","B","GEV","COST","MRNA","HOOD","GS","DIS","XOM","AMAT","MA","NFLX","MPC","NOW","CSCO","CRM","TJX"]
+    },
+    "candidate_count": 0,
+    "coverage": "screened 60 / not screened 418 of 478 orderable names (slice cap only, no ranking beyond it)",
+    "lp_book_step": "scripts/lp_verify.py ran on the (empty) candidate file: exit 0, '0 strict / 0 loose of 0'; no hand-written book label",
+    "artifacts": {
+      "scan_shard": "cloud/state/runs/2026-11-19/scan-1400.json",
+      "candidates": "cloud/state/runs/2026-11-19/1400-candidates.json",
+      "candidates_lp": "cloud/state/runs/2026-11-19/1400-candidates-lp.json"
+    },
+    "notes": [
+      "scan's first attempt used the tool name without the mcp__ prefix and every call returned verbatim \"Tool 'moomoo-mcp__quote_cur_kline' does not exist in this session's tool set.\"; retried with mcp__ prefix, 60 pointer answers staged by symbol to /tmp/pam_kline/, ret_code 0 for all, 0 mismatches. Stage-level result unaffected (exit 0, complete).",
+      "snapshot answer was unwrapped only at the envelope (data.snapshot_list -> data, rows verbatim).",
+      "sizing ran without a fresh --nav (static_nav_basis 99935); irrelevant this tick because signal_count=0 and nothing was sized.",
+      "live top-of-book arrived as bid_price/ask_price only; any future candidate still needs quote_order_book + fee/spread-aware --mode entry rerun."
+    ]
+  },
+  "stage_2_gate": "NOT DISPATCHED - stage 1 returned zero candidates; the chain stops as soon as a stage returns nothing. No gate or executor rejection citing absent HTF LP confluence exists this tick, so no disagreement is recorded (books_allowed=strict|loose, lp_verified n/a with 0 candidates).",
+  "stage_3_executor": "NOT DISPATCHED - no gate-approved entry candidate.",
+  "orders_placed_or_amended_this_tick": 0,
+  "reconcile": "not dispatched, book flat, no orders this tick, monitor owns stops",
+  "reconcile_evidence": {
+    "source": "pam-monitor tick m190030t committed on origin/main at 2026-11-19T19:00:38Z (14:00:38 ET), 22 s before this fire's clock check",
+    "monitor": "CLEAN",
+    "open_positions": 0,
+    "resting_orders": 0,
+    "pending_orders": 0,
+    "cash_total_asset_usd": "100041.536",
+    "daily_halt": null,
+    "portfolio_halt": null,
+    "flatten_required": false,
+    "risk_record": "risk-70d87037f4b9396986f382e6270e05a6b2f4058f03c6c7cd4f3c103b5e6cb0e3.json",
+    "book_snapshot": "cloud/state/runs/2026-11-19/m190030t-book-snapshot.json (sha256 db7dae3c2e277ada13706e5aa2e875e71e1bc0e761bd1e6093a8fbec029e8fe7)"
+  },
+  "outcome": "NO-SIGNAL TICK - no setup completed on the 14:00 ET M15 bar across the 60-name slice. Normal, complete outcome. No entry, no exposure added; pam-monitor continues to own every stop and the book is flat.",
+  "push_ownership": "pam-lead pushes result shards (this file, scan artifacts) and the decision-log row; pam-4-report owns only its own risk observation + that exact snapshot filename."
+}

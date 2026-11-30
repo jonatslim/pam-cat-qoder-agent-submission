@@ -1,0 +1,23 @@
+{
+ "role": "pam-watch",
+ "mode": "watch",
+ "symbol": "US.TSLA",
+ "direction": "long",
+ "open_qty": 7,
+ "entry_fill": "388.46",
+ "stop_trigger": "354.97",
+ "target_price": "454.33",
+ "target_order_id": null,
+ "sibling_cancelled": null,
+ "stop_mechanism": "monitor_schedule",
+ "session_id_env": "<QCA_SESSION_ID>",
+ "handed_off_at_et": "2026-11-23T16:35",
+ "book_after": "TSLA long 7 (pstn 726093, qty_avbl 7) cur 386.055 @15:58 ET; NVDA long 11; CRWD short -9; LOW/XOM/PSX/V/MRNA/GOOG/GOOGL flat; no resting or pending TSLA legs (only terminal 3309393 entry x7 @388.46, 3309347, 3309330)",
+ "verified": true,
+ "last_observation_snapshot": "cloud/state/runs/2026-11-23/watch-TSLA-c130-snapshot.json",
+ "last_observation_pushed_sha": "867bcf4991d085261efc87ddcdb3c1aa9e328cf9",
+ "book_recheck": "exit 0 pass=true observation_persisted=true flatten_required=false close_order_slots=174 valid_until=2026-11-23T21:06:24+00:00",
+ "clock_last_seen": "reason=entry_window close_out=1545 entries_stop=1600 hold_overnight=true flatten_due=false; directive mode=none close_all_positions=false suppress_unmanaged_position_close=false",
+ "nav_last_read": "99664.227 total_asset @20:58:24Z",
+ "note": "Carried overnight under hold_overnight=true; no flatten on close or date change. This harness caps one blocking command at 300s, so covering 16:35 -> 09:30 ET from this session would take ~200 identical sleep turns (repeated-sleep calls are now refused). Fallback one-minute pam-monitor schedule unpaused to hold the protection duty for the gap: its step 3a reports a pre-market gap breach as BREACHED-PREMARKET and its step 4 market-closes the residual at the first fire at/after 0930 ET. Watch cycles resume normally if this session is dispatched again; watch=DONE was NOT printed because the book is not flat."
+}

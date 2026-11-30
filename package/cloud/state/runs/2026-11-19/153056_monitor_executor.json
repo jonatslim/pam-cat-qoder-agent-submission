@@ -1,0 +1,71 @@
+{
+ "role": "pam-3-executor",
+ "mode": "MONITOR",
+ "acc_id": "5830214",
+ "market": 100,
+ "et_now": "2026-11-19T10:30:56-05:00",
+ "monitor": "CLEAN",
+ "open_positions": 0,
+ "resting_orders": 0,
+ "pending_orders": 0,
+ "book": {
+  "nav": "100041.536",
+  "history_rows": 20,
+  "history_has_more": false,
+  "close_order_slots": 196,
+  "executed_orders_lookback": 4,
+  "latest_order_create_et": "2026-11-19T09:26:02-05:00",
+  "liquidity_alert": false,
+  "positions_raw": "{\"ret_code\":0,\"ret_msg\":\"success\",\"data\":{\"positions\":[]}}"
+ },
+ "drawdown": {
+  "opening_nav": "100041.536",
+  "daily_loss_fraction": "0",
+  "daily_halted": false,
+  "portfolio_peak_nav": "100041.536",
+  "portfolio_drawdown_fraction": "0",
+  "portfolio_halted": false,
+  "flatten_required": false,
+  "observation_persisted": true
+ },
+ "clock": {
+  "session_date_et": "2026-11-19",
+  "reason": "entry_window",
+  "entries_stop_et": "1530",
+  "close_out_et": "1545",
+  "flatten_due": false,
+  "no_date_specific_deadline": true
+ },
+ "evidence": {
+  "snapshot": "cloud/state/runs/2026-11-19/20261119-m4b-book-snapshot.json",
+  "snapshot_sha256": "5ff414e002004e21447e47924bf6f52ef38ba8211ef293f361529a0d1fca05b5",
+  "risk_record": "cloud/state/risk/risk-51f152e37daaa8df8ba97dcc84e60be91e300999495cae34a5b0cd6b7bede1e3.json",
+  "post_publish_check": "exit 0, pass=true, reject_reasons=[], drawdown.observation_persisted=true, close_order_slots=196, final check printed 15:30:36Z before valid_until 2026-11-19T15:31:32+00:00; checked against clone journal (never staging); FETCHED d16277e4114ae55dcaf534b90b4cf691e8b9662d = remote d16277e4114ae55dcaf534b90b4cf691e8b9662d; attempt 2 of 3; captured_at 2026-11-19T15:30:32+00:00, broker reads issued ~78s earlier in this tick, raw rows byte-identical to the 150454 snapshot and re-verified by assert (row count 20, first id 3301097, max create_time 1795098362000000, all statuses terminal, cash total_asset 100041.536, empty positions)",
+  "attempt_1_reject": "incomplete_or_invalid_evidence: timestamps must include an offset - caused by datetime.isoformat() dropping the UTC offset when the source string was parsed without %z; no risk_record_path emitted, so no observation was staged from attempt 1; the raw snapshot it built was still committed by the push (harmless, audit trail only, not an observation)",
+  "clone_sha_at_fetch": "756091b02d5195cfb54b6de0749aab8212611b6c",
+  "history_bounds_us": "time_begin 1794842954000000 time_end 1795102274000000, both computed from date -u +%s inside the same Bash call as the clock run; decoded 2026-11-16T15:29:14Z .. 2026-11-19T15:31:14Z (correct year, non-empty 20-row window verified, has_more=false)"
+ },
+ "protection": {
+  "open_qty": 0,
+  "stop_trigger": null,
+  "stop_mechanism": "none",
+  "target_order_id": null,
+  "sibling_cancelled": null,
+  "handed_off_at_et": null,
+  "book_after": "{\"ret_code\":0,\"ret_msg\":\"success\",\"data\":{\"positions\":[]}}",
+  "verified": true,
+  "note": "flat book, nothing to watch; searched *_exec.json and *_executor.json - newest records (152715, 152507, 151930) all open_qty 0 / stop_mechanism none, consistent with this tick's fresh readback. No unmanaged position."
+ },
+ "actions": {
+  "orders_placed": 0,
+  "orders_cancelled": 0,
+  "closes": 0,
+  "targets": 0,
+  "entries": 0
+ },
+ "alerts": [
+  "Foreign (non-PAM) order 3301097 DOC BUY 1 limit 3.87 text 'N8 phase2 orderability probe DOC stock_type=STOCK; cancel after readback', created 2026-11-19T09:26:02 ET, status 5 terminal, cum_qty 0. Still no position and no resting leg on the book; reported again, not acted on.",
+  "Attempt 1 of this tick was lost to my own timestamp-offset bug, not to broker or transport latency. Recorded here because a third expiry on a later tick would force FAIL on an otherwise healthy flat book."
+ ],
+ "next_deadlines": "normal entries stop 15:30 ET, flatten 15:45 ET; no date-specific early deadline today (Nov 25 13:45 and Nov 27 12:45 do not apply)"
+}

@@ -1,0 +1,208 @@
+{
+ "already_evaluated": "cloud/state/runs/2026-11-24/1545B-scan.json absent in the fetched clone, so the bar was unevaluated before this tick",
+ "book": {
+  "balance": "93986.831",
+  "daily_halted": false,
+  "daily_loss_fraction": "0.000336",
+  "daily_net_pnl": "-33.477",
+  "evidence": "lead's own collect->publish->refetch->check cycle (a non-flat book is not an empty tick): raw snapshot cloud/state/runs/2026-11-24/1545B-book-snapshot.json (captured_at 2026-11-24T20:57:16+00:00, history_start 2026-11-22T20:56:40+00:00, ONE history page with pagination.has_more=false), snapshot_sha256 466bf0c1826677dc945b7620b3cc347bc6031e025d73b6407d990f1d80e50a84; risk observation a8a78c027193d09b6ce7b7f1f5e9e117a5b705f3e59db366838f9d5be6528eee pushed with both explicit paths (PUSHED b86f6f3e60e8dc6da37935292475ef92d8d58f05), refetch FETCHED b86f6f3e matched remote, rerun on the SAME snapshot from the clone: exit=0 pass=true reject_reasons=[], observation_persisted=true, valid_until 2026-11-24T21:05:16+00:00",
+  "flat": false,
+  "flatten_required": false,
+  "history": "31 rows in the window, 30 status 4 and 1 status 5, all terminal; newest create_time 1795553254000000 us = 2026-11-24 16:00:54 ET (DASH protection close from its watch session, not this tick)",
+  "max_power_long": "192376.322",
+  "mv": "2502.85",
+  "nav_total_asset": "99529.377",
+  "open_positions": [
+   {
+    "cur_price": "155.51",
+    "mv": "1710.61",
+    "profit": "-101.255",
+    "qty": "11",
+    "symbol": "US.NVDA"
+   },
+   {
+    "cur_price": "211.085",
+    "mv": "-1899.765",
+    "profit": "-49.905",
+    "qty": "-9",
+    "symbol": "US.CRWD"
+   },
+   {
+    "cur_price": "384.615",
+    "mv": "2692.305",
+    "profit": "-26.915",
+    "qty": "7",
+    "symbol": "US.TSLA"
+   }
+  ],
+  "opening_nav": "99562.854",
+  "pending_orders": 0,
+  "portfolio_drawdown_fraction": "0.00526",
+  "portfolio_halted": false,
+  "portfolio_peak_nav": "100055.702",
+  "zero_qty_rows": [
+   {
+    "qty": "0",
+    "realized_profit": "88.20",
+    "symbol": "US.TTWO"
+   },
+   {
+    "qty": "0",
+    "realized_profit": "-79.05",
+    "symbol": "US.DASH"
+   }
+  ]
+ },
+ "clock": "step 1 compliance --mode clock exit=0 at 2026-11-24T15:57:02 ET: entries_allowed=True reason=entry_window blackout.status=open flatten_due=False hold_overnight=True close_out_et=1545 entries_stop_et=1600. Rerun at 16:00:59 ET: entries_allowed=False reason=outside_entry_window - the entry window closed mid-tick, so no entry was placeable at the decide moment either.",
+ "coverage": {
+  "autype": 1,
+  "half_b_names": 60,
+  "kline_calls": 60,
+  "ktype": 7,
+  "leads": 2,
+  "names_scanned": 60,
+  "num": 370,
+  "slice_file": "cloud/state/runs/2026-11-24/scan_slice_2026-11-24.csv",
+  "slice_size": 120,
+  "throttle": "30 of 60 quote_cur_kline calls returned ret_code=-11 rate limit exceeded (UNP..KEYS block). Repaired with one 45 s backoff then rounds of 12/12/6 names; all recovered. scan reported missing=0, so no bars were fabricated or dropped."
+ },
+ "disagreements": [
+  "System prompt rule states the broker tools must be called by bare names (quote_cur_kline ...) and that mcp__moomoo-mcp__ names do not exist in this session. In THIS session the registered tool definitions are the mcp__moomoo-mcp__* ones and no bare name is callable, so the registered names were used; the calls returned data. Recorded, not reinterpreted.",
+  "scan_slice.py console printed a gate-cap line naming lp_pool_size=12; params row gate_max_candidates=5 was used for the gate envelope (moot, no candidate reached the gate).",
+  "scripts/tick_heartbeat.py writes fixed reason text claiming 0 signals and a flat book. This tick scanned 60 names, produced 5 signals (0 strict) and the book holds 3 open positions, so that text is boilerplate, not evidence of the tick; the accurate numbers live in this shard and in the scan/lp shards.",
+  "params entry_window row reads 0930-1530 while compliance --mode clock reports entries_stop_et=1600 and allowed entries at 15:57 ET. The script's answer was followed (no entry attempted), the difference is recorded rather than resolved by hand."
+ ],
+ "empty_tick_path": "full chain NOT taken: gate/executor/report/reconcile all not dispatched because lp_verify left 0 strict candidates; heartbeat row cloud/state/runs/2026-11-24/1545B_heartbeat.csv emitted with --entry-window CLOSED (the clock closed the window at 16:00 ET mid-tick) and --rejects '55 rejected_names, 5 signals, 0 strict / 5 loose (books_allowed=strict)'",
+ "et_session_date": "2026-11-24",
+ "executor": {
+  "dispatched": false,
+  "reason": "no candidate ready; dispatch_ready absent because the gate was not run"
+ },
+ "fetched_sha": "ee7b234ff1dc07851d1f3c338fad2e5a8e0bef87 (step 1, remote=ee7b234... mode=deepened)",
+ "gate": {
+  "dispatched": false,
+  "gate_max_candidates": 5,
+  "pipeline_slots_for_half": 5,
+  "reason": "0 strict candidates under books_allowed=strict -> empty-tick short path for the gate; gate_batch.py --phase plan/--phase decide not run, no hand-off produced",
+  "slot_pct_nav": 25
+ },
+ "half": "B",
+ "lp_verify": {
+  "deferred_not_gated": [
+   "US.COP",
+   "US.SBUX",
+   "US.MDT",
+   "US.WFC",
+   "US.VLO"
+  ],
+  "htf_calls": "quote_cur_kline per candidate, daily {ktype 2, num 250, autype 1} and H1 {ktype 9, num 370, autype 1}, no start/end",
+  "loose": 5,
+  "of": 5,
+  "shard": "cloud/state/runs/2026-11-24/1545B-candidates-lp.json",
+  "strict": 0,
+  "verdicts": {
+   "COP": "loose",
+   "MDT": "loose",
+   "SBUX": "loose",
+   "VLO": "loose",
+   "WFC": "loose"
+  },
+  "why": "every candidate carries book=loose / lp_verified=false: no live unbreached low/high swing of daily or H1 intersects the signal bar or sits within 1 x ATR20 of it. books_allowed=strict, so strict-only mode sends all five to deferred_not_gated and none is gated."
+ },
+ "params_md5": "d36d49ba7710946641fad7eb175f036c",
+ "persistence": {
+  "final_push": "see trailing line of this tick: shards pushed via sh /data/workspace/pam_state.sh 2026-11-24 1545B",
+  "risk_publish": "attempt 1 and 2 of the first invocation FAILED: 'remote: Internal Server Error ... ! [remote rejected] HEAD -> main (Internal Server Error)'; STATUS STALE 459d7143... reason=push_rejected_twice. Second invocation also rejected (request IDs C465:3A970 / 6B21:250EB9) and realigned the branch (ALIGNED 335739ae / f03ddc12, shared branch moved by other leads mid-run, rescue refs pam-rescue-20261124T210029Z-1718 and pam-rescue-20261124T210111Z-2070). Third invocation: PUSHED b86f6f3e60e8dc6da37935292475ef92d8d58f05, then FETCHED b86f6f3e matched remote. No entry was approved against unpersisted evidence; entries were already disallowed by the closed window."
+ },
+ "produced_by": "pam-2-lead (inline scan + inline LP verification, no pam-scan/pam-gate children)",
+ "quotes": "one quote_market_snapshot for the half plus per-name quote_cur_kline (M15 ktype 7); broker reads used sim_trade_cash_info, sim_trade_position_list, sim_trade_history_order_list only - no account_* or crypto_* call was made; acc_id 5830214, market 100 throughout",
+ "reconcile": "not dispatched, no order placed or amended this tick, no halt, no flatten flag, no unconfirmed readback; book is not flat (3 open positions) and their stops belong to their own pam-watch sessions",
+ "report": "not dispatched: nothing was executed and no stage reported a halt, flatten flag, unconfirmed readback or persistence failure needing bookkeeper judgement (the transient transport failure was recovered by retry and its evidence is pushed with this shard); heartbeat row and these shards are folded by the next pam-4-report / EOD pam_ledger.py --fold",
+ "role": "pam-2-lead",
+ "scan": {
+  "candidates": [
+   {
+    "entry": 135.0925,
+    "pass": true,
+    "qty": 184,
+    "risk": 37.72,
+    "setup": "FS-continuation long",
+    "stop": 134.895,
+    "symbol": "US.COP",
+    "target": 135.585,
+    "zone": [
+     135.0925,
+     135.29
+    ]
+   },
+   {
+    "entry": 106.2875,
+    "pass": true,
+    "qty": 235,
+    "risk": 34.08,
+    "setup": "FS-reversal short",
+    "stop": 106.425,
+    "symbol": "US.SBUX",
+    "target": 106.005,
+    "zone": [
+     106.15,
+     106.2875
+    ]
+   },
+   {
+    "entry": 96.3275,
+    "pass": true,
+    "qty": 259,
+    "risk": 71.22,
+    "setup": "FS-continuation short",
+    "stop": 96.595,
+    "symbol": "US.MDT",
+    "target": 95.875,
+    "zone": [
+     96.06,
+     96.3275
+    ]
+   },
+   {
+    "entry": 80.97,
+    "pass": true,
+    "qty": 308,
+    "risk": 30.8,
+    "setup": "FS-continuation long",
+    "stop": 80.87,
+    "symbol": "US.WFC",
+    "target": 81.25,
+    "zone": [
+     80.97,
+     81.07
+    ]
+   },
+   {
+    "entry": 325.475,
+    "pass": true,
+    "qty": 76,
+    "risk": 78.28,
+    "setup": "FS-reversal long",
+    "stop": 324.45,
+    "symbol": "US.VLO",
+    "target": 328.04,
+    "zone": [
+     325.475,
+     326.5
+    ]
+   }
+  ],
+  "candidates_file": "cloud/state/runs/2026-11-24/1545B-candidates.json",
+  "missing": 0,
+  "prices": "script output verbatim, no hand re-rounding",
+  "rejected_names": 55,
+  "scanned": 60,
+  "shard": "cloud/state/runs/2026-11-24/1545B-scan.json",
+  "signal_bar_et": "2026-11-24 15:45:00",
+  "signal_bar_time_key_ms": 1795553100000,
+  "signals": 5
+ },
+ "signal_bar_epoch_s": 1795553100,
+ "tick_label": "1545B",
+ "tick_label_source": "scripts/wait_bar_close.py --half B printed NOWAIT (latest bar closed >30 s ago) LABEL 1545B; label not hand-derived"
+}

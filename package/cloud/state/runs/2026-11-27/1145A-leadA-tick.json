@@ -1,0 +1,143 @@
+{
+  "kind": "pam-2-lead tick shard",
+  "tick_label": "1145A",
+  "half": "A",
+  "chain": "AB",
+  "et_session_date": "2026-11-27",
+  "ts_utc": "2026-11-27T16:56:30Z",
+  "transport": {
+    "step1": "sh /data/workspace/pam_state.sh --fetch-only -> FETCHED 542b7e9 (remote tip at tick start; re-used session, clone kept on disk)",
+    "fetched_sha_equals_remote": true
+  },
+  "clock": {
+    "command": "python3 scripts/compliance.py --mode clock (from fetched clone, no --now)",
+    "exit": 0,
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "blackout_at_signal_bar": false,
+    "params": "entries_stop_et 1245, market_closes_early_et 1300, close_out_et 1245 (half-day session)"
+  },
+  "bar_close_wait": {
+    "command": "python3 scripts/wait_bar_close.py --half A",
+    "LABEL": "1145A",
+    "already_evaluated": false
+  },
+  "slice": {
+    "file": "cloud/state/runs/2026-11-27/scan_slice_2026-11-27.csv",
+    "scan_slice_size": 120,
+    "half_A_block_names": 60,
+    "names_file": "/tmp/namesA_1145.txt",
+    "note": "block taken from scan_slice.py --half A --print-names, never derived by hand"
+  },
+  "step3_data": {
+    "m15_klines": "60/60 quote_cur_kline ktype 7 num 370 autype 1 ret_code 0; first turn returned 30, 29 names hit ret_code -11 rate limit exceeded; repaired in three 10-name rounds with 40 s and 35 s backoffs",
+    "snapshot": "one quote_market_snapshot for all 60 codes (persisted /tmp/tool-outputs, 164,100 bytes)",
+    "book": {
+      "acc_id": "5830214",
+      "market": 100,
+      "positions_open": [
+        {"symbol": "US.COST", "qty": -22, "cost": "1093.93", "cur_price_read": "1095.545", "owner": "half A, order 3315352 (1115A tick)"},
+        {"symbol": "US.NFLX", "qty": -179, "cost": "60.466", "cur_price_read": "60.745", "owner": "half B entry, carried"}
+      ],
+      "zero_qty_rows": ["US.NEM", "US.KO", "US.JPM", "US.STX", "US.LIN"],
+      "history_order_list": "12 rows, has_more=false, every row terminal (status 4 or 5); nothing resting",
+      "flat": false,
+      "held_for_next_tick": "US.COST,US.NFLX"
+    }
+  },
+  "scan": {
+    "command": "python3 scripts/scan_slice.py --tick 1145A-scan --date 2026-11-27 --half A --slice-file ... --out /data/out/cloud/state/runs/2026-11-27/1145A-scan.json --candidates-out .../1145A-candidates.json",
+    "verbatim": [
+      "scan_slice: screened 60 / not screened 418 of 478 orderable names",
+      "signal_bar=1795797900000 (2026-11-27 11:45:00 ET) scanned=60 missing=0 signals=4 rejected_names=56",
+      "clock: exit=0 entries_allowed=True reason=entry_window | blackout_at_signal_bar=False (open)"
+    ],
+    "signal_bar_matches_label": true,
+    "signals": [
+      "US.XOM long FS-continuation entry 160.76 stop 160.59 target 161.08 qty 155",
+      "US.COST long FS-continuation entry 1094.4975 stop 1093.54 target 1097.35 qty 22",
+      "US.PG long FS-reversal entry 172.525 stop 172.38 target 172.94 qty 144",
+      "US.MCD long FS-reversal entry 282.105 stop 281.78 target 282.89 qty 88"
+    ],
+    "reject_breakdown": {
+      "current_bar_is_not_an_EXE_sign": 22,
+      "no_setup_pattern_completed": 34,
+      "rejects_total": 56
+    },
+    "note_cost_signal_is_long_while_book_holds_COST_short": "recorded, not resolved by the lead; the strict-only cut made it moot this tick"
+  },
+  "htf_calls": {
+    "per_candidate": "quote_cur_kline daily ktype 2 num 250 autype 1 and quote_cur_kline H1 ktype 9 num 370 autype 1, no start, no end",
+    "result": "8/8 ret_code 0, all answers persisted as /tmp/tool-outputs files (84-127 KB each); lp_verify ran in the NEXT turn, not the same turn"
+  },
+  "lp_verify": {
+    "command": "python3 scripts/lp_verify.py --candidates .../1145A-candidates.json --params /data/clone/cloud/state/inputs/pam_params.csv --out /data/out/cloud/state/runs/2026-11-27/1145A-candidates-lp.json",
+    "verbatim": "wrote .../1145A-candidates-lp.json: 0 strict / 4 loose of 4; strict-only: 0 go to the gate, 4 dropped or deferred",
+    "strict": 0,
+    "loose": 4,
+    "strict_only": true,
+    "codes_with_series": ["US.COST", "US.MCD", "US.PG", "US.XOM"],
+    "verdicts": {"COST": "loose", "MCD": "loose", "PG": "loose", "XOM": "loose"},
+    "reason_per_name": "no live unbreached low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+    "notes_field_verbatim": ["mcp_a57c7d863e3de71a10f5e2ca.txt holds no kline rows", "mcp_1aa51c9b2b23b1e60c525ef7.txt holds no kline rows"],
+    "notes_interpretation": "both note files are quote_market_snapshot payloads picked up by the glob, not HTF frames; every candidate name appears in codes_with_series, so daily and H1 were read and these are real verdicts, NOT data gaps (no bars=0, no ret_code -12)",
+    "deferred_not_gated": [
+      {"symbol": "US.XOM", "book": "loose", "lp_verified": null},
+      {"symbol": "US.COST", "book": "loose", "lp_verified": null},
+      {"symbol": "US.PG", "book": "loose", "lp_verified": null},
+      {"symbol": "US.MCD", "book": "loose", "lp_verified": null}
+    ]
+  },
+  "relay": {
+    "command": "python3 /data/workspace/pam_relay.py tick --half B --chain AB --tick-file /data/workspace/tick_prompt.txt",
+    "run_at": "the instant lp_verify returned, before heartbeat / tick shard / gate, exactly once, not retried",
+    "stdout_verbatim": "RELAY PREWARMED <QCA_SESSION_ID> HTTP 200 age_m=31; replacement <QCA_SESSION_ID> setup message HTTP 200",
+    "note": "output is not one of the documented SENT / CHAIN_END / SKIPPED_BUSY / FAILED tokens; it reports a prewarmed half-B session plus a replacement session setup message, both HTTP 200. Recorded as printed."
+  },
+  "gate": {
+    "dispatched": false,
+    "reason": "books_allowed=strict and lp_verify strict_only returned 0 strict, so the gate receives an empty candidate list; the four loose names sit in deferred_not_gated and are never gated",
+    "n113_disagreement_recorded_for_report": "all 4 candidates were labelled loose ONLY for an absent HTF liquidity-pool level; the classify rule says an absent LP downgrades the label, it does not veto the trade. books_allowed=strict is the configured selector and compliance decides it, so the lead applied the cut instead of overriding it; the report stage owns the disagreement."
+  },
+  "executor": {"dispatched": false, "reason": "no gate hand-off, nothing approved, no dispatch_ready"},
+  "risk_halt_attestation": {
+    "new_lead_book_snapshot": "NOT minted this tick",
+    "why": "no stage ran (gate and executor both skipped), so no rule-15 batch was mandated by this tick, no entry was sought and nothing was placed; minting another baseline observation only widens the same-day baseline set - see the conflicting-opening-NAV doctrine",
+    "journal_read_only_tally": {
+      "records_total": 592,
+      "records_captured_on_2026-11-27": 36,
+      "distinct_same_day_opening_nav": ["99450.605 (x36)"],
+      "conflicting_same_day_baseline": false,
+      "latest_same_day_observation": {
+        "file": "cloud/state/risk/risk-0de96b09483e1ab83e347fa7820c176637b785dc5e478941bb3e94024a48cf49.json",
+        "captured_at": "2026-11-27T16:38:10+00:00",
+        "nav": "99329.377",
+        "opening_nav": "99450.605",
+        "daily_halt_latched": false,
+        "baseline_eligible": false
+      },
+      "this_leads_own_post_entry_observation": "1115A-postentry-snapshot.json, captured 2026-11-27T16:35:52+00:00, rerun on the refetched clone pass=true, observation_persisted=true, nav 99313.01, daily_loss_fraction 0.00138, portfolio_drawdown_fraction 0.00742, flatten_required false",
+      "conclusion": "no daily halt, no portfolio halt latch, no flatten flag in the journal for this account and session; quoted as content at 16:5x UTC, not as a live NAV"
+    }
+  },
+  "heartbeat": {
+    "file": "cloud/state/runs/2026-11-27/1145A_heartbeat.csv",
+    "ts": "2026-11-27T16:54:53Z",
+    "signal_bar": 1795797900,
+    "entry_window": "OPEN",
+    "names_scanned": 60,
+    "rejects": "signals=4 rejected_names=56 lp_strict=0 lp_loose=4 gate=not_dispatched_strict_only_cut",
+    "template_text_is_wrong_in_both_clauses": "the row asserts 'scan signals 0 of 60 names' and '(empty candidate file, flat book, nothing placed; the minute monitor owns stops)'. Truth for this tick: the scan fired 4 signals (XOM, COST, PG, MCD), lp_verify cut all 4 to loose under strict-only so the gate got nothing, and the book is NOT flat - it holds US.COST -22 and US.NFLX -179. Nothing was placed this tick, which part is correct. Per the heartbeat-boilerplate rule the row is left as the plain template and the true numbers live in this shard; no correction was appended to the already-written shard file."
+  },
+  "reconcile": "not dispatched - nothing was ordered or amended this tick, no stage reported a halt, a flatten flag, an unconfirmed readback or a persistence failure; the existing per-trade watchers own the COST and NFLX stops",
+  "report": "not dispatched, 0-strict tick (scan fired 4, strict-only cut left nothing to gate); heartbeat row plus this shard are folded into DECISION_LOG.csv by the next report stage / EOD pam_ledger.py --fold (N52)",
+  "tool_names_disagreement_verbatim": "The role card's first rule demands bare broker tool names (quote_cur_kline, sim_trade_cash_info, ...) and states that mcp__moomoo-mcp__ prefixed names do not exist in this session. In THIS session the registered tool definitions are exactly the prefixed names and the bare names are not callable; all broker calls this tick used mcp__moomoo-mcp__quote_cur_kline and mcp__moomoo-mcp__quote_market_snapshot / sim_trade_* and every one returned ret_code 0. Recorded instead of silently reconciled, as with 1115A.",
+  "shards_to_push": [
+    "cloud/state/runs/2026-11-27/1145A-scan.json",
+    "cloud/state/runs/2026-11-27/1145A-candidates.json",
+    "cloud/state/runs/2026-11-27/1145A-candidates-lp.json",
+    "cloud/state/runs/2026-11-27/1145A_heartbeat.csv",
+    "cloud/state/runs/2026-11-27/1145A-leadA-tick.json"
+  ],
+  "cross_lead_note": "half B was relayed this tick (see relay stdout); lead A touched no half-B file"
+}

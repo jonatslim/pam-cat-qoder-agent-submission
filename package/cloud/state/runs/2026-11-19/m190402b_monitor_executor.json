@@ -1,0 +1,78 @@
+{
+ "run": "2026-11-19",
+ "label": "m190402b",
+ "role": "pam-3-executor",
+ "mode": "MONITOR",
+ "captured_at": "2026-11-19T19:04:02+00:00",
+ "et_time": "2026-11-19T14:04:02",
+ "monitor": "CLEAN",
+ "open": 0,
+ "resting": 0,
+ "book_state": {
+  "positions": [],
+  "cash_total_asset": "100041.536",
+  "history_rows": 20,
+  "history_pages": 1,
+  "has_more": false,
+  "statuses": "only 4(filled)/5(cancelled) - all terminal",
+  "pending_orders": 0
+ },
+ "clock": {
+  "entries_allowed": true,
+  "reason": "entry_window",
+  "flatten_due": false,
+  "close_out_et": "1545",
+  "entries_stop_et": "1530",
+  "now_et": "2026-11-19T14:04:36-05:00",
+  "blackout": {
+   "status": "open",
+   "events": [],
+   "entries_blocked": false,
+   "min_stars": 3,
+   "window_minutes": 15
+  }
+ },
+ "drawdown": {
+  "opening_nav": "100041.536",
+  "portfolio_peak_nav": "100041.536",
+  "daily_loss_fraction": "0",
+  "portfolio_drawdown_fraction": "0",
+  "daily_halted": false,
+  "portfolio_halted": false,
+  "flatten_required": false,
+  "observation_persisted": true,
+  "reject_reasons": [],
+  "note": "flat since ET midnight, no fills today; frozen session-opening baseline 100041.536 remains valid"
+ },
+ "protection": {
+  "symbol": null,
+  "open_qty": 0,
+  "stop_trigger": null,
+  "stop_mechanism": "none",
+  "target_order_id": null,
+  "sibling_cancelled": null,
+  "handed_off_at_et": null,
+  "book_after": "sim_trade_position_list -> {\"ret_code\":0,\"ret_msg\":\"success\",\"data\":{\"positions\":[]}} at 2026-11-19T19:04Z",
+  "verified": true,
+  "shard_search": "searched *_exec.json and *_executor.json under cloud/state/runs (2026-11-18, 2026-11-19, 20261119); newest monitor shards m185645/m190030t and the 1315-exec NVDA approval_lapsed record all report open_qty 0; nothing on the book needs a watcher this tick"
+ },
+ "evidence": {
+  "snapshot": "cloud/state/runs/2026-11-19/m190402b-book-snapshot.json",
+  "snapshot_sha256": "5ca9c49823b9f56c9ac11a411fcc3810c9697b763bb7f5eff295257db648cfe8",
+  "risk_record": "risk-b27a351cb1e74661fb17d81081ddbb55ff3f5aa276f607d84809d34779d0a8c3.json",
+  "valid_until": "2026-11-19T19:05:02+00:00",
+  "pass_field": "pass: true (top-level, exit 0)",
+  "final_check_at": "2026-11-19T19:04:36+00:00",
+  "final_exit": 0,
+  "close_order_slots": 196,
+  "attempt": 1,
+  "window_used_seconds": 34,
+  "reuse": "relabel of m190030t-book-snapshot: full-tuple set equality (order_id,status,cum_qty,update_time,avg_fill_price), row count 20, max(create_time), all-terminal statuses, page ret_code 0/has_more false, whole-response cash and positions equality - patched=0, cash_drift=False, pos_drift=False",
+  "note_valid_until": "first shard push wrote this blank: grep pattern lacked the space in compliance.py pretty-printed \"valid_until\": ..."
+ },
+ "actions": {
+  "orders_placed": 0,
+  "orders_cancelled": 0,
+  "notes": "Flat healthy book; no stop breach, no missing protection, no liquidity alert, no deadline pressure (flatten 15:45 ET, now 14:04 ET). MONITOR never enters or places targets; no order was sent. PUSHED 6b64330 then FETCHED 6b64330 = remote SHA."
+ }
+}

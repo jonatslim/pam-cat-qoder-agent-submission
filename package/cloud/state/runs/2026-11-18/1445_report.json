@@ -1,0 +1,175 @@
+{
+  "role": "pam-report",
+  "et_session_date": "2026-11-18",
+  "tick_label": "1445",
+  "tick_et": "2026-11-18T14:45",
+  "signal_bar": 1795031100,
+  "signal_bar_utc": "2026-11-18T19:30:00Z",
+  "run_fired_et": "2026-11-18 15:12:40 ET / 20:12:40 UTC",
+  "gate_read_et": "2026-11-18 15:15:27 ET / 20:15:27 UTC",
+  "log_ts_used": "2026-11-18T20:15:27Z",
+  "log_ts_rationale": "pam-log defines ts as the UTC ISO-8601 of the evaluation, not of the bar; the decision recorded on the META row was reached at the 15:15:27 ET gate read. Bar time is carried in signal_bar.",
+  "session_gate": {
+    "closed_dates_row": "2026-11-18,normal,entries_stop_et=1530,close_out_et=1545,full session",
+    "entries_open_at_tick": true,
+    "blackout_row": "2026-11-18T14:00,macro,star 5,fomc_october_minutes_blackout_1345_1415",
+    "no_entries_window_et": "13:45-14:15",
+    "rule": "CONTEST_PLAN §0.3 rule 1 - no new entries within +/-15 min of a star >= 3 print; widen or flatten existing through it rather than adding. By 14:45 ET the blackout has ended, so the 14:45 signal is not vetoed by it."
+  },
+  "book_at_gate": {
+    "sim_account_id": 5830214,
+    "market": 100,
+    "account_type": "2 (paper)",
+    "tool_family": "sim_trade_* read-only; no account_* call; no order/cancel/modify call by this role",
+    "nav": 100030.534,
+    "cash": 100030.534,
+    "open_positions": [
+      {
+        "ticker": "WMT",
+        "symbol": "WMT",
+        "qty": 0,
+        "mv": 0,
+        "note": "flat position row, today_turnover 97.17 is prior realized P&L"
+      }
+    ],
+    "working_orders": [],
+    "note": "Effectively flat at gate read. No META position; no working orders."
+  },
+  "pipeline": {
+    "scan": {
+      "artifact": "cloud/state/runs/2026-11-18/1445_scan.json",
+      "names_screened": 13,
+      "universe_rows": 503,
+      "candidates": 1,
+      "scan_rejects": 12,
+      "tool_errors": 0
+    },
+    "gate": {
+      "artifact": "cloud/state/runs/2026-11-18/1445_gate.json",
+      "verdicts": [
+        {
+          "ticker": "META",
+          "decision": "PASS",
+          "binding_note": "R1-R8 passed; ~14.5 min working window before entries_stop 15:30 ET"
+        }
+      ],
+      "selftest": "sizing.py --selftest -> 12 checks, 0 failed (exit 0)",
+      "r7": "does not bind - 1-name projected book is 34,454.84, far under the 70,000 trigger",
+      "broker_capacity": "non-binding - META max_cash_buy_qty_round_lot 162 >= 56"
+    },
+    "execution": {
+      "orders_placed": 2,
+      "fills": 2,
+      "exits": 1,
+      "execution_summary": "Entry buy-limit 3299822 (56@615.265) placed ~15:17:40 ET and filled at 615.24 at 15:19:09 ET. Stop sell-limit 3299828 (56@613.835) placed 15:19:44 ET and filled at 615.472 at 15:19:51 ET. Target order 3299829 at 616.01 was canceled when the stop filled. Position flat; realized P&L +12.992. The stop leg was the exiting order even though it filled above entry."
+    },
+    "report": {
+      "decision_log_rows_written": 1,
+      "pre_existing_decision_log_rows": 2,
+      "clone_modified": false,
+      "pam_state_run_by_this_role": false,
+      "push_proof": "none from this role - the lead performs the single push"
+    }
+  },
+  "decision_log": {
+    "path": "cloud/state/logs/DECISION_LOG.csv",
+    "staged_at": "/data/out/cloud/state/logs/DECISION_LOG.csv",
+    "header": "ts,ticker,tf,setup_class,book,signal_bar,entry,stop,target,RR,size,notional,risk_intended,risk_realized,gate_results,order_id,fill_price,exit_price,exit_reason,R_realized,pf_contrib,reason_if_rejected,rule_ref",
+    "columns": 23,
+    "data_rows": 3,
+    "rows": [
+      {
+        "ts": "2026-11-18T20:15:27Z",
+        "ticker": "META",
+        "tf": "M15",
+        "setup_class": "FS-reversal",
+        "book": "loose",
+        "signal_bar": 1795031100,
+        "entry": 615.24,
+        "stop": 613.835,
+        "target": 616.0108,
+        "RR": 0.549,
+        "size": 56,
+        "notional": 34454.84,
+        "risk_intended": 100.00,
+        "risk_realized": 80.08,
+        "gate_results": "R1 P;R2 clamp-off 0.4321;R3 P;R4 P;R6 P;R7 n/b;R8 P;blackout P;entry_window OPEN",
+        "order_id": "3299822",
+        "fill_price": 615.24,
+        "exit_price": 615.472,
+        "exit_reason": "stop",
+        "R_realized": 0.16512,
+        "pf_contrib": 13.22,
+        "reason_if_rejected": "",
+        "rule_ref": "§2.1 R1-R8"
+      }
+    ],
+    "book_column_basis": "loose: the LP level 614.11 with group_bars 3 / k 2 is scan.py's own short-lookback read from 1445_scan.json, not an independently-found LP level, and the long-lookback level finder does not exist yet. Never written strict on a guessed level."
+  },
+  "session_stats": {
+    "orders_placed": 2,
+    "fills": 2,
+    "closed_trades": 1,
+    "R_realized_total": 0.16512,
+    "profit_factor": "undefined (1 winner, 0 losers - denominator zero)",
+    "sum_risk_intended": 300.00,
+    "sum_risk_realized_unfilled": 277.27,
+    "sum_notional_unfilled": 87095.75,
+    "capital_actually_at_risk": 0.00,
+    "reject_mix": {
+      "scan_no_setup_pattern_completed": 10,
+      "scan_current_bar_is_not_an_EXE_sign": 2,
+      "gate_pass_not_worked_blackout": 0,
+      "gate_rejects_R1_R8": 0,
+      "gate_pass_executed": 1
+    },
+    "evaluations_logged_this_tick": 1,
+    "evaluations_total_including_scan_rejects": 13,
+    "executed_orders_vs_daily_ceiling": "2 executed (entry + stop exit) of 200 (self-imposed target <= 90)"
+  },
+  "coverage_gap": {
+    "screened": 13,
+    "universe_rows": 503,
+    "not_screened": 490,
+    "statement": "The single gate-PASS candidate is conditional on a top-13 market-cap slice (one quote_cur_kline call per name); 490 of 503 universe names were unscanned at this tick, so a signal elsewhere in the universe would not have been seen at 14:45.",
+    "secondary_gap": "All 13 screened names returned 51-55 bars; after dropping the still-forming 15:00 ET bar and keeping the latest 50, every name has exactly 50 bars for scan.py."
+  },
+  "facts_the_gate_asked_the_log_to_carry": [
+    "risk_realized is logged as 80.08 USD, the gate sizing value computed against entry 615.265. The actual fill was 615.24, so size x |entry-stop| recomputes to 78.68 USD; the log preserves the gate value per the execution summary while the parse check records the recomputed figure.",
+    "Delivered RR 0.549 is recomputed from the actual fill price (615.24), stop 613.835, and target 616.0108. It is still far below the nominal target_rr 2.0 because scan.py measures target off the signal-bar close, not off the entry edge.",
+    "The degraded_bullet flag is set because the 35,000 USD per-name cap binds before the 100 USD risk budget (qty_for_cap 56.8861 < qty_for_risk 69.9301), not because the ATR clamp is binding. atr20_pct_of_close 0.4321 is above the 0.29 threshold.",
+    "The exit is recorded as reason=stop because the stop leg (order_id 3299828) was the order that closed the position, even though it filled at 615.472, above the 615.24 entry. A sell-limit fills at limit or better; this produced a positive realized P&L of +12.992.",
+    "The target order at the approved 4-decimal price 616.0108 was rejected by the broker (ret_code -5 backend business error) and was re-placed at 616.01 (order_id 3299829) before being canceled on the stop fill."
+  ],
+  "formatting_notes": [
+    "ticker stored bare and upper (META); moomoo symbol US.META is derived at order time.",
+    "entry is the actual fill price 615.24, not the scan entry_zone edge 615.265, because the executor filled on a retracement.",
+    "target 616.0108 keeps four decimals because that is the scan.py output; the broker rejected a 4-decimal limit and accepted 616.01.",
+    "No field contains a comma, so no field is quoted; the CSV was re-parsed after writing.",
+    "The 12 scan-side no-pattern rejects are recorded in 1445_scan.json / 1445_scan.md and summarized in the reject mix; only the gate-passed META evaluation receives a new log row this tick."
+  ],
+  "csv_parse_check_output_verbatim": [
+    "PARSE_OK header_cols=23 header_matches_expected=True",
+    "  row cols=23 ticker=GOOG",
+    "  row cols=23 ticker=LLY",
+    "  row cols=23 ticker=META",
+    "all_fields_23_no_overflow=True ; quoting=none_needed(no comma in any field)",
+    "GOOG: RR_calc=0.671 logged=0.671 | risk_calc=99.54 logged=99.54 | notional_calc=23412.9 logged=23412.9 | order_id='' fill='' exit='' R_realized='' pf=''",
+    "LLY: RR_calc=0.83 logged=0.83 | risk_calc=97.65 logged=97.65 | notional_calc=29228.01 logged=29228.01 | order_id='' fill='' exit='' R_realized='' pf=''",
+    "META: RR_calc=0.549 logged=0.549 | risk_calc=78.68 logged=80.08 | notional_calc=34453.44 logged=34454.84 | R_realized_calc=0.16512 logged=0.16512 | pnl_calc=12.99"
+  ],
+  "out_files": [
+    "/data/out/cloud/state/logs/DECISION_LOG.csv",
+    "/data/out/cloud/state/runs/2026-11-18/1445_report.md",
+    "/data/out/cloud/state/runs/2026-11-18/1445_report.json"
+  ],
+  "repo_relative_paths_for_push": [
+    "cloud/state/logs/DECISION_LOG.csv",
+    "cloud/state/runs/2026-11-18/1445_report.md",
+    "cloud/state/runs/2026-11-18/1445_report.json"
+  ],
+  "constraints_observed": "No sim_trade_input_order / _cancel_order / _modify_order; no account_* call; /data/clone untouched (read only); 1445_scan.*, 1445_gate.* and 1445_executor.* read but not rewritten; pam_state.sh NOT run (lead pushes); values transcribed from the staged artifacts and pam_params.csv.",
+  "errors": [
+    "Executor: target order at approved 4-decimal price 616.0108 was rejected with ret_code=-5 'backend business error'; replaced at 616.01 (order_id 3299829) and later canceled when the stop filled. This did not prevent the stop from closing the position."
+  ]
+}

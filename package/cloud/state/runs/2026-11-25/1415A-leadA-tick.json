@@ -1,0 +1,52 @@
+{
+  "role": "pam-2-lead",
+  "half": "A",
+  "date_et": "2026-11-25",
+  "label": "1415A",
+  "signal_bar_epoch": 1795634100,
+  "signal_bar_et": "2026-11-25T14:15:00-05:00",
+  "ts_utc": "2026-11-25T19:15:47Z",
+  "source": "clone",
+  "fetched_sha": "f6212a25728f1c892c173db17025c4878eab1055",
+  "remote_sha": "f6212a25728f1c892c173db17025c4878eab1055",
+  "outcome": "NO_NEW_ENTRY_blocked_tick",
+  "entry_window": "CLOSED",
+  "clock": {
+    "command": "python3 scripts/compliance.py --mode clock",
+    "now_et": "2026-11-25T14:15:20.730972-05:00",
+    "session_date_et": "2026-11-25",
+    "entries_allowed": false,
+    "reason": "outside_entry_window",
+    "entries_stop_et": "1300",
+    "close_out_et": "1345",
+    "flatten_due": true,
+    "blackout_status": "open",
+    "blackout_events": [],
+    "note": "the beige_book blackout window 13:45-14:15 has ended (entries_blocked=false, status open), but entries are STILL refused by the outer window: this is the 25 Nov early-flatten special session with entries_stop 1300 and close_out 1345, so no new entry is possible for the rest of the session"
+  },
+  "stages_skipped": {
+    "scan": "not run - clock entries_allowed=false; the blocked path gives no klines and no scan",
+    "gate": "not run - no scan, no candidates",
+    "executor_entry": "not dispatched - entries blocked by outside_entry_window and flatten_due",
+    "report": "not dispatched, blocked/empty tick; heartbeat row is folded into DECISION_LOG by the next report/EOD stage (N52)"
+  },
+  "book": {
+    "acc_id": 5830214,
+    "market": 100,
+    "flat": true,
+    "flatness_evidence": "sim_trade_position_list -> TSLA/NVDA/CRWD all qty=0 qty_avbl=0 mv=0; sim_trade_history_order_list page 1 (descending by create_time, back to 2026-11-20) shows no non-terminal status, newest legs 3313044 NVDA / 3313032 TSLA / 3313026 CRWD all status 4 FILLED. The order list is byte-identical to the 1400A and 1345A reads - no order was created, amended or cancelled since the close_out flatten",
+    "orders_placed_or_amended_this_tick": 0,
+    "residual_quantity": 0,
+    "flatten_executed_by": "pam-watch sessions at close_out 1345 (CRWD 13:38:31, TSLA 13:40:46, NVDA 13:45:27), before this tick",
+    "nav_not_read": "sim_trade_cash_info was not called this tick, so no NAV figure and no drawdown-halt claim is made here; the same-day journal observations and the running audit are the NAV evidence"
+  },
+  "relay_chain_AB": {
+    "command": "python3 /data/workspace/pam_relay.py tick --half B --chain AB --tick-file /data/workspace/tick_prompt.txt",
+    "stdout_verbatim": "RELAY PREWARMED <QCA_SESSION_ID> HTTP 200 age_m=29; replacement <QCA_SESSION_ID> setup message HTTP 200",
+    "fired": "once, before heartbeat/shard/push, never retried",
+    "interpretation": "prewarmed sibling reused/replaced and the setup message returned HTTP 200, so lead B was woken; only SKIPPED_BUSY / FAILED / CHAIN_END would mean B lost the bar"
+  },
+  "reconcile": "not dispatched this tick. The only stage flags are the same close_out-1345 flatten_due event already referred at 1345A and owned by the out-of-session audit <QCA_SESSION_ID>; this tick sent no order, and the 14:15 book read is byte-identical to the evidence that audit received (flat, all legs terminal). The blackout flag cleared on its own at 14:15. No new halt, flatten event, unconfirmed readback, skipped-after-order stage or persistence failure appeared",
+  "risk_observation": "no new lead-side book snapshot - no entry was approved against any evidence and no order was sent; a duplicate same-day lead baseline was deliberately not added (see the conflicting-opening-NAV note)",
+  "no_entry_claims": "flat book and close_out passed, but this is NOT claimed CLEAN: the session is halted for new entries by the contest calendar (entries_stop 1300 / close_out 1345, flatten_due), not by drawdown, and NAV was not re-verified by this tick"
+}

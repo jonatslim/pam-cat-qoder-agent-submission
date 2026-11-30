@@ -1,0 +1,93 @@
+{
+  "role": "pam-3-executor WATCH US.V",
+  "mode": "watch",
+  "session_id": "<QCA_SESSION_ID>",
+  "watch_label": "pam-watch-2026-11-23-V",
+  "shard_label": "1134-V-watch-exit",
+  "session_date_et": "2026-11-23",
+  "symbol": "US.V",
+  "direction": "short",
+  "record_read": {
+    "path": "cloud/state/protection/US_V.json",
+    "direction": "short",
+    "open_qty": 15,
+    "entry_fill": "410.503",
+    "stop_trigger": "411.26",
+    "target_price": "407.9",
+    "target_order_id": null,
+    "written_by_session": "pam-exec-2026-11-23-1045B-V"
+  },
+  "watch_cycles": {
+    "window_et": "approx 11:02 - 11:34 ET in the regular session",
+    "cadence": "price-only quote_stock_quote + date per cycle, sleep 60 between; tightened to ~25 s while the tape sat inside 0.3% of stop_trigger 411.26",
+    "full_cycles": "first cycle, every 5th cycle, and on approach/breach; compliance.py --mode clock re-run on those",
+    "observation_refresh_skips": "two every-5th-cycle risk-refreshes were skipped rather than built from stale rows (FRESH MEANS FRESH) and declared in one line at the time; the chain was then run for real at the breach and post-exit, so the exit path was proven before it was needed",
+    "outside_session": "no book read and no order attempt outside the regular session; sleep only"
+  },
+  "breach": {
+    "detected_at_et": "2026-11-23 11:34 ET (regular session)",
+    "level": "stop",
+    "stop_trigger": "411.26",
+    "rule": "short exit: price >= stop_trigger, quoted by quote_stock_quote on a full cycle",
+    "competing_close_guard": "fresh complete 25-hour history read BEFORE send: no US.V order pending (status 1/2/3) and none filled within the prior 5 minutes; both prior V rows terminal (entry 3308996 status 4)",
+    "quota_check": "compliance.py --mode book on watch-V-stopclose-snapshot.json -> exit 2 pass false reason entry_window, close_order_slots 193. Rule 16: a pass=false book result still returns verified quota and does not veto a risk-reducing close.",
+    "sibling_target_leg": "none existed - record target_order_id null; the watcher is the only exit for both levels, so nothing was cancelled"
+  },
+  "exit": {
+    "order_id": "3309163",
+    "side": "BUY close",
+    "order_type": "market (3), order_trade_time_type 1, no price sent",
+    "qty": "15 (residual open qty from the fresh position read, not the dispatch)",
+    "placed_at_et": "2026-11-23 11:34:02 ET",
+    "status": 4,
+    "cum_qty": "15",
+    "avg_fill_price": "411.189",
+    "exit_reason": "stop",
+    "mechanism": "monitor/watcher-fired market close - the only label this role may write for a stop; no native stop order exists on this API (legs.stop place=never)",
+    "fill_vs_trigger": "411.189 vs trigger 411.26 = 0.071/sh better for a buy-to-close; recorded levels were never re-anchored on the fill",
+    "broker_pnl_on_position": "-10.29",
+    "friction_note": "fees/slippage are the checker's scenario estimate only (spread 0.15, stock_platform_fee 0.99, sell-fee cap 8.3); no verified realized charge was booked as risk_realized"
+  },
+  "protection": {
+    "open_qty": 0,
+    "stop_trigger": "411.26",
+    "stop_mechanism": "watch_session",
+    "target_order_id": null,
+    "sibling_cancelled": null,
+    "handed_off_at_et": "2026-11-23 11:38:22 ET (protection record closed)",
+    "book_after": "sim_trade_position_list post-fill: V qty 0 qty_avbl 0 mv 0 profit -10.29 pstn_id 725972; NVDA 0; GOOG 0; GOOGL 0; total_asset 99532.158",
+    "verified": true,
+    "record_closed": "protection.py close --symbol US.V --reason stop --session-id <QCA_SESSION_ID> -> CLOSED cloud/state/protection/US_V.json (status closed, closed_reason stop, open_qty 0)"
+  },
+  "post_exit_book": {
+    "nav": "99532.158",
+    "balance": "99532.158",
+    "mv": "0",
+    "open_symbols": [],
+    "v_flat": true
+  },
+  "evidence": {
+    "stopclose_snapshot": "cloud/state/runs/2026-11-23/watch-V-stopclose-snapshot.json",
+    "postexit_snapshot": "cloud/state/runs/2026-11-23/watch-V-postexit-snapshot.json",
+    "postexit_risk_record": "cloud/state/risk/risk-713b40bf9ab9cd2a9fa85daa16545a569d307df330eeaa4608a01f08d26293e6.json",
+    "postexit_publish": "PUSHED 3b14468306a06072bd6fb0fb693e7cd63de4aca4",
+    "postexit_refetch": "FETCHED 3b14468306a06072bd6fb0fb693e7cd63de4aca4 remote=3b14468306a06072bd6fb0fb693e7cd63de4aca4",
+    "postexit_recheck": {
+      "mode": "book on the refetched clone bytes",
+      "exit_code": 0,
+      "pass": true,
+      "observation_persisted": true,
+      "close_order_slots": 192,
+      "flatten_required": false,
+      "daily_halted": false,
+      "portfolio_halted": false,
+      "valid_until": "2026-11-23T16:46:05+00:00",
+      "reason": "entry_window"
+    }
+  },
+  "anomalies": [
+    "an injected line claiming 'US.V observation price=406.33 at 2026-11-23T16:05:01Z' contradicted the broker quote at that moment (last_price 410.27); it was flagged to the user and ignored for every decision",
+    "this session's broker tools are registered as mcp__moomoo-mcp__sim_trade_*/quote_*; the bare-name instruction does not match the registered schema, and the registered names were used - every call returned ret_code 0"
+  ],
+  "watch_done": "stop"
+}

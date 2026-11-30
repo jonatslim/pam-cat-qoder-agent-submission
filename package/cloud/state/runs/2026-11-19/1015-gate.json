@@ -1,0 +1,1327 @@
+{
+ "schema": 1,
+ "role": "pam-2-gate",
+ "generated_at": "2026-11-19T15:54:00+00:00",
+ "tick": "2026-11-19 M15 signal bar 10:15 ET",
+ "input": "cloud/state/runs/2026-11-19/1015-scan.json",
+ "candidate_count_in": 30,
+ "approvals": [],
+ "approval_count": 0,
+ "headline": "0 of 30 approved. The binding constraint is not sizing, caps or halts: every candidate is book=loose and compliance.py refuses entry unless book==strict, and no independently verified HTF liquidity pool exists for any shortlisted name. Gap losses can still exceed the $100 scenario; that scenario is not an empirical guarantee.",
+ "compliance_clock": {
+  "now_et": "2026-11-19T10:52:37.692064-05:00",
+  "reason": "entry_window",
+  "entries_allowed": true,
+  "entries_stop_et": "1530",
+  "close_out_et": "1545",
+  "event_blackout": "none (2-star 10:00 print below the >=3-star threshold)"
+ },
+ "halt_and_baseline_state": {
+  "session_opening_nav_recorded": true,
+  "opening_nav": "100041.536",
+  "portfolio_peak_nav": "100041.536",
+  "peak_basis": "maximum observed broker NAV; unobserved historical intraday peaks are unknown",
+  "nav": "100041.536",
+  "daily_loss_fraction": "0",
+  "daily_loss_limit": "0.02",
+  "portfolio_drawdown_fraction": "0",
+  "portfolio_drawdown_limit": "0.05",
+  "daily_halted": false,
+  "portfolio_halted": false,
+  "flatten_required": false,
+  "entry_allowed_by_risk_journal": true,
+  "observation_persisted": true,
+  "observation_sha256": "9a5737b033eae97190a8cbdd217e9a29e8658613026ecb26db1ea4297b6487f2",
+  "book": 0,
+  "pending_orders": 0,
+  "executed_orders_lookback": 4,
+  "close_order_slots": 196,
+  "note": "No halt latched. Baseline for 2026-11-19 ET is the frozen session-opening broker NAV 100041.536 (initial capital 100000 and static_nav_basis 99935 are distinct inputs, not the baseline). NAV has been constant all session; daily loss 0.02 x 100041.536 = 2000.83 and portfolio 0.05 drawdown trips are far away."
+ },
+ "raw_evidence": {
+  "published_snapshot_clone_path": "/data/clone/cloud/state/runs/2026-11-19/155147-gate-mu-entry-snapshot.json",
+  "published_snapshot_stage_path": "/data/out/cloud/state/runs/2026-11-19/155147-gate-mu-entry-snapshot.json",
+  "published_snapshot_sha256": "24a03c962df6267b91a7f4a49eb282b8a898d3315ddeab5c84216fcd70f43aaa",
+  "published_snapshot_bytes": 12670,
+  "captured_at": "2026-11-19T15:51:47+00:00",
+  "valid_until": "2026-11-19T15:52:47+00:00",
+  "batch_contents": "entire sim_trade_cash_info, entire sim_trade_position_list, ALL 1 history page (20 orders, has_more=false) through has_more=false, entire quote_market_snapshot for the candidate, ENTIRE raw quote_order_book(code=US.MU,num=1) with both NASDAQ and ARCA books and exchange_data_time_ms, capacity_request args plus entire sim_trade_max_buy_sell response, and the candidate block with target",
+  "capacity_response": {
+   "max_buy_back_qty": "0",
+   "max_cash_buy_qty_round_lot": "133",
+   "max_margin_buy_qty_round_lot": "266",
+   "max_sell_qty_round_lot": "0",
+   "max_sell_short_qty": "222",
+   "required_im_long": null,
+   "required_im_short": null
+  },
+  "consolidated_nbbo_at_capture": {
+   "bid": 716.0,
+   "ask": 716.49,
+   "spread": 0.49,
+   "as": "NASDAQ bid 716.00x60 / ask 716.49x70 @1795103515530; ARCA bid 716.00x66 / ask 716.96x60 @1795103515268"
+  },
+  "flat_book_dead_batches_retained": [
+   "cloud/state/runs/2026-11-19/1038-gate-mu-entry-snapshot.json (captured_at 15:38:43Z)",
+   "cloud/state/runs/2026-11-19/154451-gate-mu-entry-snapshot.json (captured_at 15:44:51Z)"
+  ],
+  "carry_forward_note": "cash, positions and all 20 history rows were re-read in the 15:51:47Z batch and asserted byte-identical to the rows carried in the published snapshot before it was written; quotes, order book and capacity are that batch's literal responses"
+ },
+ "publish_refetch_check": {
+  "record_risk_rc": 2,
+  "record_risk_note": "rc=2 was the not-yet-persisted-observation state, NOT a halt: it returned drawdown.observation_persisted=false with risk_record_path /data/out/cloud/state/risk/risk-9a5737b033eae97190a8cbdd217e9a29e8658613026ecb26db1ea4297b6487f2.json",
+  "push": "PUSHED 07e7896f0b085f83c8f68ecc11a46bfeb95d26a5 (risk observation + its exact raw snapshot, 2 files)",
+  "post_publish_book_check": {
+   "rc": 0,
+   "pass": true,
+   "observation_persisted": true,
+   "nav": "100041.536",
+   "valid_until": "2026-11-19T15:52:47+00:00",
+   "ran_at": "15:52:37Z inside the freshness window"
+  },
+  "post_publish_entry_check": {
+   "rc": 2,
+   "reject_reasons": [
+    "incomplete_or_invalid_evidence: stale or future broker snapshot"
+   ],
+   "ran_at": "15:52:48Z, one second past valid_until 15:52:47Z",
+   "note": "Entry mode never returned a verdict inside the window; with book=loose it could not have approved anyway (strict_equity_allowlist_required). No approval, no stale approval used."
+  },
+  "fetch_only_warning": "sh pam_state.sh --fetch-only after the push printed 'FAIL clone has local changes or unpublished risk records; no entry permitted' because the shared stage also holds the two dead-attempt snapshots and another fire's modified scan_slice_2026-11-19.csv is dirty in the clone working tree; the observation itself is committed and the book check passed against the clone journal",
+  "attempts_used": 3,
+  "attempts_allowed": 3,
+  "transport_divergence": "origin/main was force-updated twice during this fire (08f59d3 then 2cfd09e) from a repository root unrelated to this clone's local lineage; pam_state.sh resets the clone to origin by design, so the pushed observation landed on the remote lineage 07e7896. This fire did NOT force-push, reset or delete any committed evidence."
+ },
+ "friction_scenario": {
+  "basis": "Conservative pre-trade estimate; not verified realized charges",
+  "estimate_only": true,
+  "estimated_fees": 2.971494,
+  "estimated_total_loss": 95.311494,
+  "friction_order_reserve": 3,
+  "gross_stop_risk": 87.93,
+  "net_reward_risk": 2.6655893779191,
+  "net_target_reward": 254.061306,
+  "net_target_reward_basis": "Full quantity at target less fees and scenario slippage; not a partial-fill forecast",
+  "order_reserve_basis": "Entry + target partial + residual close (default three executed orders)",
+  "sell_order_cap_count": 1,
+  "slippage_allowance": 4.41,
+  "slippage_basis": "Conservative scenario assumption; not a broker charge",
+  "spread": 0.49,
+  "spread_known": true,
+  "stock_platform_fee": 0.99,
+  "stock_sell_fee_cap": 8.3,
+  "stock_sell_fee_per_share": 0.000166,
+  "stop_slippage_spreads": 1.0
+ },
+ "best_ranked_candidate_sizing_reference": {
+  "symbol": "US.MU",
+  "size": 9,
+  "notional": 6752.16,
+  "per_name_cap_remaining": 35000.0,
+  "gross_stop_risk": 87.93,
+  "estimated_fees": 2.971494,
+  "slippage_allowance": 4.41,
+  "estimated_total_loss": 95.311494,
+  "risk_limit": 100.0,
+  "net_target_reward": 254.061306,
+  "net_reward_risk": 2.6655893779191,
+  "book_projected_open_notional": 6752.16,
+  "book_spendable_before_this": 95041.54,
+  "book_projected_cash_after_fee_reserve": 93286.404506,
+  "sizing_pass": true,
+  "quantity_matches_candidate_block": true,
+  "interpretation": "All R1/R3/R6/R8 caps pass individually on a flat book, and capacity (max_sell_short_qty 222 >= 9) and quota (4 executed order IDs + 3-order reserve <= 200, close_order_slots 196; 0 + 1 projected positions <= 100) pass. Sizing is not approval: the strict-book requirement refuses the entry."
+ },
+ "shortlist_criterion": "max 5, ranked by fee-aware net reward/risk then turnover, on quotes re-pulled at 10:32-10:33 ET and re-verified at 15:51:47Z; MU 2.740, PLTR 2.595, AMD 2.563, QCOM 2.531, SNDK 2.501",
+ "lp_test": "gate-side HTF unbreached-swing finder per pam-lp-levels (daily 250 bars, H1 370 bars, 3-bar confirmation, breach test that includes the forming bar). First pass produced false confluence on AMD 538.717 and SNDK 813.183 because the forming H1 bar (high 555.01 / 846.76) had been dropped; after correction NO live level intersects or sits within 1xATR(20) of any shortlisted 10:15 signal bar.",
+ "nearest_live_htf_levels": {
+  "US.MU": {
+   "nearest_live_high_htf": "H1 784.15 / daily 827.58",
+   "signal_bar_high": 760.0,
+   "dist_to_nearest_live_lp_atr": null
+  },
+  "US.PLTR": {
+   "nearest_live_high_htf": "H1 169.55 / daily 175.41",
+   "signal_bar_high": null,
+   "dist_to_nearest_live_lp_atr": null
+  },
+  "US.AMD": {
+   "nearest_live_high_htf": "H1 594.00 / daily 594.00",
+   "signal_bar_high": null,
+   "dist_to_nearest_live_lp_atr": null
+  },
+  "US.QCOM": {
+   "nearest_live_high_htf": "H1 173.38 / daily 183.40",
+   "signal_bar_high": null,
+   "dist_to_nearest_live_lp_atr": null
+  },
+  "US.SNDK": {
+   "nearest_live_high_htf": "H1 889.36 / daily 1011.05",
+   "signal_bar_high": null,
+   "dist_to_nearest_live_lp_atr": null
+  }
+ },
+ "staleness_observation": "by 10:38-10:39 ET four of the five shortlisted names had already traded through their scan targets (PLTR 160.13 vs 161.2751, AMD 514.44 vs 524.31, QCOM 164.59 vs 166.07, MU approaching 721.19); a 10:15 bullet re-checked at 10:52 ET is largely dead, consistent with the known scan+gate stage latency",
+ "verdicts": [
+  {
+   "symbol": "US.MU",
+   "direction": "short",
+   "setup_class": "FS-reversal",
+   "shortlist_rank": 1,
+   "scan_entry": 750.24,
+   "scan_stop": 760.01,
+   "scan_target": 721.1908,
+   "atr20": 11.5849,
+   "gate_fresh_quote": {
+    "bid": 723.16,
+    "ask": 723.44,
+    "last": 723.151,
+    "consolidated_spread": 0.28,
+    "turnover": 7094844911.377,
+    "market_cap": 816721786538.801,
+    "quote_update_time_ms": 1795102366777
+   },
+   "fee_aware_sizing": {
+    "size": 9,
+    "notional": 6752.16,
+    "gross_stop_risk": 87.93,
+    "estimated_fees": 2.971494,
+    "slippage_allowance": 2.52,
+    "estimated_total_loss": 93.421494,
+    "net_target_reward": 255.951306,
+    "net_reward_risk": 2.7397475146351224,
+    "sizing_pass": true,
+    "sizing_reject_reasons": [],
+    "flags": []
+   },
+   "book": "loose",
+   "verdict": "reject",
+   "reasons": [
+    "no_verified_htf_lp_confluence: gate-side HTF swing finder (daily 250 bars, H1 370 bars, 3-bar pivots, breach test including the forming bar) found no LIVE unbreached HTF swing high intersecting or within 1xATR(20) of the 10:15 signal bar; every prior unbreached level was already taken out by today's spike",
+    "strict_equity_allowlist_required: compliance.py --mode entry rejects candidate.book != strict, and pam-lp-levels forbids claiming strict without an independently verified LP",
+    "entry_price_far_above_market: short limit 750.24 vs last 723.15 at 15:51:47Z (+3.75%) - would only fill after a rally that voids the reversal structure"
+   ]
+  },
+  {
+   "symbol": "US.PLTR",
+   "direction": "short",
+   "setup_class": "UR",
+   "shortlist_rank": 2,
+   "scan_entry": 165.48,
+   "scan_stop": 166.9099,
+   "scan_target": 161.2751,
+   "atr20": 2.0996,
+   "gate_fresh_quote": {
+    "bid": 160.09,
+    "ask": 160.18,
+    "last": 160.13,
+    "consolidated_spread": 0.09,
+    "turnover": 979492164.82,
+    "market_cap": 385832830511.62,
+    "quote_update_time_ms": 1795102366576
+   },
+   "fee_aware_sizing": {
+    "size": 63,
+    "notional": 10425.24,
+    "gross_stop_risk": 90.08,
+    "estimated_fees": 2.980458,
+    "slippage_allowance": 5.6737,
+    "estimated_total_loss": 98.734158,
+    "net_target_reward": 256.258242,
+    "net_reward_risk": 2.5954365458811126,
+    "sizing_pass": true,
+    "sizing_reject_reasons": [],
+    "flags": []
+   },
+   "book": "loose",
+   "verdict": "reject",
+   "reasons": [
+    "no_verified_htf_lp_confluence: gate-side HTF swing finder (daily 250 bars, H1 370 bars, 3-bar pivots, breach test including the forming bar) found no LIVE unbreached HTF swing high intersecting or within 1xATR(20) of the 10:15 signal bar; every prior unbreached level was already taken out by today's spike",
+    "strict_equity_allowlist_required: compliance.py --mode entry rejects candidate.book != strict, and pam-lp-levels forbids claiming strict without an independently verified LP",
+    "entry_price_far_above_market: short limit 750.24 vs last 160.13 at 15:51:47Z (+3.34%) - would only fill after a rally that voids the reversal structure",
+    "target_already_traversed: last 160.13 <= scan target 161.2751, net target reward is negative at current price"
+   ]
+  },
+  {
+   "symbol": "US.AMD",
+   "direction": "short",
+   "setup_class": "UR",
+   "shortlist_rank": 3,
+   "scan_entry": 540.945,
+   "scan_stop": 546.51,
+   "scan_target": 524.31,
+   "atr20": 8.1034,
+   "gate_fresh_quote": {
+    "bid": 514.2,
+    "ask": 514.68,
+    "last": 514.44,
+    "consolidated_spread": 0.48,
+    "turnover": 6465647523.728,
+    "market_cap": 843726485404.44,
+    "quote_update_time_ms": 1795102366390
+   },
+   "fee_aware_sizing": {
+    "size": 16,
+    "notional": 8655.12,
+    "gross_stop_risk": 89.04,
+    "estimated_fees": 2.972656,
+    "slippage_allowance": 7.68,
+    "estimated_total_loss": 99.692656,
+    "net_target_reward": 255.507344,
+    "net_reward_risk": 2.5629505146296836,
+    "sizing_pass": true,
+    "sizing_reject_reasons": [],
+    "flags": []
+   },
+   "book": "loose",
+   "verdict": "reject",
+   "reasons": [
+    "no_verified_htf_lp_confluence: gate-side HTF swing finder (daily 250 bars, H1 370 bars, 3-bar pivots, breach test including the forming bar) found no LIVE unbreached HTF swing high intersecting or within 1xATR(20) of the 10:15 signal bar; every prior unbreached level was already taken out by today's spike",
+    "strict_equity_allowlist_required: compliance.py --mode entry rejects candidate.book != strict, and pam-lp-levels forbids claiming strict without an independently verified LP",
+    "entry_price_far_above_market: short limit 750.24 vs last 514.44 at 15:51:47Z (+5.15%) - would only fill after a rally that voids the reversal structure",
+    "target_already_traversed: last 514.44 <= scan target 524.3100, net target reward is negative at current price"
+   ]
+  },
+  {
+   "symbol": "US.QCOM",
+   "direction": "short",
+   "setup_class": "UR",
+   "shortlist_rank": 4,
+   "scan_entry": 169.245,
+   "scan_stop": 170.31,
+   "scan_target": 166.07,
+   "atr20": 1.9961,
+   "gate_fresh_quote": {
+    "bid": 164.55,
+    "ask": 164.65,
+    "last": 164.59,
+    "consolidated_spread": 0.1,
+    "turnover": 443975741.902,
+    "market_cap": 176111300000,
+    "quote_update_time_ms": 1795102365780
+   },
+   "fee_aware_sizing": {
+    "size": 83,
+    "notional": 14047.34,
+    "gross_stop_risk": 88.4,
+    "estimated_fees": 2.983778,
+    "slippage_allowance": 8.295,
+    "estimated_total_loss": 99.678778,
+    "net_target_reward": 252.241222,
+    "net_reward_risk": 2.5305408740063005,
+    "sizing_pass": true,
+    "sizing_reject_reasons": [],
+    "flags": []
+   },
+   "book": "loose",
+   "verdict": "reject",
+   "reasons": [
+    "no_verified_htf_lp_confluence: gate-side HTF swing finder (daily 250 bars, H1 370 bars, 3-bar pivots, breach test including the forming bar) found no LIVE unbreached HTF swing high intersecting or within 1xATR(20) of the 10:15 signal bar; every prior unbreached level was already taken out by today's spike",
+    "strict_equity_allowlist_required: compliance.py --mode entry rejects candidate.book != strict, and pam-lp-levels forbids claiming strict without an independently verified LP",
+    "entry_price_far_above_market: short limit 750.24 vs last 164.59 at 15:51:47Z (+2.83%) - would only fill after a rally that voids the reversal structure",
+    "target_already_traversed: last 164.59 <= scan target 166.0700, net target reward is negative at current price"
+   ]
+  },
+  {
+   "symbol": "US.SNDK",
+   "direction": "short",
+   "setup_class": "UR",
+   "shortlist_rank": 5,
+   "scan_entry": 823.351,
+   "scan_stop": 835.21,
+   "scan_target": 788.74,
+   "atr20": 16.158,
+   "gate_fresh_quote": {
+    "bid": 794.01,
+    "ask": 795,
+    "last": 794.01,
+    "consolidated_spread": 0.99,
+    "turnover": 3874942475.912,
+    "market_cap": 112979178703.65,
+    "quote_update_time_ms": 1795102366704
+   },
+   "fee_aware_sizing": {
+    "size": 7,
+    "notional": 5763.46,
+    "gross_stop_risk": 83.01,
+    "estimated_fees": 2.971162,
+    "slippage_allowance": 6.933,
+    "estimated_total_loss": 92.914162,
+    "net_target_reward": 232.375838,
+    "net_reward_risk": 2.5009732961913813,
+    "sizing_pass": true,
+    "sizing_reject_reasons": [],
+    "flags": []
+   },
+   "book": "loose",
+   "verdict": "reject",
+   "reasons": [
+    "no_verified_htf_lp_confluence: gate-side HTF swing finder (daily 250 bars, H1 370 bars, 3-bar pivots, breach test including the forming bar) found no LIVE unbreached HTF swing high intersecting or within 1xATR(20) of the 10:15 signal bar; every prior unbreached level was already taken out by today's spike",
+    "strict_equity_allowlist_required: compliance.py --mode entry rejects candidate.book != strict, and pam-lp-levels forbids claiming strict without an independently verified LP",
+    "entry_price_far_above_market: short limit 750.24 vs last 794.01 at 15:51:47Z (+3.70%) - would only fill after a rally that voids the reversal structure"
+   ]
+  },
+  {
+   "symbol": "US.GOOG",
+   "direction": "short",
+   "setup_class": "UR",
+   "shortlist_rank": null,
+   "scan_entry": 290.395,
+   "scan_stop": 291.3,
+   "scan_target": 287.7,
+   "atr20": 2.3244,
+   "gate_fresh_quote": {
+    "bid": 286.56,
+    "ask": 286.66,
+    "last": 286.6,
+    "consolidated_spread": 0.1,
+    "turnover": 2189539987.639,
+    "market_cap": 3523460400000,
+    "quote_update_time_ms": 1795102366591
+   },
+   "fee_aware_sizing": {
+    "size": 96,
+    "notional": 27877.92,
+    "gross_stop_risk": 86.88,
+    "estimated_fees": 2.985936,
+    "slippage_allowance": 9.6,
+    "estimated_total_loss": 99.465936,
+    "net_target_reward": 246.134064,
+    "net_reward_risk": 2.4745563546498976,
+    "sizing_pass": true,
+    "sizing_reject_reasons": [],
+    "flags": []
+   },
+   "book": "loose",
+   "verdict": "reject",
+   "reasons": [
+    "outside_shortlist_cut: rank 6 of 30 by fee-aware net reward/risk then turnover (nrr 2.475 vs 5th-ranked 2.501); max 5 shortlist, max 2 approvals this tick",
+    "book=loose: scanner ran no LP finder and the gate's independent HTF test confirmed no LP confluence"
+   ]
+  },
+  {
+   "symbol": "US.AMAT",
+   "direction": "short",
+   "setup_class": "UR",
+   "shortlist_rank": null,
+   "scan_entry": 362.6745,
+   "scan_stop": 365.259,
+   "scan_target": 354.941,
+   "atr20": 4.2449,
+   "gate_fresh_quote": {
+    "bid": 352.51,
+    "ask": 352.81,
+    "last": 352.655,
+    "consolidated_spread": 0.3,
+    "turnover": 399865914.976,
+    "market_cap": 279866106261.165,
+    "quote_update_time_ms": 1795102365957
+   },
+   "fee_aware_sizing": {
+    "size": 33,
+    "notional": 11968.26,
+    "gross_stop_risk": 85.29,
+    "estimated_fees": 2.975478,
+    "slippage_allowance": 9.8985,
+    "estimated_total_loss": 98.163978,
+    "net_target_reward": 242.330022,
+    "net_reward_risk": 2.468624712824902,
+    "sizing_pass": true,
+    "sizing_reject_reasons": [],
+    "flags": []
+   },
+   "book": "loose",
+   "verdict": "reject",
+   "reasons": [
+    "outside_shortlist_cut: rank 7 of 30 by fee-aware net reward/risk then turnover (nrr 2.469 vs 5th-ranked 2.501); max 5 shortlist, max 2 approvals this tick",
+    "book=loose: scanner ran no LP finder and the gate's independent HTF test confirmed no LP confluence"
+   ]
+  },
+  {
+   "symbol": "US.NOW",
+   "direction": "short",
+   "setup_class": "FS-reversal",
+   "shortlist_rank": null,
+   "scan_entry": 92.955,
+   "scan_stop": 93.74,
+   "scan_target": 90.62,
+   "atr20": 0.8336,
+   "gate_fresh_quote": {
+    "bid": 90.41,
+    "ask": 90.5,
+    "last": 90.44,
+    "consolidated_spread": 0.09,
+    "turnover": 408647301.028,
+    "market_cap": 93869213480,
+    "quote_update_time_ms": 1795102364507
+   },
+   "fee_aware_sizing": {
+    "size": 110,
+    "notional": 10225.05,
+    "gross_stop_risk": 86.35,
+    "estimated_fees": 2.98826,
+    "slippage_allowance": 9.9,
+    "estimated_total_loss": 99.23826,
+    "net_target_reward": 243.96174,
+    "net_reward_risk": 2.4583435864353125,
+    "sizing_pass": true,
+    "sizing_reject_reasons": [],
+    "flags": []
+   },
+   "book": "loose",
+   "verdict": "reject",
+   "reasons": [
+    "outside_shortlist_cut: rank 8 of 30 by fee-aware net reward/risk then turnover (nrr 2.458 vs 5th-ranked 2.501); max 5 shortlist, max 2 approvals this tick",
+    "book=loose: scanner ran no LP finder and the gate's independent HTF test confirmed no LP confluence"
+   ]
+  },
+  {
+   "symbol": "US.PANW",
+   "direction": "short",
+   "setup_class": "UR",
+   "shortlist_rank": null,
+   "scan_entry": 362.845,
+   "scan_stop": 368.37,
+   "scan_target": 346.59,
+   "atr20": 6.8408,
+   "gate_fresh_quote": {
+    "bid": 351.76,
+    "ask": 352.34,
+    "last": 351.91,
+    "consolidated_spread": 0.58,
+    "turnover": 2281942462.871,
+    "market_cap": 288918110000,
+    "quote_update_time_ms": 1795102366094
+   },
+   "fee_aware_sizing": {
+    "size": 15,
+    "notional": 5442.68,
+    "gross_stop_risk": 82.88,
+    "estimated_fees": 2.97249,
+    "slippage_allowance": 8.695,
+    "estimated_total_loss": 94.54749,
+    "net_target_reward": 232.15251,
+    "net_reward_risk": 2.455406378318451,
+    "sizing_pass": true,
+    "sizing_reject_reasons": [],
+    "flags": []
+   },
+   "book": "loose",
+   "verdict": "reject",
+   "reasons": [
+    "outside_shortlist_cut: rank 9 of 30 by fee-aware net reward/risk then turnover (nrr 2.455 vs 5th-ranked 2.501); max 5 shortlist, max 2 approvals this tick",
+    "book=loose: scanner ran no LP finder and the gate's independent HTF test confirmed no LP confluence"
+   ]
+  },
+  {
+   "symbol": "US.MSFT",
+   "direction": "short",
+   "setup_class": "UR",
+   "shortlist_rank": null,
+   "scan_entry": 522.645,
+   "scan_stop": 524.24,
+   "scan_target": 518.06,
+   "atr20": 3.5246,
+   "gate_fresh_quote": {
+    "bid": 516.8,
+    "ask": 516.94,
+    "last": 516.87,
+    "consolidated_spread": 0.14,
+    "turnover": 3679073433.143,
+    "market_cap": 3838377178092.24,
+    "quote_update_time_ms": 1795102364807
+   },
+   "fee_aware_sizing": {
+    "size": 55,
+    "notional": 28745.48,
+    "gross_stop_risk": 87.72,
+    "estimated_fees": 2.97913,
+    "slippage_allowance": 7.705,
+    "estimated_total_loss": 98.40413,
+    "net_target_reward": 241.49587,
+    "net_reward_risk": 2.4541233177916415,
+    "sizing_pass": true,
+    "sizing_reject_reasons": [],
+    "flags": []
+   },
+   "book": "loose",
+   "verdict": "reject",
+   "reasons": [
+    "outside_shortlist_cut: rank 10 of 30 by fee-aware net reward/risk then turnover (nrr 2.454 vs 5th-ranked 2.501); max 5 shortlist, max 2 approvals this tick",
+    "book=loose: scanner ran no LP finder and the gate's independent HTF test confirmed no LP confluence"
+   ]
+  },
+  {
+   "symbol": "US.GOOGL",
+   "direction": "short",
+   "setup_class": "UR",
+   "shortlist_rank": null,
+   "scan_entry": 293.225,
+   "scan_stop": 294.05,
+   "scan_target": 290.8702,
+   "atr20": 2.3241,
+   "gate_fresh_quote": {
+    "bid": 289.55,
+    "ask": 289.62,
+    "last": 289.595,
+    "consolidated_spread": 0.07,
+    "turnover": 3140188353.664,
+    "market_cap": 3560280930000,
+    "quote_update_time_ms": 1795102366100
+   },
+   "fee_aware_sizing": {
+    "size": 108,
+    "notional": 31668.3,
+    "gross_stop_risk": 89.1,
+    "estimated_fees": 2.987928,
+    "slippage_allowance": 7.56,
+    "estimated_total_loss": 99.647928,
+    "net_target_reward": 243.770472,
+    "net_reward_risk": 2.4463175190155484,
+    "sizing_pass": true,
+    "sizing_reject_reasons": [],
+    "flags": []
+   },
+   "book": "loose",
+   "verdict": "reject",
+   "reasons": [
+    "outside_shortlist_cut: rank 11 of 30 by fee-aware net reward/risk then turnover (nrr 2.446 vs 5th-ranked 2.501); max 5 shortlist, max 2 approvals this tick",
+    "book=loose: scanner ran no LP finder and the gate's independent HTF test confirmed no LP confluence"
+   ]
+  },
+  {
+   "symbol": "US.META",
+   "direction": "short",
+   "setup_class": "UR",
+   "shortlist_rank": null,
+   "scan_entry": 625.26,
+   "scan_stop": 628.21,
+   "scan_target": 616.43,
+   "atr20": 4.1037,
+   "gate_fresh_quote": {
+    "bid": 614.82,
+    "ask": 615.19,
+    "last": 614.995,
+    "consolidated_spread": 0.37,
+    "turnover": 1902001423.561,
+    "market_cap": 1572075589388.735,
+    "quote_update_time_ms": 1795102365956
+   },
+   "fee_aware_sizing": {
+    "size": 29,
+    "notional": 18132.54,
+    "gross_stop_risk": 85.55,
+    "estimated_fees": 2.974814,
+    "slippage_allowance": 10.73,
+    "estimated_total_loss": 99.254814,
+    "net_target_reward": 242.365186,
+    "net_reward_risk": 2.4418481707093824,
+    "sizing_pass": true,
+    "sizing_reject_reasons": [],
+    "flags": []
+   },
+   "book": "loose",
+   "verdict": "reject",
+   "reasons": [
+    "outside_shortlist_cut: rank 12 of 30 by fee-aware net reward/risk then turnover (nrr 2.442 vs 5th-ranked 2.501); max 5 shortlist, max 2 approvals this tick",
+    "book=loose: scanner ran no LP finder and the gate's independent HTF test confirmed no LP confluence"
+   ]
+  },
+  {
+   "symbol": "US.AMZN",
+   "direction": "short",
+   "setup_class": "UR",
+   "shortlist_rank": null,
+   "scan_entry": 271.3175,
+   "scan_stop": 272.145,
+   "scan_target": 268.935,
+   "atr20": 1.6816,
+   "gate_fresh_quote": {
+    "bid": 267.99,
+    "ask": 268.07,
+    "last": 268.02,
+    "consolidated_spread": 0.08,
+    "turnover": 3187959674.335,
+    "market_cap": 2898137328774.12,
+    "quote_update_time_ms": 1795102365898
+   },
+   "fee_aware_sizing": {
+    "size": 106,
+    "notional": 28759.66,
+    "gross_stop_risk": 87.72,
+    "estimated_fees": 2.987596,
+    "slippage_allowance": 8.475,
+    "estimated_total_loss": 99.182596,
+    "net_target_reward": 241.077404,
+    "net_reward_risk": 2.4306422066226214,
+    "sizing_pass": true,
+    "sizing_reject_reasons": [],
+    "flags": []
+   },
+   "book": "loose",
+   "verdict": "reject",
+   "reasons": [
+    "outside_shortlist_cut: rank 13 of 30 by fee-aware net reward/risk then turnover (nrr 2.431 vs 5th-ranked 2.501); max 5 shortlist, max 2 approvals this tick",
+    "book=loose: scanner ran no LP finder and the gate's independent HTF test confirmed no LP confluence"
+   ]
+  },
+  {
+   "symbol": "US.CRM",
+   "direction": "short",
+   "setup_class": "UR",
+   "shortlist_rank": null,
+   "scan_entry": 192.035,
+   "scan_stop": 193.13,
+   "scan_target": 188.77,
+   "atr20": 1.6921,
+   "gate_fresh_quote": {
+    "bid": 188.13,
+    "ask": 188.29,
+    "last": 188.18,
+    "consolidated_spread": 0.16,
+    "turnover": 309929792.846,
+    "market_cap": 154872140000,
+    "quote_update_time_ms": 1795102360078
+   },
+   "fee_aware_sizing": {
+    "size": 77,
+    "notional": 14786.7,
+    "gross_stop_risk": 84.32,
+    "estimated_fees": 2.982782,
+    "slippage_allowance": 12.315,
+    "estimated_total_loss": 99.617782,
+    "net_target_reward": 236.102218,
+    "net_reward_risk": 2.3700810564121975,
+    "sizing_pass": true,
+    "sizing_reject_reasons": [],
+    "flags": []
+   },
+   "book": "loose",
+   "verdict": "reject",
+   "reasons": [
+    "outside_shortlist_cut: rank 14 of 30 by fee-aware net reward/risk then turnover (nrr 2.370 vs 5th-ranked 2.501); max 5 shortlist, max 2 approvals this tick",
+    "book=loose: scanner ran no LP finder and the gate's independent HTF test confirmed no LP confluence"
+   ]
+  },
+  {
+   "symbol": "US.KLAC",
+   "direction": "short",
+   "setup_class": "UR",
+   "shortlist_rank": null,
+   "scan_entry": 149.895,
+   "scan_stop": 151.11,
+   "scan_target": 146.27,
+   "atr20": 1.8796,
+   "gate_fresh_quote": {
+    "bid": 145,
+    "ask": 145.22,
+    "last": 145.15,
+    "consolidated_spread": 0.22,
+    "turnover": 301442415.772,
+    "market_cap": 189124997440.25,
+    "quote_update_time_ms": 1795102354532
+   },
+   "fee_aware_sizing": {
+    "size": 67,
+    "notional": 10042.96,
+    "gross_stop_risk": 81.4,
+    "estimated_fees": 2.981122,
+    "slippage_allowance": 14.745,
+    "estimated_total_loss": 99.126122,
+    "net_target_reward": 225.153878,
+    "net_reward_risk": 2.2713879394979255,
+    "sizing_pass": true,
+    "sizing_reject_reasons": [],
+    "flags": []
+   },
+   "book": "loose",
+   "verdict": "reject",
+   "reasons": [
+    "outside_shortlist_cut: rank 15 of 30 by fee-aware net reward/risk then turnover (nrr 2.271 vs 5th-ranked 2.501); max 5 shortlist, max 2 approvals this tick",
+    "book=loose: scanner ran no LP finder and the gate's independent HTF test confirmed no LP confluence"
+   ]
+  },
+  {
+   "symbol": "US.HOOD",
+   "direction": "short",
+   "setup_class": "UR",
+   "shortlist_rank": null,
+   "scan_entry": 72.775,
+   "scan_stop": 73.4,
+   "scan_target": 71.11,
+   "atr20": 0.993,
+   "gate_fresh_quote": {
+    "bid": 71.16,
+    "ask": 71.22,
+    "last": 71.21,
+    "consolidated_spread": 0.06,
+    "turnover": 473849916.748,
+    "market_cap": 64123983835.17,
+    "quote_update_time_ms": 1795102365958
+   },
+   "fee_aware_sizing": {
+    "size": 141,
+    "notional": 10261.28,
+    "gross_stop_risk": 88.12,
+    "estimated_fees": 2.993406,
+    "slippage_allowance": 8.465,
+    "estimated_total_loss": 99.578406,
+    "net_target_reward": 223.311594,
+    "net_reward_risk": 2.2425704826004145,
+    "sizing_pass": true,
+    "sizing_reject_reasons": [],
+    "flags": []
+   },
+   "book": "loose",
+   "verdict": "reject",
+   "reasons": [
+    "outside_shortlist_cut: rank 16 of 30 by fee-aware net reward/risk then turnover (nrr 2.243 vs 5th-ranked 2.501); max 5 shortlist, max 2 approvals this tick",
+    "book=loose: scanner ran no LP finder and the gate's independent HTF test confirmed no LP confluence"
+   ]
+  },
+  {
+   "symbol": "US.LRCX",
+   "direction": "short",
+   "setup_class": "FS-reversal",
+   "shortlist_rank": null,
+   "scan_entry": 220.1725,
+   "scan_stop": 221.965,
+   "scan_target": 214.815,
+   "atr20": 2.6511,
+   "gate_fresh_quote": {
+    "bid": 212.5,
+    "ask": 212.85,
+    "last": 212.73,
+    "consolidated_spread": 0.35,
+    "turnover": 387874425.166,
+    "market_cap": 265736146830,
+    "quote_update_time_ms": 1795102365837
+   },
+   "fee_aware_sizing": {
+    "size": 45,
+    "notional": 9907.76,
+    "gross_stop_risk": 80.66,
+    "estimated_fees": 2.97747,
+    "slippage_allowance": 15.7525,
+    "estimated_total_loss": 99.38997,
+    "net_target_reward": 222.36003,
+    "net_reward_risk": 2.2372481851035873,
+    "sizing_pass": true,
+    "sizing_reject_reasons": [],
+    "flags": []
+   },
+   "book": "loose",
+   "verdict": "reject",
+   "reasons": [
+    "outside_shortlist_cut: rank 17 of 30 by fee-aware net reward/risk then turnover (nrr 2.237 vs 5th-ranked 2.501); max 5 shortlist, max 2 approvals this tick",
+    "book=loose: scanner ran no LP finder and the gate's independent HTF test confirmed no LP confluence"
+   ]
+  },
+  {
+   "symbol": "US.LITE",
+   "direction": "short",
+   "setup_class": "UR",
+   "shortlist_rank": null,
+   "scan_entry": 579.89,
+   "scan_stop": 586.24,
+   "scan_target": 560.86,
+   "atr20": 9.5985,
+   "gate_fresh_quote": {
+    "bid": 557.19,
+    "ask": 558.56,
+    "last": 557.51,
+    "consolidated_spread": 1.37,
+    "turnover": 736826745.348,
+    "market_cap": 50566157000,
+    "quote_update_time_ms": 1795102364608
+   },
+   "fee_aware_sizing": {
+    "size": 12,
+    "notional": 6958.68,
+    "gross_stop_risk": 76.2,
+    "estimated_fees": 2.971992,
+    "slippage_allowance": 16.44,
+    "estimated_total_loss": 95.611992,
+    "net_target_reward": 208.948008,
+    "net_reward_risk": 2.1853744873341827,
+    "sizing_pass": true,
+    "sizing_reject_reasons": [],
+    "flags": []
+   },
+   "book": "loose",
+   "verdict": "reject",
+   "reasons": [
+    "outside_shortlist_cut: rank 18 of 30 by fee-aware net reward/risk then turnover (nrr 2.185 vs 5th-ranked 2.501); max 5 shortlist, max 2 approvals this tick",
+    "book=loose: scanner ran no LP finder and the gate's independent HTF test confirmed no LP confluence"
+   ]
+  },
+  {
+   "symbol": "US.CSCO",
+   "direction": "short",
+   "setup_class": "UR",
+   "shortlist_rank": null,
+   "scan_entry": 98.0425,
+   "scan_stop": 98.45,
+   "scan_target": 97.0302,
+   "atr20": 0.703,
+   "gate_fresh_quote": {
+    "bid": 96.96,
+    "ask": 96.99,
+    "last": 96.99,
+    "consolidated_spread": 0.03,
+    "turnover": 324878293.481,
+    "market_cap": 382378049366.16,
+    "quote_update_time_ms": 1795102366399
+   },
+   "fee_aware_sizing": {
+    "size": 221,
+    "notional": 21667.39,
+    "gross_stop_risk": 90.06,
+    "estimated_fees": 3.006686,
+    "slippage_allowance": 6.6275,
+    "estimated_total_loss": 99.694186,
+    "net_target_reward": 214.081614,
+    "net_reward_risk": 2.1473831382704707,
+    "sizing_pass": true,
+    "sizing_reject_reasons": [],
+    "flags": []
+   },
+   "book": "loose",
+   "verdict": "reject",
+   "reasons": [
+    "outside_shortlist_cut: rank 19 of 30 by fee-aware net reward/risk then turnover (nrr 2.147 vs 5th-ranked 2.501); max 5 shortlist, max 2 approvals this tick",
+    "book=loose: scanner ran no LP finder and the gate's independent HTF test confirmed no LP confluence"
+   ]
+  },
+  {
+   "symbol": "US.WMT",
+   "direction": "long",
+   "setup_class": "DR",
+   "shortlist_rank": null,
+   "scan_entry": 125.6547,
+   "scan_stop": 125.1,
+   "scan_target": 127.02,
+   "atr20": 0.947,
+   "gate_fresh_quote": {
+    "bid": 125.57,
+    "ask": 125.61,
+    "last": 125.59,
+    "consolidated_spread": 0.04,
+    "turnover": 1217112682.682,
+    "market_cap": 996399190407.19,
+    "quote_update_time_ms": 1795102360564
+   },
+   "fee_aware_sizing": {
+    "size": 163,
+    "notional": 20481.72,
+    "gross_stop_risk": 90.42,
+    "estimated_fees": 2.997058,
+    "slippage_allowance": 6.5161,
+    "estimated_total_loss": 99.933158,
+    "net_target_reward": 213.026842,
+    "net_reward_risk": 2.131693286426513,
+    "sizing_pass": true,
+    "sizing_reject_reasons": [],
+    "flags": []
+   },
+   "book": "loose",
+   "verdict": "reject",
+   "reasons": [
+    "outside_shortlist_cut: rank 20 of 30 by fee-aware net reward/risk then turnover (nrr 2.132 vs 5th-ranked 2.501); max 5 shortlist, max 2 approvals this tick",
+    "book=loose: scanner ran no LP finder and the gate's independent HTF test confirmed no LP confluence"
+   ]
+  },
+  {
+   "symbol": "US.TXN",
+   "direction": "short",
+   "setup_class": "UR",
+   "shortlist_rank": null,
+   "scan_entry": 297.485,
+   "scan_stop": 299.17,
+   "scan_target": 292.45,
+   "atr20": 2.7603,
+   "gate_fresh_quote": {
+    "bid": 291.38,
+    "ask": 291.85,
+    "last": 291.74,
+    "consolidated_spread": 0.47,
+    "turnover": 301572349.039,
+    "market_cap": 266583351989.84,
+    "quote_update_time_ms": 1795102363286
+   },
+   "fee_aware_sizing": {
+    "size": 45,
+    "notional": 13386.82,
+    "gross_stop_risk": 75.82,
+    "estimated_fees": 2.97747,
+    "slippage_allowance": 21.155,
+    "estimated_total_loss": 99.95247,
+    "net_target_reward": 202.44753,
+    "net_reward_risk": 2.0254379906769686,
+    "sizing_pass": true,
+    "sizing_reject_reasons": [],
+    "flags": []
+   },
+   "book": "loose",
+   "verdict": "reject",
+   "reasons": [
+    "outside_shortlist_cut: rank 21 of 30 by fee-aware net reward/risk then turnover (nrr 2.025 vs 5th-ranked 2.501); max 5 shortlist, max 2 approvals this tick",
+    "book=loose: scanner ran no LP finder and the gate's independent HTF test confirmed no LP confluence"
+   ]
+  },
+  {
+   "symbol": "US.NVDA",
+   "direction": "short",
+   "setup_class": "UR",
+   "shortlist_rank": null,
+   "scan_entry": 155.5605,
+   "scan_stop": 156.47,
+   "scan_target": 153.59,
+   "atr20": 1.7477,
+   "gate_fresh_quote": {
+    "bid": 152.49,
+    "ask": 152.51,
+    "last": 152.495,
+    "consolidated_spread": 0.02,
+    "turnover": 14395279250.481,
+    "market_cap": 3675129500000,
+    "quote_update_time_ms": 1795102366741
+   },
+   "fee_aware_sizing": {
+    "size": 104,
+    "notional": 16178.29,
+    "gross_stop_risk": 94.59,
+    "estimated_fees": 2.987264,
+    "slippage_allowance": 2.078,
+    "estimated_total_loss": 99.655264,
+    "net_target_reward": 199.864736,
+    "net_reward_risk": 2.0055612516364416,
+    "sizing_pass": true,
+    "sizing_reject_reasons": [],
+    "flags": []
+   },
+   "book": "loose",
+   "verdict": "reject",
+   "reasons": [
+    "outside_shortlist_cut: rank 22 of 30 by fee-aware net reward/risk then turnover (nrr 2.006 vs 5th-ranked 2.501); max 5 shortlist, max 2 approvals this tick",
+    "book=loose: scanner ran no LP finder and the gate's independent HTF test confirmed no LP confluence"
+   ]
+  },
+  {
+   "symbol": "US.GS",
+   "direction": "short",
+   "setup_class": "UR",
+   "shortlist_rank": null,
+   "scan_entry": 883.4494,
+   "scan_stop": 887.5,
+   "scan_target": 872.06,
+   "atr20": 5.1146,
+   "gate_fresh_quote": {
+    "bid": 868.01,
+    "ask": 869.04,
+    "last": 868.46,
+    "consolidated_spread": 1.03,
+    "turnover": 436363752.161,
+    "market_cap": 250493897952.18,
+    "quote_update_time_ms": 1795102361550
+   },
+   "fee_aware_sizing": {
+    "size": 19,
+    "notional": 16785.54,
+    "gross_stop_risk": 76.96,
+    "estimated_fees": 2.973154,
+    "slippage_allowance": 19.5714,
+    "estimated_total_loss": 99.504554,
+    "net_target_reward": 193.855446,
+    "net_reward_risk": 1.9482067725262102,
+    "sizing_pass": true,
+    "sizing_reject_reasons": [],
+    "flags": []
+   },
+   "book": "loose",
+   "verdict": "reject",
+   "reasons": [
+    "outside_shortlist_cut: rank 23 of 30 by fee-aware net reward/risk then turnover (nrr 1.948 vs 5th-ranked 2.501); max 5 shortlist, max 2 approvals this tick",
+    "book=loose: scanner ran no LP finder and the gate's independent HTF test confirmed no LP confluence"
+   ]
+  },
+  {
+   "symbol": "US.ADI",
+   "direction": "short",
+   "setup_class": "UR",
+   "shortlist_rank": null,
+   "scan_entry": 391.5975,
+   "scan_stop": 393.77,
+   "scan_target": 385.1,
+   "atr20": 3.5229,
+   "gate_fresh_quote": {
+    "bid": 383.23,
+    "ask": 383.92,
+    "last": 383.66,
+    "consolidated_spread": 0.69,
+    "turnover": 188999315.327,
+    "market_cap": 185908386301.9,
+    "quote_update_time_ms": 1795102359398
+   },
+   "fee_aware_sizing": {
+    "size": 33,
+    "notional": 12922.72,
+    "gross_stop_risk": 71.69,
+    "estimated_fees": 2.975478,
+    "slippage_allowance": 22.7725,
+    "estimated_total_loss": 97.437978,
+    "net_target_reward": 188.672022,
+    "net_reward_risk": 1.9363294053577342,
+    "sizing_pass": true,
+    "sizing_reject_reasons": [],
+    "flags": []
+   },
+   "book": "loose",
+   "verdict": "reject",
+   "reasons": [
+    "outside_shortlist_cut: rank 24 of 30 by fee-aware net reward/risk then turnover (nrr 1.936 vs 5th-ranked 2.501); max 5 shortlist, max 2 approvals this tick",
+    "book=loose: scanner ran no LP finder and the gate's independent HTF test confirmed no LP confluence"
+   ]
+  },
+  {
+   "symbol": "US.GEV",
+   "direction": "short",
+   "setup_class": "UR",
+   "shortlist_rank": null,
+   "scan_entry": 794.94,
+   "scan_stop": 799.89,
+   "scan_target": 781.11,
+   "atr20": 8.439,
+   "gate_fresh_quote": {
+    "bid": 778.88,
+    "ask": 780.32,
+    "last": 779.7,
+    "consolidated_spread": 1.44,
+    "turnover": 532685699.74,
+    "market_cap": 206368708360.2,
+    "quote_update_time_ms": 1795102365469
+   },
+   "fee_aware_sizing": {
+    "size": 15,
+    "notional": 11924.1,
+    "gross_stop_risk": 74.25,
+    "estimated_fees": 2.97249,
+    "slippage_allowance": 21.6,
+    "estimated_total_loss": 98.82249,
+    "net_target_reward": 182.87751,
+    "net_reward_risk": 1.8505656961284824,
+    "sizing_pass": true,
+    "sizing_reject_reasons": [],
+    "flags": []
+   },
+   "book": "loose",
+   "verdict": "reject",
+   "reasons": [
+    "outside_shortlist_cut: rank 25 of 30 by fee-aware net reward/risk then turnover (nrr 1.851 vs 5th-ranked 2.501); max 5 shortlist, max 2 approvals this tick",
+    "book=loose: scanner ran no LP finder and the gate's independent HTF test confirmed no LP confluence"
+   ]
+  },
+  {
+   "symbol": "US.AAPL",
+   "direction": "short",
+   "setup_class": "UR",
+   "shortlist_rank": null,
+   "scan_entry": 349.51,
+   "scan_stop": 349.96,
+   "scan_target": 348.54,
+   "atr20": 1.4337,
+   "gate_fresh_quote": {
+    "bid": 348.6,
+    "ask": 348.65,
+    "last": 348.61,
+    "consolidated_spread": 0.05,
+    "turnover": 3913720150.67,
+    "market_cap": 5066063967020,
+    "quote_update_time_ms": 1795102366531
+   },
+   "fee_aware_sizing": {
+    "size": 100,
+    "notional": 34951.0,
+    "gross_stop_risk": 45.0,
+    "estimated_fees": 2.9866,
+    "slippage_allowance": 5.0,
+    "estimated_total_loss": 52.9866,
+    "net_target_reward": 89.0134,
+    "net_reward_risk": 1.6799228484182793,
+    "sizing_pass": true,
+    "sizing_reject_reasons": [],
+    "flags": [
+     "degraded_bullet"
+    ]
+   },
+   "book": "loose",
+   "verdict": "reject",
+   "reasons": [
+    "outside_shortlist_cut: rank 26 of 30 by fee-aware net reward/risk then turnover (nrr 1.680 vs 5th-ranked 2.501); max 5 shortlist, max 2 approvals this tick",
+    "book=loose: scanner ran no LP finder and the gate's independent HTF test confirmed no LP confluence"
+   ]
+  },
+  {
+   "symbol": "US.CRWD",
+   "direction": "short",
+   "setup_class": "UR",
+   "shortlist_rank": null,
+   "scan_entry": 253.7763,
+   "scan_stop": 255.51,
+   "scan_target": 250.23,
+   "atr20": 3.7023,
+   "gate_fresh_quote": {
+    "bid": 249.64,
+    "ask": 249.83,
+    "last": 249.71,
+    "consolidated_spread": 0.19,
+    "turnover": 991297771.029,
+    "market_cap": 255686769395.82,
+    "quote_update_time_ms": 1795102366590
+   },
+   "fee_aware_sizing": {
+    "size": 50,
+    "notional": 12688.82,
+    "gross_stop_risk": 86.68,
+    "estimated_fees": 2.9783,
+    "slippage_allowance": 9.505,
+    "estimated_total_loss": 99.1633,
+    "net_target_reward": 164.8367,
+    "net_reward_risk": 1.6622752570759545,
+    "sizing_pass": true,
+    "sizing_reject_reasons": [],
+    "flags": []
+   },
+   "book": "loose",
+   "verdict": "reject",
+   "reasons": [
+    "outside_shortlist_cut: rank 27 of 30 by fee-aware net reward/risk then turnover (nrr 1.662 vs 5th-ranked 2.501); max 5 shortlist, max 2 approvals this tick",
+    "book=loose: scanner ran no LP finder and the gate's independent HTF test confirmed no LP confluence"
+   ]
+  },
+  {
+   "symbol": "US.MCD",
+   "direction": "short",
+   "setup_class": "UR",
+   "shortlist_rank": null,
+   "scan_entry": 270.76,
+   "scan_stop": 271.53,
+   "scan_target": 269.06,
+   "atr20": 1.5077,
+   "gate_fresh_quote": {
+    "bid": 271.27,
+    "ask": 271.42,
+    "last": 271.38,
+    "consolidated_spread": 0.15,
+    "turnover": 258123248.706,
+    "market_cap": 191535863826.72,
+    "quote_update_time_ms": 1795102360808
+   },
+   "fee_aware_sizing": {
+    "size": 105,
+    "notional": 28429.8,
+    "gross_stop_risk": 80.85,
+    "estimated_fees": 2.98743,
+    "slippage_allowance": 15.75,
+    "estimated_total_loss": 99.58743,
+    "net_target_reward": 159.76257,
+    "net_reward_risk": 1.604244330835729,
+    "sizing_pass": true,
+    "sizing_reject_reasons": [],
+    "flags": []
+   },
+   "book": "loose",
+   "verdict": "reject",
+   "reasons": [
+    "outside_shortlist_cut: rank 28 of 30 by fee-aware net reward/risk then turnover (nrr 1.604 vs 5th-ranked 2.501); max 5 shortlist, max 2 approvals this tick",
+    "book=loose: scanner ran no LP finder and the gate's independent HTF test confirmed no LP confluence"
+   ]
+  },
+  {
+   "symbol": "US.MRNA",
+   "direction": "short",
+   "setup_class": "UR",
+   "shortlist_rank": null,
+   "scan_entry": 196.255,
+   "scan_stop": 197.75,
+   "scan_target": 193.45,
+   "atr20": 2.8987,
+   "gate_fresh_quote": {
+    "bid": 194.24,
+    "ask": 194.44,
+    "last": 194.4,
+    "consolidated_spread": 0.2,
+    "turnover": 455279477.325,
+    "market_cap": 78658317540,
+    "quote_update_time_ms": 1795102364355
+   },
+   "fee_aware_sizing": {
+    "size": 57,
+    "notional": 11186.54,
+    "gross_stop_risk": 85.22,
+    "estimated_fees": 2.979462,
+    "slippage_allowance": 11.395,
+    "estimated_total_loss": 99.594462,
+    "net_target_reward": 145.505538,
+    "net_reward_risk": 1.4609802099237204,
+    "sizing_pass": true,
+    "sizing_reject_reasons": [],
+    "flags": []
+   },
+   "book": "loose",
+   "verdict": "reject",
+   "reasons": [
+    "outside_shortlist_cut: rank 29 of 30 by fee-aware net reward/risk then turnover (nrr 1.461 vs 5th-ranked 2.501); max 5 shortlist, max 2 approvals this tick",
+    "book=loose: scanner ran no LP finder and the gate's independent HTF test confirmed no LP confluence"
+   ]
+  },
+  {
+   "symbol": "US.CAT",
+   "direction": "short",
+   "setup_class": "FS-continuation",
+   "shortlist_rank": null,
+   "scan_entry": 561.7144,
+   "scan_stop": 564.6088,
+   "scan_target": 556.1912,
+   "atr20": 3.9286,
+   "gate_fresh_quote": {
+    "bid": 550.22,
+    "ask": 551.7,
+    "last": 550.76,
+    "consolidated_spread": 1.48,
+    "turnover": 413713991.033,
+    "market_cap": 252024567272.24,
+    "quote_update_time_ms": 1795102365666
+   },
+   "fee_aware_sizing": {
+    "size": 22,
+    "notional": 12357.72,
+    "gross_stop_risk": 63.68,
+    "estimated_fees": 2.973652,
+    "slippage_allowance": 32.5568,
+    "estimated_total_loss": 99.210452,
+    "net_target_reward": 85.976748,
+    "net_reward_risk": 0.866609780187273,
+    "sizing_pass": true,
+    "sizing_reject_reasons": [],
+    "flags": []
+   },
+   "book": "loose",
+   "verdict": "reject",
+   "reasons": [
+    "outside_shortlist_cut: rank 30 of 30 by fee-aware net reward/risk then turnover (nrr 0.867 vs 5th-ranked 2.501); max 5 shortlist, max 2 approvals this tick",
+    "book=loose: scanner ran no LP finder and the gate's independent HTF test confirmed no LP confluence"
+   ]
+  }
+ ],
+ "reject_tally": {
+  "total": 30,
+  "approved": 0,
+  "rejected": 30,
+  "no_verified_lp_book_loose": 5,
+  "outside_shortlist_rank": 25,
+  "note": "the 25 unshortlisted rows are rejected on rank plus book=loose; they were not re-tested for LP, so their book status is the scanner's unverified loose, not a gate-confirmed strict"
+ },
+ "handback_to_executor": "no approved_order exists for this tick. Do not construct one from this shard. Every future fire inherits the same blocker until an LP-verification producer exists or the strict-book policy is changed by the user/build.",
+ "account_calls_policy": "sim_trade_* only against acc_id 5830214 market 100; no account_* tool was called; no credential was printed or written"
+}

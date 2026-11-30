@@ -1,0 +1,66 @@
+{
+  "role": "pam-2-lead",
+  "half": "B",
+  "session_date_et": "2026-11-27",
+  "tick_label": "1315B",
+  "signal_bar_epoch": 1795803300,
+  "signal_bar_et": "2026-11-27T13:15:00-05:00",
+  "tick_started_et": "2026-11-27T13:15:42-05:00",
+  "ts_utc": "2026-11-27T18:15:55Z",
+  "fetched_sha": "9c369d3d207d566c72fb086ff1d7c341548ad25b",
+  "remote_sha": "9c369d3d207d566c72fb086ff1d7c341548ad25b",
+  "fetch_status": "FETCHED == remote, mode=ff, kept=0",
+  "clock": {
+    "source": "python3 scripts/compliance.py --mode clock (fetched clone, no --now)",
+    "entries_allowed": false,
+    "reason": "outside_entry_window",
+    "now_et": "2026-11-27T13:15:42.320183-05:00",
+    "entries_stop_et": "1245",
+    "close_out_et": "1245",
+    "flatten_due": true,
+    "blackout_status": "open",
+    "blackout_events": [],
+    "session_date_et": "2026-11-27"
+  },
+  "stages": {
+    "scan": "NOT RUN - entries_allowed=false, so per procedure step 1 no klines and no scan; the 60 half-B names were not evaluated on the 13:15 bar.",
+    "lp_verify": "NOT RUN - no candidate file.",
+    "gate": "NOT RUN - no candidates, entry window closed.",
+    "executor": "NOT RUN - nothing approved; the half-day cutoff (1245) passed two ticks ago.",
+    "report": "not dispatched from this tick - third consecutive CLOSED tick since the 12:45 cutoff; no halt, no flatten action, no unconfirmed readback and no persistence failure to judge",
+    "reconcile": "not dispatched - flat book at the read below, nothing placed or amended on this tick, no stage halt, no persistence failure"
+  },
+  "book_evidence": {
+    "accounts": "acc_id 5830214, market 100 only; sim_trade_position_list (ret_code 0); no account_* call made",
+    "positions": [
+      {"symbol": "NEM", "qty": "0", "mv": "0", "today_turnover": "-40.6"},
+      {"symbol": "KO", "qty": "0", "mv": "0", "today_turnover": "69.67"},
+      {"symbol": "JPM", "qty": "0", "mv": "0", "today_turnover": "-38.885"},
+      {"symbol": "STX", "qty": "0", "mv": "0", "today_turnover": "-29.59"},
+      {"symbol": "COST", "qty": "0", "mv": "0", "today_turnover": "-48.95"},
+      {"symbol": "NFLX", "qty": "0", "mv": "0", "today_turnover": "-36.971"},
+      {"symbol": "LIN", "qty": "0", "mv": "0", "today_turnover": "-9.568"}
+    ],
+    "flat_at_read": true,
+    "flat_basis": "all seven rows qty=0 and mv=0 at 13:15:42 ET, identical to the 1245B and 1300B reads; the 1245B history walk showed only terminal statuses (4/5) across 50 rows back to 2026-11-20, so no resting order existed and nothing has been placed since",
+    "flatten_due_handling": "flatten_due=true is the calendar 12:45 close_out on a half day, not drawdown.flatten_required. The book was already flat, so no cancel-confirm-reread-close action was due.",
+    "halt_status_not_asserted": "no compliance --mode book check ran on this tick, so this shard asserts nothing about the daily 2% halt, the portfolio 5% drawdown halt or observation persistence - not healthy, not CLEAN. Day baselines/observations live in cloud/state/risk and the report stage reads them."
+  },
+  "params_read": {
+    "books_allowed": "strict",
+    "entry_order_type": "market",
+    "scan_slice_size": 120,
+    "half_block_names": 60,
+    "pipeline_slots": 5,
+    "slot_pct_nav": 25,
+    "gate_max_candidates": 5,
+    "lp_pool_size": 12,
+    "compliance_max_age_seconds": 480,
+    "hold_overnight": 1,
+    "market_closes_early_et": "1300 (2026-11-27 half day)",
+    "contest_last_session": "2026-11-27"
+  },
+  "heartbeat_correction": "The text in 1315B_heartbeat.csv (\"scan signals 0 of ? names ... empty candidate file\") is script boilerplate. No scan ran for 1315B and no candidate file exists; names_scanned is null and the rejection is entry_window CLOSED from the clock, not a zero-signal tape.",
+  "standing_condition": "2026-11-27 is the last contest session and closed early at 13:00 ET with the entry cutoff at 12:45, so every remaining B tick this date returns CLOSED from the clock and produces a heartbeat row only. From 2026-11-28 the ET date is outside the contest window, so the same path applies unless params change.",
+  "persistence": "pending push of 1315B_heartbeat.csv and this tick shard"
+}

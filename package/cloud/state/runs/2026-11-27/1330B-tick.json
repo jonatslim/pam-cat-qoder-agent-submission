@@ -1,0 +1,83 @@
+{
+  "role": "pam-2-lead",
+  "half": "B",
+  "session_date_et": "2026-11-27",
+  "tick_label": "1330B",
+  "signal_bar_epoch": 1795804200,
+  "signal_bar_et": "2026-11-27T13:30:00-05:00",
+  "tick_started_et": "2026-11-27T13:30:48-05:00",
+  "ts_utc": "2026-11-27T18:31:48Z",
+  "fetched_sha": "a9a82f73f3fe0401bf95b97ccd4d5deca68e31ca",
+  "remote_sha": "a9a82f73f3fe0401bf95b97ccd4d5deca68e31ca",
+  "fetch_status": "FETCHED == remote, mode=ff, kept=0; re-used session, no fresh clone",
+  "label_source": "python3 scripts/wait_bar_close.py --half B -> 'NOWAIT the latest bar closed more than 30 s ago' + 'LABEL 1330B' (label taken from the script, not hand-derived)",
+  "clock": {
+    "source": "python3 scripts/compliance.py --mode clock (fetched clone, no --now)",
+    "entries_allowed": false,
+    "reason": "outside_entry_window",
+    "now_et": "2026-11-27T13:30:48.190911-05:00",
+    "entries_stop_et": "1245",
+    "close_out_et": "1245",
+    "flatten_due": true,
+    "blackout_status": "open",
+    "blackout_events": [],
+    "blackout_entries_blocked": false,
+    "session_date_et": "2026-11-27"
+  },
+  "stages": {
+    "scan": "NOT RUN - entries_allowed=false, so per procedure step 1 no klines and no scan; the 60 half-B names were not evaluated on the 13:30 bar.",
+    "lp_verify": "NOT RUN - no candidate file.",
+    "gate": "NOT RUN - no candidates, entry window closed at the 12:45 half-day cutoff.",
+    "executor": "NOT RUN - nothing approved; no order placed or amended by this tick.",
+    "report": "not dispatched, empty tick, heartbeat row folded by the next report stage - no halt, no flatten action due, no unconfirmed readback and no persistence failure to judge",
+    "reconcile": "not dispatched - flat book at the read below, nothing placed by this tick, no stage halt, no persistence failure; the per-position pam-watch sessions own stops (and the 1000A names were already closed: see watch_flatten)"
+  },
+  "book_evidence": {
+    "accounts": "acc_id 5830214, market 100 only; sim_trade_position_list + sim_trade_history_order_list + sim_trade_cash_info, all ret_code 0; no account_* or crypto_* call made",
+    "read_at_utc": "2026-11-27T18:31Z (13:31 ET)",
+    "cash": {
+      "total_asset": "99298.732",
+      "balance": "99298.732",
+      "mv": "0",
+      "hold": "0",
+      "long_mv": "0",
+      "short_mv": "0",
+      "max_power_long": "198597.464"
+    },
+    "positions": [
+      {"symbol": "LIN", "qty": "0", "mv": "0", "qty_avbl": "0", "today_turnover": "-9.568"},
+      {"symbol": "NEM", "qty": "0", "mv": "0", "today_turnover": "-40.6"},
+      {"symbol": "KO", "qty": "0", "mv": "0", "today_turnover": "69.67"},
+      {"symbol": "JPM", "qty": "0", "mv": "0", "today_turnover": "-38.885"},
+      {"symbol": "STX", "qty": "0", "mv": "0", "today_turnover": "-29.59"},
+      {"symbol": "COST", "qty": "0", "mv": "0", "today_turnover": "-48.95"},
+      {"symbol": "NFLX", "qty": "0", "mv": "0", "today_turnover": "-36.971"}
+    ],
+    "flat_at_read": true,
+    "flat_basis": "all seven position rows qty=0 with mv=0 and hold=0 in sim_trade_cash_info; sim_trade_history_order_list over the 24 h window (1795717865000000..1795804265000000 us) returned 14 rows, every one terminal (status 4 filled or 5 cancelled), pagination has_more=false, so no resting order existed at the read",
+    "watch_flatten_after_cutoff": "history row order_id 3315533 'PAM watch-NFLX flatten deadline monitored market close x179' created 1795801531000000 us = 2026-11-27T18:25:31Z (13:25:31 ET), status 4, cum_qty 179, avg_fill_price 60.672 - the pam-watch session closed the deadline flatten five minutes after the 12:45 close-out and about six minutes before this read; it belongs to lead A's 1000A entry, not to this tick. LIN/COST/NEM stop closes (3315369, 3315412, 3315365) and the KO target (3315283) likewise filled earlier from their watch sessions. Recorded as observed; no number here is re-derived.",
+    "flatten_due_handling": "flatten_due=true is the calendar 12:45 close_out on the 27 Nov half day (market_closes_early_et 1300), not drawdown.flatten_required. The book read shows qty=0/mv=0 on every name and no resting order, so no cancel-confirm-reread-close action was due from this tick; nothing was flattened by me and nothing is owed.",
+    "halt_status_not_asserted": "no compliance --mode book check ran on this tick (a CLOSED-window heartbeat tick collects no gate/executor approval), so this shard asserts nothing about the daily 2% halt, the portfolio 5% drawdown halt or observation persistence - the book is flat, which is not the same as healthy or CLEAN. Day baselines and risk observations live in cloud/state/risk and the report stage reads them."
+  },
+  "params_read": {
+    "books_allowed": "strict",
+    "entry_order_type": "market",
+    "entry_max_drift_atr": 0.5,
+    "scan_slice_size": 120,
+    "half_block_names": 60,
+    "pipeline_slots": 5,
+    "slot_pct_nav": 25,
+    "gate_max_candidates": 5,
+    "lp_pool_size": 12,
+    "compliance_max_age_seconds": 480,
+    "executor_budget_seconds": 240,
+    "exec_fast_path": 1,
+    "hold_overnight": 1,
+    "market_closes_early_et": "1300 (2026-11-27 half day; close_out 1245 overrides hold_overnight for this date)",
+    "contest_last_session": "2026-11-27"
+  },
+  "half_b_names_note": "scripts/scan_slice.py --half B --print-names returned the same 60-name block as the setup read (GE PWR TJX ANET C CRM UBER HOOD NXPI IBM VRT CI PM HPQ ISRG MDT APH CEG TMO GILD ETN TTWO HPE MPWR DASH INTU LIN NKE SCHW SBUX BA COIN ACN SMCI T LMT VZ VRTX UNP DDOG PEP RTX GLW TGT ADBE ABT BKNG CVS WFC MMM REGN MCHP FCX ADSK CMI NEM COP MPC SHW COF); slice file present and frozen, no B scan/lp/candidate file existed for 1330B before this tick.",
+  "heartbeat_note": "The text inside 1330B_heartbeat.csv is script boilerplate: 'scan signals 0 of ? names' and 'empty candidate file' describe no scan run, not a zero-signal tape. names_scanned is null and the reject is entry_window CLOSED from the clock. book=loose in the row is the script's fixed column value; params books_allowed is strict.",
+  "standing_condition": "2026-11-27 is the last contest session and closes early at 13:00 ET with the entry cutoff at 12:45, so every remaining B tick on this date returns CLOSED from the clock and produces a heartbeat row only (1245B, 1300B, 1315B, 1330B so far). From 2026-11-28 the ET date is outside the contest window, so the same path applies unless params change.",
+  "persistence": "pending push of cloud/state/runs/2026-11-27/1330B_heartbeat.csv and this tick shard"
+}

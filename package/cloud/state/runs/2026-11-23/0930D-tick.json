@@ -1,0 +1,21 @@
+{
+  "role": "pam-2-lead D", "date_et": "2026-11-23", "label": "0930D",
+  "ts_utc": "2026-11-23T14:50:35Z",
+  "transport": {"fetched_sha_lead": "0dc9d3128db369febd2c8c6787d1cdf6fd762b52", "remote_after_fallback_fetch": "cee6d3dc7c31ab1b181996e3bbe5a5034f2c2600", "note": "remote moved mid-tick by other leads; fetch stayed SHA-matched to remote at each call"},
+  "clock": {"entries_allowed": true, "reason": "entry_window", "blackout": "open", "close_out_et": "1545", "entries_stop_et": "1600", "flatten_due": false, "hold_overnight": true},
+  "inline_scan": "FAILED - shared moomoo quote rate limiter: my opening turn issued 60 quote_cur_kline calls, 55 returned ret_code -11 'rate limit exceeded' and the 6 that landed were DAILY bars because I omitted ktype/autype (schema default ktype=2). Driver runs at 19/60 coverage exited 3 (MISSING BARS, NOT a clean tape).",
+  "inline_scan_fix": "daily-shape payloads deleted from /tmp/tool-outputs; pulls reissued as ktype=7 num=370 autype=1 in batches of 4-6 with 25-50s backoff; history_kline payloads tried once and rejected by the harvester (different key shape).",
+  "fallback": "pam-scan dispatched ONCE per procedure step 4; reported scanned=60 missing=0 signals=0, signal_bar=1795208400000 (2026-11-20 16:00 ET, modal bar; known first-tick-of-session case).",
+  "scan_shard": "cloud/state/runs/2026-11-23/0930D-scan.json",
+  "candidates_shard": "cloud/state/runs/2026-11-23/0930D-candidates.json",
+  "candidate_count": 0,
+  "rejects": "27 current_bar_is_not_an_EXE_sign; 33 no_setup_pattern_completed",
+  "lp_verify": "not run - no candidate names to verify; no book labels written",
+  "book": "FLAT on my own step-3 read: sim_trade_position_list acc_id=5830214 market=100 positions=[]; sim_trade_history_order_list both pages (1794787200000000..1795478400000000) 50 rows, every status terminal 4 or 5, latest create_time 1795206988000000 = 2026-11-20 15:36 ET; no live or resting order in my block or any other half.",
+  "gate": "not dispatched, candidate_count=0",
+  "executor": "not dispatched, no approved entry",
+  "reconcile": "not dispatched, no order was placed or amended this tick",
+  "report": "not dispatched, empty tick, heartbeat row folded by the next report stage",
+  "stage_errors_to_note": ["inline scan failed on rate limiter and was completed by the sanctioned pam-scan fallback; coverage was never short in the published shard"],
+  "risk_journal": "no new observation this tick (no sizing, no entry, no halt)"
+}

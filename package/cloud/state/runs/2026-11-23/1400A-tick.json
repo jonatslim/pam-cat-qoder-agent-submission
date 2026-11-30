@@ -1,0 +1,93 @@
+{
+  "kind": "tick",
+  "label": "1400A",
+  "half": "A",
+  "session_date_et": "2026-11-23",
+  "signal_bar": 1795460400,
+  "signal_bar_iso_et": "2026-11-23T14:00:00-05:00",
+  "tick_started_et": "2026-11-23T14:00:11-05:00",
+  "tick_finished_utc": "2026-11-23T19:05:30Z",
+  "transport": {
+    "fetched_sha": "bec02965688981b39719c0e0228f6b0043ff1659",
+    "remote_sha": "bec02965688981b39719c0e0228f6b0043ff1659",
+    "match": true
+  },
+  "clock": {
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "blackout_status": "open",
+    "blackout_entries_blocked": false,
+    "flatten_due": false,
+    "hold_overnight": true,
+    "entries_stop_et": "1600",
+    "close_out_et": "1545"
+  },
+  "scan": {
+    "mode": "inline (scripts/scan_slice.py), no pam-scan child",
+    "slice_file": "cloud/state/runs/2026-11-23/scan_slice_2026-11-23.csv",
+    "slice_size": 120,
+    "half_block_names": 60,
+    "names_scanned": 60,
+    "missing_bars": 0,
+    "signals": 1,
+    "rejected_names": 59,
+    "shard": "cloud/state/runs/2026-11-23/1400A-scan.json",
+    "candidates_file": "cloud/state/runs/2026-11-23/1400A-candidates.json"
+  },
+  "lp_verify": {
+    "command": "scripts/lp_verify.py --candidates 1400A-candidates.json --out 1400A-candidates-lp.json",
+    "strict": 0,
+    "loose": 1,
+    "candidates_in": 1,
+    "codes_with_series": ["US.NVDA"],
+    "bars_zero_frames": "none (daily and H1 both present; the only note is that the snapshot payload file holds no kline rows, which is expected)",
+    "deferred_not_gated": [{"symbol": "US.NVDA", "book": "loose", "why": "loose"}],
+    "verdict_NVDA": "no live unbreached high swing of daily/H1 intersects the signal bar or sits within 1 x ATR20",
+    "shard": "cloud/state/runs/2026-11-23/1400A-candidates-lp.json"
+  },
+  "candidate_detail": {
+    "symbol": "US.NVDA",
+    "setup_class": "FS-reversal",
+    "side": "short",
+    "entry": 164.16,
+    "zone": [163.59, 164.16],
+    "stop": 164.73,
+    "target": 163.15,
+    "qty": 152,
+    "risk": 86.64,
+    "scan_pass": true,
+    "book": "loose",
+    "lp_verified": false,
+    "disposition": "dropped before the gate: books_allowed=strict (pam_params.csv N113, Florence 2026-11-21), so a loose-only candidate never reaches gate_batch"
+  },
+  "gate": "not dispatched: lp_verify reported 0 strict candidates going to the gate; gate_max_candidates=5 applied to a strict-only list that was empty",
+  "executor": "not dispatched: no gated candidate",
+  "reconcile": "not dispatched: no order was placed or amended this tick, no stage reported a halt, flatten flag, unconfirmed readback or persistence failure; the three open names each keep their own pam-watch session, which owns their stops",
+  "report": "not dispatched, empty-gate tick, heartbeat row folded by the next report stage",
+  "book_at_tick": {
+    "flat": false,
+    "positions": [
+      {"symbol": "US.CRWD", "qty": -9, "cost": 205.54, "last": 204.75},
+      {"symbol": "US.TSLA", "qty": 7, "cost": 388.46, "last": 387.13},
+      {"symbol": "US.MRNA", "qty": -61, "cost": 211.083, "last": 211.59}
+    ],
+    "resting_orders": [],
+    "evidence": "sim_trade_position_list + sim_trade_history_order_list pages 1-2 (acc_id 5830214, market 100); page 2 has_more=false; every history row terminal (status 4 filled or 5 cancelled)",
+    "note": "MRNA is a half-B name; CRWD and TSLA are in block A. Lead A does not manage other halves' positions."
+  },
+  "relay_chain_AB": {
+    "command": "pam_relay.py tick --half B --chain AB",
+    "result": "RELAY SENT <QCA_SESSION_ID> HTTP 200 age_m=15",
+    "fired": "immediately after lp_verify returned, before the heartbeat, shard and push"
+  },
+  "heartbeat": {
+    "path": "cloud/state/runs/2026-11-23/1400A_heartbeat.csv",
+    "caveat": "tick_heartbeat.py appends its own template clause 'empty candidate file, flat book, nothing placed'. Both halves of that are wrong for this tick and are boilerplate, not evidence: the scan produced 1 candidate (dropped as loose by lp_verify) and the book holds CRWD/TSLA/MRNA. The accurate text is injected in the same reason field ahead of it."
+  },
+  "data_call_notes": {
+    "tool_names": "This session's registered broker tools are the hyphenated mcp__moomoo-mcp__* names. The bare names and the underscored mcp__moomoo_mcp__* spelling both return \"does not exist in this session's tool set\" (60 calls lost at 14:01 ET before the 2-call probe confirmed the working form). Contrary to the TOOL NAMES first rule, the bare form is NOT available here.",
+    "rate_limit": "quote_cur_kline returned ret_code -11 rate limit exceeded for 32 of 60 block-A names on the first burst; recovered by pulling the remainder in batches of ~15 with short waits. Final coverage 60/60, missing=0.",
+    "adjustment": "all pulls autype=1, M15 ktype=7 num=370, daily ktype=2 num=250 with no start, H1 ktype=9 num=370 start=2026-08-25"
+  },
+  "outcome": "no entry this tick"
+}

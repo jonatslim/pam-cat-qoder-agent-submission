@@ -1,0 +1,23 @@
+{
+  "produced_by": "pam-2-lead (parallel lead A, chain AB)",
+  "role": "correction",
+  "tick_label": "1300A",
+  "et_session_date": "2026-11-25",
+  "for": "pam-4-report / EOD fold: the 1300A heartbeat row carries a FALSE template clause; log a correction row in DECISION_LOG.csv from THIS file, because a heartbeat shard file cannot be amended after it is pushed",
+  "statement": "cloud/state/runs/2026-11-25/1300A_heartbeat.csv (row 2, pushed in commit bd82f4ef693bf17e4daf4b5e061392548659faad) ends with the tick_heartbeat.py template clause 'gate, executor and reconcile not dispatched (empty candidate file, flat book, nothing placed; the minute monitor owns stops)'. The 'flat book' part is FALSE for this tick.",
+  "truth": {
+    "why": "scripts/tick_heartbeat.py interpolates --rejects INSIDE a fixed template, so the trailing clause is boilerplate and not an observation (known defect, documented in agent memory 'heartbeat-boilerplate')",
+    "entry_window": "CLOSED - compliance.py --mode clock at 2026-11-25T13:00:19-05:00 returned entries_allowed=false reason=outside_entry_window, entries_stop_et=1300, close_out_et=1345, flatten_due=false, blackout status=open entries_blocked=false",
+    "scan": "not run (inline-tick step 1 CLOSED-window branch: no klines, no scan); no candidate file exists for 1300A",
+    "book": "NOT FLAT - own sim_trade reads on acc_id 5830214 market 100: NVDA long 11 cost 164.715 cur 145.67 pl -209.495; CRWD short 9 cost 205.54 cur 200.425 pl +46.035; TSLA long 7 cost 388.46 cur 371.46 pl -119.00",
+    "live_orders": "none - sim_trade_history_order_list newest 50 rows all status 4 FILLED / 5 CANCELLED (has_more=true, next_key 3305471) and none created today; zero executed orders on 2026-11-25",
+    "dispatches": "gate, executor, reconcile and report genuinely NOT dispatched (no candidate to gate, no approval sought, nothing placed or amended, no halt/flatten/persistence failure reported by any stage); the three carried positions each have their own pam-watch session owning its stop and the 1345 ET close-out",
+    "risk_state": "journal read-only tally of all 547 cloud/state/risk/*.json: daily_halt_latched=False x535, never true; no portfolio_halt or flatten_required field anywhere; exactly one same-day opening_nav 99303.696 (7 records), so no conflicting-baseline fail-closed is evidenced for 2026-11-25"
+  },
+  "attempted_and_refused": "I appended a correction row to 1300A_heartbeat.csv and ran the mounted transport. It returned verbatim: 'journal_reset=cloud/state/runs/2026-11-25/1300A_heartbeat.csv', 'NO_LOCAL_CHANGES HEAD=bd82f4ef693bf17e4daf4b5e061392548659faad remote_verified=bd82f4ef693bf17e4daf4b5e061392548659faad', 'STATUS CLEAN bd82f4ef693bf17e4daf4b5e061392548659faad'. The transport treated a post-push append to a runs shard as a journal reset, refused it, and the file is back to its committed 2 lines (git status clean). Nothing was fabricated, deleted or edited; the refusal is reported here verbatim and the correction travels as a NEW file instead.",
+  "no_order_placed": "none - this session holds no order tools",
+  "related_shards": [
+    "cloud/state/runs/2026-11-25/1300A-leadA-tick.json",
+    "cloud/state/runs/2026-11-25/1300A_heartbeat.csv"
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "role": "pam-2-lead",
+  "half": "A",
+  "chain": "AB",
+  "date": "2026-11-23",
+  "label": "1515A",
+  "tick_time_et": "2026-11-23 15:15 ET (label from wait_bar_close.py --half A)",
+  "verdict": "NO TRADE",
+  "summary": "15:15 ET bar evaluated with full 60/60 slice-A coverage. scan_slice found 20 setups (all pass=True) and rejected 40 names; lp_verify cut the strict-only shortlist to 0 of 20, so the gate was not dispatched (books_allowed=strict: deferred_not_gated names are never gated). Book is NOT flat, so this tick is not an unqualified empty tick.",
+  "clock": {
+    "source": "python3 scripts/compliance.py --mode clock (fetched clone, sha 8bc5cb58e7dbda92ef7eb01cf03a2f6936096c30 == remote)",
+    "entries_allowed": true,
+    "state": "entry_window",
+    "now_et": "15:15:15",
+    "close_out_nominal": "1545",
+    "flatten_due": false,
+    "hold_overnight": 1
+  },
+  "scan": {
+    "driver": "scripts/scan_slice.py --tick 1515A-scan --date 2026-11-23 --half A",
+    "signal_bar_epoch_ms": 1795464900000,
+    "signal_bar_et": "2026-11-23 15:15:00",
+    "coverage": "screened 60 of slice-A 60 names; not screened 418 of 478 orderable names; missing=0",
+    "signals": 20,
+    "rejected_names": 40,
+    "candidates": [
+      "MU FS-cont long 702.275 stop 697.98 target 714.24 qty 22 risk 94.60",
+      "AMD long 448.296 stop 444.5301 target 457.2299 qty 25 risk 94.25",
+      "GOOGL long 282.925 stop 282.21 target 284.15 qty 88 risk 63.36",
+      "PLTR long 157.67 stop 157.04 target 159.54 qty 153 risk 96.39",
+      "LLY long 1362.3003 stop 1360.74 target 1366.16 qty 18 risk 28.26",
+      "TXN long 288.4 stop 287.09 target 292.23 qty 74 risk 96.94",
+      "LRCX long 208.545 stop 207.28 target 211.96 qty 76 risk 96.52",
+      "GEV long 758.4145 stop 755.99 target 764.93 qty 32 risk 77.76",
+      "UNH FS-reversal long 334.77 stop 334.07 target 336.31 qty 74 risk 51.80",
+      "GS long 823.3025 stop 821.785 target 827.335 qty 30 risk 45.75",
+      "ADI long 374.4875 stop 372.56 target 379.86 qty 50 risk 96.50",
+      "KLAC long 143.6 stop 142.59 target 146.4 qty 96 risk 96.96",
+      "WDC long 298.095 stop 296.79 target 301.75 qty 74 risk 96.94",
+      "STX long 517.49 stop 515.01 target 524.22 qty 39 risk 96.72",
+      "LITE long 540.759 stop 537.108 target 551.432 qty 26 risk 94.95",
+      "COHR long 214.275 stop 213.1501 target 217.5099 qty 85 risk 96.04",
+      "CAT long 546.3551 stop 544.8201 target 550.4199 qty 45 risk 69.30",
+      "ANET long 178.6925 stop 178.04 target 180.31 qty 139 risk 91.74",
+      "NXPI long 253.9875 stop 252.455 target 258.565 qty 63 risk 96.70",
+      "MPWR long 1316.65 stop 1306.12 target 1344.18 qty 9 risk 94.77"
+    ],
+    "shards": [
+      "cloud/state/runs/2026-11-23/1515A-scan.json",
+      "cloud/state/runs/2026-11-23/1515A-candidates.json"
+    ]
+  },
+  "lp_verify": {
+    "command": "python3 scripts/lp_verify.py --candidates 1515A-candidates.json --params cloud/state/inputs/pam_params.csv --out 1515A-candidates-lp.json",
+    "result": "0 strict / 20 loose of 20; strict-only: 0 go to the gate, 20 dropped or deferred",
+    "file": "cloud/state/runs/2026-11-23/1515A-candidates-lp.json",
+    "tested_loose": [
+      "MU", "AMD", "GOOGL", "LLY", "TXN", "LRCX", "UNH", "ADI", "KLAC",
+      "LITE", "COHR", "CAT", "NXPI", "MPWR"
+    ],
+    "tested_loose_reason": "no live unbreached low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+    "data_gap": {
+      "names": ["PLTR", "GEV", "GS", "WDC", "STX", "ANET"],
+      "raw_error_verbatim": "{\"ret_code\":-12,\"ret_msg\":\"history quota exceeded\",\"error\":{\"code\":\"history_quota_exceeded\",\"message\":\"no quota for a new historical target\"}}",
+      "frames": "both daily (num 250, no start) and H1 (ktype 9, num 370, start 2026-08-25, end 2026-11-23)",
+      "lp_output": "daily bars=0 below the 60-bar floor: not tested; H1 bars=0 below the 60-bar floor: not tested",
+      "interpretation": "NOT a clean-tape result and NOT an inline-answer artefact: the pull itself was refused, so these six names are UNTESTED for strict confluence. lp_verify's hint about inline answers does not apply here. Quota resets at quota_day_reset_sgt=1700 (05:00 ET next session); nothing re-runnable this session.",
+      "rerun_policy": "lp_verify was NOT rerun: the 14 tested names arrived as complete files (150-179 KB each) and the 6 untested names have no payload to read, so a rerun could only reproduce the same numbers."
+    },
+    "n113_note": "books_allowed=strict decides the shortlist; no gate or executor rejection cites an absent HTF LP confluence this tick, so there is no classify-rule disagreement to record beyond the six data gaps above."
+  },
+  "gate": "not dispatched: strict-only shortlist empty (0 of 20), scripts/gate_batch.py never run this tick, so no plan, no raw broker payload set and no approval evidence exists for 1515A",
+  "executor": "not dispatched: no dispatch_ready",
+  "reconcile": "not dispatched: no order was sent or amended by this tick",
+  "report": "not dispatched, empty-strict tick, heartbeat row folded by the next report stage",
+  "book": {
+    "acc_id": 5830214,
+    "market": 100,
+    "source": "sim_trade_position_list + sim_trade_history_order_list (every page) read at this tick",
+    "flat": false,
+    "positions": [
+      "US.NVDA long 11 (filled 15:09:55 ET by a cat1500 order placed outside this tick, in the sibling lead's name)",
+      "US.TSLA long 7",
+      "US.CRWD short 9"
+    ],
+    "resting_orders": "none - history pages 1-2 all terminal (status 4/5, page 2 has_more=false)",
+    "note": "Positions is non-empty, so the empty-tick short path is reported honestly as an EMPTY-STRICT tick, not an unqualified empty tick; the standing pam-watch session owns the stops on these three names."
+  },
+  "chain_relay": {
+    "command": "python3 /data/workspace/pam_relay.py tick --half B --chain AB --tick-file /data/workspace/tick_prompt.txt",
+    "fired": "immediately after lp_verify returned, before heartbeat/shard/gate/push",
+    "output": "RELAY SENT <QCA_SESSION_ID> HTTP 200 age_m=15",
+    "retried": false
+  },
+  "data_call_notes": [
+    "TOOL-NAME DEVIATION: this session registers the moomoo tools as mcp__moomoo-mcp__quote_history_kline and the procedure's bare names are NOT callable here (bare-name calls do not exist in my tool list). All broker calls this tick used the registered mcp__moomoo-mcp__* names; same account (5830214 / market 100), same shapes.",
+    "M15 kline pull (ktype 7, num 370, autype 1): 29 of 60 names came back ret_code -11 rate limit exceeded (ADI,DELL,QCOM,V,JNJ,XOM,CRWD,KLAC,WDC,CSCO,STX,INTU,LITE,COHR,HD,CAT,KO,ABBV,CVX,BAC,ANET,NXPI,MA,TTWO,AMGN,MRK,MPWR,PG,VRT; UBER answer absent). Repaired with three 45-46 s backoff rounds of 10 names each -> final scanned=60 missing=0.",
+    "Daily pulls (ktype 2, num 250, autype 1, end 2026-11-23, no start): 14 ok, 6 refused with ret_code -12 history_quota_exceeded (PLTR,GEV,GS,WDC,STX,ANET).",
+    "H1 pulls (ktype 9, num 370, autype 1, start 2026-08-25, end 2026-11-23): the same 6 names refused with -12; the other 14 returned complete 150-179 KB payloads. Confirms ret_code -12 is per historical TARGET, not per call - the pool for new historical targets is exhausted for this session.",
+    "No candidate file was truncated by the -11 throttle: coverage line is scanned=60 missing=0.",
+    "History payload files are transient (/tmp/tool-outputs, 180 entries at this write); the durable evidence is the published scan/candidates/lp shards, which carry the numbers."
+  ],
+  "params_used": {
+    "source": "cloud/state/inputs/pam_params.csv (fetched sha 8bc5cb58)",
+    "books_allowed": "strict",
+    "gate_max_candidates": 5,
+    "lp_pool_size": 20,
+    "scan_slice_size": 120,
+    "scan_kline_num": 370,
+    "pipeline_leads": 2,
+    "pipeline_slots": 5,
+    "slot_pct_nav": 25,
+    "entry_order_type": "market",
+    "entry_max_drift_atr": 0.5,
+    "compliance_max_age_seconds": 480,
+    "exec_fast_path": 1,
+    "executor_budget_seconds": 240,
+    "quota_day_reset_sgt": 1700,
+    "hold_overnight": 1,
+    "capacity_hold_bars": 3,
+    "sim_account_id": 5830214,
+    "sim_market_id": 100
+  },
+  "heartbeat_boilerplate_caveat": "1515A_heartbeat.csv reason text is the script template and is FALSE for this tick in one respect: it prints 'scan signals 0 of 60 names' while scan_slice actually printed signals=20 (rejected_names=40). The true facts are carried verbatim in the rejects column (scan 20 signals / 40 rejected names; lp strict 0 of 20; 6 names untested on -12; book not flat). Do not read the template wording as evidence of a quiet tape; pam-4-report should keep the rejects column as the authoritative text.",
+  "shards_pushed": [
+    "cloud/state/runs/2026-11-23/1515A-scan.json",
+    "cloud/state/runs/2026-11-23/1515A-candidates.json",
+    "cloud/state/runs/2026-11-23/1515A-candidates-lp.json",
+    "cloud/state/runs/2026-11-23/1515A_heartbeat.csv",
+    "cloud/state/runs/2026-11-23/1515A-tick.json"
+  ]
+}

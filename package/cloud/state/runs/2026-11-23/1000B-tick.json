@@ -1,0 +1,35 @@
+{
+  "tick": "1000B",
+  "lead": "B",
+  "session_date_et": "2026-11-23",
+  "signal_bar_epoch": 1795446000000,
+  "signal_bar_et": "2026-11-23 10:00:00 ET",
+  "status": "PARTIAL_SCAN_INCOMPLETE",
+  "entry_window": "OPEN",
+  "clock_entries_allowed": true,
+  "coverage": {
+    "block_size": 60,
+    "names_scanned": 23,
+    "names_missing_bars": 37,
+    "cause": "rate_limited (shared login, 8 leads on one quota)"
+  },
+  "scan_result": {
+    "signals_found": 6,
+    "signals_rejected": 17,
+    "candidates": ["US.MCHP","US.IBM","US.BA","US.NOW","US.ETN","US.FCX"],
+    "candidate_setup_classes": ["DR","DR","DR","DR","UR","UR"]
+  },
+  "lp_verify": {
+    "strict": 0,
+    "loose": 6,
+    "gate_max_candidates": 2,
+    "books_allowed": "strict",
+    "result": "0 strict candidates - none reach the gate"
+  },
+  "gate": "not dispatched (0 strict candidates)",
+  "executor": "not dispatched",
+  "report": "not dispatched, empty tick (0 strict), heartbeat row pending",
+  "reconcile": "not dispatched, no order placed",
+  "book": "FLAT (positions empty, all history orders terminal)",
+  "notes": "Scan incomplete due to rate limit (23/60 names). Even the partial scan yielded 0 strict LP candidates under books_allowed=strict. The 37 unscreened names could theoretically yield strict candidates but the shared-login kline quota prevents recovery this tick. pam-scan fallback would face the same rate limit. Heartbeat refused due to missing bars - this is a partial data failure, not a clean empty scan."
+}

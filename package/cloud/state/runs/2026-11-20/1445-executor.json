@@ -1,0 +1,155 @@
+{
+ "tick_label": "1445",
+ "role": "pam-3-executor",
+ "session_date_et": "2026-11-20",
+ "acc_id": "5830214",
+ "market": 100,
+ "clone_sha_fetched": "094af821caa48d4cb6c165f049612596b2e798ca",
+ "book_at_entry_time_et": "1452",
+ "entry_order_type": "market",
+ "gate_prescreen": {
+  "handoff": "cloud/state/runs/2026-11-20/1445-handoff.json",
+  "captured_at": "2026-11-20T19:49:41.802301+00:00",
+  "valid_until": "2026-11-20T19:57:41.802301+00:00",
+  "tickers": [
+   "US.MSFT",
+   "US.INTC",
+   "US.NXPI"
+  ],
+  "sizes_advisory": {
+   "US.MSFT": 48,
+   "US.INTC": 199,
+   "US.NXPI": 51
+  },
+  "used_as_authority": false
+ },
+ "executor_entry": {
+  "produced_by": "scripts/gate_batch.py --phase plan/decide (own evidence round, attempt 1)",
+  "plan": "cloud/state/runs/2026-11-20/exec-1445-plan.json",
+  "plan_sha256": "4a3d06a4fbadb2472f547789b72c732d38ea8200ce521681b92e600679aa4625",
+  "captured_at": "2026-11-20T19:52:33.851984+00:00",
+  "history_start": "2026-11-19T18:52:33.851984+00:00",
+  "exec_guard": "/data/out/2026-11-20/exec-1445.guard.json",
+  "exec_guard_started_at": "2026-11-20T19:52:33.851756+00:00",
+  "executor_budget_seconds": 240,
+  "decide_exit_code": 0,
+  "valid_until": "2026-11-20T20:00:33.851984+00:00",
+  "compliance_max_age_seconds": 480,
+  "candidates_pass": 3,
+  "dispatch_ready": true,
+  "sized_quantity_authority": "decide approved_order (fresh NAV 99865.563)",
+  "sized_quantities": {
+   "US.MSFT": 71,
+   "US.INTC": 326,
+   "US.NXPI": 67
+  },
+  "observation_persisted": true,
+  "observation_note": "decide published the risk journal and the exact snapshot in-process (rule 15 collect/publish/refetch/check), then re-checked --mode entry on the refetched bytes"
+ },
+ "nav_pre_entry": "99865.563",
+ "nav_post_entry": "99971.135",
+ "mv_post_entry": "33540.235",
+ "balance_post_entry": "66430.9",
+ "results": {
+  "US.MSFT": {
+   "verified": false,
+   "placed": false,
+   "order_id": null,
+   "fill_price": null,
+   "fill_qty": 0,
+   "book": "strict",
+   "lp_verified": true,
+   "refusal_code": "-5",
+   "ret_msg_verbatim": "backend business error",
+   "error_code_verbatim": "backend_biz_error",
+   "approved_order": "US.MSFT long x71 order_type 3 (market) reference_price 486.91 order_trade_time_type 1",
+   "entry_basis": {
+    "mode": "market",
+    "planned_entry": "487.6005",
+    "reference_price": "486.91",
+    "estimated_fill": "487.97"
+   },
+   "send_no": 1,
+   "note": "Market entry carried no price and an integer approved size, so per the -5 rule only the name or the size could cause it; not re-sent and not resized (no silent resizing after PASS). Post-send readback: no MSFT row in positions, no MSFT row in history -> nothing reached the book, so no unprotected remainder.",
+   "log_class": "broker_untradeable_or_size_reject (rule_ref pending probe; NOT a strategy reject)",
+   "watch_started": null
+  },
+  "US.INTC": {
+   "verified": true,
+   "placed": true,
+   "order_id": "3306610",
+   "fill_price": "52.861",
+   "fill_qty": 326,
+   "status": 4,
+   "book": "strict",
+   "lp_verified": true,
+   "entry_basis": {
+    "mode": "market",
+    "planned_entry": "52.6913",
+    "reference_price": "52.57",
+    "estimated_fill": "52.76"
+   },
+   "slippage_vs_reference": "+0.291 (+0.554%)",
+   "approval_to_order_seconds": "~30 (verdict 19:55:4x -> send 19:56:1x UTC approx; measured within the same minute, inside valid_until 20:00:33)",
+   "target_order_id": null,
+   "note": "no target leg placed - the pam-watch session is the only exit for stop and target (Florence 2026-11-20)",
+   "protection": {
+    "open_qty": 326,
+    "direction": "long",
+    "stop_trigger": "52.2826",
+    "target_price": "53.4776",
+    "stop_mechanism": "watch_session",
+    "target_order_id": null,
+    "sibling_cancelled": null,
+    "record": "cloud/state/protection/US_INTC.json (PUSHED 2438769af1af59f4bc38a53619ea0eeb6f9e27f3)",
+    "handed_off_at_et": "14:57",
+    "verified": true,
+    "book_after": "positions: INTC qty 326 qty_avbl 326 buy_avg 52.861; NXPI qty 67; no other open qty"
+   },
+   "watch_started": "WATCH STARTED <QCA_SESSION_ID> first message HTTP 200"
+  },
+  "US.NXPI": {
+   "verified": true,
+   "placed": true,
+   "order_id": "3306612",
+   "fill_price": "241.791",
+   "fill_qty": 67,
+   "status": 4,
+   "book": "strict",
+   "lp_verified": true,
+   "entry_basis": {
+    "mode": "market",
+    "planned_entry": "241.78",
+    "reference_price": "241.62",
+    "estimated_fill": "242.09"
+   },
+   "slippage_vs_reference": "+0.171 (+0.071%)",
+   "approval_to_order_seconds": "within valid_until 20:00:33; >30 s after the verdict because the serial MSFT send/refusal and INTC readback came first (documented, not retried against a fresh batch: the 240 s exec budget had expired, so a second evidence round would exit 4 and buy nothing)",
+   "target_order_id": null,
+   "protection": {
+    "open_qty": 67,
+    "direction": "long",
+    "stop_trigger": "240.46",
+    "target_price": "244.82",
+    "stop_mechanism": "watch_session",
+    "target_order_id": null,
+    "sibling_cancelled": null,
+    "record": "cloud/state/protection/US_NXPI.json (PUSHED 2438769af1af59f4bc38a53619ea0eeb6f9e27f3)",
+    "handed_off_at_et": "14:57",
+    "verified": true,
+    "book_after": "positions: NXPI qty 67 qty_avbl 67 buy_avg 241.791; INTC qty 326; no other open qty"
+   },
+   "watch_started": "WATCH STARTED <QCA_SESSION_ID> first message HTTP 200"
+  }
+ },
+ "post_entry_snapshot_unavailable": "the post-entry cash/positions/history read (NAV 99971.135, INTC 326, NXPI 67, both fills status 4) is recorded here, but a second full publish/refetch/check round could not be started after the 240 s exec budget expired (exit 4 is FINAL); the two pam-watch sessions take the next fresh risk observation on their own full cycles",
+ "event_blackout": "exec-1445 decide verdict carried NO blackout block (N113: clone compliance.py predates aa664a3, so its silence is not evidence that a window is open). Checked the mounted /data/workspace/event_blackout.csv directly: it holds no row dated 2026-11-20 at any star level, so no star>=3 +/-15 min window covers the 14:52 ET dispatch or the 14:55-14:57 ET sends. No §0.3 rule 1 breach.",
+ "flat_book_check": "pre-entry book proven flat: all positions qty 0, all history rows terminal (status 4/5), has_more false; --held omitted",
+ "friction_estimate": "market-order price of the fill measured against reference_price only: INTC +0.554%, NXPI +0.071%; broker fees not reported by the API (not verified)",
+ "decision_log_note": "DECISION_LOG.csv not written by this role per dispatch instruction; rows belong to the reporter",
+ "log_rows_intended": [
+  "US.MSFT: verdict=REJECT refusal_code=-5 ret_msg='backend business error' size blank order_id blank",
+  "US.INTC: verdict=ENTRY_FILL order_id 3306610 size 326 fill 52.861 book strict",
+  "US.NXPI: verdict=ENTRY_FILL order_id 3306612 size 67 fill 241.791 book strict"
+ ]
+}

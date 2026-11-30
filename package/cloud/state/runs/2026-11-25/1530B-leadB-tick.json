@@ -1,0 +1,62 @@
+{
+  "role": "pam-2-lead",
+  "half": "B",
+  "label": "1530B",
+  "session_date_et": "2026-11-25",
+  "ts_utc": "2026-11-25T20:31:37Z",
+  "transport": {
+    "script_sha256": "161b56be5fee6fdf359d88fba99675380f970a43a26fc31a21893f93b4437c05",
+    "fetched_sha": "7ac12694a3a3b0e0c544a66c70cf53e67644dc29",
+    "remote_sha": "7ac12694a3a3b0e0c544a66c70cf53e67644dc29",
+    "mode": "ff",
+    "source": "mount",
+    "note": "FETCHED SHA = remote SHA (tip moved from b82877f4 to 7ac12694 since the 1515B tick; upstream change, not a reset)"
+  },
+  "clock": {
+    "command": "python3 scripts/compliance.py --mode clock",
+    "now_et": "2026-11-25T15:30:57-05:00",
+    "session_date_et": "2026-11-25",
+    "entries_allowed": false,
+    "reason": "outside_entry_window",
+    "entries_stop_et": "1300",
+    "close_out_et": "1345",
+    "flatten_due": true,
+    "blackout_status": "open",
+    "blackout_entries_blocked": false,
+    "blackout_note": "25Nov special session (day before Thanksgiving): entry cutoff 13:00 ET, close-out 13:45 ET; hold_overnight=1 does NOT apply to special sessions, so entries stay blocked for the remainder of the day"
+  },
+  "tick_path": "closed-entry-window short path (procedure step 1): no kline calls, no scan, no lp_verify, no gate, no executor",
+  "label_source": "python3 scripts/wait_bar_close.py --half B printed 'NOWAIT the latest bar closed more than 30 s ago' then 'LABEL 1530B'",
+  "prior_bar_check": "no 1530 artefact of any lead existed in the clone before this tick; latest B artefact was 1515B",
+  "scan": "not run (clock blocks entries for the remainder of this session)",
+  "gate": "not dispatched",
+  "executor": "not dispatched",
+  "signal_bar_epoch": 1795638600,
+  "signal_bar_epoch_check": "date -u -d '2026-11-25 20:30:00' +%s = 1795638600; same convention as 1515B (1795637700)",
+  "slice": {
+    "file": "cloud/state/runs/2026-11-25/scan_slice_2026-11-25.csv",
+    "rows": 120,
+    "names_in_my_block": 60,
+    "block_source": "not re-pulled this tick: --print-names was only needed for the kline batch, and the clock blocks the scan"
+  },
+  "book": {
+    "acc_id": "5830214",
+    "market": 100,
+    "evidence": "fresh ~15:30 ET read by this lead: sim_trade_position_list + sim_trade_cash_info + sim_trade_history_order_list (page_size 50, newest page, all rows inspected)",
+    "cash_info": {"total_asset": "99450.605", "balance": "99450.605", "mv": "0", "hold": "0", "unrealized_profit": null, "max_power_long": "198901.21"},
+    "positions": [
+      {"symbol": "TSLA", "qty": "0", "mv": "0"},
+      {"symbol": "NVDA", "qty": "0", "mv": "0"},
+      {"symbol": "CRWD", "qty": "0", "mv": "0"}
+    ],
+    "flat": true,
+    "resting_orders": "none - every row on the newest history page is terminal (status 4 filled or 5 cancelled); no status 1/2/3; nothing new placed since the 1515B tick",
+    "close_out": "complete and unchanged - CRWD 3313026 x9, TSLA 3313032 x7, NVDA 3313044 x11, all status 4 at the 13:45 ET close_out"
+  },
+  "risk_journal": "no entry/gate batch this tick, so no new observation produced; nothing to record",
+  "flatten_due_handling": "flatten_due=true from the clock, but the close-out is re-confirmed complete with no residual quantity and no resting order, so no risk-reducing close remains; the regular session already closed early at 13:00 ET",
+  "reconcile": "not dispatched - no order placed or amended by this tick, all legs terminal, book flat on fresh evidence",
+  "report": "not dispatched, empty tick, heartbeat row folded by the next report stage",
+  "params_note": "unchanged at 7ac12694: books_allowed=strict, scan_slice_size=120, lp_pool_size=12, gate_max_candidates=5, pipeline_slots=5, slot_pct_nav=25, entry_order_type=market, entry_max_drift_atr=0.5, exec_fast_path=1, compliance_max_age_seconds=480, hold_overnight=1. Mounted copy still differs; clone used per ground rule 1/5.",
+  "outcome": "no signal, no entry, book flat, session entries closed for the remainder of 2026-11-25"
+}

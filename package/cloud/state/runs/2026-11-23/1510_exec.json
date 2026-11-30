@@ -1,0 +1,107 @@
+{
+ "tick": "cat1500",
+ "role": "cat-3-executor",
+ "lane": "CAT-catalyst",
+ "params": "/tmp/cat/cat_params.csv",
+ "risk_per_trade_usd": 250,
+ "symbol": "US.NVDA",
+ "session_id": "<QCA_SESSION_ID>",
+ "et_date": "2026-11-23",
+ "path": "fast",
+ "fast_precheck": {
+  "command": "scripts/exec_fast.py --handoff cat1500-handoff.json --plan cat1500-plan.json --symbol US.NVDA --label cat1500-NVDA --position-qty 0 --resting-orders 0 --ref-price 164.75 --max-qty 484 --params /tmp/cat/cat_params.csv",
+  "verdict": "PLACE",
+  "drift": 1.31,
+  "collar_atr20": 7.8094,
+  "approved_valid_until": "2026-11-23T20:15:00.944570+00:00"
+ },
+ "gate_prescreen": {
+  "verdict": "PASS",
+  "valid_until": "2026-11-23T20:15:00.944570+00:00",
+  "tickers": [
+   "US.NVDA"
+  ],
+  "refused": [
+   {
+    "class": "strategy",
+    "rule_ref": "R6",
+    "symbol": "US.CRWD"
+   }
+  ],
+  "book": "strict",
+  "lp_verified": null,
+  "snapshot_sha256": "c307bedafbc21b51e21810e940d91546127e14c3531caefc546865d733f0745f"
+ },
+ "order": {
+  "order_id": "3309536",
+  "account_id": "5830214",
+  "market": 100,
+  "symbol": "US.NVDA",
+  "side": "buy",
+  "direction": "long",
+  "qty": "11",
+  "order_type": 3,
+  "order_trade_time_type": 1,
+  "price": null,
+  "text": "PAM cat1500-NVDA fast-NVDA market entry long x11",
+  "placed_at_utc_approx": "2026-11-23T20:10Z"
+ },
+ "entry_basis": {
+  "mode": "market",
+  "planned_entry": "166.06",
+  "reference_price": "164.48",
+  "estimated_fill": "164.48"
+ },
+ "fill": {
+  "order_id": "3309536",
+  "cum_qty": "11",
+  "avg_fill_price": "164.715",
+  "slip_vs_reference": 0.235,
+  "position_after": "NVDA qty 11 @ cost 164.715, pstn_id 726136"
+ },
+ "protection": {
+  "open_qty": 11,
+  "direction": "long",
+  "stop_trigger": "142.63",
+  "stop_mechanism": "watch_session",
+  "target_price": "212.92",
+  "target_order_id": null,
+  "sibling_cancelled": null,
+  "canonical_record": "cloud/state/protection/US_NVDA.json",
+  "watch_start_line": "WATCH STARTED <QCA_SESSION_ID> first message HTTP 200",
+  "verified": true,
+  "book_after": "NVDA qty 11 @ cost 164.715 (pstn_id 726136); CRWD -9; TSLA +7; NAV total_asset 99630.443"
+ },
+ "recheck": {
+  "path": "full independent decide (gate_batch --phase decide, attempt 1)",
+  "plan_captured_at": "2026-11-23T20:11:18.070592+00:00",
+  "verdict": "recheck_disagreement",
+  "action": "no_entry",
+  "exit_code": 2,
+  "reason_codes": [
+   "evidence_unavailable",
+   "risk-observation-not-persisted-remote"
+  ],
+  "errors_verbatim": [
+   "order history is unreadable, so the quota walk cannot reserve slots: order history pagination incomplete",
+   "US.NVDA: no risk observation was derived, so nothing was published for it and it cannot be approved"
+  ],
+  "cause": "my own transcription of the sim_trade_history_order_list answer nested `pagination` inside `data` instead of at the root, so the script saw incomplete pagination; the broker answer itself was complete (has_more=false)",
+  "payload_fix": "exit 3 rewrite of 05_quote_order_book.json (dropped closers); that rewrite was clean, no attempt spent",
+  "disagrees_with_fast_path": "fast verdict PLACE and order 3309536 stand; per FAST PATH F4 the recheck is a flag only - nothing cancelled, reduced, closed or retried",
+  "watcher_owner": "pam-watch session <QCA_SESSION_ID>"
+ },
+ "post_entry_book": {
+  "cash_info_total_asset": "99630.443",
+  "balance": "94014.61",
+  "pending_orders": 0,
+  "nvda_order_status": "4 filled cum 11 avg 164.715",
+  "read_at": "2026-11-23T20:11Z recheck batch"
+ },
+ "decision_log_fragment": "cloud/state/runs/2026-11-23/1515_executor.csv",
+ "recheck_reject_already_logged": "cloud/state/runs/2026-11-23/exec-cat1500-NVDA-gate.csv (written by decide at 20:14:24Z)",
+ "push": {
+  "protection": "PUSHED fbf0f36c3d4973719def046206c197f5ea38a011",
+  "recheck_observation_snapshot": "PUSHED 8bc5cb58e7dbda92ef7eb01cf03a2f6936096c30 (nvda-a5-snapshot.json by decide)"
+ }
+}

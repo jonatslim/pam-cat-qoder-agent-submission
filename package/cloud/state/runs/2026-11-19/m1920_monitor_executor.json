@@ -1,0 +1,100 @@
+{
+ "account_id": "5830214",
+ "account_scope": "acc_id 5830214 market 100 only; sim_trade_* family only; 5809095 untouched; no account_* call",
+ "role": "pam-3-executor",
+ "mode": "MONITOR",
+ "tick_label": "mon1920",
+ "et_time": "2026-11-19T14:20:51",
+ "monitor": "CLEAN",
+ "open": 0,
+ "resting": 0,
+ "clock": {
+  "entries_allowed": true,
+  "entries_stop_et": "1530",
+  "close_out_et": "1545",
+  "flatten_due": false,
+  "reason": "entry_window",
+  "session_date_et": "2026-11-19"
+ },
+ "blackout": {
+  "status": "open",
+  "entries_blocked": false,
+  "events": [],
+  "min_stars": 3,
+  "window_minutes": 15,
+  "note": "carried from --mode clock 14:16:53 ET and shown in the compliance verdict's own blackout block"
+ },
+ "book_state": {
+  "positions": [],
+  "open_positions": 0,
+  "pending_orders": 0,
+  "resting_orders": 0,
+  "nav": "100041.536",
+  "balance": "100041.536",
+  "mv": "0",
+  "hold": "0",
+  "history_pages": 1,
+  "history_rows": 20,
+  "has_more": false,
+  "all_terminal": true,
+  "filled": 4,
+  "cancelled": 16,
+  "fills_today": 0,
+  "newest_row": "3301097 DOC probe status 5 cum_qty 0 (created 19:06Z, cancelled, no fill)",
+  "reads": "sim_trade_cash_info / sim_trade_position_list / sim_trade_history_order_list(time_begin=1794614400000000=2026-11-14T00:00:00Z, time_end=1795119900000000, page_size=50) all acc_id 5830214 market 100, one batch, unfiltered, no reordering"
+ },
+ "drawdown": {
+  "daily_halted": false,
+  "daily_loss_fraction": "0",
+  "portfolio_halted": false,
+  "portfolio_drawdown_fraction": "0",
+  "opening_nav": "100041.536",
+  "portfolio_peak_nav": "100041.536",
+  "flatten_required": false,
+  "liquidity_alert": false,
+  "observation_persisted": true,
+  "observation_sha256": "5c0fec5062621df6a78eef57741713a8687fc9ed93659c94cf4c216baa537fa2",
+  "entry_allowed": true
+ },
+ "quota": {
+  "close_order_slots": 196,
+  "executed_orders_lookback": 4,
+  "quota_basis": "unique filled order IDs in conservative rolling lookback",
+  "note": "no close or target was needed, so no slot was spent"
+ },
+ "protection": {
+  "required": false,
+  "open_qty": 0,
+  "stop_trigger": null,
+  "stop_mechanism": "none",
+  "target_order_id": null,
+  "sibling_cancelled": null,
+  "book_after": "sim_trade_position_list data.positions = [] ; history has no status in (1,2,3) ; pending_orders 0",
+  "verified": true,
+  "scan": "89 executor shards across cloud/state/runs scanned programmatically for any block carrying stop_trigger or open_qty: 0 with nonzero open_qty, so no position was handed off unmanaged"
+ },
+ "actions": {
+  "orders_placed": 0,
+  "orders_cancelled": 0,
+  "orders_submitted": false,
+  "notes": "MONITOR never enters and never places a target leg; flat book left flat and nothing was quoted, protected or closed. pam-monitor owns the next tick."
+ },
+ "evidence": {
+  "attempt": 2,
+  "attempts_used": "2 of 3 for this decision",
+  "captured_at": "2026-11-19T19:20:12+00:00",
+  "valid_until": "2026-11-19T19:21:12+00:00",
+  "snapshot": "/data/out/cloud/state/runs/2026-11-19/mon1920-book-snapshot.json",
+  "snapshot_sha256": "318a90271358dde37f2295856c17966aff3ad2c3f4622bcfa3f0fa31faebcc58",
+  "risk_record_path": "/data/out/cloud/state/risk/risk-5c0fec5062621df6a78eef57741713a8687fc9ed93659c94cf4c216baa537fa2.json",
+  "published": "PUSHED 554598d1a5147e18974cd9e23866f3a4b81427b4 (risk journal + exact snapshot)",
+  "refetched": "FETCHED 554598d = remote 554598d; clone contained this observation and its raw snapshot",
+  "final_check": "--mode book on the SAME snapshot from the refetched clone, exit 0 pass=true observation_persisted=true",
+  "attempt_1_infrastructure": "mon1919 batch (captured_at 19:18:01Z) returned reject_reasons=[incomplete_or_invalid_evidence: stale or future broker snapshot] at scripts/compliance.py:347-350 because the check ran 60.7s after the oldest read - a clock miss, not a risk trip; no broker state changed and no order was placed. Not counted as a strategy reject.",
+  "snapshot_file_sha256_bytes": "1dc45deb2575a8ca56bae7627c82f636d6a47fbcc4b5e99a5072f78253122e44",
+  "correction": "transposed one character in snapshot_sha256 in commit 1dd9060; repatched verbatim from the immutable risk record risk-5c0fec50..., not retyped. File-bytes sha256 differs from the script content hash by design and both are now stated.",
+  "risk_record_sha256_prefix_verified": true
+ },
+ "transport": "mounted /data/workspace/pam_state.sh",
+ "decision_log_fragment": "cloud/state/runs/2026-11-19/m1920_monitor.csv"
+}

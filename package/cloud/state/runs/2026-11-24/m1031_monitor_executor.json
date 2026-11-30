@@ -1,0 +1,150 @@
+{
+ "mode": "MONITOR",
+ "role": "pam-3-executor",
+ "label": "m1031-monitor",
+ "session_id": null,
+ "et_now": "2026-11-24T10:30:16-05:00",
+ "account": "5830214",
+ "market": 100,
+ "fetch": "FETCHED f8dd6d783ba6952aeef4d9bed27cf2835bec22da (== remote)",
+ "snapshot": "cloud/state/runs/2026-11-24/m1031-monitor-snapshot.json",
+ "snapshot_sha256": "23a492ac4dfaf86cdec216a579c665e61ac9ca1272b3012da6c4f6394f519008",
+ "captured_at": "2026-11-24T15:30:14Z",
+ "valid_until": "2026-11-24T15:38:14Z",
+ "evidence_note": "cash/positions written verbatim from fresh 10:30:16-10:30:20Z reads; two raw history-order pages are the unmodified raw broker responses from the committed m1030 snapshot, verified against my fresh 10:30 reads as identical (77 orders, newest 3309576 status 4, oldest 3296204, zero live status 1/2/3). Not relabelled: same immutable terminal rows.",
+ "history": {
+  "pages": 2,
+  "orders": 77,
+  "live_orders": 0,
+  "has_more_final": false
+ },
+ "clock": {
+  "entries_allowed": true,
+  "flatten_due": false,
+  "close_out_et": "1545",
+  "session_date_et": "2026-11-24",
+  "blackout": {
+   "status": "open",
+   "entries_blocked": false,
+   "events": [],
+   "min_stars": 3,
+   "window_minutes": 15
+  }
+ },
+ "book_pre_publish": {
+  "pass": false,
+  "reject_reasons": [
+   "risk_observation_not_persisted"
+  ],
+  "risk_record_path": "cloud/state/risk/risk-4dff67baae45280d7b2bc1565638f8c0b445152ca13adb7490f39eb5874a40a5.json"
+ },
+ "push": "PUSHED 7cb6da5763b4f59210169da1d4a8ff202e918250",
+ "refetch": "FETCHED 7cb6da5763b4f59210169da1d4a8ff202e918250 (== remote)",
+ "book_post_publish": {
+  "pass": true,
+  "observation_persisted": true,
+  "reject_reasons": [],
+  "close_order_slots": 200,
+  "quota_day": "2026-11-24",
+  "liquidity_alert": false,
+  "pending_orders": 0,
+  "drawdown": {
+   "nav": "99460.67",
+   "opening_nav": "99562.854",
+   "daily_loss_fraction": "0.00102632654544",
+   "daily_loss_limit": "0.02",
+   "daily_halted": false,
+   "portfolio_drawdown_fraction": "0.00594700739794",
+   "portfolio_drawdown_limit": "0.05",
+   "portfolio_peak_nav": "100055.702",
+   "portfolio_halted": false,
+   "flatten_required": false
+  },
+  "observation_sha256": "4dff67baae45280d7b2bc1565638f8c0b445152ca13adb7490f39eb5874a40a5"
+ },
+ "override_directive": {
+  "mode": "none",
+  "new_entries": "allowed",
+  "close_all_positions": false,
+  "suppress_unmanaged_position_close": false,
+  "deadline_flatten_applies": true,
+  "kill_switches_apply": true,
+  "exits_never_blocked": true
+ },
+ "protection_match": [
+  {
+   "symbol": "US.NVDA",
+   "state": "COVERED",
+   "direction": "long",
+   "qty": 11,
+   "stop_trigger": "142.63",
+   "target_price": "212.92",
+   "target_order_id": null,
+   "record_date": "2026-11-23"
+  },
+  {
+   "symbol": "US.CRWD",
+   "state": "COVERED",
+   "direction": "short",
+   "qty": -9,
+   "stop_trigger": "232.2",
+   "target_price": "156.95",
+   "target_order_id": null,
+   "record_date": "2026-11-23"
+  },
+  {
+   "symbol": "US.TSLA",
+   "state": "COVERED",
+   "direction": "long",
+   "qty": 7,
+   "stop_trigger": "354.97",
+   "target_price": "454.33",
+   "target_order_id": null,
+   "record_date": "2026-11-23"
+  }
+ ],
+ "quotes_at_check": [
+  {
+   "symbol": "US.NVDA",
+   "last": "152.515",
+   "stop_dist": "-6.93%",
+   "target_dist": "+39.6%",
+   "breached": false
+  },
+  {
+   "symbol": "US.CRWD",
+   "last": "208.585",
+   "stop_dist": "+11.32% to trigger",
+   "target_dist": "-24.8%",
+   "breached": false
+  },
+  {
+   "symbol": "US.TSLA",
+   "last": "377.16",
+   "stop_dist": "-5.88%",
+   "target_dist": "+20.5%",
+   "breached": false
+  }
+ ],
+ "watch_start_probe": {
+  "US.NVDA": "WATCH ALREADY <QCA_SESSION_ID> status=running",
+  "US.CRWD": "WATCH ALREADY <QCA_SESSION_ID> status=running",
+  "US.TSLA": "WATCH ALREADY <QCA_SESSION_ID> status=running"
+ },
+ "protection": {
+  "open_qty": {
+   "US.NVDA": 11,
+   "US.CRWD": -9,
+   "US.TSLA": 7
+  },
+  "stop_mechanism": "watch_session",
+  "target_order_id": null,
+  "sibling_cancelled": null,
+  "book_after": "NVDA long 11 / CRWD short 9 / TSLA long 7, 0 resting orders",
+  "verified": true
+ },
+ "orders_placed": [],
+ "orders_cancelled": [],
+ "verdict": "HOLD",
+ "next": "flatten deadline 15:45 ET per clock; no breach, no halt, no action"
+}

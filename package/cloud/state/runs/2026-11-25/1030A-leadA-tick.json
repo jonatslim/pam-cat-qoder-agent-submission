@@ -1,0 +1,90 @@
+{
+  "role": "pam-2-lead",
+  "half": "A",
+  "tick_label": "1030A",
+  "et_session_date": "2026-11-25",
+  "produced_at_utc": "2026-11-25T15:38:30Z",
+  "transport": {
+    "fetch_1": "FETCHED 5b66099288a73190579d47d2cec2af531bc4ed98 remote=5b66099288a73190579d47d2cec2af531bc4ed98 mode=ff",
+    "risk_publish": "PUSHED 5294c9c240f6472eacb9335812e4a48bc7567022",
+    "fetch_2": "FETCHED 5294c9c240f6472eacb9335812e4a48bc7567022 remote=5294c9c240f6472eacb9335812e4a48bc7567022 mode=tip",
+    "params_note": "mounted /data/workspace/pam_params.csv DIFFERS from the fetched clone copy; the clone (remote SHA) was used as authoritative"
+  },
+  "clock": {
+    "now_et": "2026-11-25T10:30:13-05:00",
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "entries_stop_et": "1300",
+    "close_out_et": "1345",
+    "flatten_due": false,
+    "blackout": "status=open, events=[], entries_blocked=false",
+    "special_session": "2026-11-25 is an early-flatten session (13:00 entries stop, 13:45 close out); hold_overnight=1 does not apply today"
+  },
+  "scan": {
+    "shard": "cloud/state/runs/2026-11-25/1030A-scan.json",
+    "signal_bar_time_key_ms": 1795620600000,
+    "signal_bar_et": "2026-11-25 10:30:00 ET",
+    "label_match": "signal bar matches label 1030A (no stale-payload rescan)",
+    "coverage": "screened 60 / not screened 418 of 478 orderable names",
+    "names_scanned": 60,
+    "missing_bars": 0,
+    "candidate_count": 4,
+    "candidates": ["US.JPM", "US.NFLX", "US.APP", "US.CVX"],
+    "candidate_classes": {"US.JPM": "FS-continuation short", "US.NFLX": "FS-continuation short", "US.APP": "FS-continuation short", "US.CVX": "UR short"},
+    "rejected_names": 56,
+    "rate_limit": "30 of 60 quote_cur_kline calls returned ret_code=-11 rate limit exceeded on the first turn; repaired in 3 rounds of 10 names with 35-40 s backoff, all 60 covered before scan_slice (scan reported missing=0)"
+  },
+  "lp_verify": {
+    "shard": "cloud/state/runs/2026-11-25/1030A-candidates-lp.json",
+    "strict": 0,
+    "loose": 4,
+    "of": 4,
+    "frames": "all 8 HTF pulls (daily ktype 2 num 250 + H1 ktype 9 num 370 via quote_cur_kline) returned data; no bars=0, so the 4 drops are genuine loose labels, not data gaps",
+    "reason": "no live unbreached high swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+    "books_allowed": "strict",
+    "consequence": "0 strict candidates -> no gate, no executor (deferred_not_gated holds the 4 loose names, never gated)"
+  },
+  "book": {
+    "flat": false,
+    "snapshot": "cloud/state/runs/2026-11-25/1030A-book-snapshot.json",
+    "captured_at": "2026-11-25T15:36:18+00:00",
+    "nav_usd": "99390.276",
+    "balance_usd": "94169.112",
+    "open_positions": 3,
+    "positions": [
+      {"symbol": "US.NVDA", "qty": 11, "cost": "164.715", "cur": "144.15", "mv": "1585.65", "entry_order": "3309536 PAM cat1500-NVDA 2026-11-23"},
+      {"symbol": "US.CRWD", "qty": -9, "cost": "205.54", "cur": "198.41", "mv": "-1785.69", "entry_order": "3309394 PAM cat1300-CRWD 2026-11-23"},
+      {"symbol": "US.TSLA", "qty": 7, "cost": "388.46", "cur": "366.305", "mv": "2564.135", "entry_order": "3309393 PAM cat1300-TSLA 2026-11-23"}
+    ],
+    "open_notional_usd": 5935.0,
+    "pending_orders": 0,
+    "history_pages": 1,
+    "history_note": "all rows in the 24 h window terminal (status 4); no resting leg for any held name - the sim API cannot rest a stop order, the per-position pam-watch sessions are the stop watchers"
+  },
+  "compliance_book": {
+    "mode": "book",
+    "pass": false,
+    "reject_reasons": ["risk_state_unavailable: conflicting persisted opening NAV"],
+    "nav": "99390.276",
+    "close_order_slots": 200,
+    "valid_until": "2026-11-25T15:44:18+00:00",
+    "risk_record": "cloud/state/risk/risk-82b86037fba069abbef2d29264a80171ecac6981c56783d5bb0e09dd07e2a5e8.json",
+    "snapshot_sha256": "463416fab18133b1c3a4cadcc357f6b43639c532ab8a1efa78ab2903559ccaf9",
+    "same_day_baselines_after_publish": 10,
+    "interpretation": "the risk journal holds multiple conflicting same-day opening NAV records (first two: risk-802c1848f15 14:36:08Z NAV 99303.696 and risk-fb4ca30f4e9 14:40:39Z NAV 99288.746), so no risk state is served and NEW ENTRIES ARE BLOCKED ACCOUNT-WIDE for the rest of this session; this is a fail-closed state, not a drawdown halt - daily/portfolio halt flags were not raised and close_order_slots=200 keeps risk-reducing management available. Recorded, not repaired: the journal is immutable and review is not reset authority.",
+    "rerun_after_refetch": "same snapshot, from the fetched clone at 5294c9c2: pass=false, identical single reject"
+  },
+  "relay": "RELAY SENT <QCA_SESSION_ID> HTTP 200 age_m=16 (half B, chain AB, one call, fired immediately after lp_verify returned)",
+  "gate": "not dispatched - lp_verify returned 0 strict candidates under books_allowed=strict",
+  "executor": "not dispatched - no gate hand-off, no strict candidate",
+  "report": "not dispatched, empty tick for entry purposes, heartbeat row folded by the next report stage / EOD pam_ledger.py --fold",
+  "reconcile": "not dispatched - no order was placed or amended this tick and no stage reported a halt, flatten flag or persistence failure; the three carried legs keep their own pam-watch sessions, which own their stops",
+  "orders_this_tick": 0,
+  "halt_or_flatten": false,
+  "persistence": "risk observation and snapshot PUSHED and refetch-verified; tick shards pushed with this shard",
+  "notes": [
+    "scan totals nav_usd 99935 is the static_nav_basis param, not the broker NAV; the broker NAV at 15:36:18Z is 99390.276 (compliance book mode). Scripts' numbers stand, no override.",
+    "heartbeat row initially carried the template clauses 'scan signals 0 of 60 names' and 'flat book'; I corrected both in the unpushed shard before push because this tick scanned 4 signals and the book is not flat. See memory heartbeat-boilerplate.",
+    "next entry cutoff is 13:00 ET and close-out 13:45 ET for this special session; with the account-wide risk-state failure no entry can be approved today regardless."
+  ]
+}

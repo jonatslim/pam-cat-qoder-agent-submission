@@ -1,0 +1,54 @@
+{
+  "role": "pam-3-executor",
+  "mode": "FLATTEN",
+  "tick_label": "1545",
+  "et_session_date": "2026-11-18",
+  "close_out_et": "1545",
+  "account": "5830214",
+  "market": 100,
+  "executed": false,
+  "blocking_reason": "The moomoo MCP tool family is not present in this session's tool set. sim_trade_position_list, sim_trade_history_order_list, sim_trade_cash_info, sim_trade_input_order and sim_trade_cancel_order all returned a tool-existence error before any call could be made. There is no book read and no order channel, so the flatten cannot be performed and cannot be confirmed.",
+  "precondition_check": {
+    "required_before_any_order": "sim_trade_position_list + sim_trade_history_order_list for acc_id 5830214 / market 100",
+    "position_list": "UNAVAILABLE",
+    "history_order_list": "UNAVAILABLE",
+    "cash_info": "UNAVAILABLE",
+    "consequence": "Open qty per symbol is unknown, so no closing order could be sized. Sizing a flatten from the 1530 shard or from the dispatch would be guessing, and a closing buy larger than the actual open short opens an unmanaged long."
+  },
+  "orders_placed": [],
+  "orders_cancelled": [],
+  "exits": [],
+  "book_after": "UNKNOWN — not read this fire",
+  "last_known_verified_book": {
+    "source": "cloud/state/runs/2026-11-18/1530_executor.json (RECONCILE, prior fire, NOT a read this fire)",
+    "book_flat": true,
+    "working_orders": [],
+    "total_asset": 100041.536,
+    "as_of_et": "2026-11-18T15:30"
+  },
+  "protection": {
+    "open_qty": null,
+    "stop_trigger": null,
+    "stop_mechanism": "none",
+    "target_order_id": null,
+    "sibling_cancelled": null,
+    "handed_off_at_et": null,
+    "book_after": "UNKNOWN — not read this fire",
+    "verified": false,
+    "note": "stop_mechanism is none, stated plainly rather than implying a resting stop existed. Nothing read the book this fire and nothing is watching it."
+  },
+  "risk_statement": "If the book changed between 1530 and 1545 (a fill on a resting leg, or an entry this role did not place), any resulting position crossed the 1545 close-out unflattened and unmonitored. The 1530 reconcile showed flat with zero working orders, so the probability is low, but it is not verified and is not reported as verified here.",
+  "msgs_verbatim": [
+    "Tool 'moomoo-mcp__sim_trade_position_list' does not exist in this session's tool set.",
+    "Tool 'moomoo-mcp__sim_trade_history_order_list' does not exist in this session's tool set.",
+    "Tool 'moomoo-mcp__sim_trade_cash_info' does not exist in this session's tool set."
+  ],
+  "actions_not_taken": [
+    "No order placed, cancelled or modified.",
+    "No account_* tool called — those address the real FUTUSG margin account and are denied for this book.",
+    "No trading_order_* tool called.",
+    "No position list, NAV or fill was reconstructed from memory or from a prior shard to fill a table."
+  ],
+  "run_state": "FAILED-TO-EXECUTE (transport OK, tool channel absent)",
+  "needs_human": "Restore the moomoo MCP server for this session, then re-run the 1545 flatten. Until a sim_trade_position_list read comes back flat, treat acc_id 5830214 as unverified."
+}

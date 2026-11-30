@@ -1,0 +1,80 @@
+{
+  "mode": "monitor",
+  "session_id": "pam-monitor-2026-11-24-m094451",
+  "label": "m094451-monitor",
+  "et_now": "2026-11-24T09:49:16-05:00",
+  "snapshot": "cloud/state/runs/2026-11-24/m094451-monitor-snapshot.json",
+  "snapshot_sha256": "8e964d6121676eb8aed922bb2bcd12125d888419de0207abcddd19e2033a0cd9",
+  "captured_at": "2026-11-24T14:44:51+00:00",
+  "valid_until": "2026-11-24T14:52:51+00:00",
+  "risk_record_path": "cloud/state/risk/risk-f8e7a6e5f08456e89813cd7413b7e6b6904a95f36360c74668d115ff5045dba2.json",
+  "push": "PUSHED 4e0177f11335d9476f6e3a3741ffe41eb0d56ef5 (risk observation + raw snapshot)",
+  "refetch": "FETCHED 4e0177f11335d9476f6e3a3741ffe41eb0d56ef5 remote=4e0177f11335d9476f6e3a3741ffe41eb0d56ef5",
+  "clock": {
+    "session_date_et": "2026-11-24",
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "entries_stop_et": "1600",
+    "close_out_et": "1545",
+    "flatten_due": false,
+    "hold_overnight": true,
+    "blackout_status": "open",
+    "blackout_entries_blocked": false,
+    "blackout_events": []
+  },
+  "book_post_publish": {
+    "pass": true,
+    "reject_reasons": [],
+    "nav": "99519.178",
+    "opening_nav": "99562.854",
+    "daily_net_pnl": "-43.676",
+    "daily_loss_fraction": "0.0004386776618516781",
+    "daily_halted": false,
+    "portfolio_peak_nav": "100055.702",
+    "portfolio_drawdown_fraction": "0.0053622531177683407",
+    "portfolio_halted": false,
+    "flatten_required": false,
+    "observation_persisted": true,
+    "open_positions": 3,
+    "pending_orders": 0,
+    "executed_orders_lookback": 0,
+    "close_order_slots": 200,
+    "liquidity_alert": false,
+    "broker_remaining_liquidity": null,
+    "maintenance_headroom_estimate": "96803.99000",
+    "quota_day": "2026-11-24"
+  },
+  "override_directive": {
+    "mode": "none",
+    "new_entries": "allowed",
+    "close_all_positions": false,
+    "suppress_unmanaged_position_close": false,
+    "deadline_flatten_applies": true,
+    "kill_switches_apply": true,
+    "exits_never_blocked": true
+  },
+  "protection_match": "protection.py match -> COVERED for US.NVDA, US.CRWD, US.TSLA (canonical cloud/state/protection, opened_session_date 2026-11-23, target_order_id null on all three, so no target leg to re-place under N126 step 3b)",
+  "watch_start_probe": [
+    "WATCH ALREADY <QCA_SESSION_ID> status=running  (US.NVDA)",
+    "WATCH ALREADY <QCA_SESSION_ID> status=running  (US.CRWD)",
+    "WATCH ALREADY <QCA_SESSION_ID> status=running  (US.TSLA)"
+  ],
+  "positions": [
+    {"symbol": "US.NVDA", "direction": "long", "qty": 11, "entry_fill": "164.715", "stop_trigger": "142.63", "target_price": "212.92", "quote_et_094737": 155.61, "stop_distance_pct": 9.107, "target_distance_pct": 36.83, "state": "HOLD", "breached": false, "within_0.3pct_band": false},
+    {"symbol": "US.CRWD", "direction": "short", "qty": -9, "entry_fill": "205.54", "stop_trigger": "232.2", "target_price": "156.95", "quote_et_094737": 213.26, "stop_distance_pct": 8.881, "target_distance_pct": 26.45, "state": "HOLD", "breached": false, "within_0.3pct_band": false},
+    {"symbol": "US.TSLA", "direction": "long", "qty": 7, "entry_fill": "388.46", "stop_trigger": "354.97", "target_price": "454.33", "quote_et_094737": 387.59, "stop_distance_pct": 8.417, "target_distance_pct": 17.22, "state": "HOLD", "breached": false, "within_0.3pct_band": false}
+  ],
+  "protection": {
+    "open_qty": "NVDA +11, CRWD -9, TSLA +7",
+    "stop_trigger": "NVDA 142.63 / CRWD 232.2 / TSLA 354.97",
+    "stop_mechanism": "watch_session",
+    "target_order_id": null,
+    "sibling_cancelled": null,
+    "handed_off_at_et": "2026-11-24T09:49:16-05:00",
+    "book_after": "sim_trade_position_list: NVDA 11 long, CRWD -9 short, TSLA 7 long; sim_trade_history_order_list both pages complete (has_more false), 77 order IDs all status 4 or 5, no resting order",
+    "verified": true
+  },
+  "watcher_note": "pam_relay.py status --symbol returns the single relay session (<QCA_SESSION_ID>, idle) for every symbol, so it proves nothing about per-trade watchers; the three watch-start probes above are the proof and all printed ALREADY status=running with the same ids started at 09:33 ET.",
+  "actions": "none: no level breached, no halt, no flatten deadline, no resting leg, no unmanaged position; MONITOR never enters or places a target leg",
+  "verdict": "monitor=HOLD open=3 resting=0 watchers=3-alive"
+}

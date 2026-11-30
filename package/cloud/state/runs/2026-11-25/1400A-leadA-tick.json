@@ -1,0 +1,49 @@
+{
+  "role": "pam-2-lead",
+  "half": "A",
+  "date_et": "2026-11-25",
+  "label": "1400A",
+  "signal_bar_epoch": 1795633200,
+  "signal_bar_et": "2026-11-25T14:00:00-05:00",
+  "ts_utc": "2026-11-25T19:00:52Z",
+  "source": "clone",
+  "fetched_sha": "c38125c05cc82ce223e76f2a84d8a9e8f338d290",
+  "remote_sha": "c38125c05cc82ce223e76f2a84d8a9e8f338d290",
+  "outcome": "NO_NEW_ENTRY_blocked_tick",
+  "entry_window": "CLOSED",
+  "clock": {
+    "command": "python3 scripts/compliance.py --mode clock",
+    "now_et": "2026-11-25T14:00:19.585217-05:00",
+    "session_date_et": "2026-11-25",
+    "entries_allowed": false,
+    "reason": "outside_entry_window",
+    "entries_stop_et": "1300",
+    "close_out_et": "1345",
+    "flatten_due": true,
+    "blackout_status": "blocked",
+    "blackout_event": "beige_book_day_flattens_1345 (star 3, macro, window 2026-11-25T13:45 -> 2026-11-25T14:15 ET; ts_et 14:00 falls inside it)"
+  },
+  "stages_skipped": {
+    "scan": "not run - clock entries_allowed=false; blocked path gives no klines and no scan",
+    "gate": "not run - no scan, no candidates",
+    "executor_entry": "not dispatched - entries blocked (outside_entry_window, blackout, flatten_due, close_out 1345 already passed)",
+    "report": "not dispatched, blocked/empty tick, heartbeat row folded by the next report/EOD stage (N52)"
+  },
+  "book": {
+    "acc_id": 5830214,
+    "market": 100,
+    "flat": true,
+    "flatness_evidence": "sim_trade_position_list -> TSLA/NVDA/CRWD all qty=0 qty_avbl=0 mv=0; sim_trade_history_order_list page 1 (descending by create_time, back to 2026-11-20) contains no non-terminal status, newest legs 3313044/3313032/3313026 all status 4 FILLED. Response byte-identical to the 1345A read of this session - no order was created, amended or cancelled between 13:45 and 14:00 ET",
+    "orders_placed_or_amended_this_tick": 0,
+    "residual_quantity": 0,
+    "flatten_executed_by": "pam-watch sessions at close_out 1345 (fills at 13:38:31 CRWD, 13:40:46 TSLA, 13:45:27 NVDA), before this tick"
+  },
+  "relay_chain_AB": {
+    "command": "python3 /data/workspace/pam_relay.py tick --half B --chain AB --tick-file /data/workspace/tick_prompt.txt",
+    "stdout_verbatim": "RELAY SENT <QCA_SESSION_ID> HTTP 200 age_m=14",
+    "fired": "once, before heartbeat/shard/push, never retried"
+  },
+  "reconcile": "not dispatched again this tick. The flatten_due/blackout flags reported by the clock are the same close_out-1345 event already referred at 1345A, which is owned by the out-of-session audit <QCA_SESSION_ID>; this tick placed nothing and the 14:00 book read is byte-identical to the 13:45 read that audit was given (flat, all legs terminal), so no new halt, flatten event, unconfirmed readback or persistence failure appeared that the existing audit has not already seen",
+  "risk_observation": "no new lead-side book snapshot this tick - no entry was approved against any evidence and no order was sent; the same-day journal observations (ceg-a1, ge-a1, 1310N-watch-NVDA, w1339CRWD-flatten, w1340TSLA, w1341CRWD-shard, w1341TSLA-exit) remain the evidence, and a duplicate lead baseline was deliberately not added",
+  "no_entry_claims": "flat book and past close_out, but this is NOT claimed CLEAN - the session is halted for new entries by the contest calendar (entries_stop 1300, close_out 1345, blackout to 14:15), not by drawdown"
+}

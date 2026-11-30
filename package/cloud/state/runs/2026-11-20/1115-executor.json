@@ -1,0 +1,354 @@
+{
+ "tick": "1115",
+ "session_date_et": "2026-11-20",
+ "signal_bar_time_key_ms": 1795191300000,
+ "role": "pam-3-executor",
+ "mode": "entry",
+ "account_id": "5830214",
+ "market": 100,
+ "et_clock": "compliance --mode clock 2026-11-20T11:32:44-05:00; final readback ~11:37:40-05:00",
+ "clone_head_at_start": "fc143c820d3b8127ea86b8bc745913ea05a148b8",
+ "book_before_tick": "FLAT (V qty 0, DELL qty 0; all history rows in window terminal status 4/5; has_more=false)",
+ "gate_prescreen": {
+  "source": "cloud/state/runs/2026-11-20/1115-handoff.json",
+  "dispatch_ready": true,
+  "tickers": [
+   "US.GOOGL",
+   "US.META"
+  ],
+  "captured_at": "2026-11-20T16:30:08.799024+00:00",
+  "valid_until": "2026-11-20T16:34:08.799024+00:00",
+  "note": "advisory only; not reused as authority (skills/pam-risk:126)"
+ },
+ "clock": {
+  "entries_allowed": true,
+  "reason": "entry_window",
+  "now_et": "2026-11-20T11:32:44.246007-05:00",
+  "entries_stop_et": "1600",
+  "close_out_et": "1545",
+  "flatten_due": false,
+  "hold_overnight": true
+ },
+ "blackout": {
+  "status": "open",
+  "entries_blocked": false,
+  "events": [],
+  "min_stars": 3,
+  "window_minutes": 15,
+  "checked_at_et": "2026-11-20T11:33:52.649047-05:00",
+  "block_present_in_verdict": true
+ },
+ "params_read_from": "cloud/state/inputs/pam_params.csv (entry_order_type=market, entry_max_drift_atr=0.5, cash_floor=5000, per_ticker_notional_cap=35000)",
+ "serial_order": "GOOGL completed (entry fill -> post-entry publish/refetch/check -> target -> protection -> watcher) before META was evaluated",
+ "candidates": [
+  {
+   "symbol": "US.GOOGL",
+   "direction": "long",
+   "setup_class": "FS-reversal",
+   "book": "loose",
+   "lp_verified": false,
+   "executor_entry": {
+    "verdict": "PASS",
+    "pass": true,
+    "rule_ref": "",
+    "attempt_used": 2,
+    "captured_at": "2026-11-20T16:33:20.541007+00:00",
+    "valid_until": "2026-11-20T16:37:20.541007+00:00",
+    "snapshot_path": "cloud/state/runs/2026-11-20/googl-a2-snapshot.json",
+    "snapshot_sha256": "993a247cc8dae2b1c65c40586ca7fa727d1d7a8ce518d4d0f356494ac0c82921",
+    "observation_persisted": true,
+    "entry_checked_at": "2026-11-20T16:33:58.121517+00:00",
+    "order_placed_at": "2026-11-20T16:34:07+00:00",
+    "approval_to_order_seconds": 8.9,
+    "close_order_slots_at_entry_check": 194,
+    "executed_orders_lookback": 6,
+    "drawdown": {
+     "daily_halted": false,
+     "portfolio_halted": false,
+     "flatten_required": false
+    }
+   },
+   "sizing": {
+    "size": 61,
+    "risk_realized": 91.5,
+    "risk_intended": 100.0,
+    "notional": 16890.9,
+    "per_name_cap_remaining": 35000.0,
+    "flags": []
+   },
+   "quantity_note": "own sizing.size 61; gate handoff said 49 and the pre-screen plan row said 54; follow own sizing, no resize after PASS",
+   "entry_basis": {
+    "mode": "market",
+    "planned_entry": "277.17",
+    "reference_price": "276.90",
+    "estimated_fill": "276.90",
+    "order_type": 3,
+    "price": null,
+    "resting": false
+   },
+   "order": {
+    "order_id": "3305471",
+    "side": "BUY",
+    "qty": 61,
+    "order_type": 3,
+    "price": null,
+    "order_trade_time_type": 1,
+    "status": "4 FILLED",
+    "avg_fill_price": "276.705",
+    "cum_qty": "61",
+    "unfilled_remainder": 0,
+    "remainder_cancel_required": false
+   },
+   "fill_vs_reference": {
+    "delta": -0.195,
+    "direction": "favourable, 0.07% better than reference_price"
+   },
+   "legs": {
+    "target": {
+     "order_id": "3305481",
+     "order_type": 1,
+     "side": "SELL",
+     "price": "281.60",
+     "qty": 61,
+     "state": "live (status 2), resting above market",
+     "placed_utc": "2026-11-20T16:35:21Z"
+    },
+    "stop": {
+     "place": "never",
+     "trigger": "275.40",
+     "on_breach": "MARKET close (order_type 3, no price) for fresh residual open qty",
+     "filed_as_order": false
+    },
+    "tick": "0.01"
+   },
+   "post_entry_book_check": {
+    "snapshot": "cloud/state/runs/2026-11-20/exec-GOOGL-postentry-snapshot.json",
+    "snapshot_sha256": "46bb5f51309b06c352e9f47fa8663e2291590efac12ab866eca1dd41c9103449",
+    "captured_at": "2026-11-20T16:34:35.143153+00:00",
+    "pass": true,
+    "close_order_slots": 193,
+    "nav": "99939.296",
+    "observation_sha256": "acd02a27f4faffc599cd6e722ac994ac9286e33f935b2edc7c8b75dc6599066f",
+    "pushed": "b6d2b97d59ed8ecf2bbbfe6bc32187fe817a3a79"
+   },
+   "friction": {
+    "estimated_fees": 2.980126,
+    "slippage_allowance": 4.27,
+    "gross_stop_risk": 91.5,
+    "estimated_total_loss": 98.750126,
+    "net_target_reward": 279.449874,
+    "net_reward_risk": 2.829868531003191,
+    "estimate_only": true
+   },
+   "protection": {
+    "open_qty": 61,
+    "stop_trigger": "275.40",
+    "stop_mechanism": "watch_session",
+    "target_order_id": "3305481",
+    "sibling_cancelled": null,
+    "handed_off_at_et": "2026-11-20T11:35:55-05:00",
+    "book_after": "GOOGL qty 61 (qty_avbl 0, locked by target 3305481); V 0; DELL 0",
+    "verified": true,
+    "canonical_record": "cloud/state/protection/US_GOOGL.json",
+    "protection_pushed": "b3213d77c705fa558d5a17c74e626fa873d4445b",
+    "watch_line": "WATCH STARTED <QCA_SESSION_ID> first message HTTP 200"
+   },
+   "exit_reason": null,
+   "class": "strategy"
+  },
+  {
+   "symbol": "US.META",
+   "direction": "long",
+   "setup_class": "FS-reversal",
+   "book": "strict",
+   "lp_verified": true,
+   "lp_level": 575.745617323,
+   "lp_source": "H1",
+   "lp_distance_atr": 0.0,
+   "executor_entry": {
+    "verdict": "PASS",
+    "pass": true,
+    "rule_ref": "",
+    "attempt_used": 4,
+    "captured_at": "2026-11-20T16:35:50.284876+00:00",
+    "valid_until": "2026-11-20T16:39:50.284876+00:00",
+    "snapshot_path": "cloud/state/runs/2026-11-20/meta-a4-snapshot.json",
+    "snapshot_sha256": "fe58a38d6e6cb1699d9cd7aabfd2cf6b3f7badc9f3905df770743bf6ef6f4160",
+    "observation_persisted": true,
+    "entry_checked_at": "2026-11-20T16:36:32.139561+00:00",
+    "order_placed_at": "2026-11-20T16:36:35+00:00",
+    "approval_to_order_seconds": 2.9,
+    "close_order_slots_at_entry_check": 192,
+    "executed_orders_lookback": 7,
+    "drawdown": {
+     "daily_halted": false,
+     "portfolio_halted": false,
+     "flatten_required": false
+    },
+    "evidence_note": "plan printed quote_market_snapshot code_list [US.META]; US.GOOGL was added to that same code_list because the raw snapshot contract requires a quote row for every held/pending name (GOOGL long 61 + live target 3305481); response kept unmodified"
+   },
+   "sizing": {
+    "size": 50,
+    "risk_realized": 90.5,
+    "risk_intended": 100.0,
+    "notional": 28670.5,
+    "per_name_cap_remaining": 35000.0,
+    "flags": []
+   },
+   "quantity_note": "own sizing.size 50; gate handoff said 34; no resize after PASS",
+   "entry_basis": {
+    "mode": "market",
+    "planned_entry": "574.755",
+    "reference_price": "573.41",
+    "estimated_fill": "573.41",
+    "order_type": 3,
+    "price": null,
+    "resting": false
+   },
+   "order": {
+    "order_id": "3305491",
+    "side": "BUY",
+    "qty": 50,
+    "order_type": 3,
+    "price": null,
+    "order_trade_time_type": 1,
+    "status": "4 FILLED",
+    "avg_fill_price": "574.385",
+    "cum_qty": "50",
+    "unfilled_remainder": 0,
+    "remainder_cancel_required": false
+   },
+   "fill_vs_reference": {
+    "delta": 0.975,
+    "direction": "adverse 0.17% = 0.153 x atr20 6.3668; collar (0.5 ATR) was checked at approval against ask 573.41/573.43",
+    "atr20": "6.3668"
+   },
+   "legs": {
+    "target": {
+     "order_id": "3305495",
+     "order_type": 1,
+     "side": "SELL",
+     "price": "582.60",
+     "qty": 50,
+     "state": "live (status 2), resting above market",
+     "placed_utc": "2026-11-20T16:37:29Z"
+    },
+    "stop": {
+     "place": "never",
+     "trigger": "571.60",
+     "on_breach": "MARKET close (order_type 3, no price) for fresh residual open qty",
+     "filed_as_order": false
+    },
+    "tick": "0.01"
+   },
+   "post_entry_book_check": {
+    "snapshot": "cloud/state/runs/2026-11-20/exec-META-postentry-snapshot.json",
+    "snapshot_sha256": "4336bccfad8ff032959e776033eb450977fe9d88975a993108dcb64e26ad3d05",
+    "captured_at": "2026-11-20T16:36:53.613720+00:00",
+    "pass": true,
+    "close_order_slots": 191,
+    "nav": "99968.511",
+    "observation_sha256": "7c0a46a48e80123c3bf7c442e74f18ed776f710055fe726a2f890b31a32936f4",
+    "pushed": "9df09760715cbe48392957f05dc4d7549881db2d"
+   },
+   "friction": {
+    "estimated_fees": 2.9783,
+    "gross_stop_risk": 90.5,
+    "estimated_total_loss": 98.4783,
+    "net_target_reward": 451.5217,
+    "net_reward_risk": 4.584986743272376,
+    "estimate_only": true
+   },
+   "protection": {
+    "open_qty": 50,
+    "stop_trigger": "571.60",
+    "stop_mechanism": "watch_session",
+    "target_order_id": "3305495",
+    "sibling_cancelled": null,
+    "handed_off_at_et": "2026-11-20T11:37:40-05:00",
+    "book_after": "META qty 50 (qty_avbl 0, locked by target 3305495); GOOGL qty 61; V 0; DELL 0",
+    "verified": true,
+    "canonical_record": "cloud/state/protection/US_META.json",
+    "protection_pushed": "00aec32436f2405eee14a53a5320d9b928c1214e",
+    "watch_line": "WATCH STARTED <QCA_SESSION_ID> first message HTTP 200"
+   },
+   "exit_reason": null,
+   "class": "strategy"
+  }
+ ],
+ "not_entered": {
+  "US.TSLA": "gate refused entry_drift_beyond_collar + R1; not re-litigated",
+  "US.COHR": "gate refused entry_drift_beyond_collar + R1; not re-litigated",
+  "US.XOM": "gate refused entry_drift_beyond_collar; not re-litigated"
+ },
+ "final_readback": {
+  "positions": [
+   {
+    "symbol": "META",
+    "qty": "50",
+    "qty_avbl": "0",
+    "cost": "574.385"
+   },
+   {
+    "symbol": "GOOGL",
+    "qty": "61",
+    "qty_avbl": "0",
+    "cost": "276.705"
+   },
+   {
+    "symbol": "V",
+    "qty": "0"
+   },
+   {
+    "symbol": "DELL",
+    "qty": "0"
+   }
+  ],
+  "live_orders": [
+   {
+    "order_id": "3305495",
+    "symbol": "META",
+    "side": "SELL",
+    "qty": 50,
+    "price": "582.6",
+    "status": 2
+   },
+   {
+    "order_id": "3305481",
+    "symbol": "GOOGL",
+    "side": "SELL",
+    "qty": 61,
+    "price": "281.6",
+    "status": 2
+   }
+  ],
+  "terminal_orders": [
+   {
+    "order_id": "3305491",
+    "status": 4,
+    "cum_qty": "50",
+    "avg_fill": "574.385"
+   },
+   {
+    "order_id": "3305471",
+    "status": 4,
+    "cum_qty": "61",
+    "avg_fill": "276.705"
+   }
+  ],
+  "history_complete": true,
+  "cash": {
+   "balance": "54339.661",
+   "total_asset": "99968.511",
+   "long_mv": "45627.85",
+   "max_power_long": "154307.172"
+  }
+ },
+ "verified": true,
+ "notes": [
+  "no native stop order (STRATEGY 11.1); no close-side limit filed for either position; protection = watch session + recorded trigger",
+  "no DECISION_LOG row written this tick (pam-4-report not dispatched)",
+  "pam-monitor fallback schedule was NOT unpaused: both watch-start calls returned WATCH STARTED",
+  "no credential printed"
+ ]
+}

@@ -1,0 +1,20 @@
+{
+  "tick": "1115A",
+  "date_et": "2026-11-23",
+  "half": "A",
+  "ts_utc": "2026-11-23T16:17:43Z",
+  "clock": {"entries_allowed": true, "reason": "entry_window", "checked_et": "2026-11-23T11:15:12-05:00", "blackout_status": "open", "flatten_due": false, "hold_overnight": true, "entries_stop_et": "1600"},
+  "fetched_sha": "c37ee16fc7019aabff80f3300877769d3663d786",
+  "label_source": "wait_bar_close.py --half A printed 'WAIT 6.4 s for the 1115 bar + 30 s' then LABEL 1115A",
+  "signal_bar_epoch_ms": 1795450500000,
+  "signal_bar_et": "2026-11-23 11:15:00",
+  "scan": {"source": "inline scan_slice.py (lead A, no scan child)", "names_scanned": 30, "slice_size": 480, "coverage": "screened 30 / not screened 448 of 478 orderable names", "missing": 0, "signals": 0, "rejected_names": 30, "shard": "cloud/state/runs/2026-11-23/1115A-scan.json"},
+  "lp_verify": "not run: scan returned 0 candidates, so there was nothing to verify",
+  "gate": "not dispatched: 0 candidates (empty-tick short path)",
+  "executor": "not dispatched: 0 candidates",
+  "book": {"flat": false, "evidence": "step-3 sim_trade_position_list at acc_id 5830214 market 100: US.NVDA qty -36 cost 168.67 cur 166.405 unrealised +81.54 (PAM 1045A-NVDA fast market entry short), US.V qty -15 cost 410.503 cur 410.316 (PAM 1045B-V fast market entry short); US.GOOGL and US.GOOG rows carry qty 0 (closed today by their watch stops); sim_trade_history_order_list pages 1-2 (has_more=false on page 2): every row terminal status 4 or 5, no resting order", "held_for_gate": "US.NVDA,US.V (block A holds NVDA, 1 of its 2 slots; lead B holds V)"},
+  "reconcile": "not dispatched: nothing placed or amended this tick, no stage reported a halt/flatten flag/unconfirmed readback/persistence failure; the two open shorts were verified by their own 1045 executors and each keeps its pam-watch session, which owns its stop",
+  "report": "not dispatched, empty tick, heartbeat row folded by the next report stage",
+  "relay": "fired exactly ONCE immediately after scan_slice returned (0 candidates, nothing to lp_verify), before heartbeat/shard/gate: python3 /data/workspace/pam_relay.py tick --half B --chain ABCDEFGH --tick-file /data/workspace/tick_prompt.txt -> verbatim 'RELAY SENT <QCA_SESSION_ID> HTTP 200 age_m=14'",
+  "shards_pushed": ["1115A-scan.json", "1115A-candidates.json", "1115A_heartbeat.csv", "1115A-tick.json"]
+}

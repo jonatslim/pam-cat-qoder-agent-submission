@@ -1,0 +1,120 @@
+{
+ "actions": {
+  "executors_dispatched": 0,
+  "orders_cancelled": 0,
+  "orders_placed_or_amended": 0,
+  "reason": "0 strict candidates reached the gate, and the persisted risk state blocks entry approval independently"
+ },
+ "book": {
+  "captured_at": "2026-11-25T15:06:10+00:00",
+  "cash_balance": "94129.368",
+  "compliance_mode_book": {
+   "close_order_slots": 200,
+   "exit": 2,
+   "open_positions": 3,
+   "pass": false,
+   "pending_orders": 0,
+   "published": "PUSHED 3aebd837776403b2dcf437d2240f6e40e44e2987 (record + exact snapshot path), then FETCHED 3aebd837776403b2dcf437d2240f6e40e44e2987 remote= same sha",
+   "reject_reasons": [
+    "risk_state_unavailable: conflicting persisted opening NAV"
+   ],
+   "risk_observation": {
+    "baseline_eligible": true,
+    "captured_at": "2026-11-25T15:06:10+00:00",
+    "nav": "99359.876"
+   },
+   "risk_record_path": "/data/out/cloud/state/risk/risk-90571ca00d00b03ad0898ecf8b7870251ff2ab996015b7a2b9c485987f872ad4.json",
+   "same_snapshot_rerun_from_clone": "pass=false, same reject reason; journal now holds a third baseline_eligible same-day record (99303.696 half A, 99288.746 half B 0930B, 99359.876 0945B)"
+  },
+  "entry_authority": "NONE for 2026-11-25 - entry approval fails closed on the conflicting opening-NAV baseline carried from 0930B; no new baseline bootstrapped, journal untouched (records immutable)",
+  "history_readback": "full-window read (1y, 2 pages, 82 rows, has_more=false) shows no status 1/2/3; 1-day window read (2 DASH rows) both terminal - book NOT flat",
+  "nav_total_asset": "99359.876",
+  "positions": {
+   "US.CRWD": -9,
+   "US.NVDA": 11,
+   "US.TSLA": 7
+  },
+  "resting_orders": 0,
+  "snapshot": "cloud/state/runs/2026-11-25/0945B-book-snapshot.json",
+  "snapshot_sha256": "307774311a026e59b31cda1762682b7d7c57185d53b77db70ca20ad31ac4edfb"
+ },
+ "clock": {
+  "blackout": "status open, 0 events >=3 stars in the 15-min window",
+  "close_out_et": "1345",
+  "cmd": "python3 scripts/compliance.py --mode clock",
+  "entries_allowed": true,
+  "entries_stop_et": "1300",
+  "entry_window_et": "0930-1530",
+  "flatten_due": false
+ },
+ "deviations": [
+  "TOOL NAMES: bare names still do not exist in this session ('Tool quote_cur_kline does not exist in this session's tool set'); every broker/quote call was issued as mcp__moomoo-mcp__<name>. Recorded, not 'fixed'.",
+  "HEARTBEAT TEMPLATE: scripts/tick_heartbeat.py wrote the stock reason text 'scan signals 0 of 60 names ... empty candidate file, flat book'. Both clauses are wrong for this tick: the scan printed 18 signals (12 to lp_verify, all dropped loose) and the book holds 3 open positions. The row's numbers columns (ts, signal_bar, gate_results, rejects) are accurate; the prose is boilerplate. Do not read the heartbeat reason as tick evidence.",
+  "gate_batch --phase decide skipped because the plan emitted 0 broker calls (nothing to decide)."
+ ],
+ "et_session_date": "2026-11-25",
+ "fire_time_et": "2026-11-25T10:02 ET (bar-close wait printed LABEL 0945B; signal bar 09:45 ET)",
+ "gate": {
+  "broker_calls": 0,
+  "candidates": 0,
+  "captured_at": "2026-11-25T15:06:03.596+00:00",
+  "decide": "not run - the plan issued 0 broker calls, so there is no batch to decide (documented empty-candidate gate pattern, 2026-11-25 0930B precedent)",
+  "half_B_slots": "0 of 5 used by names in this block (open positions belong to other leads' entries)",
+  "held_passed": "US.NVDA,US.CRWD,US.TSLA",
+  "plan": "cloud/state/runs/2026-11-25/0945B-plan.json",
+  "plan_sha256": "5e8d8dc0f18994833c3878415763adb3a052bac765aada9a4794e9a54ec1d5dd"
+ },
+ "half": "B",
+ "human_review_outstanding": [
+  "two (now three) conflicting 2026-11-25 opening NAVs on account 5830214 block all entry approvals for the session: 802c1848f15 99303.696 @14:36:08Z, fb4ca30f4e9 99288.746 @14:40:39Z, 90571ca00d0 99359.876 @15:06:10Z",
+  "early session: entries stop 13:00 ET, close-out 13:45 ET; EOD daily evaluation (N127) belongs to the final fire after 13:45 ET"
+ ],
+ "idempotency_check": "no 0945B-scan.json existed in the fetched clone before this tick; nothing for this bar was pre-staged",
+ "lp_verify": {
+  "bars_zero_frames": 0,
+  "books_allowed": "strict",
+  "frames": "24 HTF pulls (daily num=250 ktype=2 autype=1 + H1 num=370 ktype=9 autype=1) via quote_cur_kline, all succeeded after one -11 retry round",
+  "gated": 0,
+  "loose": 12,
+  "note": "all 18 signals of this bar are downside UR shorts into an up-tape; not a clean tape - it is a strict-confluence blank, and the 6 scan-deferred names were never history-tested at all",
+  "reason_all_loose": "no live unbreached high swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it (12 of 12, all short UR setups)",
+  "shard": "cloud/state/runs/2026-11-25/0945B-candidates-lp.json",
+  "strict": 0
+ },
+ "produced_by": "pam-2-lead B",
+ "reconcile": "not dispatched - no order was sent this tick, no stage reported a halt/flatten/unconfirmed readback after an order; the pam-watch sessions own the NVDA/CRWD/TSLA stops",
+ "report": "not dispatched, no candidate gated and nothing placed; heartbeat row folded by the next report stage (N52). pam-4-report already ran for 0930B and holds the opening-NAV escalation.",
+ "role": "tick-shard",
+ "scan": {
+  "candidates_file": "cloud/state/runs/2026-11-25/0945B-candidates.json",
+  "candidates_to_lp": 12,
+  "deferred_by_scan": [
+   "US.FCX",
+   "US.TER",
+   "US.SMCI",
+   "US.RCL",
+   "US.VZ",
+   "US.COP"
+  ],
+  "missing": 0,
+  "reject_counts": {
+   "current_bar_is_not_an_EXE_sign": 11,
+   "no_setup_pattern_completed": 31
+  },
+  "rejected_names": 42,
+  "scanned": 60,
+  "shard": "cloud/state/runs/2026-11-25/0945B-scan.json",
+  "signals": 18,
+  "throttle": "ret_code=-11 on 48 of 60 M15 calls in round 1; repaired in rounds of 9-14 names with 35-40 s sleeps; final scanned=60 missing=0"
+ },
+ "schema": 1,
+ "signal_bar_et": "2026-11-25 09:45:00 ET",
+ "signal_bar_time_key_ms": 1795617900000,
+ "tick_label": "0945B",
+ "universe": {
+  "half_B_names": 60,
+  "names_source": "scripts/scan_slice.py --half B --print-names",
+  "slice_file": "cloud/state/runs/2026-11-25/scan_slice_2026-11-25.csv",
+  "slice_size_params": 120
+ }
+}

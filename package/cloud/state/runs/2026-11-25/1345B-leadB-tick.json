@@ -1,0 +1,68 @@
+{
+  "produced_by": "pam-2-lead (inline tick)",
+  "role": "lead-B",
+  "tick_label": "1345B",
+  "half": "B",
+  "et_session_date": "2026-11-25",
+  "timeframe": "M15",
+  "fire_time_et": "2026-11-25T13:46:37-05:00",
+  "fetched": "213d50b991d7ec953603e4d5672a61a6dd287648 (= remote, mode=deepened)",
+  "label_source": "wait_bar_close.py --half B -> 'NOWAIT the latest bar closed more than 30 s ago; LABEL 1345B'",
+  "signal_bar_epoch": 1795632300,
+  "signal_bar_et": "2026-11-25T13:45:00-05:00",
+  "compliance_clock": {
+    "entries_allowed": false,
+    "reason": "outside_entry_window",
+    "entries_stop_et": "1300",
+    "close_out_et": "1345",
+    "flatten_due": true,
+    "blackout": {
+      "status": "blocked",
+      "entries_blocked": true,
+      "event": "beige_book_day_flattens_1345 (macro, star 3), window 13:45-14:15 ET",
+      "error": null
+    },
+    "now_et": "2026-11-25T13:46:37.709408-05:00",
+    "session_date_et": "2026-11-25"
+  },
+  "already_evaluated": false,
+  "path_taken": "inline-tick step 1 CLOSED-window branch: entries not allowed -> heartbeat row with --entry-window CLOSED, no klines, no scan, no lp_verify, no gate, no executor. This tick additionally VERIFIED the early-flatten close-out duty against the fresh book read (flatten_due=true at read time).",
+  "klines": "0 calls (CLOSED-window branch)",
+  "scan": "not run this tick by procedure; heartbeat names-scanned='?' (no scan count exists; 'NO CANDIDATES THIS TICK / scan signals 0 of ?' prefix is known tick_heartbeat template boilerplate - truth is in the rejects field)",
+  "lp_verify": "not dispatched",
+  "gate": "not dispatched",
+  "executor": "not dispatched",
+  "pam_scan_child": "not dispatched",
+  "rule15_batch": "no entry/approval decision made this tick; book read fresh with sim_trade_* only (positions + both history pages)",
+  "book_read_at_tick": {
+    "account": "5830214 market 100, sim_trade_* family only (sim_trade_position_list; sim_trade_history_order_list page 1 next_key 3305495, page 2 has_more=false). No account_* tool called.",
+    "flat": true,
+    "flat_evidence": "position_list returns only qty=0/mv=0 residual rows for TSLA(pstn 726093), NVDA(726136), CRWD(726094); every history row on both pages is terminal (status 4 filled or 5 cancelled); nothing placed or amended by this tick",
+    "close_out_verification": "deadline flatten fills, all status 4: 3313026 CRWD buy-to-close x9 @204.795 create 1795631911 (13:18:31 ET), 3313032 TSLA sell-to-close x7 @377.761 create 1795632046 (13:20:46 ET), 3313044 NVDA sell-to-close x11 @147.837 create 1795632327 (13:25:27 ET) - each text 'PAM watch-<T> deadline flatten ... close_out 1345'. Session book flat BEFORE the 13:45 ET close-out boundary.",
+    "realized_today_from_carries": "per position_list today_turnover: NVDA -82.973 (incl. entry-day), TSLA -48.433, CRWD +54.585; full-life profit on the closed lots: NVDA -185.658, TSLA -74.893, CRWD +6.705"
+  },
+  "heartbeat": "cloud/state/runs/2026-11-25/1345B_heartbeat.csv written by scripts/tick_heartbeat.py (--entry-window CLOSED, --slice-size 120, --names-scanned ?, signal_bar 1795632300)",
+  "reconcile": "not dispatched - no order was sent by this tick, no stage reported a halt, unconfirmed readback or persistence failure; flatten_due=true is SATISFIED: the three carry-overs were deadline-flattened by their own pam-watch sessions before 1345 ET and the fresh read shows the book flat with no resting orders",
+  "report": "not dispatched, closed-window heartbeat tick, book flat, close-out verified; heartbeat row folds into DECISION_LOG at the next report stage (pam_ledger.py --fold)",
+  "stages_run": [
+    "fetch",
+    "compliance clock",
+    "wait_bar_close (NOWAIT)",
+    "book read (positions + all history pages)",
+    "close-out verification",
+    "tick_heartbeat",
+    "push"
+  ],
+  "stages_skipped": [
+    "kline pull",
+    "scan_slice",
+    "lp_verify",
+    "gate_batch",
+    "pam-3-executor",
+    "pam-4-report",
+    "reconcile"
+  ],
+  "skip_reason": "compliance --mode clock entries_allowed=false reason=outside_entry_window at 13:46:37 ET (entries_stop_et 1300; close_out_et 1345 early-flatten session; beige_book blackout 13:45-14:15 entries_blocked=true)",
+  "params_read_from": "cloud/state/inputs/pam_params.csv at FETCHED 213d50b9",
+  "push": "PUSHED 677f9d18a04e070bffd76ac69228832650b1a8e9 (677f9d1) - 1345B_heartbeat.csv + 1345B-leadB-tick.json, pam_state.sh STATUS PUSHED"
+}

@@ -1,0 +1,51 @@
+{
+  "role": "pam-3-executor",
+  "tick_label": "1530",
+  "tick_et": "2026-11-18T15:30",
+  "account": "5830214",
+  "market": 100,
+  "action": "RECONCILE",
+  "book_flat": true,
+  "positions": [
+    {
+      "symbol": "WMT",
+      "qty": 0,
+      "qty_avbl": 0,
+      "mv": 0,
+      "cost_price": 0,
+      "cur_price": 127.055,
+      "today_turnover": 97.17
+    },
+    {
+      "symbol": "META",
+      "qty": 0,
+      "qty_avbl": 0,
+      "mv": 0,
+      "cost_price": 0,
+      "cur_price": 614.26,
+      "today_turnover": 12.992
+    }
+  ],
+  "working_orders": [],
+  "cash": {
+    "balance": 100041.536,
+    "hold": 0,
+    "total_asset": 100041.536,
+    "long_mv": 0,
+    "short_mv": 0,
+    "mv": 0
+  },
+  "discrepancies": [
+    "DECISION_LOG.csv at repo head lacks the executed WMT round-trip row (orders 3299772/3299774) present in staged 1430_exec_log.csv.",
+    "The 1430 and 1445 run artifacts are staged under /data/out but absent from origin head (fetched SHA 142485be561f29393a07a3937e9dea37675a575e).",
+    "1500_reconcile.md predates the 1445 META round trip; the live book now reflects META orders 3299822/3299828/3299829 per 1445_executor.json.",
+    "Cash increased +11.002 since the 1500 snapshot (100,030.534 -> 100,041.536) vs META gross P&L +12.992, implying ~1.99 in unitemized fees/commission."
+  ],
+  "errors": [],
+  "notes": "No orders placed, cancelled, or modified during this reconcile. The book is flat and clean.",
+  "out_files": [
+    "/data/out/cloud/state/runs/2026-11-18/1530_executor.json",
+    "/data/out/cloud/state/runs/2026-11-18/1530_executor.md",
+    "/data/out/cloud/state/runs/2026-11-18/1530_broker_snapshot.csv"
+  ]
+}

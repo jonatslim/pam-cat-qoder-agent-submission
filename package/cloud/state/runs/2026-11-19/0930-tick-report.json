@@ -1,0 +1,65 @@
+{
+  "run": "2026-11-19 0930-tick-report",
+  "role": "pam-4-report",
+  "session_date_et": "2026-11-19",
+  "tick": "M15 fired 09:30 ET (no-candidate tick)",
+  "delegation_note": "Delegated tick: per session convention the LEAD runs /data/workspace/pam_state.sh push after this stage; pam-4-report staged everything under /data/out and executed NO push (fetch-only only).",
+  "transport": {
+    "fetch": "sh /data/workspace/pam_state.sh --fetch-only -> FETCHED be2157a65e4e50b895a34e14aaa3bbfe1c742155 remote=be2157a65e4e50b895a34e14aaa3bbfe1c742155 (equal SHAs; clone advanced past dispatched head ffca594 via commits 26e8667 + be2157a)",
+    "dispatched_head_superseded_by": "be2157a (0942 monitor tick shard + risk-0a242371 observation + its raw snapshot already persisted by pam-3-executor this cycle)"
+  },
+  "risk_routine": {
+    "account_id": "5830214", "market": 100, "tool_family": "sim_trade_* only; no account_* call was made",
+    "collect": {
+      "attempt_1": {"captured_at": "2026-11-19T14:44:34+00:00", "snapshot": "cloud/state/runs/2026-11-19/20261119-144434-r3-report-snapshot.json (staged as diagnostic)", "outcome": "record-risk ran 14:45:46Z = 72s > compliance_max_age_seconds=60 -> exit 2 reject incomplete_or_invalid_evidence: stale or future broker snapshot, no risk_record_path returned, nothing published from this attempt"},
+      "attempt_2": {"captured_at": "2026-11-19T14:46:05+00:00", "snapshot_sha256": "2181d4fb7d0c19fa7d700970df60c84975aa0487e93f0c86ff7559b87ab217c8", "identity": "IDENTITY_ASSERT_OK rows=20: cash/positions/order rows/pagination byte-identical to the committed 14:41:43Z batch and re-read fresh at 14:46:05Z; captured_at restamped to the fresh collection; no rows filtered, invented or edited", "history_pages": 1, "history_rows": 20, "has_more": false, "all_statuses_terminal": "status 4 filled / 5 cancelled only", "newest_order": "3301097 DOC buy 1@3.87 created 1795098362000000 cancelled cum_qty 0 (another role's N8 orderability probe, not a fill)", "attempts_used": "2 of 3 for this reporting decision"}
+    },
+    "staged_record_check": {"command": "compliance.py --mode book --snapshot <attempt-2> --record-risk /data/out/cloud/state/risk", "exit": 2, "reject": ["risk_observation_not_persisted"], "risk_record_path": "/data/out/cloud/state/risk/risk-561774a883adf8472c309c8001df2d1981cb4dca44146ff2df6ca8755dc36891.json", "expected": "this nonzero exit is the pre-publish state (observation staged, uncommitted), NOT a halt - halts false, flatten_required false"},
+    "handback_decision": "An observation for THIS broker state IS already persisted for the cycle by pam-3-executor (risk-ff5663ca via push f05fb60; risk-0a242371 via push 26e8667, FETCHED-verified in be2157a). Per delegation the report-side record is STAGED ONLY, not pushed by this role; it and its raw snapshot must go in the lead's next transport push.",
+    "report_mode_check": {"command": "compliance.py --mode report --snapshot <attempt-2> from /data/clone (clone journal)", "exit": 2, "pass": false, "reject_reasons": ["risk_observation_not_persisted"], "observation_persisted": false, "meaning": "my staged observation is not in the committed journal yet (no auto-reset, no silent healthy label); this is a persistence-pending state, not a drawdown halt"},
+    "stale_rerun_note": "book on the committed 144143 snapshot at 14:46:52Z returns exit 2 stale-or-future (its 60s validity window elapsed at ~14:42:43Z); in-window health was evidenced by pam-3-executor post-publish checks: 14:40:36Z pass=true observation_persisted=true (ffca594 lineage) and 14:42:05-14:42:17Z pass=true observation_persisted=true (be2157a lineage)"
+  },
+  "broker_vs_strategy": {
+    "contest_initial_capital": "100000 (NOTES.md supplied terms; distinct from static_nav_basis 99935 which is a valuation basis, not capital)",
+    "broker_nav": "100041.536", "balance": "100041.536", "mv": "0", "hold": "0",
+    "account_net_change_since_start": "41.536 (+0.04153600% account return; NAV and baseline UNCHANGED since the 14:40:09Z observation; not all of it is attributable to this strategy)",
+    "strategy_log_pnl": {"R_realized_total": 0.68912, "pf_contrib_total": 65.36, "trades": [{"ticker": "META", "order_id": "3299822", "R": 0.16512, "risk_realized": 80.08, "pf_contrib": 13.22, "exit_reason": "stop"}, {"ticker": "WMT", "order_id": "3299772", "R": 0.524, "risk_realized": 99.54, "pf_contrib": 52.14, "exit_reason": "target"}], "profit_factor": "65.36 gross winners / 0.00 gross losers -> PF undefined (no losing round trip closed yet); reported as no-losses-to-date, not as an infinite edge", "note_discrepancy": "WMT pf_contrib logged 52.14 vs arithmetic 0.524*99.54=52.16; cited here, history not rewritten; WMT row also carries a blank rule_ref and the log is not chron-sorted - all pre-existing, left as-is"},
+    "gross_fill_pnl_vs_broker": "log gross +65.36 vs broker +41.536: the gap is NOT verified fees - actual fees, interest and corporate actions remain unknown until individually evidenced by the broker; verified_fees=null, verified_interest=null, corporate_action_adjustments=null",
+    "friction_estimates_separate": "shard-side estimates only (scan-0930 ran no sizing, so no new fee/spread scenario this tick): prior sizing shards estimate fees $0.99*3 + min(q*0.000166, 8.30*caps) with one-full-spread slippage scenario; a scenario, not an empirical guarantee"
+  },
+  "drawdown_reported": {
+    "frozen_daily_opening_nav": "100041.536 (verified baseline, baseline_eligible=true)",
+    "daily_net_result": "0.000", "daily_loss_fraction": "0", "daily_loss_limit": "0.02", "daily_halted": false, "daily_trip": null,
+    "max_observed_portfolio_nav": "100041.536", "portfolio_drawdown_fraction": "0", "portfolio_drawdown_limit": "0.05", "portfolio_halted": false, "portfolio_trip": null,
+    "flatten_required": false, "peak_basis": "maximum observed broker NAV; unobserved historical intraday peaks are unknown",
+    "observation_persisted_for_cycle": true, "cycle_observations": ["risk-ff5663ca767b1b52a63520c0fae7a05bed073a22538d0909ddcfca476ca400dc (14:40:09Z reconcile)", "risk-0a242371988605c2b40dc5eff0dac3650275fea49967283ff771fbb703ff3bfd (14:41:43Z monitor)"],
+    "report_side_observation": {"sha": "561774a883adf8472c309c8001df2d1981cb4dca44146ff2df6ca8755dc36891", "state": "STAGED_UNPUSHED - awaiting lead transport", "reset_policy": "daily: next valid session with verified opening NAV; portfolio: NO automatic reset, manual review required and review itself is not reset authority"},
+    "entry_allowed": "false against my unstaged-push snapshot (persistence reason only); cycle evidence shows entries were allowed this tick for any role checking against persisted observations"
+  },
+  "quota": {"executed_orders_rolling_24h_lookback": 4, "unique_executed_order_ids_basis": "unique filled order IDs updated in conservative rolling 24h window pending organiser quota-day clarification (partial fills count once; unfilled cancels do not)", "close_order_slots": 196, "open_positions": 0, "position_cap": 100, "liquidity_alert": false, "broker_remaining_liquidity": "unknown (estimate-only margin headroom; maintenance headroom estimate 100041.536)"},
+  "gate_and_tick_summary": {
+    "clock": "09:30:11 ET exit 0 entries_allowed=true reason=entry_window entries_stop_et=1530 close_out_et=1545 flatten_due=false",
+    "scan": "NO_CANDIDATES (no completed in-session M15 bar before 09:45:00 ET; tails newest 1795035600000 = prior session 15:45->16:00 ET); scan selftest 14 checks 0 failed; sizing not run",
+    "gates_run": 0, "entries_placed": 0, "orders_sent_by_any_role_this_tick": 0, "watcher": "none started - flat book, no protection record open (verified across runs/2026-11-18* and runs/2026-11-19* shards)",
+    "reconcile": "0940 executor CLEAN: FLAT, 0 resting, 20 terminal history rows, NAV 100041.536; 0942 monitor CLEAN",
+    "recommendation_carried": "scan shard: re-fire at/after 09:45:11 ET; with measured ~24-minute scan+gate latency treat dispatches after ~14:50 ET as too late for the 15:30 entries_stop_et"
+  },
+  "reject_mix_session_log": {"total_rows": 6, "trades": 2, "gate_passed_not_worked_blackout_lapse": 2, "no_candidate_entry_window_closed": 1, "no_candidate_bar_not_complete": 1},
+  "valuation_conventions_note": "Final contest valuation uses the final competition day's REGULAR close, not after-hours fills. Nov 27 13:00 ET remains the working last-session mapping, labeled PROVISIONAL until organiser confirmation. Weekly Friday 22:00 ET is a separate valuation convention, not trading permission. Options/ETF trading remain disabled; no expiry-trading or reset features.",
+  "errors_verbatim": [
+    "attempt-1 book --record-risk (14:44:34 batch): EXIT=2 reject_reasons: [\"incomplete_or_invalid_evidence: stale or future broker snapshot\"] - my compose+verify overhead ran the check at 72s > 60s after captured_at; snapshot preserved as diagnostic; fixed by full fresh re-collect at 14:46:05Z",
+    "attempt-2 staged book --record-risk: EXIT=2 reject_reasons: [\"risk_observation_not_persisted\"] - expected pre-publish state under lead-owned push",
+    "--mode report on attempt-2 snapshot from clone: EXIT=2 reject_reasons: [\"risk_observation_not_persisted\"] - my record not committed while awaiting lead push; not labelled healthy",
+    "book re-run on committed 144143 snapshot at 14:46:52Z: EXIT=2 reject_reasons: [\"incomplete_or_invalid_evidence: stale or future broker snapshot\"] - 60s validity window elapsed; no halt",
+    "one identity-check script used a wrong path (clone-relative instead of /data/out) and raised FileNotFoundError before the book pass; corrected in attempt-2 block; no tool or account error",
+    "no MCP or account errors; all three sim_trade_* reads ret_code=0 on every batch"
+  ],
+  "staged_files": [
+    "cloud/state/logs/DECISION_LOG.csv (6 committed rows byte-identical + 1 appended NONE row, 23 columns verified)",
+    "cloud/state/risk/risk-561774a883adf8472c309c8001df2d1981cb4dca44146ff2df6ca8755dc36891.json (script-produced observation - MUST be pushed)",
+    "cloud/state/runs/2026-11-19/20261119-144605-r3-report-snapshot.json (raw batch backing that observation - MUST be pushed in the same transport call as the risk dir)",
+    "cloud/state/runs/2026-11-19/20261119-144434-r3-report-snapshot.json (attempt-1 stale-window diagnostic)",
+    "cloud/state/runs/2026-11-19/0930-tick-report.json (this shard)"
+  ],
+  "result": "No-candidate tick folded: 1 NONE log row appended, report shard built, fresh evidence re-confirmed NAV 100041.536 flat book with zero halts and zero orders; report-side risk observation staged for the lead's push, cycle observation already persisted (0a242371)."
+}

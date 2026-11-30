@@ -1,0 +1,182 @@
+{
+  "role": "pam-2-lead tick shard",
+  "tick_label": "1500A",
+  "half": "A",
+  "chain": "AB",
+  "et_session_date": "2026-11-24",
+  "signal_bar": {
+    "time_key_ms": 1795550400000,
+    "et": "2026-11-24 15:00:00",
+    "matches_label": true
+  },
+  "transport": {
+    "fetch_at_tick_start": "FETCHED 15c77819f64af015bd1e1899a70e6f74696c44b6 remote=same mode=deepened",
+    "risk_publish": "PUSHED b6d718baa528796f01d9c08da26872514657ee88 (b6d718b)",
+    "refetch": "FETCHED b6d718baa528796f01d9c08da26872514657ee88 remote=same mode=tip"
+  },
+  "clock": {
+    "command": "compliance.py --mode clock",
+    "entries_allowed": true,
+    "now_et": "2026-11-24T15:00:14-05:00",
+    "blackout": "open",
+    "flatten_due": false,
+    "close_out_et": "1545",
+    "entries_stop_et": "1600"
+  },
+  "wait_bar_close": {
+    "LABEL": "1500A",
+    "note": "one call, no --now, 30 s D3 wait inside the script"
+  },
+  "universe": {
+    "source": "cloud/state/runs/2026-11-24/scan_slice_2026-11-24.csv",
+    "half_block_size": 60,
+    "names_command": "scan_slice.py --half A --print-names"
+  },
+  "klines": {
+    "frames": "M15 ktype 7 num 370 autype 1",
+    "calls": 60,
+    "returned": 60,
+    "throttle": "round 4 hit ret_code=-11 on 8 of 14 names; one 30 s backoff, then a 7-name round returned all 7; no name left missing",
+    "stale_payload_check": "printed signal_bar=1795550400000 equals the 15:00 bar, so the reused session's older /tmp payloads did not drive this scan"
+  },
+  "scan": {
+    "coverage": "screened 60 / not screened 418 of 478 orderable names",
+    "names_missing_bars": [],
+    "candidate_count": 2,
+    "reject_breakdown": {
+      "current_bar_is_not_an_EXE_sign": 10,
+      "no_setup_pattern_completed": 48
+    },
+    "signals": [
+      {
+        "symbol": "US.AMD",
+        "setup": "FS-continuation",
+        "direction": "short",
+        "entry": 414.3099,
+        "stop": 416.6299,
+        "target": 408.4101,
+        "qty": 41,
+        "risk": 95.53,
+        "pass": true
+      },
+      {
+        "symbol": "US.ADI",
+        "setup": "FS-continuation",
+        "direction": "short",
+        "entry": 316.005,
+        "stop": 317.8799,
+        "target": 311.8101,
+        "qty": 51,
+        "risk": 95.87,
+        "pass": true
+      }
+    ],
+    "totals": {
+      "gross_notional_usd": 33102.3,
+      "gross_risk_realized_usd": 191.4,
+      "nav_usd": 99935
+    }
+  },
+  "lp_verify": {
+    "htf_calls": "quote_cur_kline per candidate, daily ktype 2 num 250 autype 1 and H1 ktype 9 num 370 autype 1, no start/end; all 4 frames returned ret_code=0 so neither name is untested",
+    "result": "0 strict / 2 loose of 2; strict-only: 0 go to the gate, 2 dropped or deferred",
+    "reasons": {
+      "US.AMD": "no live unbreached high swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+      "US.ADI": "no live unbreached high swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it"
+    }
+  },
+  "books_allowed_selector": "strict (cloud/state/inputs/pam_params.csv)",
+  "disagreements_recorded": [
+    {
+      "rule": "books / N113 - a gate or executor rejection that cites only an absent HTF LP confluence contradicts the classify rule (an absent LP downgrades the label, it does not veto the trade)",
+      "this_tick": "no gate ran; the lp_verify drop itself is the strict-only selector, so both names never reached a gate verdict",
+      "candidates": [
+        {
+          "symbol": "US.AMD",
+          "book": "loose",
+          "lp_verified": null
+        },
+        {
+          "symbol": "US.ADI",
+          "book": "loose",
+          "lp_verified": null
+        }
+      ],
+      "for_pam_4_report": "log as a selector-level drop of two live setups, not as a clean tape; both were fully HTF-tested, so this is a classify result and not a data gap"
+    }
+  ],
+  "gate": {
+    "dispatched": false,
+    "reason": "0 strict candidates under books_allowed=strict, so gate_batch plan had nothing to plan; the empty-candidate plan path (memory project_pam_gate_plan_empty) was not needed"
+  },
+  "executor": {
+    "dispatched": false,
+    "reason": "no candidate cleared the gate"
+  },
+  "report": {
+    "dispatched": false,
+    "note": "report: not dispatched, no strict candidate, no halt, no flatten flag, no unconfirmed readback, no persistence failure; heartbeat row folded by the next report/EOD stage (N52)"
+  },
+  "relay_to_lead_B": {
+    "command": "pam_relay.py tick --half B --chain AB --tick-file /data/workspace/tick_prompt.txt",
+    "once": true,
+    "output": "RELAY SENT <QCA_SESSION_ID> HTTP 200 age_m=16",
+    "fired": "immediately after lp_verify.py returned, same shell call"
+  },
+  "book_evidence": {
+    "positions_open": [
+      {
+        "symbol": "US.NVDA",
+        "qty": "11",
+        "cost": "164.715",
+        "cur": "152.14"
+      },
+      {
+        "symbol": "US.CRWD",
+        "qty": "-9",
+        "cost": "205.54",
+        "cur": "208.54"
+      },
+      {
+        "symbol": "US.TSLA",
+        "qty": "7",
+        "cost": "388.46",
+        "cur": "381.2"
+      }
+    ],
+    "flat": false,
+    "pending_orders": 0,
+    "history_pages": "both pages read (50 rows + 30 rows, has_more then false); every row terminal status 4 or 5; snapshot order_pages holds the 5 rows with create_time >= history_start as the proven 1445A snapshot shape, the other 75 rows are older than the history_start window",
+    "cash": {
+      "balance": "94097.1478",
+      "total_asset": "99574.091",
+      "max_power_long": "192542.3256"
+    }
+  },
+  "risk_cycle": {
+    "snapshot": "/data/out/cloud/state/runs/2026-11-24/1500A-book-snapshot.json",
+    "snapshot_sha256": "dcf71c6798d7288e26ad09439efd021ca3f83eee979f6367c7b09f360254f508",
+    "first_run": "reject risk_observation_not_persisted (expected), published then refetched and reran the SAME snapshot",
+    "final": {
+      "pass": true,
+      "observation_persisted": true,
+      "nav": "99574.091",
+      "opening_nav": "99562.854",
+      "daily_halted": false,
+      "portfolio_peak_nav": "100055.702",
+      "portfolio_drawdown_fraction": "0.004813428823876524298435285577",
+      "portfolio_drawdown_limit": "0.05",
+      "valid_until": "2026-11-24T20:13:30+00:00",
+      "risk_record": "cloud/state/risk/risk-e89bfbd7a9fb95c5779728353438d0eedc0fc8f194cde543ec415bd360b4035f.json"
+    },
+    "build_defect_note": "first build placed pagination inside data (checker requires it at page level, compliance.py:421); fixed by relocating the raw key, no value changed"
+  },
+  "reconcile": {
+    "dispatched": false,
+    "reason": "no order was placed or amended this tick; the three open names are managed by their own pam-watch sessions"
+  },
+  "stops": {
+    "note": "per-position stop watchers own NVDA/CRWD/TSLA; nothing here needed a manual stop action"
+  },
+  "outcome": "no entry this tick: 2 live FS-continuation shorts dropped by the strict-only selector, book unchanged, no halt"
+}

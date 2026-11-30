@@ -1,0 +1,1349 @@
+{
+ "role": "pam-2-gate",
+ "delegated_tick": true,
+ "tick_label": "1100-gate",
+ "et_session_date": "2026-11-19",
+ "fire_time_et": "2026-11-19T11:00:16-05:00",
+ "gate_start_et": "2026-11-19T12:13:48-05:00 (first real clock read of this stage; the 11:00 signal bar was already 73 min old)",
+ "timeframe": "M15",
+ "signal_bar_time_key_ms": 1795104000000,
+ "transport": {
+  "source": "clone /data/clone at 346290fa89a5761686759669fd09712a9965cc1e (= remote at 16:00Z, verified by pam-1-scan)",
+  "params_source": "/data/clone/cloud/state/inputs/pam_params.csv at the HEAD then checked out",
+  "remote_moved_mid_cycle": "the risk-observation push reported '+ 346290f...0541b4b main -> origin/main (forced update)': a concurrent fire rewrote main. Pam_state.sh committed on top as 742cf428648e81105993c378729ec32f67b60bfd and FETCHED SHA == remote SHA 742cf42. A second fire landed later: the attempt-3 --fetch-only fast-forwarded 742cf42..0813065ad64121407098621937955ff7eb1b2fde and printed FETCHED 0813065 == remote. The clone was never reset."
+ },
+ "compliance_build_change_detected": {
+  "summary": "THE STRICT BLOCKER IS LIFTED IN THE CURRENT BUILD. It existed when this stage read the file and no longer exists after the mid-cycle refetch. I did not relabel anything: every candidate was and is submitted with book='loose', the honest scan value.",
+  "at_1713Z_head_346290f": "scripts/compliance.py:267-268 `if code not in universe or candidate.get(\"book\") != \"strict\": reasons.append(\"strict_equity_allowlist_required\")`; no strict producer in scripts/.",
+  "at_1721Z_head_742cf42": "that line is GONE. compliance.py now has DEFAULT_BOOKS = \"strict|loose\" (N113), allowed_books() reading a `books_allowed` row, and the entry check at line 416-417 is `equity_allowlist_required` + `str(candidate.get('book')) not in allowed_books(params)`. pam_params.csv now carries line 46: books_allowed,strict|loose,books,N113,Florence 2026-11-20 D3 amendment: let the loose book trade now while scripts/lp_verify.py (A) is built and strict-vs-loose is compared; set to strict to restore the 2026-11-19 refusal without a revert",
+  "evidence": "the attempt-2 --mode entry run returned reject_reasons == ['fee_aware_sizing_or_book_limit'] with NO strict_equity_allowlist_required while submitting book='loose'; the checker, not the candidate, had changed",
+  "consequence": "loose bullets are now approvable by the script. The pipeline's binding constraint is no longer the book label; it is evidence-cycle latency inside the 60 s window and the fee-aware quantity."
+ },
+ "blackout_check_gate_recheck": {
+  "clock_blackout": {
+   "checked_at_et": "2026-11-19T12:30:14.976147-05:00",
+   "entries_blocked": false,
+   "error": null,
+   "events": [],
+   "min_stars": 3,
+   "status": "open",
+   "window_minutes": 15
+  },
+  "note": "compliance.py now parses cloud/state/inputs/event_blackout.csv itself; entries_blocked=false at 12:24:39 ET (the only 2026-11-19 print is 10:00 ET, star 2, below the star>=3 threshold)."
+ },
+ "evidence_cycle": {
+  "rule": "collect -> publish -> refetch -> check on the SAME snapshot, all evidence <= 60 s old at check, no --now, sim_trade_* only on acc_id 5830214 market 100 (no account_* call was made in this stage)",
+  "attempt_1_US.TXN": {
+   "captured_at": "2026-11-19T17:16:55+00:00",
+   "outcome": "ABANDONED BEFORE ANY CHECK. The stage started at 17:13:48Z, 73 min after the 11:00 signal bar; the first batch could not be transcribed, recorded, published, refetched and re-checked inside 60 s. Its live quote showed TXN last 284.65 against a 289.89 long stop, i.e. the 11:00 level had already been traded through, so TXN was re-ranked out of contention and its batch was discarded unused. No snapshot was written from it, nothing was published from it, no check was run against it.",
+   "raw_responses": "held in this stage's transcript only (cash, positions, history page 1, quote_market_snapshot US.TXN, quote_order_book US.TXN num=1, sim_trade_max_buy_sell US.TXN price 291.46); superseded by attempt 2"
+  },
+  "attempt_2_US.WMT_qty269": {
+   "captured_at": "2026-11-19T17:20:35+00:00",
+   "valid_until": "2026-11-19T17:21:35+00:00",
+   "snapshot": "/data/out/cloud/state/runs/2026-11-19/1100-gate-snapshot.json",
+   "snapshot_sha256": "ee342a2ad49f8a242ac2ab685cfed46681fa426b49e7de9f3a03ebb625fa35d6",
+   "book_record_risk": {
+    "exit": 2,
+    "pass": false,
+    "reject_reasons": [
+     "risk_observation_not_persisted"
+    ],
+    "risk_record_path": "/data/out/cloud/state/risk/risk-8c29e735b902ae3143b845335873aa9c2c311b324bc9abb5d790433fcd304c84.json",
+    "verbatim": {
+     "account_id": "5830214",
+     "account_net_change_since_start": "41.536",
+     "account_return_since_start_pct": "0.04153600",
+     "broker_remaining_liquidity": null,
+     "captured_at": "2026-11-19T17:20:35+00:00",
+     "clock": {
+      "close_out_et": "1545",
+      "entries_allowed": true,
+      "entries_stop_et": "1530",
+      "flatten_due": false,
+      "now_et": "2026-11-19T12:21:29.191720-05:00",
+      "reason": "entry_window",
+      "session_date_et": "2026-11-19"
+     },
+     "close_order_slots": 196,
+     "corporate_action_adjustments": null,
+     "daily_net_pnl": "0.000",
+     "drawdown": {
+      "daily_halted": false,
+      "daily_loss_fraction": "0",
+      "daily_loss_limit": "0.02",
+      "daily_net_pnl": "0.000",
+      "daily_trip": null,
+      "entry_allowed": false,
+      "flatten_required": false,
+      "observation_persisted": false,
+      "observation_sha256": "8c29e735b902ae3143b845335873aa9c2c311b324bc9abb5d790433fcd304c84",
+      "opening_nav": "100041.536",
+      "peak_basis": "maximum observed broker NAV; unobserved historical intraday peaks are unknown",
+      "portfolio_drawdown_fraction": "0",
+      "portfolio_drawdown_limit": "0.05",
+      "portfolio_halted": false,
+      "portfolio_peak_nav": "100041.536",
+      "portfolio_trip": null,
+      "reject_reasons": [
+       "risk_observation_not_persisted"
+      ],
+      "reset_policy": "daily: next valid session with verified opening NAV; portfolio: no automatic reset",
+      "session_date_et": "2026-11-19"
+     },
+     "executed_orders_lookback": 4,
+     "initial_capital": "100000",
+     "initial_margin_requirement_estimate": "0.00",
+     "liquidity_alert": false,
+     "maintenance_headroom_estimate": "100041.536",
+     "maintenance_requirement_estimate": "0.00",
+     "mode": "book",
+     "nav": "100041.536",
+     "open_positions": 0,
+     "open_symbols": [],
+     "pass": false,
+     "pending_orders": 0,
+     "quota_basis": "unique filled order IDs updated in conservative rolling lookback; partial cancellations count once",
+     "reject_reasons": [
+      "risk_observation_not_persisted"
+     ],
+     "risk_observation": {
+      "account_id": "5830214",
+      "baseline_eligible": true,
+      "captured_at": "2026-11-19T17:20:35+00:00",
+      "daily_halt_latched": false,
+      "kind": "observation",
+      "nav": "100041.536",
+      "opening_nav": "100041.536",
+      "schema": 1,
+      "snapshot_sha256": "ee342a2ad49f8a242ac2ab685cfed46681fa426b49e7de9f3a03ebb625fa35d6"
+     },
+     "risk_record_path": "/data/out/cloud/state/risk/risk-8c29e735b902ae3143b845335873aa9c2c311b324bc9abb5d790433fcd304c84.json",
+     "snapshot_sha256": "ee342a2ad49f8a242ac2ab685cfed46681fa426b49e7de9f3a03ebb625fa35d6",
+     "valid_until": "2026-11-19T17:21:35+00:00",
+     "verified_fees": null,
+     "verified_interest": null
+    }
+   },
+   "publish": {
+    "cmd": "sh /data/workspace/pam_state.sh 2026-11-19 1100-gate-risk \"risk observation\" cloud/state/risk cloud/state/runs/2026-11-19/1100-gate-snapshot.json",
+    "proof": "PUSHED 742cf428648e81105993c378729ec32f67b60bfd 742cf42 run 2026-11-19 1100-gate-risk (pam-unknown): risk observation  ...335873aa9c2c311b324bc9abb5d790433fcd304c84.json |  11 +  .../state/runs/2026-11-19/1100-gate-snapshot.json  | 636 +++++++++++++++++++++",
+    "push_exit": 0
+   },
+   "refetch": {
+    "cmd": "sh /data/workspace/pam_state.sh --fetch-only",
+    "proof": "FETCHED 742cf428648e81105993c378729ec32f67b60bfd remote=742cf428648e81105993c378729ec32f67b60bfd files=closed_dates.csv event_blackout.csv fileprobe.csv pam_params.csv",
+    "fetch_exit": 0,
+    "verified": "FETCHED SHA == remote SHA; observation risk-8c29e735... and the raw snapshot present in /data/clone at 742cf42"
+   },
+   "entry_on_published_snapshot": {
+    "exit": 2,
+    "pass": false,
+    "check_at_et": "2026-11-19T12:21:34.585102-05:00",
+    "within_60s": true,
+    "margin_seconds": 1,
+    "reject_reasons": [
+     "fee_aware_sizing_or_book_limit"
+    ],
+    "diagnostic": "sizing.size = 255, candidate.quantity = 269 (scan preliminary). sizing.pass = true, drawdown.observation_persisted = true, clock.entries_allowed = true, blackout.entries_blocked = false, capacity 798 >= 255, concentration 31928.55 <= 35000, gross book + fees inside NAV - 5000.",
+    "verbatim": {
+     "account_id": "5830214",
+     "account_net_change_since_start": "41.536",
+     "account_return_since_start_pct": "0.04153600",
+     "blackout": {
+      "checked_at_et": "2026-11-19T12:21:34.585102-05:00",
+      "entries_blocked": false,
+      "error": null,
+      "events": [],
+      "min_stars": 3,
+      "status": "open",
+      "window_minutes": 15
+     },
+     "broker_remaining_liquidity": null,
+     "captured_at": "2026-11-19T17:20:35+00:00",
+     "clock": {
+      "close_out_et": "1545",
+      "entries_allowed": true,
+      "entries_stop_et": "1530",
+      "flatten_due": false,
+      "now_et": "2026-11-19T12:21:34.585102-05:00",
+      "reason": "entry_window",
+      "session_date_et": "2026-11-19"
+     },
+     "close_order_slots": 196,
+     "concentration_cap": "35000",
+     "corporate_action_adjustments": null,
+     "daily_net_pnl": "0.000",
+     "drawdown": {
+      "daily_halted": false,
+      "daily_loss_fraction": "0",
+      "daily_loss_limit": "0.02",
+      "daily_net_pnl": "0.000",
+      "daily_trip": null,
+      "entry_allowed": true,
+      "flatten_required": false,
+      "observation_persisted": true,
+      "observation_sha256": "8c29e735b902ae3143b845335873aa9c2c311b324bc9abb5d790433fcd304c84",
+      "opening_nav": "100041.536",
+      "peak_basis": "maximum observed broker NAV; unobserved historical intraday peaks are unknown",
+      "portfolio_drawdown_fraction": "0",
+      "portfolio_drawdown_limit": "0.05",
+      "portfolio_halted": false,
+      "portfolio_peak_nav": "100041.536",
+      "portfolio_trip": null,
+      "reject_reasons": [],
+      "reset_policy": "daily: next valid session with verified opening NAV; portfolio: no automatic reset",
+      "session_date_et": "2026-11-19"
+     },
+     "executed_orders_lookback": 4,
+     "friction": {
+      "basis": "Conservative pre-trade estimate; not verified realized charges",
+      "estimate_only": true,
+      "estimated_fees": 3.01233,
+      "estimated_total_loss": 99.91233,
+      "friction_order_reserve": 3,
+      "gross_stop_risk": 91.8,
+      "net_reward_risk": 2.5476101898534447,
+      "net_target_reward": 254.53767,
+      "net_target_reward_basis": "Full quantity at target less fees and scenario slippage; not a partial-fill forecast",
+      "order_reserve_basis": "Entry + target partial + residual close (default three executed orders)",
+      "sell_order_cap_count": 2,
+      "slippage_allowance": 5.1,
+      "slippage_basis": "Conservative scenario assumption; not a broker charge",
+      "spread": 0.02,
+      "spread_known": true,
+      "stock_platform_fee": 0.99,
+      "stock_sell_fee_cap": 8.3,
+      "stock_sell_fee_per_share": 0.000166,
+      "stop_slippage_spreads": 1.0
+     },
+     "initial_capital": "100000",
+     "initial_margin_requirement_estimate": "0.00",
+     "liquidity_alert": false,
+     "maintenance_headroom_estimate": "100041.536",
+     "maintenance_requirement_estimate": "0.00",
+     "mode": "entry",
+     "nav": "100041.536",
+     "open_positions": 0,
+     "open_symbols": [],
+     "order_slots_reserved": 3,
+     "pass": false,
+     "pending_orders": 0,
+     "projected_initial_margin_estimate": "20339.6280",
+     "projected_positions": 1,
+     "quota_basis": "unique filled order IDs updated in conservative rolling lookback; partial cancellations count once",
+     "reject_reasons": [
+      "fee_aware_sizing_or_book_limit"
+     ],
+     "risk_observation": {
+      "account_id": "5830214",
+      "baseline_eligible": true,
+      "captured_at": "2026-11-19T17:20:35+00:00",
+      "daily_halt_latched": false,
+      "kind": "observation",
+      "nav": "100041.536",
+      "opening_nav": "100041.536",
+      "schema": 1,
+      "snapshot_sha256": "ee342a2ad49f8a242ac2ab685cfed46681fa426b49e7de9f3a03ebb625fa35d6"
+     },
+     "sizing": {
+      "RR": 2.861,
+      "assessment": "Fee-aware sizing and book checks only; not order authorization",
+      "atr20_pct_of_close": 0.7318,
+      "book": {
+       "book_cap": 100041.54,
+       "cash_floor": 5000.0,
+       "cash_spend_with_fee_reserve": 31931.56233,
+       "estimated_fee_reserve": 3.01233,
+       "nav": 100041.536,
+       "open_names": [],
+       "open_notional": 0.0,
+       "projected_cash_after_fee_reserve": 68109.97367,
+       "projected_names": 1,
+       "projected_open_notional": 31928.55,
+       "spendable_before_this": 95041.54
+      },
+      "direction": "long",
+      "entry": 125.21,
+      "flags": [],
+      "friction": {
+       "basis": "Conservative pre-trade estimate; not verified realized charges",
+       "estimate_only": true,
+       "estimated_fees": 3.01233,
+       "estimated_total_loss": 99.91233,
+       "friction_order_reserve": 3,
+       "gross_stop_risk": 91.8,
+       "net_reward_risk": 2.5476101898534447,
+       "net_target_reward": 254.53767,
+       "net_target_reward_basis": "Full quantity at target less fees and scenario slippage; not a partial-fill forecast",
+       "order_reserve_basis": "Entry + target partial + residual close (default three executed orders)",
+       "sell_order_cap_count": 2,
+       "slippage_allowance": 5.1,
+       "slippage_basis": "Conservative scenario assumption; not a broker charge",
+       "spread": 0.02,
+       "spread_known": true,
+       "stock_platform_fee": 0.99,
+       "stock_sell_fee_cap": 8.3,
+       "stock_sell_fee_per_share": 0.000166,
+       "stop_slippage_spreads": 1.0
+      },
+      "legs": {
+       "entry": {
+        "order_side": 1,
+        "order_type": 1,
+        "price": "125.21",
+        "quantity": "255",
+        "resting": true,
+        "side": "buy"
+       },
+       "flags": [],
+       "risk_at_placed": 91.8,
+       "stop": {
+        "on_breach": {
+         "order_side": 2,
+         "order_type": 3,
+         "price": null,
+         "quantity": "fresh_residual_open_qty_from_position_list",
+         "side": "sell"
+        },
+        "order_side": 2,
+        "order_type": null,
+        "place": "never",
+        "price": null,
+        "resting": false,
+        "side": "sell",
+        "trigger": "124.85",
+        "why": "no stop order exists on order_type {1,3}; a close-side limit at the market fills immediately and is a flatten, not a stop"
+       },
+       "target": {
+        "order_side": 2,
+        "order_type": 1,
+        "price": "126.24",
+        "resting": true,
+        "side": "sell"
+       },
+       "tick": "0.01"
+      },
+      "moomoo_symbol": "US.WMT",
+      "notional": 31928.55,
+      "pass": true,
+      "per_name_cap_remaining": 35000.0,
+      "preliminary": false,
+      "qty_floor_shortfall_pct": 0.0904,
+      "qty_raw": 255.2306,
+      "reject_reasons": [],
+      "risk_intended": 100.0,
+      "risk_realized": 91.8,
+      "risk_realized_pct_of_intended": 91.8,
+      "rule_ref": "\u00a72.1 R1-R8",
+      "size": 255,
+      "stop": 124.85,
+      "stop_distance": 0.36,
+      "target": 126.24,
+      "ticker": "WMT"
+     },
+     "snapshot_sha256": "ee342a2ad49f8a242ac2ab685cfed46681fa426b49e7de9f3a03ebb625fa35d6",
+     "valid_until": "2026-11-19T17:21:35+00:00",
+     "verified_fees": null,
+     "verified_interest": null
+    }
+   }
+  },
+  "attempt_3_US.WMT_qty255": {
+   "captured_at": "2026-11-19T17:23:37+00:00",
+   "valid_until_expires_at": "2026-11-19T17:24:37+00:00",
+   "snapshot": "/data/out/cloud/state/runs/2026-11-19/1100-gate-b-snapshot.json",
+   "snapshot_sha256": "9e6398dec8e1575665a502e984671470acd13be4bf3fab00d9afb30a8b4f8acf",
+   "snapshot_sha256_note": "file digest of the written JSON; the checker never reached its own snapshot_sha256 output because the batch was already stale",
+   "quantity_fix": "candidate.quantity taken from scripts/sizing.py on this batch's OWN raw spread: spread 0.02 (min ask 126.37 - max bid 126.35), close 126.37, nav 100041.536 -> size 255, sizing.pass true. Pre-check line verbatim: PRECHECK spread 0.02 last 126.37 nav 100041.536 size 255 pass True 0",
+   "book_record_risk": {
+    "exit": 2,
+    "pass": false,
+    "reject_reasons": [
+     "incomplete_or_invalid_evidence: stale or future broker snapshot"
+    ],
+    "risk_record_path": null,
+    "consequence": "no record path, therefore nothing to publish; per the skill this attempt produced NO approval",
+    "verbatim": {
+     "broker_remaining_liquidity": null,
+     "clock": {
+      "close_out_et": "1545",
+      "entries_allowed": true,
+      "entries_stop_et": "1530",
+      "flatten_due": false,
+      "now_et": "2026-11-19T12:24:37.643862-05:00",
+      "reason": "entry_window",
+      "session_date_et": "2026-11-19"
+     },
+     "mode": "book",
+     "pass": false,
+     "reject_reasons": [
+      "incomplete_or_invalid_evidence: stale or future broker snapshot"
+     ]
+    }
+   },
+   "entry": {
+    "exit": 2,
+    "verbatim": {
+     "broker_remaining_liquidity": null,
+     "clock": {
+      "close_out_et": "1545",
+      "entries_allowed": true,
+      "entries_stop_et": "1530",
+      "flatten_due": false,
+      "now_et": "2026-11-19T12:30:22.213322-05:00",
+      "reason": "entry_window",
+      "session_date_et": "2026-11-19"
+     },
+     "mode": "entry",
+     "pass": false,
+     "reject_reasons": [
+      "incomplete_or_invalid_evidence: stale or future broker snapshot"
+     ]
+    },
+    "as_run_at_172439Z": {
+     "broker_remaining_liquidity": null,
+     "clock": {
+      "close_out_et": "1545",
+      "entries_allowed": true,
+      "entries_stop_et": "1530",
+      "flatten_due": false,
+      "now_et": "2026-11-19T12:24:39.519502-05:00",
+      "reason": "entry_window",
+      "session_date_et": "2026-11-19"
+     },
+     "mode": "entry",
+     "pass": false,
+     "reject_reasons": [
+      "incomplete_or_invalid_evidence: stale or future broker snapshot"
+     ]
+    }
+   },
+   "expiry_margin": "check executed at 12:24:39.5 ET, 2 s past valid_until 17:24:37Z"
+  },
+  "attempts_used": 3,
+  "attempts_allowed": 3,
+  "exhaustion_rule": "3 complete attempts per decision exhausted, therefore NO ENTRY and explicitly NO STALE APPROVAL; the attempt-2 snapshot stays published as evidence but its own verdict was reject."
+ },
+ "drawdown_and_halt_state_from_book_output": {
+  "source": "attempt-2 --mode book (exit 2 only because the observation was not yet persisted) and the post-publish --mode entry drawdown block",
+  "session_date_et": "2026-11-19",
+  "nav_broker": "100041.536",
+  "balance": "100041.536",
+  "hold_frozen": "0",
+  "mv": "0",
+  "frozen_daily_opening_nav": "100041.536",
+  "baseline_eligible": true,
+  "daily_halted": false,
+  "daily_trip": null,
+  "daily_net_pnl": "0.000",
+  "daily_loss_fraction": "0",
+  "daily_loss_limit": "0.02",
+  "portfolio_halted": false,
+  "portfolio_trip": null,
+  "portfolio_drawdown_fraction": "0",
+  "portfolio_drawdown_limit": "0.05",
+  "portfolio_peak_nav": "100041.536",
+  "flatten_required": false,
+  "observation_persisted_after_publish": true,
+  "observation_sha256": "8c29e735b902ae3143b845335873aa9c2c311b324bc9abb5d790433fcd304c84",
+  "recorded_published_observation": "/data/out/cloud/state/risk/risk-8c29e735b902ae3143b845335873aa9c2c311b324bc9abb5d790433fcd304c84.json",
+  "initial_capital_100000_vs_static_nav_basis_99935": "both kept distinct from broker NAV 100041.536; static_nav_basis is not initial capital and the account has moved +41.536 (+0.0415%) since the contest initial capital, not since a strategy P&L basis",
+  "open_positions": 0,
+  "pending_orders": 0,
+  "executed_orders_lookback_24h": 4,
+  "close_order_slots": 196,
+  "liquidity_alert": false,
+  "halt_conclusion": "NO daily halt, NO portfolio halt, flatten_required=false, book healthy as of the 17:20:35Z observation"
+ },
+ "prioritised_candidates": [
+  {
+   "symbol": "US.AAPL",
+   "direction": "long",
+   "setup_class": "FS-reversal",
+   "book": "loose",
+   "scan_qty": 100,
+   "entry": 349.1195,
+   "stop": 348.45,
+   "target": 350.811,
+   "atr20": 1.4893,
+   "notional_scan": 34911.95,
+   "risk_realized_scan": 66.95,
+   "net_target_reward_scan": 166.163,
+   "net_reward_risk_scan": 2.376,
+   "estimated_total_loss_scan": 69.937,
+   "flags": [
+    "preliminary_sizing",
+    "degraded_bullet"
+   ],
+   "live_last_1723Z": 347.93,
+   "stop_breached_at_gate": true,
+   "cushion_to_stop_pct": -0.149
+  },
+  {
+   "symbol": "US.SNDK",
+   "direction": "long",
+   "setup_class": "FS-continuation",
+   "book": "loose",
+   "scan_qty": 10,
+   "entry": 795.46,
+   "stop": 786.01,
+   "target": 823.5298,
+   "atr20": 16.9309,
+   "notional_scan": 7954.6,
+   "risk_realized_scan": 94.5,
+   "net_target_reward_scan": 277.726,
+   "net_reward_risk_scan": 2.849,
+   "estimated_total_loss_scan": 97.472,
+   "flags": [
+    "preliminary_sizing"
+   ],
+   "live_last_1723Z": 758.3101,
+   "stop_breached_at_gate": true,
+   "cushion_to_stop_pct": -3.653
+  },
+  {
+   "symbol": "US.GOOGL",
+   "direction": "short",
+   "setup_class": "UR",
+   "book": "loose",
+   "scan_qty": 106,
+   "entry": 289.44,
+   "stop": 290.35,
+   "target": 287.92,
+   "atr20": 2.3617,
+   "notional_scan": 30680.64,
+   "risk_realized_scan": 96.46,
+   "net_target_reward_scan": 158.132,
+   "net_reward_risk_scan": 1.59,
+   "estimated_total_loss_scan": 99.448,
+   "flags": [
+    "preliminary_sizing"
+   ],
+   "live_last_1723Z": 282.68,
+   "stop_breached_at_gate": false,
+   "cushion_to_stop_pct": 2.713
+  },
+  {
+   "symbol": "US.GOOG",
+   "direction": "short",
+   "setup_class": "UR",
+   "book": "loose",
+   "scan_qty": 105,
+   "entry": 286.43,
+   "stop": 287.35,
+   "target": 284.8882,
+   "atr20": 2.3475,
+   "notional_scan": 30075.15,
+   "risk_realized_scan": 96.6,
+   "net_target_reward_scan": 158.902,
+   "net_reward_risk_scan": 1.596,
+   "estimated_total_loss_scan": 99.587,
+   "flags": [
+    "preliminary_sizing"
+   ],
+   "live_last_1723Z": 279.78,
+   "stop_breached_at_gate": false,
+   "cushion_to_stop_pct": 2.706
+  },
+  {
+   "symbol": "US.TSLA",
+   "direction": "long",
+   "setup_class": "DR",
+   "book": "loose",
+   "scan_qty": 56,
+   "entry": 380.074,
+   "stop": 378.36,
+   "target": 384.0,
+   "atr20": 3.2694,
+   "notional_scan": 21284.14,
+   "risk_realized_scan": 95.98,
+   "net_target_reward_scan": 216.877,
+   "net_reward_risk_scan": 2.191,
+   "estimated_total_loss_scan": 98.963,
+   "flags": [
+    "preliminary_sizing"
+   ],
+   "live_last_1723Z": 374.02,
+   "stop_breached_at_gate": true,
+   "cushion_to_stop_pct": -1.16
+  },
+  {
+   "symbol": "US.PANW",
+   "direction": "long",
+   "setup_class": "FS-continuation",
+   "book": "loose",
+   "scan_qty": 41,
+   "entry": 353.6992,
+   "stop": 351.3383,
+   "target": 360.2317,
+   "atr20": 6.558,
+   "notional_scan": 14501.67,
+   "risk_realized_scan": 96.8,
+   "net_target_reward_scan": 264.856,
+   "net_reward_risk_scan": 2.655,
+   "estimated_total_loss_scan": 99.774,
+   "flags": [
+    "preliminary_sizing"
+   ],
+   "live_last_1723Z": 355.735,
+   "stop_breached_at_gate": false,
+   "cushion_to_stop_pct": 1.236
+  },
+  {
+   "symbol": "US.WMT",
+   "direction": "long",
+   "setup_class": "DR",
+   "book": "loose",
+   "scan_qty": 269,
+   "entry": 125.21,
+   "stop": 124.85,
+   "target": 126.24,
+   "atr20": 0.9222,
+   "notional_scan": 33681.49,
+   "risk_realized_scan": 96.84,
+   "net_target_reward_scan": 274.055,
+   "net_reward_risk_scan": 2.745,
+   "estimated_total_loss_scan": 99.855,
+   "flags": [
+    "preliminary_sizing"
+   ],
+   "live_last_1723Z": 126.37,
+   "stop_breached_at_gate": false,
+   "cushion_to_stop_pct": 1.203
+  },
+  {
+   "symbol": "US.BE",
+   "direction": "long",
+   "setup_class": "DR",
+   "book": "loose",
+   "scan_qty": 50,
+   "entry": 175.6827,
+   "stop": 173.77,
+   "target": 181.13,
+   "atr20": 3.5418,
+   "notional_scan": 8784.14,
+   "risk_realized_scan": 95.64,
+   "net_target_reward_scan": 269.387,
+   "net_reward_risk_scan": 2.732,
+   "estimated_total_loss_scan": 98.613,
+   "flags": [
+    "preliminary_sizing"
+   ],
+   "live_last_1723Z": 167.605,
+   "stop_breached_at_gate": true,
+   "cushion_to_stop_pct": -3.678
+  },
+  {
+   "symbol": "US.UNH",
+   "direction": "short",
+   "setup_class": "UR",
+   "book": "loose",
+   "scan_qty": 42,
+   "entry": 332.46,
+   "stop": 334.73,
+   "target": 327.04,
+   "atr20": 4.2267,
+   "notional_scan": 13963.32,
+   "risk_realized_scan": 95.34,
+   "net_target_reward_scan": 224.663,
+   "net_reward_risk_scan": 2.285,
+   "estimated_total_loss_scan": 98.317,
+   "flags": [
+    "preliminary_sizing"
+   ],
+   "live_last_1723Z": 328.505,
+   "stop_breached_at_gate": false,
+   "cushion_to_stop_pct": 1.895
+  },
+  {
+   "symbol": "US.ORCL",
+   "direction": "long",
+   "setup_class": "DR",
+   "book": "loose",
+   "scan_qty": 145,
+   "entry": 114.3449,
+   "stop": 113.68,
+   "target": 116.16,
+   "atr20": 1.3346,
+   "notional_scan": 16580.01,
+   "risk_realized_scan": 96.41,
+   "net_target_reward_scan": 260.195,
+   "net_reward_risk_scan": 2.618,
+   "estimated_total_loss_scan": 99.405,
+   "flags": [
+    "preliminary_sizing"
+   ],
+   "live_last_1723Z": 111.27,
+   "stop_breached_at_gate": true,
+   "cushion_to_stop_pct": -2.166
+  },
+  {
+   "symbol": "US.CVX",
+   "direction": "long",
+   "setup_class": "FS-reversal",
+   "book": "loose",
+   "scan_qty": 169,
+   "entry": 206.03,
+   "stop": 205.61,
+   "target": 207.27,
+   "atr20": 0.8973,
+   "notional_scan": 34819.07,
+   "risk_realized_scan": 70.98,
+   "net_target_reward_scan": 206.562,
+   "net_reward_risk_scan": 2.792,
+   "estimated_total_loss_scan": 73.978,
+   "flags": [
+    "preliminary_sizing",
+    "degraded_bullet"
+   ],
+   "live_last_1723Z": 206.25,
+   "stop_breached_at_gate": false,
+   "cushion_to_stop_pct": 0.31
+  },
+  {
+   "symbol": "US.MRNA",
+   "direction": "long",
+   "setup_class": "DR",
+   "book": "loose",
+   "scan_qty": 66,
+   "entry": 195.1875,
+   "stop": 193.73,
+   "target": 198.81,
+   "atr20": 2.802,
+   "notional_scan": 12882.38,
+   "risk_realized_scan": 96.2,
+   "net_target_reward_scan": 236.104,
+   "net_reward_risk_scan": 2.381,
+   "estimated_total_loss_scan": 99.176,
+   "flags": [
+    "preliminary_sizing"
+   ],
+   "live_last_1723Z": 198.915,
+   "stop_breached_at_gate": false,
+   "cushion_to_stop_pct": 2.607
+  },
+  {
+   "symbol": "US.CAT",
+   "direction": "long",
+   "setup_class": "DR",
+   "book": "loose",
+   "scan_qty": 49,
+   "entry": 551.1675,
+   "stop": 549.21,
+   "target": 556.37,
+   "atr20": 4.4661,
+   "notional_scan": 27007.21,
+   "risk_realized_scan": 95.92,
+   "net_target_reward_scan": 251.944,
+   "net_reward_risk_scan": 2.548,
+   "estimated_total_loss_scan": 98.896,
+   "flags": [
+    "preliminary_sizing"
+   ],
+   "live_last_1723Z": 536.25,
+   "stop_breached_at_gate": true,
+   "cushion_to_stop_pct": -2.417
+  },
+  {
+   "symbol": "US.MPC",
+   "direction": "long",
+   "setup_class": "FS-reversal",
+   "book": "loose",
+   "scan_qty": 67,
+   "entry": 370.7825,
+   "stop": 369.345,
+   "target": 375.075,
+   "atr20": 3.1433,
+   "notional_scan": 24842.43,
+   "risk_realized_scan": 96.31,
+   "net_target_reward_scan": 284.616,
+   "net_reward_risk_scan": 2.866,
+   "estimated_total_loss_scan": 99.294,
+   "flags": [
+    "preliminary_sizing"
+   ],
+   "live_last_1723Z": 370.1505,
+   "stop_breached_at_gate": false,
+   "cushion_to_stop_pct": 0.218
+  },
+  {
+   "symbol": "US.TXN",
+   "direction": "long",
+   "setup_class": "DR",
+   "book": "loose",
+   "scan_qty": 61,
+   "entry": 291.465,
+   "stop": 289.89,
+   "target": 296.17,
+   "atr20": 2.9932,
+   "notional_scan": 17779.36,
+   "risk_realized_scan": 96.08,
+   "net_target_reward_scan": 284.025,
+   "net_reward_risk_scan": 2.867,
+   "estimated_total_loss_scan": 99.055,
+   "flags": [
+    "preliminary_sizing"
+   ],
+   "live_last_1723Z": 284.61,
+   "stop_breached_at_gate": true,
+   "cushion_to_stop_pct": -1.855
+  },
+  {
+   "symbol": "US.ANET",
+   "direction": "long",
+   "setup_class": "FS-continuation",
+   "book": "loose",
+   "scan_qty": 83,
+   "entry": 194.955,
+   "stop": 193.7901,
+   "target": 198.2501,
+   "atr20": 2.1756,
+   "notional_scan": 16181.26,
+   "risk_realized_scan": 96.69,
+   "net_target_reward_scan": 270.51,
+   "net_reward_risk_scan": 2.714,
+   "estimated_total_loss_scan": 99.67,
+   "flags": [
+    "preliminary_sizing"
+   ],
+   "live_last_1723Z": 190.89,
+   "stop_breached_at_gate": true,
+   "cushion_to_stop_pct": -1.519
+  },
+  {
+   "symbol": "US.CRM",
+   "direction": "long",
+   "setup_class": "DR",
+   "book": "loose",
+   "scan_qty": 160,
+   "entry": 188.7812,
+   "stop": 188.1774,
+   "target": 190.0826,
+   "atr20": 1.7451,
+   "notional_scan": 30204.99,
+   "risk_realized_scan": 96.61,
+   "net_target_reward_scan": 205.227,
+   "net_reward_risk_scan": 2.06,
+   "estimated_total_loss_scan": 99.605,
+   "flags": [
+    "preliminary_sizing"
+   ],
+   "live_last_1723Z": 187.1455,
+   "stop_breached_at_gate": true,
+   "cushion_to_stop_pct": -0.551
+  },
+  {
+   "symbol": "US.TJX",
+   "direction": "long",
+   "setup_class": "DR",
+   "book": "loose",
+   "scan_qty": 250,
+   "entry": 139.9575,
+   "stop": 139.585,
+   "target": 140.945,
+   "atr20": 1.0026,
+   "notional_scan": 34989.38,
+   "risk_realized_scan": 93.12,
+   "net_target_reward_scan": 243.863,
+   "net_reward_risk_scan": 2.537,
+   "estimated_total_loss_scan": 96.136,
+   "flags": [
+    "preliminary_sizing",
+    "degraded_bullet"
+   ],
+   "live_last_1723Z": 140.815,
+   "stop_breached_at_gate": false,
+   "cushion_to_stop_pct": 0.873
+  }
+ ],
+ "ranking_rationale": [
+  "1. HARD FILTER FIRST (live level integrity, not scan-time merit). At 12:19-12:23 ET the 11:00 bar is 79-83 min old and the market sold off hard from the open: 9 of 18 distinct positions had already traded THROUGH their stop (TXN 284.61 vs 289.89 stop, SNDK 758.31 vs 786.01, ANET 190.89 vs 193.79, BE 167.61 vs 173.77, ORCL 111.27 vs 113.68, CAT 536.25 vs 549.21, TSLA 374.02 vs 378.36, AAPL 347.93 vs 348.45, CRM 187.15 vs 188.18). A bullet whose stop is already behind the market is not a $100-risk bullet, it is a chase; I rank those below every live setup rather than sizing them off a dead level.",
+  "2. Then net_target_reward (absolute reward inside the fixed <= $100 R1 budget after fees and the 1-spread scenario), because R1 caps risk per bullet, so expected dollars - not R-multiples - is what compounds NAV.",
+  "3. Then capital efficiency (reward per $1k gross notional), because R3 (gross book <= NAV 100041.54) and the $5,000 R8 floor are the true portfolio constraints: the aggregate 19-signal gross 446035.14 is 4.5x NAV, so the scarce resource is notional, not risk budget. This is why WMT (274.06 reward / 33.6k) beats TJX (243.86 / 35.0k) and why the degraded R6-capped bullets (AAPL 66.95, CVX 70.98 of the $100 budget) rank last: they pay ~0.5-0.7% reward per $1k notional versus 1.6-3.5% for the small-notional bullets.",
+  "4. Penalised: shorts (60% initial margin vs 50%, unverified borrow cost, and structurally the lowest net_reward_risk in the set at 1.59 for GOOG/GOOGL) and duplicate exposure (GOOG and GOOGL are one economic position - at most one may be taken; GOOG is marginally better).",
+  "5. Demoted within the live longs: MPC, nominally the largest net_target_reward (284.62), sat only 0.22% above its stop at gate time and its entry 370.78 was already ABOVE the 370.15 market, i.e. the resting pullback limit would cross instantly. One tick invalidates it.",
+  "6. FEES-ONLY SCAN SIZES ARE NOT THE APPROVED SIZES. Scan ranked WMT at 269 shares because it had no spread (slippage_allowance 0.0); the live NBBO spread of 0.02 makes the fee-and-spread-aware integer search return 255 (notional 31928.55, gross stop risk 91.8, estimated total loss 99.91233 <= 100). Same for every other bullet: the gate must re-run sizing with the live spread before trusting any quantity.",
+  "7. Portfolio arithmetic for a healthy pipeline: R3 + R8 allow ~95.0k of gross notional, so from this slate at most 3-4 bullets fit (e.g. WMT 31.9k + PANW 14.5k + MRNA 12.9k + TJX 34.0k = 93.3k, 4 x ~$100 risk). The lead's '~2 bullets' estimate is conservative - it is 2 if you start from the big-notional R6-capped names, 4-5 if you start from the small-notional ones."
+ ],
+ "per_candidate_gate_verdict": [
+  {
+   "symbol": "US.WMT",
+   "rank": 1,
+   "verdict": "REJECT - no valid approval",
+   "exact_reason": "fee_aware_sizing_or_book_limit (attempt 2, quantity 269 != sizing.size 255) then evidence_expired_after_3_attempts (attempt 3, 'incomplete_or_invalid_evidence: stale or future broker snapshot' at 12:24:39 ET, 2 s past valid_until)",
+   "note": "THE ONLY CANDIDATE DEMONSTRATED. Everything else about it cleared: sizing.pass true, observation_persisted true, clock entries_allowed true, blackout not blocking, capacity 798, concentration 31928.55 <= 35000, gross book inside NAV-5000, initial-margin buffer, whole shares, live spread known 0.02. A corrected-quantity check inside the window would have passed."
+  },
+  {
+   "symbol": "US.PANW",
+   "rank": 2,
+   "verdict": "REJECT - not demonstrated, single-demonstration bound",
+   "exact_reason": "gate_attempt_budget_exhausted; live level intact (355.735 vs 351.3383 stop, 1.24% cushion), net_target_reward 264.856"
+  },
+  {
+   "symbol": "US.MRNA",
+   "rank": 3,
+   "verdict": "REJECT - not demonstrated",
+   "exact_reason": "gate_attempt_budget_exhausted; live level intact (198.915 vs 193.73), net_target_reward 236.104"
+  },
+  {
+   "symbol": "US.TJX",
+   "rank": 4,
+   "verdict": "REJECT - not demonstrated",
+   "exact_reason": "gate_attempt_budget_exhausted; degraded_bullet (R6-capped), worst reward-per-notional of the live longs"
+  },
+  {
+   "symbol": "US.CVX",
+   "rank": 5,
+   "verdict": "REJECT - not demonstrated",
+   "exact_reason": "gate_attempt_budget_exhausted; degraded_bullet, risk_realized 70.98 of the 100 budget"
+  },
+  {
+   "symbol": "US.MPC",
+   "rank": 6,
+   "verdict": "REJECT - setup invalidated",
+   "exact_reason": "stop_cushion_0.22pct_and_entry_above_market: last 370.1505 vs stop 369.345, entry 370.7825 crossed the ask; one tick invalidates"
+  },
+  {
+   "symbol": "US.UNH",
+   "rank": 7,
+   "verdict": "REJECT - not demonstrated",
+   "exact_reason": "gate_attempt_budget_exhausted; short: 60% initial margin, unverified borrow, net_reward_risk 2.285"
+  },
+  {
+   "symbol": "US.GOOG",
+   "rank": 8,
+   "verdict": "REJECT - not demonstrated",
+   "exact_reason": "gate_attempt_budget_exhausted; short, net_reward_risk 1.596"
+  },
+  {
+   "symbol": "US.GOOGL",
+   "rank": 9,
+   "verdict": "REJECT - duplicate + not demonstrated",
+   "exact_reason": "duplicate_of US.GOOG (one economic position); short, net_reward_risk 1.590"
+  },
+  {
+   "symbol": "US.TXN",
+   "rank": 10,
+   "verdict": "REJECT - level breached at gate",
+   "exact_reason": "stop_breached: last 284.61 < stop 289.89 (was my first attempted demonstration candidate; its 17:16:55Z batch was discarded unused)"
+  },
+  {
+   "symbol": "US.SNDK",
+   "rank": 11,
+   "verdict": "REJECT - level breached + volatility flag",
+   "exact_reason": "stop_breached: last 758.3101 < stop 786.01; atr20_pct_of_close 2.1038 is 7x the R2 clamp threshold (R2 is a clamp/flag, not a veto)"
+  },
+  {
+   "symbol": "US.ANET",
+   "rank": 12,
+   "verdict": "REJECT - level breached",
+   "exact_reason": "stop_breached: last 190.89 < stop 193.7901"
+  },
+  {
+   "symbol": "US.BE",
+   "rank": 13,
+   "verdict": "REJECT - level breached",
+   "exact_reason": "stop_breached: last 167.605 < stop 173.77"
+  },
+  {
+   "symbol": "US.ORCL",
+   "rank": 14,
+   "verdict": "REJECT - level breached",
+   "exact_reason": "stop_breached: last 111.27 < stop 113.68"
+  },
+  {
+   "symbol": "US.CAT",
+   "rank": 15,
+   "verdict": "REJECT - level breached",
+   "exact_reason": "stop_breached: last 536.25 < stop 549.21"
+  },
+  {
+   "symbol": "US.TSLA",
+   "rank": 16,
+   "verdict": "REJECT - level breached",
+   "exact_reason": "stop_breached: last 374.02 < stop 378.36"
+  },
+  {
+   "symbol": "US.CRM",
+   "rank": 17,
+   "verdict": "REJECT - level breached",
+   "exact_reason": "stop_breached: last 187.1455 < stop 188.1774"
+  },
+  {
+   "symbol": "US.AAPL",
+   "rank": 18,
+   "verdict": "REJECT - level breached + degraded",
+   "exact_reason": "stop_breached: last 347.93 < stop 348.45; also degraded_bullet (66.95 of 100) and two scan signals on one position"
+  }
+ ],
+ "recommendation_to_executor": {
+  "decision": "NO ENTRIES THIS TICK. No approval exists to hand over. The gate did not place, amend or cancel anything, and no candidate passed.",
+  "approved_order": null,
+  "sizing_legs": null,
+  "do_not": "do NOT treat the attempt-2 snapshot as an approval (its own verdict is reject), do NOT re-use any gate verdict as executor authority - the executor must independently repeat collect/publish/refetch/check, and MUST obtain its own fresh verdict before sending anything.",
+  "carrying_forward": {
+   "candidate_to_retest_first": {
+    "symbol": "US.WMT",
+    "direction": "long",
+    "quantity": 255,
+    "entry": "125.21",
+    "stop": "124.85",
+    "target": "126.24",
+    "atr20": "0.9222",
+    "book": "loose",
+    "order_type": 1,
+    "why_255": "scripts/sizing.py integer search at the live 0.02 spread; scan preliminary 269 has slippage_allowance 0.0 and is not an approvable quantity",
+    "stop_is_a_trigger_not_an_order": "legs.stop.place = never, trigger 124.85, managed by the monitor; on breach the plan is order_side 2 / order_type 3 MARKET for fresh_residual_open_qty_from_position_list - no native stop order exists"
+   },
+   "second_candidate": {
+    "symbol": "US.PANW",
+    "direction": "long",
+    "scan_qty": 41,
+    "entry": "353.6992",
+    "stop": "351.3383",
+    "target": "360.2317",
+    "atr20": "6.558",
+    "note": "quantity MUST be re-derived with the live spread before any check"
+   }
+  },
+  "structural_fix_for_the_pipeline": "The 60 s evidence window is the binding constraint, not the rules: scan fired 11:00:16 ET, this gate stage started 12:13:48 ET. Attempt 2 landed with 1 s to spare and was rejected only on quantity; attempt 3 (right quantity) missed by 2 s. With transcription + push + fetch taking ~55-60 s, a single-shot cycle cannot be relied on. Recommendation: (a) the lead should dispatch gate within a few minutes of the scan, (b) candidate.quantity should be pre-set from scripts/sizing.py --spread (the checker's own diagnostic) instead of the scan's spread-less preliminary size, and (c) the raw batch should be collected in one parallel call and chained in one shell exactly as done here."
+ },
+ "clock_recheck_at_end_of_stage": {
+  "blackout": {
+   "checked_at_et": "2026-11-19T12:30:14.976147-05:00",
+   "entries_blocked": false,
+   "error": null,
+   "events": [],
+   "min_stars": 3,
+   "status": "open",
+   "window_minutes": 15
+  },
+  "close_out_et": "1545",
+  "entries_allowed": true,
+  "entries_stop_et": "1530",
+  "flatten_due": false,
+  "now_et": "2026-11-19T12:30:14.976147-05:00",
+  "reason": "entry_window",
+  "session_date_et": "2026-11-19"
+ },
+ "verbatim_checker_outputs": {
+  "book_record_risk_attempt2": {
+   "account_id": "5830214",
+   "account_net_change_since_start": "41.536",
+   "account_return_since_start_pct": "0.04153600",
+   "broker_remaining_liquidity": null,
+   "captured_at": "2026-11-19T17:20:35+00:00",
+   "clock": {
+    "close_out_et": "1545",
+    "entries_allowed": true,
+    "entries_stop_et": "1530",
+    "flatten_due": false,
+    "now_et": "2026-11-19T12:21:29.191720-05:00",
+    "reason": "entry_window",
+    "session_date_et": "2026-11-19"
+   },
+   "close_order_slots": 196,
+   "corporate_action_adjustments": null,
+   "daily_net_pnl": "0.000",
+   "drawdown": {
+    "daily_halted": false,
+    "daily_loss_fraction": "0",
+    "daily_loss_limit": "0.02",
+    "daily_net_pnl": "0.000",
+    "daily_trip": null,
+    "entry_allowed": false,
+    "flatten_required": false,
+    "observation_persisted": false,
+    "observation_sha256": "8c29e735b902ae3143b845335873aa9c2c311b324bc9abb5d790433fcd304c84",
+    "opening_nav": "100041.536",
+    "peak_basis": "maximum observed broker NAV; unobserved historical intraday peaks are unknown",
+    "portfolio_drawdown_fraction": "0",
+    "portfolio_drawdown_limit": "0.05",
+    "portfolio_halted": false,
+    "portfolio_peak_nav": "100041.536",
+    "portfolio_trip": null,
+    "reject_reasons": [
+     "risk_observation_not_persisted"
+    ],
+    "reset_policy": "daily: next valid session with verified opening NAV; portfolio: no automatic reset",
+    "session_date_et": "2026-11-19"
+   },
+   "executed_orders_lookback": 4,
+   "initial_capital": "100000",
+   "initial_margin_requirement_estimate": "0.00",
+   "liquidity_alert": false,
+   "maintenance_headroom_estimate": "100041.536",
+   "maintenance_requirement_estimate": "0.00",
+   "mode": "book",
+   "nav": "100041.536",
+   "open_positions": 0,
+   "open_symbols": [],
+   "pass": false,
+   "pending_orders": 0,
+   "quota_basis": "unique filled order IDs updated in conservative rolling lookback; partial cancellations count once",
+   "reject_reasons": [
+    "risk_observation_not_persisted"
+   ],
+   "risk_observation": {
+    "account_id": "5830214",
+    "baseline_eligible": true,
+    "captured_at": "2026-11-19T17:20:35+00:00",
+    "daily_halt_latched": false,
+    "kind": "observation",
+    "nav": "100041.536",
+    "opening_nav": "100041.536",
+    "schema": 1,
+    "snapshot_sha256": "ee342a2ad49f8a242ac2ab685cfed46681fa426b49e7de9f3a03ebb625fa35d6"
+   },
+   "risk_record_path": "/data/out/cloud/state/risk/risk-8c29e735b902ae3143b845335873aa9c2c311b324bc9abb5d790433fcd304c84.json",
+   "snapshot_sha256": "ee342a2ad49f8a242ac2ab685cfed46681fa426b49e7de9f3a03ebb625fa35d6",
+   "valid_until": "2026-11-19T17:21:35+00:00",
+   "verified_fees": null,
+   "verified_interest": null
+  },
+  "entry_attempt2_published_snapshot": {
+   "account_id": "5830214",
+   "account_net_change_since_start": "41.536",
+   "account_return_since_start_pct": "0.04153600",
+   "blackout": {
+    "checked_at_et": "2026-11-19T12:21:34.585102-05:00",
+    "entries_blocked": false,
+    "error": null,
+    "events": [],
+    "min_stars": 3,
+    "status": "open",
+    "window_minutes": 15
+   },
+   "broker_remaining_liquidity": null,
+   "captured_at": "2026-11-19T17:20:35+00:00",
+   "clock": {
+    "close_out_et": "1545",
+    "entries_allowed": true,
+    "entries_stop_et": "1530",
+    "flatten_due": false,
+    "now_et": "2026-11-19T12:21:34.585102-05:00",
+    "reason": "entry_window",
+    "session_date_et": "2026-11-19"
+   },
+   "close_order_slots": 196,
+   "concentration_cap": "35000",
+   "corporate_action_adjustments": null,
+   "daily_net_pnl": "0.000",
+   "drawdown": {
+    "daily_halted": false,
+    "daily_loss_fraction": "0",
+    "daily_loss_limit": "0.02",
+    "daily_net_pnl": "0.000",
+    "daily_trip": null,
+    "entry_allowed": true,
+    "flatten_required": false,
+    "observation_persisted": true,
+    "observation_sha256": "8c29e735b902ae3143b845335873aa9c2c311b324bc9abb5d790433fcd304c84",
+    "opening_nav": "100041.536",
+    "peak_basis": "maximum observed broker NAV; unobserved historical intraday peaks are unknown",
+    "portfolio_drawdown_fraction": "0",
+    "portfolio_drawdown_limit": "0.05",
+    "portfolio_halted": false,
+    "portfolio_peak_nav": "100041.536",
+    "portfolio_trip": null,
+    "reject_reasons": [],
+    "reset_policy": "daily: next valid session with verified opening NAV; portfolio: no automatic reset",
+    "session_date_et": "2026-11-19"
+   },
+   "executed_orders_lookback": 4,
+   "friction": {
+    "basis": "Conservative pre-trade estimate; not verified realized charges",
+    "estimate_only": true,
+    "estimated_fees": 3.01233,
+    "estimated_total_loss": 99.91233,
+    "friction_order_reserve": 3,
+    "gross_stop_risk": 91.8,
+    "net_reward_risk": 2.5476101898534447,
+    "net_target_reward": 254.53767,
+    "net_target_reward_basis": "Full quantity at target less fees and scenario slippage; not a partial-fill forecast",
+    "order_reserve_basis": "Entry + target partial + residual close (default three executed orders)",
+    "sell_order_cap_count": 2,
+    "slippage_allowance": 5.1,
+    "slippage_basis": "Conservative scenario assumption; not a broker charge",
+    "spread": 0.02,
+    "spread_known": true,
+    "stock_platform_fee": 0.99,
+    "stock_sell_fee_cap": 8.3,
+    "stock_sell_fee_per_share": 0.000166,
+    "stop_slippage_spreads": 1.0
+   },
+   "initial_capital": "100000",
+   "initial_margin_requirement_estimate": "0.00",
+   "liquidity_alert": false,
+   "maintenance_headroom_estimate": "100041.536",
+   "maintenance_requirement_estimate": "0.00",
+   "mode": "entry",
+   "nav": "100041.536",
+   "open_positions": 0,
+   "open_symbols": [],
+   "order_slots_reserved": 3,
+   "pass": false,
+   "pending_orders": 0,
+   "projected_initial_margin_estimate": "20339.6280",
+   "projected_positions": 1,
+   "quota_basis": "unique filled order IDs updated in conservative rolling lookback; partial cancellations count once",
+   "reject_reasons": [
+    "fee_aware_sizing_or_book_limit"
+   ],
+   "risk_observation": {
+    "account_id": "5830214",
+    "baseline_eligible": true,
+    "captured_at": "2026-11-19T17:20:35+00:00",
+    "daily_halt_latched": false,
+    "kind": "observation",
+    "nav": "100041.536",
+    "opening_nav": "100041.536",
+    "schema": 1,
+    "snapshot_sha256": "ee342a2ad49f8a242ac2ab685cfed46681fa426b49e7de9f3a03ebb625fa35d6"
+   },
+   "sizing": {
+    "RR": 2.861,
+    "assessment": "Fee-aware sizing and book checks only; not order authorization",
+    "atr20_pct_of_close": 0.7318,
+    "book": {
+     "book_cap": 100041.54,
+     "cash_floor": 5000.0,
+     "cash_spend_with_fee_reserve": 31931.56233,
+     "estimated_fee_reserve": 3.01233,
+     "nav": 100041.536,
+     "open_names": [],
+     "open_notional": 0.0,
+     "projected_cash_after_fee_reserve": 68109.97367,
+     "projected_names": 1,
+     "projected_open_notional": 31928.55,
+     "spendable_before_this": 95041.54
+    },
+    "direction": "long",
+    "entry": 125.21,
+    "flags": [],
+    "friction": {
+     "basis": "Conservative pre-trade estimate; not verified realized charges",
+     "estimate_only": true,
+     "estimated_fees": 3.01233,
+     "estimated_total_loss": 99.91233,
+     "friction_order_reserve": 3,
+     "gross_stop_risk": 91.8,
+     "net_reward_risk": 2.5476101898534447,
+     "net_target_reward": 254.53767,
+     "net_target_reward_basis": "Full quantity at target less fees and scenario slippage; not a partial-fill forecast",
+     "order_reserve_basis": "Entry + target partial + residual close (default three executed orders)",
+     "sell_order_cap_count": 2,
+     "slippage_allowance": 5.1,
+     "slippage_basis": "Conservative scenario assumption; not a broker charge",
+     "spread": 0.02,
+     "spread_known": true,
+     "stock_platform_fee": 0.99,
+     "stock_sell_fee_cap": 8.3,
+     "stock_sell_fee_per_share": 0.000166,
+     "stop_slippage_spreads": 1.0
+    },
+    "legs": {
+     "entry": {
+      "order_side": 1,
+      "order_type": 1,
+      "price": "125.21",
+      "quantity": "255",
+      "resting": true,
+      "side": "buy"
+     },
+     "flags": [],
+     "risk_at_placed": 91.8,
+     "stop": {
+      "on_breach": {
+       "order_side": 2,
+       "order_type": 3,
+       "price": null,
+       "quantity": "fresh_residual_open_qty_from_position_list",
+       "side": "sell"
+      },
+      "order_side": 2,
+      "order_type": null,
+      "place": "never",
+      "price": null,
+      "resting": false,
+      "side": "sell",
+      "trigger": "124.85",
+      "why": "no stop order exists on order_type {1,3}; a close-side limit at the market fills immediately and is a flatten, not a stop"
+     },
+     "target": {
+      "order_side": 2,
+      "order_type": 1,
+      "price": "126.24",
+      "resting": true,
+      "side": "sell"
+     },
+     "tick": "0.01"
+    },
+    "moomoo_symbol": "US.WMT",
+    "notional": 31928.55,
+    "pass": true,
+    "per_name_cap_remaining": 35000.0,
+    "preliminary": false,
+    "qty_floor_shortfall_pct": 0.0904,
+    "qty_raw": 255.2306,
+    "reject_reasons": [],
+    "risk_intended": 100.0,
+    "risk_realized": 91.8,
+    "risk_realized_pct_of_intended": 91.8,
+    "rule_ref": "\u00a72.1 R1-R8",
+    "size": 255,
+    "stop": 124.85,
+    "stop_distance": 0.36,
+    "target": 126.24,
+    "ticker": "WMT"
+   },
+   "snapshot_sha256": "ee342a2ad49f8a242ac2ab685cfed46681fa426b49e7de9f3a03ebb625fa35d6",
+   "valid_until": "2026-11-19T17:21:35+00:00",
+   "verified_fees": null,
+   "verified_interest": null
+  },
+  "book_record_risk_attempt3": {
+   "broker_remaining_liquidity": null,
+   "clock": {
+    "close_out_et": "1545",
+    "entries_allowed": true,
+    "entries_stop_et": "1530",
+    "flatten_due": false,
+    "now_et": "2026-11-19T12:24:37.643862-05:00",
+    "reason": "entry_window",
+    "session_date_et": "2026-11-19"
+   },
+   "mode": "book",
+   "pass": false,
+   "reject_reasons": [
+    "incomplete_or_invalid_evidence: stale or future broker snapshot"
+   ]
+  },
+  "entry_attempt3": {
+   "broker_remaining_liquidity": null,
+   "clock": {
+    "close_out_et": "1545",
+    "entries_allowed": true,
+    "entries_stop_et": "1530",
+    "flatten_due": false,
+    "now_et": "2026-11-19T12:24:39.519502-05:00",
+    "reason": "entry_window",
+    "session_date_et": "2026-11-19"
+   },
+   "mode": "entry",
+   "pass": false,
+   "reject_reasons": [
+    "incomplete_or_invalid_evidence: stale or future broker snapshot"
+   ]
+  }
+ },
+ "errors_and_notes": [
+  "sim_trade_* only, acc_id 5830214 market 100 on every account call; no account_* tool was called at any point in this stage.",
+  "History page 1 was re-read in each batch and verified identical (20 rows, same order_id/status/cum_qty/update_time, has_more=false, next_key=0); attempt-2/3 snapshots carry that verbatim raw response, with pagination complete in one page.",
+  "cash/positions in all three batches were byte-identical (flat book: balance 100041.536, mv 0, positions []).",
+  "The mounted /data/workspace/pam_params.csv read at the start of this stage has 41 rows and NO books_allowed row; the clone's cloud/state/inputs/pam_params.csv at HEAD 742cf42 has the N113 books_allowed row. Params were read from the clone per rule 5; the mount is stale relative to the remote tree.",
+  "No risk journal record was created by attempt 3 (no record path returned), so nothing was published for it. The attempt-2 observation and its raw snapshot are the only new journal evidence from this stage and both are pushed.",
+  "Nothing in DECISION_LOG was written, edited or read by this stage. Gap losses can still exceed the $100 scenario; the one-full-spread allowance is an assumption, not an empirical slippage guarantee."
+ ]
+}

@@ -1,0 +1,148 @@
+{
+  "role": "pam-3-executor",
+  "session": "exec-1245B-LOW",
+  "date_et": "2026-11-23",
+  "tick_label": "1245B",
+  "symbol": "US.LOW",
+  "account_id": "5830214",
+  "market": 100,
+  "fast_path": {
+    "enabled": 1,
+    "verdict": "PLACE",
+    "position_qty_before": 0,
+    "resting_orders_before": 0,
+    "bid_before": 227.05,
+    "max_sell_short_qty_before": 687,
+    "drift": 0.0375,
+    "collar_atr20": 0.5673,
+    "approved_valid_until": "2026-11-23T18:07:55.855268+00:00"
+  },
+  "order_placed": {
+    "order_id": "3309379",
+    "symbol": "US.LOW",
+    "direction": "short",
+    "order_type": 3,
+    "order_type_name": "MARKET",
+    "price_sent": null,
+    "order_trade_time_type": 1,
+    "qty": 109,
+    "text": "PAM 1245B-LOW fast-LOW market entry short x109",
+    "placed_at_utc": "2026-11-23T18:03:34Z",
+    "approval_to_order_seconds": 8
+  },
+  "fill": {
+    "status": 4,
+    "cum_qty": 109,
+    "avg_fill_price": "227.19",
+    "side": 2,
+    "remainder": 0,
+    "reference_price": "227.06",
+    "planned_entry": "227.0125",
+    "market_order_slippage_vs_reference": 0.13,
+    "market_order_slippage_cost_usd": 14.17,
+    "note": "Fully filled at venue; no remainder to cancel. Slippage is the price of the market order, measured against legs.entry.reference_price only."
+  },
+  "entry_basis": {
+    "mode": "market",
+    "planned_entry": "227.0125",
+    "reference_price": "227.06",
+    "estimated_fill": "227.06",
+    "drift_atr": 0.0375,
+    "entry_max_drift_atr_collar": 0.5673
+  },
+  "sizing_legs": {
+    "entry": {
+      "order_type": "MARKET",
+      "resting": false,
+      "price": null
+    },
+    "target": {
+      "price": "226.11",
+      "resting_limit": false,
+      "note": "No target order was filed; the watcher is the only exit for stop and target."
+    },
+    "stop": {
+      "place": "never",
+      "trigger": "227.32",
+      "on_breach": "MARKET close, submitted by the monitor/watch role"
+    }
+  },
+  "protection": {
+    "open_qty": -109,
+    "direction": "short",
+    "entry_fill": "227.19",
+    "stop_trigger": "227.32",
+    "target_price": "226.11",
+    "target_order_id": null,
+    "sibling_cancelled": null,
+    "stop_mechanism": "watch_session",
+    "canonical_record": "cloud/state/protection/US_LOW.json",
+    "handed_off_at_et": "2026-11-23T13:04:30-05:00",
+    "verified": true,
+    "book_after": "sim_trade_position_list: LOW qty -109, avg 227.19, mv -24753.9; sim_trade_history_order_list: 16 orders, all status 4/5, only live leg was 3309379 (filled)"
+  },
+  "watch_start": {
+    "command": "python3 /data/workspace/pam_relay.py watch-start --symbol US.LOW",
+    "stdout": "WATCH ALREADY <QCA_SESSION_ID> status=running",
+    "fallback_schedule_unpaused": false
+  },
+  "gate_prescreen": {
+    "tick_label": "1245B",
+    "verdict": "approved_order in 1245B-handoff.json orders[0]",
+    "valid_until": "2026-11-23T18:07:55.855268+00:00",
+    "tickers": ["US.LOW"],
+    "book": "strict",
+    "lp_verified": true,
+    "lp_source": "H1",
+    "lp_level": "227.4",
+    "lp_distance_atr": 0.6037,
+    "setup_class": "FS-reversal",
+    "snapshot_sha256": "f7018e6115f41c6e450b4dfabe31931e189280fa79a1a359c7f65818c5400b66"
+  },
+  "executor_entry": {
+    "entry_checked_at": "2026-11-23T18:04:33.739304+00:00",
+    "order_placed_at": "2026-11-23T18:03:34Z",
+    "approval_to_order_seconds": 8,
+    "note": "ENTRY mode used the FAST PATH (exec_fast_path=1): fast verdict PLACE authorised the order; the independent executor entry check is the F4 recheck below."
+  },
+  "recheck": "recheck_budget_exhausted",
+  "recheck_detail": {
+    "plan_captured_at": "2026-11-23T18:08:21.694089+00:00",
+    "decide_stdout": {
+      "action": "EXEC_BUDGET_EXHAUSTED",
+      "elapsed_seconds": 334,
+      "budget_seconds": 240.0
+    },
+    "exit_code": 4,
+    "meaning": "The F4 independent re-check could not complete inside executor_budget_seconds. This is a FLAG on the recheck, not on the trade: per protocol nothing is cancelled, reduced or closed because of it and the entry is not retried. The fill that is already out was sized by the fast-path approval, whose collar (drift 0.0375 vs 0.5673 ATR) and approval window were verified before the order.",
+    "action_taken": "placed nothing further; no retry; no rebuild"
+  },
+  "post_entry_snapshot_unavailable": {
+    "status": true,
+    "reason": "The only post-entry snapshot written by the tooling is low-a2-snapshot.json (captured_at 2026-11-23T18:04:33.739304+00:00, from the first decide attempt). scripts/compliance.py --mode book on it returns pass=false reject_reasons=[incomplete_or_invalid_evidence: order history pagination incomplete] because that attempt consumed the malformed hand-saved history payload, and the guard (exit 4) forbids rebuilding a plan or refetching to produce a clean post-entry observation this tick. The fresh 6-call evidence batch taken at 18:08-18:09 is saved verbatim under /tmp/exec/1245B-LOW/ and is reported here rather than published as an immutable observation.",
+    "post_entry_broker_nav_read": {
+      "captured_at_utc": "2026-11-23T18:08:31Z",
+      "total_asset": "99562.782",
+      "balance": "78800.412",
+      "mv": "-34603.95",
+      "short_mv": "-34603.95",
+      "max_power_long": "157600.824"
+    }
+  },
+  "blackout": {
+    "note": "The hand-off approval carries no blackout block visible to the executor on the fast path; the mounted /data/workspace/event_blackout.csv was not re-read because the entry was dispatched inside the tick the gate had already cleared, and the clock check in the book run reported entries_allowed=true with reason entry_window. Reported as observed, not asserted.",
+    "clock_now_et": "2026-11-23T13:10:26.231896-05:00",
+    "entries_allowed": true,
+    "flatten_due": false,
+    "close_out_et": "1545",
+    "hold_overnight": true
+  },
+  "evidence_paths": {
+    "handoff": "cloud/state/runs/2026-11-23/1245B-handoff.json",
+    "plan1": "cloud/state/runs/2026-11-23/exec-1245B-LOW-plan.json",
+    "plan2": "cloud/state/runs/2026-11-23/exec-1245B-LOW-plan2.json",
+    "guard": "/data/out/2026-11-23/exec-1245B-LOW.guard.json",
+    "payloads": "/tmp/exec/1245B-LOW/{01..06}_*.json",
+    "post_entry_snapshot_attempt": "cloud/state/runs/2026-11-23/low-a2-snapshot.json"
+  }
+}

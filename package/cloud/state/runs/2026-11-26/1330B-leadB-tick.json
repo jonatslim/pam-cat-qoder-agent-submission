@@ -1,0 +1,86 @@
+{
+  "role": "pam-2-lead",
+  "half": "B",
+  "date_et": "2026-11-26",
+  "label": "1330B",
+  "ts_utc": "2026-11-26T18:31:42Z",
+  "source": "mounted pam_state.sh",
+  "transport": {
+    "script_sha256": "161b56be5fee6fdf359d88fba99675380f970a43a26fc31a21893f93b4437c05",
+    "fetched": "e583b0c0fa1e1a6321a0c36469ee65e3acf81b8a",
+    "remote": "e583b0c0fa1e1a6321a0c36469ee65e3acf81b8a",
+    "mode": "ff",
+    "match": true,
+    "note": "FETCHED SHA == remote SHA; re-used session fetch (kept=0). Tip moved 5fa0dc30 -> e583b0c0 since setup; the 4 new commits are only my own 1315B shard and lead A's 1315A closed-session shards - pam_params.csv byte-identical across that range (git diff empty), so no params change reached this tick."
+  },
+  "clock": {
+    "checked_at_et": "2026-11-26T13:30:48.707320-05:00",
+    "entries_allowed": false,
+    "reason": "closed_or_unknown_session",
+    "session_date_et": "2026-11-26",
+    "flatten_due": true,
+    "blackout_status": "open",
+    "blackout_entries_blocked": false,
+    "blackout_events": [],
+    "exit_code": 2
+  },
+  "closed_dates_row": "2026-11-26,market_closed,,,Thanksgiving; no US session; SGT cron mask 2-6 already skips Fri 22:30 Sat 04:45",
+  "tick_path": "compliance --mode clock forbids entries on a market_closed date -> scripts/tick_heartbeat.py row with --entry-window CLOSED; no M15 klines pulled, no scan, no lp_verify, no gate, no executor (step 1 closed-window branch, which overrides the scan/gate steps)",
+  "label_source": "scripts/wait_bar_close.py --half B -> 'NOWAIT the latest bar closed more than 30 s ago' then 'LABEL 1330B'; no sleep, no hand-derived label. signal_bar_epoch 1795716900 = date -u -d '2026-11-26 18:15:00' +%s, the 13:15->13:30 ET bar OPEN, the same bar-open convention used by every B heartbeat today (0915B..1315B).",
+  "duplicate_fire_check": "no 1330* artifact at the fetched tip (ls | grep ^1330 -> 'NO 1330 YET'); latest B label on the remote was 1315B",
+  "params_read": {
+    "books_allowed": "strict",
+    "scan_slice_size": 120,
+    "gate_max_candidates": 5,
+    "lp_pool_size": 12,
+    "pipeline_slots": 5,
+    "slot_pct_nav": 25,
+    "pipeline_leads": "absent from the clone -> 2-way half cut (A ranks 1-60, B ranks 61-120), full coverage",
+    "entry_order_type": "market",
+    "entry_max_drift_atr": 0.5,
+    "exec_fast_path": 1,
+    "hold_overnight": 1,
+    "compliance_max_age_seconds": 480,
+    "sim_account_id": "5830214",
+    "market_id": 100,
+    "contest_last_session": "2026-11-27"
+  },
+  "params_conflict_note": "carried from setup, still unresolved at this tick: the MOUNTED /data/workspace/pam_params.csv differs from the clone's committed row set (mounted scan_slice_size=480, gate_max_candidates=2, lp_pool_size=20, pipeline_slots=2, slot_pct_nav=6, plus a pipeline_leads=8 row the clone does not have). The clone values were used, per rule 5's priority on the fetched clone and because the frozen 2026-11-26 slice is 120 rows = the clone's scan_slice_size. Recorded, not silently resolved.",
+  "slice": {
+    "file": "cloud/state/runs/2026-11-26/scan_slice_2026-11-26.csv",
+    "rows": 120,
+    "note": "present and valid, but NOT scanned this tick (entry window CLOSED)"
+  },
+  "book": {
+    "acc_id": "5830214",
+    "market": 100,
+    "status": "FLAT - evidenced by my own reads this tick, not by a monitor shard",
+    "position_list": "ret_code 0, ret_msg success, data.positions = [] (18:31Z)",
+    "history_order_list": "window 1795458674000000..1795717874000000 us (3 days), page_size 50, pagination.has_more=false, next_key=0, 14 orders returned; statuses 4 (filled) x13 and 5 (cancelled) x1 - every row terminal, so no resting/live leg (no status 1,2 or 3)",
+    "latest_activity": "newest create_time 1795632327 = 2026-11-25 ~18:45Z = 13:45 ET, the watch-NVDA/watch-TSLA/watch-CRWD deadline flattens for the 25 Nov early_flatten close_out 1345. Nothing has traded since - consistent with a market_closed day on which fills are impossible.",
+    "no_fabrication": "all figures above are verbatim from this turn's two tool answers; no number re-derived by hand"
+  },
+  "tooling": {
+    "read_tools": "WORKING: sim_trade_position_list and sim_trade_history_order_list both ret_code 0 this tick",
+    "name_form_note": "this session registers the broker tools under the mcp__moomoo-mcp__* prefixed form; the bare names asserted by my TOOL NAMES block are not in my function list, so I called the registered prefixed names and both succeeded - no turn lost to prefix guessing",
+    "unverified": "quote_cur_kline / quote_market_snapshot / quote_order_book and the sim_trade_input_order family still unexercised (nothing needed on a closed date); probe one quote call at the 2026-11-27 first tick before relying on the scan/gate chain"
+  },
+  "halt_flags": {
+    "daily_halt": "not evaluated this tick - no compliance --mode book/--entry batch was run (entries are forbidden on a closed session, so there is nothing to approve); no stage reported a halt",
+    "portfolio_halt": "not reported by any stage",
+    "flatten_due_note": "flatten_due=true is the closed-day default under hold_overnight=1, same as 1215B..1315B; it is NOT a trip and NOT a flatten command - the book is independently verified flat above, so there is nothing to close (rule 16 safe-reduction path not needed)"
+  },
+  "stages": {
+    "scan": "skipped by rule 12 / step 1 (entries_allowed=false, closed date) - explicitly NOT a clean-tape claim; the tape was never looked at this tick",
+    "gate": "not dispatched - no candidate file, entry window CLOSED",
+    "executor": "not dispatched - nothing approved, and no order placed, amended or cancelled by this session this tick",
+    "report": "not dispatched, empty tick, heartbeat row folded by the next report stage",
+    "reconcile": "not dispatched - no order sent this tick and no stage reported a halt, flatten flag, unconfirmed readback or persistence failure; nothing to audit",
+    "watch": "pam-monitor stays paused per standing instruction (the heartbeat's boilerplate phrase 'the minute monitor owns stops' is template text, corrected here): stop ownership belongs to the per-position pam-watch sessions, and all positions were closed by the 25 Nov 13:45 ET deadline flattens, so no watcher has an open position to own over this holiday"
+  },
+  "next_session": "2026-11-27 half_day and contest_last_session: entries_stop 1245 ET, close_out 1245 ET, NYSE shuts 13:00 ET - the 15-minute buffer does not survive a 3.5 h session, so the first tick of that session needs the full chain, not a heartbeat",
+  "writes": [
+    "cloud/state/runs/2026-11-26/1330B_heartbeat.csv",
+    "cloud/state/runs/2026-11-26/1330B-leadB-tick.json"
+  ]
+}

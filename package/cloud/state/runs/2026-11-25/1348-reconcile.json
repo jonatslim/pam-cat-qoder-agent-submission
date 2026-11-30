@@ -1,0 +1,107 @@
+{
+ "role": "pam-3-executor",
+ "mode": "RECONCILE",
+ "session_id": "pam-reconcile-2026-11-25-1348",
+ "date_et": "2026-11-25",
+ "started_et": "13:48",
+ "ended_et": "13:53",
+ "source": "clone",
+ "clone_head_fetch": "8a73bec892fd1717abf863aa7c792d34e2ced6ff",
+ "account": {"acc_id": "5830214", "market": 100, "family": "sim_trade_*", "account_type_note": "paper; account_* tools never called"},
+ "evidence": {
+  "captured_at": "2026-11-25T18:48:23Z",
+  "snapshot": "cloud/state/runs/2026-11-25/r1348-recon-snapshot.json",
+  "snapshot_sha256": "db56d92a30236bb262c4af4ba4ea85e8d2e37e89fe318f86ee00b3bb8cbd074b",
+  "history_pages": 2,
+  "history_orders_total": 84,
+  "has_more_final_page": false,
+  "status_counts": {"4_filled": 62, "5_cancelled": 22, "non_terminal": 0},
+  "risk_observation": "cloud/state/risk/risk-f11e85327df9dff2e8ce6c5bf1ec6957506701c1afee9c0ac7e83300c921ff09.json",
+  "observation_sha256": "f11e85327df9dff2e8ce6c5bf1ec6957506701c1afee9c0ac7e83300c921ff09",
+  "publish_pre": "PUSHED 5eb0d3cf606a1636a294d47f72fe4c458eee3067",
+  "refetch": "FETCHED 5eb0d3cf606a1636a294d47f72fe4c458eee3067 = remote tip, journal + raw snapshot present in clone",
+  "pre_publish_book_exit": 2,
+  "pre_publish_reject": ["risk_observation_not_persisted"],
+  "post_publish_book_rerun_exit": 0
+ },
+ "book": {
+  "nav": "99450.605",
+  "balance": "99450.605",
+  "mv": "0",
+  "open_positions": 0,
+  "open_symbols": [],
+  "pending_orders": 0,
+  "position_rows_readback": [
+   {"symbol": "TSLA", "qty": "0", "cur_price": "379.61", "profit_field": "-74.893", "today_turnover": "-48.433"},
+   {"symbol": "NVDA", "qty": "0", "cur_price": "147.943", "profit_field": "-185.658", "today_turnover": "-82.973"},
+   {"symbol": "CRWD", "qty": "0", "cur_price": "205.56", "profit_field": "6.705", "today_turnover": "54.585"}
+  ],
+  "close_order_slots": 197,
+  "executed_orders_lookback": 3,
+  "quota_day": "2026-11-25",
+  "liquidity_alert": false
+ },
+ "journal_state": {
+  "pass": true,
+  "opening_nav": "99303.696",
+  "daily_net_pnl": "146.909",
+  "daily_loss_fraction": "0",
+  "daily_halted": false,
+  "portfolio_peak_nav": "100055.702",
+  "portfolio_drawdown_fraction": "0.006047601365087618894523372591",
+  "portfolio_halted": false,
+  "flatten_required": false,
+  "observation_persisted": true,
+  "initial_capital": "100000",
+  "account_return_since_start_pct": "-0.54939500",
+  "verified_fees": null,
+  "verified_interest": null,
+  "broker_remaining_liquidity": null,
+  "note": "the earlier 2026-11-25 risk_state_unavailable / conflicting-persisted-opening-NAV condition is not returned by this tick's book check; opening NAV resolves to 99303.696. No journal record was edited, deleted or re-bootstrapped by this role."
+ },
+ "clock_and_override": {
+  "clock_exit": 2,
+  "reason": "outside_entry_window",
+  "entries_allowed": false,
+  "entries_stop_et": "1300",
+  "close_out_et": "1345",
+  "flatten_due": true,
+  "now_et": "2026-11-25T13:50:48-05:00",
+  "blackout_status": "blocked",
+  "blackout_event": "beige_book_day_flattens_1345 star 3, window 13:45-14:15 ET, macro",
+  "directive_mode": "none",
+  "new_entries": "allowed_by_directive_but_blocked_by_clock",
+  "close_all_positions": false,
+  "suppress_unmanaged_position_close": false,
+  "deadline_flatten_applies": true,
+  "kill_switches_apply": true,
+  "exits_never_blocked": true
+ },
+ "flatten_completeness": {
+  "deadline": "2026-11-25 close_out 1345 ET (date-specific, closed_dates.csv / compliance --mode clock)",
+  "carried_positions_before": {"US.CRWD": -9, "US.TSLA": 7, "US.NVDA": 11},
+  "closes": [
+   {"symbol": "CRWD", "close_order_id": "3313026", "side": "buy", "qty": 9, "status": 4, "avg_fill": "204.795", "filed_et": "13:38:31", "entry_order": "3309394", "entry_fill": "205.54", "exit_reason_correct": "eod", "watcher_shard_label": "flatten"},
+   {"symbol": "TSLA", "close_order_id": "3313032", "side": "sell", "qty": 7, "status": 4, "avg_fill": "377.761", "filed_et": "13:40:46", "entry_order": "3309393", "entry_fill": "388.46", "exit_reason_correct": "eod", "watcher_fragment": "1341-TSLA-watch-exit.csv (eod)"},
+   {"symbol": "NVDA", "close_order_id": "3313044", "side": "sell", "qty": 11, "status": 4, "avg_fill": "147.837", "filed_et": "13:45:27", "entry_order": "3309536", "entry_fill": "164.715", "exit_reason_correct": "eod", "watcher_fragment": "1346N-NVDA-watch-exit.csv (eod)"}
+  ],
+  "residual": "none - every close cum_qty equals its qty, status 4, and the reread position list shows qty 0 for all three names; no partial, no unfilled remainder, no resting leg anywhere in the 84-order history",
+  "orders_sent_by_this_tick": 0,
+  "verdict": "FLATTEN COMPLETE"
+ },
+ "watcher_ownership": {
+  "method": "no open position, so no watch-start was issued (a flat symbol never gets a watcher); all three carried positions were closed by their own pam-watch sessions (CRWD <QCA_SESSION_ID>, TSLA <QCA_SESSION_ID>, NVDA <QCA_SESSION_ID>)",
+  "protection_records": "18 files in cloud/state/protection, every one status=closed; no open record against a flat book, so nothing needed protection.py close",
+  "stale_records_found": 0,
+  "unmanaged_positions": 0
+ },
+ "audit_findings": [
+  "CRWD decision-log gap: the committed DECISION_LOG.csv contains no row naming 3313026 - the CRWD deadline exit has a shard (w1341CRWD-shard.json) but no CSV fragment, unlike TSLA and NVDA. Reconcile writes the pending exit fragment cloud/state/runs/2026-11-25/1348-recon-crwd-exit.csv from the watcher's readback, keyed to the committed entry row (ts 2026-11-23T18:15:06Z, CRWD, FS-sideways, strict).",
+  "Mechanism label: the CRWD shard wrote exit_reason 'flatten' while the mechanism was the date-specific calendar close-out (1345), which pam-log books as 'eod'; the TSLA and NVDA fragments already use 'eod'. The fragment written here uses 'eod' and cites the shard label instead of rewriting it.",
+  "Key mismatch, reported not repaired: 1346N-NVDA-watch-exit.csv carries ts 2026-11-23T20:14:24Z while the committed NVDA entry row is ts 2026-11-23T20:09:55Z, so the fold appends a second NVDA row rather than updating the entry row.",
+  "Timing note: the NVDA deadline close was filed 13:45:27 ET, 27 s after the 1345 close_out minute; it filled at 13:45:30. Exits are never blocked by the deadline, so this is a late-but-executed deadline close, not a violation.",
+  "History coverage note: netting all 84 filled rows gives PSX -60 (close 3309528 SELL 60 with no paired opening fill inside the returned history; entry 3309522 cancelled, cum_qty 0), yet sim_trade_position_list returns no PSX row at all and the checker reports open_positions 0. The broker book is authoritative and flat; the unpaired leg is an evidence-coverage artifact from 2026-11-23, not live exposure, and no history was filtered or rewritten to hide it."
+ ],
+ "no_action_rationale": "book flat, no resting order, deadline already satisfied, no halt, no unmanaged or stale-protected position - cancel/reread/close actions are all empty sets; placing nothing is the correct reconcile outcome, and entries remain blocked by clock + blackout.",
+ "next": "pam-report folds 1348-recon-crwd-exit.csv plus the two pending watch-exit fragments; the 1345 flatten deadline for 2026-11-25 is met, remaining ticks are monitor-only until the session closes."
+}

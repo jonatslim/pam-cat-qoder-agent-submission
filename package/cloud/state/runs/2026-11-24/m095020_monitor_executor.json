@@ -1,0 +1,80 @@
+{
+  "mode": "monitor",
+  "session_id": "pam-monitor-2026-11-24-m095020",
+  "label": "m095020-monitor",
+  "et_now": "2026-11-24T09:53:18-05:00",
+  "snapshot": "cloud/state/runs/2026-11-24/m095020-monitor-snapshot.json",
+  "snapshot_sha256": "d142e137e5427b2b3989740c5c02d1fa0dba6a52674deffc37388f5c30917557",
+  "captured_at": "2026-11-24T14:50:20+00:00",
+  "valid_until": "2026-11-24T14:58:20+00:00",
+  "risk_record_path": "cloud/state/risk/risk-ea783ae42abdf1d5ddb304a93eeaa60f174878ed2a2bc9e4e72f7c8c57dc1353.json",
+  "push": "PUSHED 006bf2ed682ab9f96379960da976159c33034587 (risk observation + raw snapshot)",
+  "refetch": "FETCHED 006bf2ed682ab9f96379960da976159c33034587 remote=006bf2ed682ab9f96379960da976159c33034587",
+  "clock": {
+    "session_date_et": "2026-11-24",
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "entries_stop_et": "1600",
+    "close_out_et": "1545",
+    "flatten_due": false,
+    "hold_overnight": true,
+    "blackout_status": "open",
+    "blackout_entries_blocked": false,
+    "blackout_events": []
+  },
+  "book_post_publish": {
+    "pass": true,
+    "reject_reasons": [],
+    "nav": "99533.84",
+    "opening_nav": "99562.854",
+    "daily_net_pnl": "-29.014",
+    "daily_loss_fraction": "0.0002914139042257667704061597109",
+    "daily_halted": false,
+    "portfolio_peak_nav": "100055.702",
+    "portfolio_drawdown_fraction": "0.005215714742574091379619724221",
+    "portfolio_halted": false,
+    "flatten_required": false,
+    "observation_persisted": true,
+    "open_positions": 3,
+    "pending_orders": 0,
+    "executed_orders_lookback": 0,
+    "close_order_slots": 200,
+    "liquidity_alert": false,
+    "broker_remaining_liquidity": null,
+    "maintenance_headroom_estimate": "96804.63050",
+    "quota_day": "2026-11-24"
+  },
+  "override_directive": {
+    "mode": "none",
+    "new_entries": "allowed",
+    "close_all_positions": false,
+    "suppress_unmanaged_position_close": false,
+    "deadline_flatten_applies": true,
+    "kill_switches_apply": true,
+    "exits_never_blocked": true
+  },
+  "protection_match": "protection.py match -> COVERED for US.NVDA (long 11), US.CRWD (short -9), US.TSLA (long 7); canonical cloud/state/protection, opened_session_date 2026-11-23, target_order_id null on all three, so no target leg to re-place under N126 step 3b",
+  "watch_start_probe": [
+    "WATCH ALREADY <QCA_SESSION_ID> status=running  (US.NVDA)",
+    "WATCH ALREADY <QCA_SESSION_ID> status=running  (US.CRWD)",
+    "WATCH ALREADY <QCA_SESSION_ID> status=running  (US.TSLA)"
+  ],
+  "positions": [
+    {"symbol": "US.NVDA", "direction": "long", "qty": 11, "entry_fill": "164.715", "stop_trigger": "142.63", "target_price": "212.92", "quote_et_0953": 156.215, "stop_distance_pct": 8.696, "target_distance_pct": 36.30, "state": "HOLD", "breached": false, "within_0.3pct_band": false},
+    {"symbol": "US.CRWD", "direction": "short", "qty": -9, "entry_fill": "205.54", "stop_trigger": "232.2", "target_price": "156.95", "quote_et_0953": 211.765, "stop_distance_pct": 9.650, "target_distance_pct": 25.88, "state": "HOLD", "breached": false, "within_0.3pct_band": false},
+    {"symbol": "US.TSLA", "direction": "long", "qty": 7, "entry_fill": "388.46", "stop_trigger": "354.97", "target_price": "454.33", "quote_et_0953": 387.93, "stop_distance_pct": 8.496, "target_distance_pct": 17.12, "state": "HOLD", "breached": false, "within_0.3pct_band": false}
+  ],
+  "protection": {
+    "open_qty": "NVDA +11, CRWD -9, TSLA +7",
+    "stop_trigger": "NVDA 142.63 / CRWD 232.2 / TSLA 354.97",
+    "stop_mechanism": "watch_session",
+    "target_order_id": null,
+    "sibling_cancelled": null,
+    "handed_off_at_et": "2026-11-24T09:53:18-05:00",
+    "book_after": "sim_trade_position_list: NVDA 11 long, CRWD -9 short, TSLA 7 long; sim_trade_history_order_list both pages complete (has_more false), 77 order IDs all status 4 or 5, no resting order; no fills since ET midnight 1795496400 (all entry create_times < 1795496400)",
+    "verified": true
+  },
+  "watcher_note": "all three pam-watch sessions printed WATCH ALREADY status=running with the same ids the 09:44 probe saw (started ~09:33 ET), so each carried position remains protected by its own watcher; monitor does not spawn or loop.",
+  "actions": "none: no level breached (nearest stop is CRWD at 9.65% headroom), no halt, no flatten deadline (hold_overnight, ordinary session), no resting leg, no unmanaged position; MONITOR never enters or places a target leg",
+  "verdict": "monitor=HOLD open=3 resting=0 watchers=3-alive"
+}

@@ -1,0 +1,12 @@
+{
+  "role": "pam-2-lead",
+  "half": "A",
+  "date_et": "2026-11-26",
+  "label": "1145A",
+  "kind": "duplicate-fire correction (does not change the decision)",
+  "ts_utc": "2026-11-26T16:47:30Z",
+  "finding": "This bar was fired twice for lead A. Commit 37cda5a (ts_utc 2026-11-26T16:45:47Z, same FETCHED sha 02954556) had already pushed 1145A-leadA-tick.json and 1145A_heartbeat.csv 2 s before my captured_at 16:45:49Z; my push d87079dd overwrote both files. My 1145A shard's step1_guard claim ('no 1145A* shard in the fetched clone') was true of my fetch but I did not re-check before pushing, so the wording overstated the guard - the duplicate only became visible in the push diff stat (53 changed lines on an existing file, not an addition).",
+  "net_state": "Exactly one closed-session heartbeat row exists for bar 1145A (ts 2026-11-26T16:45:49Z, signal_bar 1795711500, no_candidates, entry_window CLOSED); no append, so the EOD pam_ledger.py --fold sees one row for this bar, not two. Both fires reached the same decision: NO NEW ENTRY (2026-11-26 market_closed), flat book, no scan/lp_verify/gate/executor/report/reconcile.",
+  "relay_reconciliation": "The earlier fire of this bar already woke lead B: its shard recorded 'RELAY PREWARMED <QCA_SESSION_ID> HTTP 200 age_m=30; replacement sess_00wofnnhspa...'. My own call this fire returned 'RELAY SKIPPED_BUSY <QCA_SESSION_ID> status=running age_m=0' - consistent: B is running this bar, so B's coverage was not lost. Relay fired once per fire, never retried.",
+  "rule_ref": "memory: duplicate tick firing / snapshot collision; heartbeat boilerplate (correct in a NEW shard, never rewrite history)"
+}

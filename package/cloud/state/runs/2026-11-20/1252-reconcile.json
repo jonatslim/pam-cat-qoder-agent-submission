@@ -1,0 +1,79 @@
+{
+  "mode": "reconcile",
+  "session_id": "recon-1252",
+  "et_time": "1252",
+  "et_date": "2026-11-20",
+  "lead_note": "1245 executor timeout: gate PASS valid_until 2026-11-20T17:55:38Z expired with no executor shard or readback, order state for US.LLY unknown",
+  "captured_at": "2026-11-20T17:50:45+00:00",
+  "snapshot_path": "cloud/state/runs/2026-11-20/recon-1252-snapshot.json",
+  "snapshot_sha256": "1cd0b4d0ebe4cee7acf5692c6c7920b16818cba28bc097a4ed0a9f6c2ffed88a",
+  "risk_observation": "risk-ab6c77c5a93cc1082d4c156f22cab077db0ca550f3245e88d85c3266df925e33.json",
+  "cash_nav": "99691.078",
+  "opening_nav": "100041.536",
+  "open_positions": 0,
+  "open_symbols": [],
+  "live_orders": 0,
+  "live_order_ids": [],
+  "history_note": "all sim_trade_history_order_list rows terminal (status 4 or 5), has_more=false, window 2026-11-17T00:50Z..now; no US.LLY row exists on any page",
+  "lly_state": {
+    "position": "none",
+    "orders": "none - no LLY order was ever submitted",
+    "gate_prescreen": {
+      "verdict": "PASS",
+      "approved_order": "US.LLY x25 at 1352.62",
+      "valid_until": "2026-11-20T17:55:38.431874+00:00",
+      "tick_label": "gate",
+      "fragment": "cloud/state/runs/2026-11-20/1245-gate.csv",
+      "logged_at": "2026-11-20T17:49:04.608804+00:00"
+    },
+    "executor_evidence": {
+      "snapshot": "cloud/state/runs/2026-11-20/1245-exec-LLY-snapshot.json",
+      "captured_at": "2026-11-20T17:49:37.626948+00:00",
+      "window_end": "2026-11-20T17:57:37Z",
+      "decide_output": "none recorded",
+      "executor_shard": "none"
+    },
+    "assessment": "executor agent timed out between evidence capture and order submission; approval_lapsed_at_executor - infrastructure, not a strategy reject; the setup was never found unapprovable and no stale approval was carried forward",
+    "plan_row": {
+      "direction": "long",
+      "setup_class": "FS-reversal",
+      "book": "loose",
+      "lp_verified": false,
+      "signal_bar_ms": 1795196700000,
+      "entry": "1352.3933",
+      "stop": "1350.2467",
+      "stop_trigger": "1350.25",
+      "target": "1355.9733",
+      "quantity": 25,
+      "flags": ["preliminary_sizing", "degraded_bullet"]
+    },
+    "quote_at_reconcile": {"last": 1352.6675, "low_today": 1350.2567, "prev_close": 1351.12, "data_time": 1795197101534}
+  },
+  "protection_records": {
+    "US.DELL": "closed",
+    "US.GOOGL": "closed",
+    "US.META": "closed",
+    "US.V": "closed"
+  },
+  "override_state": {
+    "mode": "none",
+    "new_entries": "allowed",
+    "close_all_positions": false,
+    "flatten_due": null,
+    "suppress_unmanaged_position_close": false,
+    "kill_switches_apply": true
+  },
+  "compliance_book": {
+    "pass": true,
+    "observation_persisted": true,
+    "flatten_required": false,
+    "daily_halted": false,
+    "portfolio_halted": false,
+    "liquidity_alert": false,
+    "close_order_slots": 190,
+    "daily_loss_fraction": "0.00350312",
+    "portfolio_drawdown_fraction": "0.00364421",
+    "flatten_due": false
+  },
+  "conclusion": "CLEAN open=0 resting=0; LLY entry never placed (approval lapsed at executor), no position and no resting order anywhere on the book"
+}

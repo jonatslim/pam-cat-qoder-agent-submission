@@ -1,0 +1,59 @@
+key,value,unit,rule,source
+risk_per_bullet,100,USD,R1,R2 arithmetic ($100 / $35,000 = 0.29%)
+daily_loss_fraction,0.02,fraction,risk,user approved session-opening NAV loss limit; reset next valid trading day
+portfolio_drawdown_fraction,0.05,fraction,risk,user approved peak portfolio drawdown halt until explicit review
+stock_platform_fee,0.99,USD_per_executed_order,friction,pre-trade fee estimate assumption; not verified realized charges
+stock_sell_fee_per_share,0.000166,USD_per_sold_share,friction,pre-trade fee estimate assumption; not verified realized charges
+stock_sell_fee_cap,8.30,USD_per_sell_order,friction,pre-trade fee estimate assumption; not verified realized charges
+friction_order_reserve,3,executed_orders,friction,entry plus target partial plus residual close fee reserve
+stop_slippage_spreads,1.0,spreads,friction,explicit conservative scenario assumption; not a broker charge
+per_ticker_notional_cap,35000,USD,R1+R6,CONTEST_PLAN.md §2.1 R1/R6
+atr_clamp_threshold,0.29,pct_of_close,R2,CONTEST_PLAN.md §2.1 R2 (clamp not filter)
+max_open_notional_pct_nav,100,pct,R3,SIGNED OFF 2026-11-18
+cash_floor,5000,USD,R8,CONTEST_PLAN.md §2.1 R8
+min_tickers_above,70000,USD_of_open_notional,R7,CONTEST_PLAN.md §2.1 R7
+min_tickers_required,3,count,R7,contest slide 4
+sim_account_id,5830214,acc_id,all roles,Moomoo x Qoder AI Paper Trading Agent Challenge; market_id 100; 5809095 is a decoy paper wallet
+min_quantity,1,shares,R4,fractional rejected ret_code -5 on 5830214
+static_nav_basis,99935,USD,R3+R8,fixed R3/R8 sizing basis (not live NAV); NAV measured 2026-11-18 after the $60 test loss; account started at $100000 and ended at $99298.73
+scan_tf,M15,bar,§5.11,pam-lead
+entry_window_start_et,0930,HHMM ET,§5.11,closed 2026-11-18
+entry_window_end_et,1530,HHMM ET,§5.11,DORMANT while hold_overnight=1 (no gate reads it; compliance.py allows entries through 15:59 ET); operative only if hold_overnight=0; kept for the 11-18 design and replay fixtures
+close_out_et,1545,HHMM ET,§5.11,DORMANT while hold_overnight=1 on ordinary days; operative if hold_overnight=0 (= 0445 SGT next day); special sessions flatten via closed_dates.csv
+market_closes_early_et,1300,HHMM ET,§5.11,2026-11-27 and 2026-12-24
+symbol_norm,bare_upper,convention,§4 join key,sim_trade readback returns AAPL not US.AAPL
+moomoo_symbol_prefix,US.,convention,D2,dot preserved
+contest_initial_capital,100000,USD,contest,NOTES.md supplied terms; distinct from static_nav_basis
+contest_min_price,1,USD,contest,NOTES.md supplied terms
+contest_min_market_cap,500000000,USD,contest,NOTES.md supplied terms
+contest_max_orders,200,unique executed orders,contest,NOTES.md supplied terms
+contest_max_positions,100,positions,contest,NOTES.md supplied terms
+contest_name_fraction,0.40,fraction,contest,check both initial capital and current NAV until wording clarified
+long_initial_margin,0.50,fraction,contest,NOTES.md supplied terms
+long_maintenance_margin,0.40,fraction,contest,NOTES.md supplied terms; supersedes 25 percent inference
+short_initial_margin,0.60,fraction,contest,NOTES.md supplied terms
+short_maintenance_margin,0.50,fraction,contest,NOTES.md supplied terms
+contest_first_session,2026-11-17,date ET,contest,CONTEST_PLAN.md working window
+contest_last_session,2026-11-27,date ET,contest,last trading session before Nov 28 contest end
+compliance_max_age_seconds,480,seconds,operational,fail closed on stale evidence; 60 -> 120 pre-open, 120 -> 240, then 240 -> 480 by Florence 2026-11-20 (the 12:00 ET tick lost attempt 2 retyping 14 answers) (the model needs 115-164 s to retype the broker answers into files, chain itself 6 s); the drift collar still re-prices from the live book before any order
+quota_lookback_hours,24,hours,operational,SUPERSEDED AS A COUNTING BASIS 2026-11-20 (N97: the 200-order ceiling is now counted per quota day - see quota_day_reset_sgt); scripts/gate_batch.py still reads it to size how far back the order-history fetch must reach and 24h always covers a quota day so it stays as a fetch bound only
+quota_day_reset_sgt,1700,HHMM SGT,contest,N97 Florence 2026-11-20 on the organiser calendar _temp/organiser_calendar_sgt_2026-11-20.png - the 200-executed-order per-day limit is the pre-market-to-after-hours window of ONE US trading date so it RESETS at 17:00 SGT = 04:00 ET = 09:00 UTC; 27 Nov half day needs no extra row because its 06:00 SGT(+1d) after-hours end still keys 27 Nov
+new_trade_order_reserve,3,order slots,operational,entry plus target and possible partial-target residual close; not an executed-order count
+scan_slice_size,120,names,N12,Florence 2026-11-21: 60 -> 120 (13:30 ET tick: 60 scanned -> 10 signals -> 1 strict, strict-only needs a wider net). Takes effect when the next slice freezes (pre-open health run; the 11-20 frozen file stays 60). Was 60 (N120 restored 2026-11-20 from the 15 stopgap). N120 RESTORED to 60 by Florence 2026-11-20 (was 15 stopgap; gate_batch + exit-3 scan fix + inline scan deployed; first live ticks to be measured). Previous note: gate is the bottleneck; restore to 60 after gate_batch is verified (W-gate); PROVISIONAL 2026-11-19; fixed slice ranked by LIQUIDITY = avgTurnover quote_stock_screen factor 3105 (fallback 3104 avgVol) descending over the 478 orderable names = 503 minus 25 untradeable REITs in cloud/universe/untradeable_2026-11-19.csv; lower bounds only never an upper bound (CONTEST_PLAN 5.1); chosen with NO measured per-tick credit cost so tune after 2-3 real ticks; coverage cap ONLY - never rank or filter by volatility (R2/D9); W-speed 2026-11-20: back to 60 because scripts/scan_slice.py made the 60-name pull ~1 batch of data calls instead of ~100 model turns - raise only after 2 ticks measured end to end (N12/N108)
+scan_bars_keep,60,bars,§5.11,W-speed N12: bars with time_key <= the signal bar, newest this many, fed to scripts/scan.py; identical to the slice-13 era's --num 60 pull; proven equal by the trim test in scripts/scan_slice.py --selftest
+scan_kline_num,370,bars,§5.11,W-speed N12: per-name quote_cur_kline num; the payload is externalised to a file so a large num costs the same ONE turn as a small one; never shrink without re-running the equivalence check
+scan_calls_per_turn,20,calls,operational,W-speed N12: how many quote_cur_kline calls pam-1-scan puts in a single assistant turn (60 names = 3 turns); prompt budget only, no script reads it
+scan_readback_turns,2,turns,operational,W-speed N12: turns pam-1-scan spends reading the driver's summary + candidate file instead of reasoning over per-name JSON in context; raise only if a shard comes back short
+books_allowed,strict,books,N113,Florence 2026-11-21: STRICT ONLY (loose book no longer trades). Previous value strict|loose (D3 amendment 2026-11-20); restore it to bring the loose book back, no code revert
+capacity_hold_bars,3,M15_bars,N110,§2.4/D9 - capacity DISPLACES rather than vetoes: a qualifying setup blocked by R3/R6/R8 waits this many M15 bars in cloud/state/runs/<ET-date>/displaced_queue.csv (read by scripts/capacity.py) and only at expiry gets ONE reject=no_capacity row; STRATEGY §15's N=3; set to 0 to log no_capacity immediately as before N110
+entry_order_type,market,order_type,N125,Florence 2026-11-20: the ENTRY leg is a MARKET order. W-shadow measured the live retrace limit at 29 fills averaging RR 0.985 (22 under 1R; realised -0.17R) against RR 2.81 on the 26 candidates that never filled - the setups that went the trade's way never traded. This one row is the whole switch: set to limit to restore the resting priced limit byte for byte (same leg; priced capacity probe; no order_trade_time_type) with no revert and no Template redeploy
+entry_max_drift_atr,0.5,ATR20_units,N125,the ONE new risk guard a market order needs: the live ask (buy) / bid (sell) may not sit more than this many of the candidate's own ATR20 away from the logged zone price. A resting limit could never fill worse than its own price; a market order can pay anything. Refusal code entry_drift_beyond_collar; 0 refuses any move off the zone and a negative row switches the guard off. Never applied to a limit entry.
+entry_max_adverse_stop_fraction,0.5,fraction_of_stop_distance,N125b,Florence 2026-11-28: refuse at the gate when the live reference has already moved toward the stop by this share of the entry-to-stop distance (CEG 94 percent; the symmetric collar let it through and the executor refused). Blank = 0.5; 0 or negative = off
+opening_nav_race_tolerance,0.001,fraction_of_NAV,N126b,Florence 2026-11-28: two baseline-eligible opening NAVs on one ET date that differ by no more than this share are a race between parallel leads (positions carried overnight, no flat 09:00 baseline): the FIRST persisted stands and the later one is ignored. A wider gap still fails closed. 0 = any difference fails closed
+hold_overnight,1,flag,N126,Florence 2026-11-20 STAGED SWITCH: 1 = NO entry cutoff and NO forced close on ORDINARY sessions (entries to the regular close 1600; flatten_due never) - positions are carried overnight to their stop/target. Special sessions (25 Nov early_flatten 1300/1345; 27 Nov half_day 1245) are NOT affected. Default 0 = today's behaviour (entries stop 1530, flatten 1545). Roll back by setting 0. Needs the carry-over machinery (protection records across dates; target re-place; pre-market breach handling) - see _temp/W-overnight_design.md
+gate_max_candidates,5,count,operational,Florence 2026-11-21: up to 5 STRICT candidates per half reach the gate (5 slots each). Two-lead mode: lp_verify applies this cap AFTER the strict filter, per half; scan_slice hands lp_verify the lp_pool_size pool. 0 = no cap
+lp_pool_size,12,count,operational,Florence 2026-11-24: lowered 20 -> 12 because lp_verify with quote_cur_kline (real data, no quota) took ~12 min at 20 names (1000A) and two strict names then failed the entry-drift collar; ~7 min expected at 12. Earlier: Florence 2026-11-21: strict-only mode: scan_slice hands lp_verify the top N signals by slice rank (2 history pulls each), lp_verify keeps the strict ones and caps them at gate_max_candidates. Raised 12 -> 20 with scan_slice_size 120 (about 20 signals expected). Ignored while loose is allowed. 0 = use gate_max_candidates
+executor_budget_seconds,240,seconds,operational,Florence 2026-11-21: hard cap on one executor run (gate_batch --exec-guard stamps the first plan call; later plan/decide calls past this exit 4 EXEC_BUDGET_EXHAUSTED and the executor places nothing). 2026-11-20 13:05 ET the executor looped 17 min after its approval lapsed; 0 = no cap
+pipeline_slots,5,count,operational,Florence 2026-11-21: two leads (halves A and B of the frozen slice) with 5 slots each = 10 names; the gate counts the half's open or resting names against it and displaces the rest (ceiling "slots"). 0 = no slot limit
+slot_pct_nav,25,pct_of_nav,operational,Florence 2026-11-21: one slot = 25 percent of NAV (Florence 2026-11-23: was 10; at most 2 concurrent trades so far, R3/R8 still cap the book at NAV minus the $5000 floor and R6 at $35,000 per name; was: one slot = 10 percent of NAV, so a sized position never exceeds it (sizing.py and the gate basket walk take the min with the other per-name caps); 10 slots = 100 percent of NAV. empty = off)
+exec_fast_path,1,flag,operational,Florence 2026-11-21: 1 = the executor places the gate's approved entry right after a short pre-order check (scripts/exec_fast.py: approval unexpired, no human halt, regular hours, symbol not held and no resting order, stop side, drift collar, broker capacity) and runs the full independent re-check AFTER the fill, logging any disagreement instead of declining or undoing the trade. 0 = full independent check first (the old path)

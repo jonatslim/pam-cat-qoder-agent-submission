@@ -1,0 +1,66 @@
+{
+  "tick_label": "1430",
+  "account_id_used": "5830214",
+  "market": 100,
+  "symbol": "US.WMT",
+  "direction": "SHORT",
+  "setup_class": "FS-continuation",
+  "entry_order": {
+    "order_id": "3299772",
+    "side": "SELL (short)",
+    "qty": 158,
+    "limit": 127.15,
+    "order_type": "LIMIT (1)",
+    "status": "FILLED (status 4, cum_qty 158, avg_fill_price 127.435)",
+    "ret_code": 0,
+    "ret_msg": "success"
+  },
+  "fill": {
+    "filled_qty": 158,
+    "avg_fill_price": 127.435,
+    "fill_time": "2026-11-18T19:38:39Z / 14:38:39 ET",
+    "note": "Fill at 127.435 is BETTER than the 127.15 sell limit (bid was above the limit when the order landed); it is not worse than the sized edge."
+  },
+  "protective_legs": [
+    {
+      "role": "target (BUY to cover limit)",
+      "order_id": "3299774",
+      "type": "BUY LIMIT",
+      "qty": 158,
+      "trigger_or_limit": 126.82,
+      "status": "FILLED (status 4, cum_qty 158, avg_fill_price 126.82) — this order IS the exit"
+    },
+    {
+      "role": "stop (BUY to cover stop @ 127.78)",
+      "order_id": null,
+      "type": "BUY STOP",
+      "qty": 158,
+      "trigger_or_limit": 127.78,
+      "status": "NOT PLACED — sim_trade_input_order exposes only order_type 1=LIMIT / 3=MARKET and no stop/trigger (aux_price) field, so a native buy-stop at 127.78 cannot be submitted. The §11 protection leg was therefore managed manually by active quote monitoring and would have been flattened with a BUY MARKET on a 127.78 breach. The target filled first, so no manual stop-out was required."
+    }
+  ],
+  "position_state": "FLAT — qty 0, short_mv 0, long_mv 0 after the target fill (verified via sim_trade_position_list and sim_trade_cash_info)",
+  "exit": {
+    "order_id": "3299774",
+    "exit_price": 126.82,
+    "exit_reason": "target",
+    "exit_fill_time": "2026-11-18T19:56:27Z / 14:56:27 ET"
+  },
+  "realized_pnl_usd": 97.17,
+  "nav_after": 100030.534,
+  "open_bullets_remaining": 0,
+  "resting_orders_remaining": [],
+  "msgs_verbatim": [
+    "entry sim_trade_input_order (sell short 158 US.WMT @ 127.15 LIMIT): {\"ret_code\":0,\"ret_msg\":\"success\",\"data\":{\"order_id\":\"3299772\"}}",
+    "target sim_trade_input_order (buy 158 US.WMT @ 126.82 LIMIT): {\"ret_code\":0,\"ret_msg\":\"success\",\"data\":{\"order_id\":\"3299774\"}}",
+    "entry readback: {\"order_id\":\"3299772\",\"symbol\":\"WMT\",\"side\":2,\"qty\":\"158\",\"price\":\"127.15\",\"status\":4,\"cum_qty\":\"158\",\"avg_fill_price\":\"127.435\"}",
+    "target readback: {\"order_id\":\"3299774\",\"symbol\":\"WMT\",\"side\":1,\"qty\":\"158\",\"price\":\"126.82\",\"status\":4,\"cum_qty\":\"158\",\"avg_fill_price\":\"126.82\"}",
+    "final cash_info: {\"ret_code\":0,\"ret_msg\":\"success\",\"data\":{\"balance\":\"100030.534\",\"hold\":\"0\",\"long_mv\":\"0\",\"mv\":\"0\",\"short_mv\":\"0\",\"total_asset\":\"100030.534\"}}",
+    "STOP-LEG CAPABILITY GAP (verbatim, no tool error): sim_trade_input_order order_type enum = 1=Limit / 3=Market only; no aux_price / stop-trigger parameter. A native BUY STOP at 127.78 is not representable on this API."
+  ],
+  "desk_readme_notes": [
+    "Delivered-vs-nominal RR gap (recorded, not smoothed): delivered RR 0.524 (entry 127.15 / stop 127.78 / target 126.82) vs scan nominal target_rr 2.0, because the FS level only allowed 0.33 of reward against 0.63 of risk. Never vetoed by R1-R8; a quality fact.",
+    "R5 realized figures: risk_realized 99.54 USD (not 100), notional 20,089.70.",
+    "Actual cash effect: NAV 99,935.37 -> 100,030.534 (+95.16 net of fees); position P&L printed +97.17, the ~2.01 USD difference is fees."
+  ]
+}

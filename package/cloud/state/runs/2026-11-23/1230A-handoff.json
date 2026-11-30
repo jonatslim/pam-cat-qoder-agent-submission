@@ -1,0 +1,48 @@
+{
+ "captured_at": "2026-11-23T17:34:42.426664+00:00",
+ "dispatch_ready": true,
+ "executor_commands": {
+  "per_symbol": {
+   "US.TSLA": {
+    "decide": "cd /data/clone && python3 scripts/gate_batch.py --phase decide --plan /data/out/cloud/state/runs/2026-11-23/exec-1230A-TSLA-plan.json --payload '/tmp/exec/1230A-TSLA/*.json' --stage /data/out --clone /data/clone --day 2026-11-23 --label exec-1230A-TSLA --exec-guard /data/out/2026-11-23/exec-1230A-TSLA.guard.json --queue cloud/state/runs/2026-11-23/displaced_queue.csv",
+    "fast": "cd /data/clone && python3 scripts/exec_fast.py --handoff /data/out/cloud/state/runs/2026-11-23/1230A-handoff.json --plan /data/out/cloud/state/runs/2026-11-23/1230A-plan.json --symbol US.TSLA --label 1230A-TSLA --position-qty <signed qty you hold in US.TSLA now, 0 if none> --resting-orders <count of non-terminal orders for US.TSLA> --ref-price <live ask for a long / bid for a short> --max-qty <max_cash_buy_qty_round_lot for a long / max_sell_short_qty for a short>",
+    "guard": "/data/out/2026-11-23/exec-1230A-TSLA.guard.json",
+    "plan": "cd /data/clone && python3 scripts/gate_batch.py --phase plan --candidates /data/out/cloud/state/runs/2026-11-23/1230A-plan.json --only US.TSLA --held <OTHER open/resting symbols from your book read, or drop --held when flat> --exec-guard /data/out/2026-11-23/exec-1230A-TSLA.guard.json --out /data/out/cloud/state/runs/2026-11-23/exec-1230A-TSLA-plan.json",
+    "tmp_dir": "/tmp/exec/1230A-TSLA"
+   }
+  },
+  "rules": "You own ONE symbol; use only its commands and its /tmp/exec/<tag> directory (other executors run at the same time in this sandbox). Never write a candidate file. Exit 4 = place nothing, end. Exit 3 = rewrite only the named files verbatim. Do the protection record + watch-start BEFORE any post-entry write-up.",
+  "run_verbatim": true
+ },
+ "not_dispatched": [],
+ "note": "the executor repeats the whole rule-15 cycle on its own evidence; a gate PASS is not reusable (skills/pam-risk:126)",
+ "orders": [
+  {
+   "account_id": "5830214",
+   "book": "strict",
+   "direction": "short",
+   "entry": "390.645",
+   "estimated_fill": "389.86",
+   "lp_distance_atr": 0.9175,
+   "lp_level": 393.598,
+   "lp_source": "H1",
+   "lp_verified": true,
+   "market": 100,
+   "order_trade_time_type": 1,
+   "order_type": 3,
+   "planned_entry": "390.645",
+   "price": null,
+   "quantity": "25",
+   "reference_price": "389.86",
+   "setup_class": "FS-reversal",
+   "snapshot_path": "/data/clone/cloud/state/runs/2026-11-23/tsla-a1-snapshot.json",
+   "snapshot_sha256": "457cb8e935f40800150ba7d74955c0799bfa8a20e656ae100414999b3cce5ad3",
+   "stop": "391.83",
+   "symbol": "US.TSLA",
+   "target": "387.31",
+   "valid_until": "2026-11-23T17:42:42.426664+00:00"
+  }
+ ],
+ "produced_by": "gate_batch",
+ "tick_label": "1230A"
+}

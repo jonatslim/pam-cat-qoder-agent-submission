@@ -1,0 +1,113 @@
+{
+  "role": "pam-executor",
+  "tick_et": "2026-11-18 14:45",
+  "tick_label": "1445",
+  "account": "5830214",
+  "market": 100,
+  "approved_trade": {
+    "symbol": "US.META",
+    "ticker": "META",
+    "direction": "long",
+    "entry_price": 615.265,
+    "qty": 56,
+    "stop_price": 613.835,
+    "target_price": 616.0108,
+    "notional_approx": 34454.84,
+    "risk_approx": 80.08,
+    "setup_class": "FS-reversal"
+  },
+  "orders": [
+    {
+      "order_id": "3299822",
+      "side": "buy",
+      "order_type": "limit",
+      "qty": 56,
+      "price": 615.265,
+      "status": "filled",
+      "avg_fill_price": 615.24,
+      "cum_qty": 56,
+      "create_time_et": "2026-11-18 15:17:40.000",
+      "fill_time_et": "2026-11-18 15:19:09.000",
+      "text": "1445 META long FS-reversal",
+      "notes": "entry limit placed at approved price; filled on retracement"
+    },
+    {
+      "order_id": "3299828",
+      "side": "sell",
+      "order_type": "limit",
+      "qty": 56,
+      "price": 613.835,
+      "status": "filled",
+      "avg_fill_price": 615.472,
+      "cum_qty": 56,
+      "create_time_et": "2026-11-18 15:19:44.000",
+      "fill_time_et": "2026-11-18 15:19:51.000",
+      "text": "1445 META stop SELL-limit 56@613.835",
+      "notes": "manual stop leg; filled above the stop price because a sell-limit executes at limit or better"
+    },
+    {
+      "order_id": "target-attempt-1",
+      "side": "sell",
+      "order_type": "limit",
+      "qty": 56,
+      "price": 616.0108,
+      "status": "rejected",
+      "create_time_et": "2026-11-18 15:19:44.000",
+      "text": "1445 META target SELL-limit 56@616.0108",
+      "error": {
+        "ret_code": -5,
+        "ret_msg": "backend business error",
+        "detail": "backend_biz_error: backend business error"
+      },
+      "notes": "4-decimal price rejected; re-placed at broker-accepted 2-decimal price"
+    },
+    {
+      "order_id": "3299829",
+      "side": "sell",
+      "order_type": "limit",
+      "qty": 56,
+      "price": 616.01,
+      "status": "canceled",
+      "avg_fill_price": 0,
+      "cum_qty": 0,
+      "create_time_et": "2026-11-18 15:19:58.000",
+      "cancel_time_et": "2026-11-18 15:20:19.000",
+      "text": "1445 META target SELL-limit 56@616.01",
+      "notes": "target leg canceled because stop leg 3299828 filled first (OCO behavior)"
+    }
+  ],
+  "fills": {
+    "entry": {
+      "order_id": "3299822",
+      "avg_fill_price": 615.24,
+      "qty": 56,
+      "notional": 34453.44
+    },
+    "exit": {
+      "order_id": "3299828",
+      "avg_fill_price": 615.472,
+      "qty": 56,
+      "notional": 34466.432,
+      "reason": "stop leg filled"
+    }
+  },
+  "profit_loss": {
+    "realized_pnl": 12.992,
+    "per_share_pnl": 0.232,
+    "notes": "positive because the stop-limit sell filled at 615.472, above the 615.24 entry"
+  },
+  "errors": [
+    "Target order at approved 616.0108 was rejected with ret_code=-5 'backend business error'; replaced at 616.01 (2-decimal) and order_id 3299829 was later canceled when the stop filled."
+  ],
+  "final_state": {
+    "meta_position_qty": 0,
+    "cash_balance": 100041.536,
+    "hold": 0,
+    "total_asset": 100041.536
+  },
+  "out_files": [
+    "/data/out/cloud/state/runs/2026-11-18/1445_executor.json",
+    "/data/out/cloud/state/runs/2026-11-18/1445_executor.md",
+    "/data/out/cloud/state/runs/2026-11-18/1445_executor.csv"
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "shard_label": "FLATTEN-FINAL",
+  "mode": "flatten",
+  "date_et": "2026-11-20",
+  "session_id": "2026-11-20-flatten-final",
+  "produced_at_utc": "2026-11-20T14:10:30+00:00",
+  "authorisation": "Florence 2026-11-20 FINAL FLATTEN for the last session (Fri 27 Nov half day, NYSE closes 13:00 ET); this fire is NOT conditional on flatten_due or hold_overnight - flatten the whole paper account 5830214 / market 100",
+  "clock_verbatim": {
+    "close_out_et": "1545",
+    "entries_allowed": false,
+    "entries_stop_et": "1600",
+    "flatten_due": false,
+    "hold_overnight": true,
+    "now_et": "2026-11-20T09:06:36.363831-05:00",
+    "reason": "outside_entry_window",
+    "session_date_et": "2026-11-20",
+    "blackout": {"checked_at_et": "2026-11-20T09:06:36.363831-05:00", "entries_blocked": false, "error": null, "events": [], "min_stars": 3, "status": "open", "window_minutes": 15},
+    "exit_code": 2,
+    "note": "clock says pre-market at 09:06 ET (regular session opens 09:30). Per CONTEST_CONTROL_V2 this is stated verbatim; the fire is still a flatten, and a MARKET order is unsendable outside the regular session, so a non-flat book would have needed the 09:30 session. It was already flat, so nothing had to be sent."
+  },
+  "evidence": {
+    "snapshot_file": "cloud/state/runs/2026-11-20/flatten-0907-final-snapshot.json",
+    "snapshot_sha256": "fa2eb71a91d1ae16462e475630ea6e39e1bc2b29be5af23b24906fe0c1198dee",
+    "captured_at": "2026-11-20T09:06:48-05:00",
+    "history_start": "2026-11-10T04:00:00+00:00",
+    "history_query_begin_us": 1794283200000000,
+    "history_query_end_us": 1795184208141079,
+    "history_pages": 1,
+    "has_more": false,
+    "risk_record_path_staged": "/data/out/cloud/state/risk/risk-03e6ed44265231315a4bfb812a4dc6de1bac5db99a3b49065a7990ce614ce7a7.json",
+    "record_risk_exit_code": 2,
+    "record_risk_reject_reasons": ["risk_observation_not_persisted"],
+    "publish": "sh /data/workspace/pam_state.sh 2026-11-20 flatten-0907-final \"risk observation\" cloud/state/risk cloud/state/runs/2026-11-20/flatten-0907-final-snapshot.json -> PUSHED 2190c3beb6d17b3546c2924698cf9de58c2074be",
+    "refetch": "FETCHED 2190c3beb6d17b3546c2924698cf9de58c2074be remote=2190c3beb6d17b3546c2924698cf9de58c2074be mode=tip",
+    "recheck_from_clone": {
+      "exit_code": 0,
+      "pass": true,
+      "drawdown_observation_persisted": true,
+      "close_order_slots": 200,
+      "open_positions": 0,
+      "open_symbols": [],
+      "pending_orders": 0,
+      "nav": "100041.536",
+      "opening_nav": "100041.536",
+      "daily_halted": false,
+      "portfolio_halted": false,
+      "flatten_required": false,
+      "liquidity_alert": false,
+      "valid_until": "2026-11-20T14:08:48+00:00",
+      "risk_observation_sha256": "03e6ed44265231315a4bfb812a4dc6de1bac5db99a3b49065a7990ce614ce7a7"
+    },
+    "n50_directive": {"mode": "none", "close_all_positions": false, "suppress_unmanaged_position_close": false, "deadline_flatten_applies": true, "kill_switches_apply": true, "exits_never_blocked": true}
+  },
+  "actions": {
+    "orders_cancelled": [],
+    "close_orders_submitted": [],
+    "reason": "book already flat: positions [] and every history row terminal (status 4 filled / 5 cancelled), pending_orders 0, close_order_slots 200 unspent; nothing to cancel and nothing to close, so no order was sent and none was needed"
+  },
+  "flat_proof": {
+    "positions_read": "{\"ret_code\":0,\"ret_msg\":\"success\",\"data\":{\"positions\":[]}}",
+    "status2_orders": 0,
+    "live_status_orders_1_2_3": 0,
+    "final_history_window_page": {"time_begin_us": 1795176000000000, "time_end_us": 1795184600000000, "orders": [{"order_id": "3304077", "symbol": "KO", "status": 5, "cum_qty": "0"}], "has_more": false},
+    "broker_nav_after": "100041.536",
+    "cash_after": "100041.536",
+    "mv_after": "0"
+  },
+  "protection": {
+    "open_qty": 0,
+    "stop_trigger": null,
+    "stop_mechanism": "none",
+    "target_order_id": null,
+    "sibling_cancelled": null,
+    "handed_off_at_et": null,
+    "book_after": "positions [] (fresh sim_trade_position_list after the published recheck)",
+    "verified": true,
+    "canonical_records": "cloud/state/protection/ absent in the refetched clone - no open protection record existed, so none needed protection.py close"
+  },
+  "decision_log_row": "none written: this flatten closed no trade and rejected no candidate, so there is no fill/exit/reject row to record; exit_reason not applicable (no position was closed by this fire)",
+  "verdict": "FLAT-CONFIRMED account 5830214 market 100, NAV 100041.536, 0 positions, 0 resting orders, published risk observation 03e6ed44 with pass=true and observation_persisted=true",
+  "uncertainty": "The clock at fire time was pre-market (09:06 ET, outside_entry_window, flatten_due=false, hold_overnight=true); had a position been open it could only have been closed at market from 09:30 ET, since this API refuses MARKET orders outside the regular session. No such action was required. Unobserved intraday NAV peaks remain unknown; peak basis is the maximum observed broker NAV 100041.536."
+}

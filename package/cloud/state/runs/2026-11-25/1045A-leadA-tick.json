@@ -1,0 +1,248 @@
+{
+ "role": "pam-2-lead",
+ "half": "A",
+ "tick_label": "1045A",
+ "et_session_date": "2026-11-25",
+ "signal_bar": {
+  "time_key_ms": 1795621500000,
+  "epoch_s": 1795621500,
+  "et": "2026-11-25 10:45:00 ET"
+ },
+ "label_source": "python3 scripts/wait_bar_close.py --half A -> 'WAIT 13.7 s for the 1045 bar + 30 s (now 10:45:16 ET)' / 'LABEL 1045A' (D3 wait 30 s after the close, 60 s cap, run inside the same call)",
+ "transport": {
+  "script_sha256": "161b56be5fee6fdf359d88fba99675380f970a43a26fc31a21893f93b4437c05",
+  "fetch": "FETCHED 7bdf86365c9d19c87f26a47bb2b73f7b83c37d99 remote=7bdf86365c9d19c87f26a47bb2b73f7b83c37d99 mode=ff kept=0 files=closed_dates.csv event_blackout.csv fileprobe.csv pam_params.csv",
+  "risk_publish": "PUSHED 91d3abeec3e2d952f287983f37e763b2e522088b 91d3abe run 2026-11-25 1045A (pam-unknown): risk observation 1045A leadA book ...c46ac8b195e87d90288af8b102d00d43916ebb82234ac5ed11c55072.json | 9 +++++++++ cloud/state/runs/2026-11-25/1045A-book-snapshot.json | 9 +++++++++",
+  "refetch": "FETCHED 91d3abeec3e2d952f287983f37e763b2e522088b remote=91d3abeec3e2d952f287983f37e763b2e522088b mode=tip kept=0",
+  "clone_head_equals_remote": true
+ },
+ "params": {
+  "source": "/data/clone/cloud/state/inputs/pam_params.csv",
+  "books_allowed": "strict",
+  "gate_max_candidates": 5,
+  "lp_pool_size": 12,
+  "pipeline_slots": 5,
+  "slot_pct_nav": 25,
+  "entry_order_type": "market",
+  "exec_fast_path": 1,
+  "compliance_max_age_seconds": 480,
+  "scan_kline_num": 370,
+  "sim_account_id": "5830214",
+  "hold_overnight": 1,
+  "entry_max_drift_atr": 0.5,
+  "quota_day_reset_sgt": 1700,
+  "static_nav_basis": 99935
+ },
+ "clock": {
+  "cmd": "python3 scripts/compliance.py --mode clock",
+  "exit": 0,
+  "entries_allowed": true,
+  "reason": "entry_window",
+  "now_et": "2026-11-25T10:50:44-05:00",
+  "entries_stop_et": "1300",
+  "close_out_et": "1345",
+  "flatten_due": false,
+  "blackout_at_signal_bar": false,
+  "note": "special early-flatten session: entries stop 1300 ET, close-out 1345 ET"
+ },
+ "universe": {
+  "slice_file": "cloud/state/runs/2026-11-25/scan_slice_2026-11-25.csv",
+  "slice_size": 120,
+  "half": "A",
+  "names_scanned": 60,
+  "names_source": "python3 scripts/scan_slice.py --slice-file ... --half A --print-names"
+ },
+ "data_calls": {
+  "m15": "60x quote_cur_kline (ktype 7, num 370, autype 1) + 1x quote_market_snapshot for half A + sim_trade_position_list + sim_trade_history_order_list",
+  "htf": "8x quote_cur_kline for the four candidate names (daily ktype 2 num 250 autype 1; H1 ktype 9 num 370 autype 1), no start/end",
+  "throttle": "29 of the 60 M15 calls came back ret_code=-11 rate limit exceeded (every name from ORCL onward in rank order); repaired per the shared-login throttle note in three backoff rounds of 10, 10 and 9 names with 40 s / 36 s / 35 s sleeps, all 60 names covered before the scan; the exact retry-after seconds varied per response",
+  "tool_names": "this session registers the mcp__moomoo-mcp__* names, not the bare ones; every call used the registered names and succeeded"
+ },
+ "scan": {
+  "cmd": "python3 scripts/scan_slice.py --tick 1045A-scan --date 2026-11-25 --half A ...",
+  "scanned": 60,
+  "missing": 0,
+  "signals": 4,
+  "rejected_names": 56,
+  "reject_breakdown": {
+   "no_setup_pattern_completed": 38,
+   "current_bar_is_not_an_EXE_sign": 15,
+   "other_classify_rejects": 3
+  },
+  "candidates": [
+   {
+    "ticker": "NFLX",
+    "setup_class": "FS-continuation",
+    "side": "short",
+    "entry": 57.55,
+    "stop": 57.71,
+    "target": 57.23,
+    "qty": 434,
+    "risk_usd": 69.44
+   },
+   {
+    "ticker": "KO",
+    "setup_class": "FS-reversal",
+    "side": "short",
+    "entry": 97.9865,
+    "stop": 98.145,
+    "target": 97.685,
+    "qty": 254,
+    "risk_usd": 41.91
+   },
+   {
+    "ticker": "APP",
+    "setup_class": "FS-continuation",
+    "side": "short",
+    "entry": 361.97,
+    "stop": 363.8399,
+    "target": 357.8601,
+    "qty": 51,
+    "risk_usd": 95.36
+   },
+   {
+    "ticker": "CVX",
+    "setup_class": "UR",
+    "side": "short",
+    "entry": 210.4625,
+    "stop": 210.835,
+    "target": 209.705,
+    "qty": 118,
+    "risk_usd": 44.25
+   }
+  ],
+  "totals": {
+   "candidate_count": 4,
+   "gross_notional_usd": 93158.37,
+   "gross_risk_realized_usd": 250.96,
+   "nav_usd": 99935
+  }
+ },
+ "lp_verify": {
+  "cmd": "python3 scripts/lp_verify.py --candidates 1045A-candidates.json --params ... --out 1045A-candidates-lp.json",
+  "strict": 0,
+  "loose": 4,
+  "candidates_in": 4,
+  "strict_only": true,
+  "tolerance_atr": 1.0,
+  "min_bars": {
+   "H1": 60,
+   "M15": 20,
+   "daily": 60
+  },
+  "codes_with_series": [
+   "US.APP",
+   "US.CVX",
+   "US.KO",
+   "US.NFLX"
+  ],
+  "deferred_not_gated": [
+   "US.NFLX",
+   "US.KO",
+   "US.APP",
+   "US.CVX"
+  ],
+  "generated_at": "2026-11-25T15:51:05.983289+00:00",
+  "notes": [
+   "mcp_0ca7252c51fd1ec64420b14d.txt holds no kline rows",
+   "mcp_3e0561db177c56512a1507bc.txt holds no kline rows"
+  ],
+  "note_interpretation": "those two files are non-kline payloads (market snapshot / account reads) that happened to sit in the harvest set; every candidate still got a real daily and H1 series, so the 4 loose verdicts are merit verdicts, not the data-gap artefact of the per-target history quota",
+  "bars_zero": false
+ },
+ "gate": "not dispatched - lp_verify returned 0 strict candidates of 4 and books_allowed=strict, so there is no gateable list (the four loose names are in deferred_not_gated and must never be gated)",
+ "executor": "not dispatched - no gate hand-off, no strict candidate, and no approval exists to lapse",
+ "book": {
+  "flat": false,
+  "snapshot": "cloud/state/runs/2026-11-25/1045A-book-snapshot.json",
+  "captured_at": "2026-11-25T15:55:38+00:00",
+  "history_start": "2026-11-24T15:55:38+00:00",
+  "nav_usd": "99369.088",
+  "balance_usd": "94172.424",
+  "open_positions": 3,
+  "positions": [
+   {
+    "symbol": "US.NVDA",
+    "qty": 11,
+    "cost": "164.715",
+    "cur": "143.08",
+    "mv": "1573.88",
+    "profit": "-237.985"
+   },
+   {
+    "symbol": "US.CRWD",
+    "qty": -9,
+    "cost": "205.54",
+    "cur": "198.18",
+    "mv": "-1783.62",
+    "profit": "66.24"
+   },
+   {
+    "symbol": "US.TSLA",
+    "qty": 7,
+    "cost": "388.46",
+    "cur": "364.725",
+    "mv": "2553.075",
+    "profit": "-166.145"
+   }
+  ],
+  "pending_orders": 0,
+  "history_pages": 1,
+  "history_note": "4 order rows in the 24 h window, all status 4 (filled) - DASH 3311366 entry long x155 and 3311378 watch-stop close x155 (trigger 159.52, sess <QCA_SESSION_ID>), TTWO 3311247 1315B entry short x63 and 3311293 watch-target close x63 (target 222.45, sess <QCA_SESSION_ID>). No resting leg for any held name: the sim API cannot rest a stop order, the per-position pam-watch sessions are the stop watchers. NVDA/CRWD/TSLA are half-A names carried from 2026-11-23; DASH and TTWO are already flat again (both legs terminal).",
+  "recollect_note": "the 15:51:53Z batch (cash NAV 99368.411, 82 history rows) was lost to context compaction before it could be written verbatim - account payloads under ~100 KB are not persisted to /tmp/tool-outputs. Rather than transcribe from a summary, the whole collect was re-run at 15:55:38Z and this snapshot is that fresh batch, written verbatim in the turn after it returned."
+ },
+ "compliance_book": {
+  "run1": {
+   "cmd": "python3 scripts/compliance.py --mode book --snapshot /data/out/.../1045A-book-snapshot.json --record-risk /data/out/cloud/state/risk",
+   "exit": 2,
+   "pass": false,
+   "reject_reasons": [
+    "risk_state_unavailable: conflicting persisted opening NAV"
+   ],
+   "nav": "99369.088",
+   "close_order_slots": 200,
+   "valid_until": "2026-11-25T16:03:38+00:00",
+   "snapshot_sha256": "b5d449ec8080be2069ea8f1be57f3e8dfa8f19e6a773a891ecb65d3b264348c7",
+   "risk_record": "cloud/state/risk/risk-b0cfd23ec46ac8b195e87d90288af8b102d00d43916ebb82234ac5ed11c55072.json"
+  },
+  "publish_and_refetch": "PUSHED 91d3abeee..., FETCHED 91d3abeee = remote tip, the record and its raw snapshot are both present in the clone journal (539 risk-*.json loadable)",
+  "run2_same_snapshot": {
+   "cmd": "compliance.py --mode book --snapshot /data/clone/.../1045A-book-snapshot.json",
+   "pass": false,
+   "reject_reasons": [
+    "risk_observation_not_persisted"
+   ]
+  },
+  "run3_with_record_risk_on_clone_copy": {
+   "pass": false,
+   "reject_reasons": [
+    "risk_observation_not_persisted"
+   ],
+   "risk_record_staged": "risk-076f063b101896a739c4cbc668c3c8c339eb19049e534b2f65936d77fc27c15e.json (same snapshot, now carrying opening_nav 99303.696 and daily_halt_latched false; daily_net_pnl +65.392)",
+   "attestation": "risk_state.identity(recomputed observation) = b0cfd23ec46ac8b195e87d90288af8b102d00d43916ebb82234ac5ed11c55072, and that file IS in the refetched clone journal - so the observation of this snapshot is persisted"
+  },
+  "reading": "run2/run3's risk_observation_not_persisted is not a persistence failure. compliance.py:624 calls assess_risk on the bare observation and compliance.py:626 calls it again after observation.update(opening_nav=..., daily_halt_latched=...) merged two keys into the same dict, so the second identity can never equal the published record (risk_state.py:120 persisted = identity(current) in unique). Verified against git and the journal contents before calling it a failure, per the not-persisted attestation note.",
+  "state": "entries blocked account-wide for this session by multiple conflicting same-day opening-NAV baselines (fail-closed, needs human review; review is not reset authority). Daily and portfolio halt flags were NOT raised; close_order_slots=200 keeps risk-reducing management available. This book is not CLEAN and is not reported as clean."
+ },
+ "serial_chain_AB": {
+  "cmd": "python3 /data/workspace/pam_relay.py tick --half B --chain AB --tick-file /data/workspace/tick_prompt.txt",
+  "run_at": "the instant lp_verify returned, before heartbeat/shard/gate",
+  "output": "RELAY PREWARMED <QCA_SESSION_ID> HTTP 200 age_m=31; replacement <QCA_SESSION_ID> setup message HTTP 200",
+  "calls_this_tick": 1,
+  "retried": false
+ },
+ "reconcile": "not dispatched - no order was placed or amended this tick, no stage reported a halt, flatten flag, unconfirmed readback or persistence failure, and no stage errored after an order might have been sent. The three carried legs (NVDA, CRWD, TSLA) keep their own pam-watch sessions, which own their stops.",
+ "report": "not dispatched, empty-gate tick (0 strict candidates, no order); heartbeat row + scan/candidates/lp/book shards folded by the next pam-4-report run with pam_ledger.py --fold",
+ "orders_this_tick": 0,
+ "heartbeat_correction": "tick_heartbeat.py wrote its template row ('NO CANDIDATES THIS TICK', 'scan signals 0 of 60 names', 'flat book', 'empty candidate file'). All four claims are false for 1045A and the pushed 1045A_heartbeat.csv replaces them: 4 signals, 4 candidates, 0 strict / 4 loose, book NOT FLAT (NVDA +11, CRWD -9, TSLA +7).",
+ "shards": [
+  "cloud/state/runs/2026-11-25/1045A-scan.json",
+  "cloud/state/runs/2026-11-25/1045A-candidates.json",
+  "cloud/state/runs/2026-11-25/1045A-candidates-lp.json",
+  "cloud/state/runs/2026-11-25/1045A-book-snapshot.json",
+  "cloud/state/runs/2026-11-25/1045A_heartbeat.csv",
+  "cloud/state/runs/2026-11-25/1045A-leadA-tick.json",
+  "cloud/state/risk/risk-b0cfd23e...json",
+  "cloud/state/risk/risk-076f063b...json"
+ ]
+}

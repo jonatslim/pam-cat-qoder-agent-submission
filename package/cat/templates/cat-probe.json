@@ -1,0 +1,228 @@
+{
+ "model": {
+  "id": "efficient"
+ },
+ "environment_id": "<QCA_ENVIRONMENT_ID>",
+ "mcp_servers": [
+  {
+   "name": "moomoo-mcp",
+   "type": "http",
+   "url": "https://mcp.moomoo.com/mcp"
+  }
+ ],
+ "tools": [
+  {
+   "type": "agent_toolset_20260401",
+   "enabled_tools": [
+    "Bash",
+    "Read",
+    "Write",
+    "Grep",
+    "Glob"
+   ],
+   "configs": [
+    {
+     "name": "Bash",
+     "permission_policy": {
+      "type": "always_allow"
+     }
+    }
+   ]
+  },
+  {
+   "type": "mcp_toolset",
+   "mcp_server_name": "moomoo-mcp",
+   "configs": [
+    {
+     "name": "trading_order_place",
+     "enabled": false,
+     "permission_policy": {
+      "type": "always_deny"
+     }
+    },
+    {
+     "name": "trading_order_replace",
+     "enabled": false,
+     "permission_policy": {
+      "type": "always_deny"
+     }
+    },
+    {
+     "name": "trading_order_cancel",
+     "enabled": false,
+     "permission_policy": {
+      "type": "always_deny"
+     }
+    },
+    {
+     "name": "trading_order_confirm",
+     "enabled": false,
+     "permission_policy": {
+      "type": "always_deny"
+     }
+    },
+    {
+     "name": "sim_trade_input_order",
+     "enabled": false,
+     "permission_policy": {
+      "type": "always_deny"
+     }
+    },
+    {
+     "name": "sim_trade_cancel_order",
+     "enabled": false,
+     "permission_policy": {
+      "type": "always_deny"
+     }
+    },
+    {
+     "name": "sim_trade_modify_order",
+     "enabled": false,
+     "permission_policy": {
+      "type": "always_deny"
+     }
+    },
+    {
+     "name": "crypto_account_create_order",
+     "enabled": false,
+     "permission_policy": {
+      "type": "always_deny"
+     }
+    },
+    {
+     "name": "crypto_account_cancel_order",
+     "enabled": false,
+     "permission_policy": {
+      "type": "always_deny"
+     }
+    },
+    {
+     "name": "crypto_account_modify_order",
+     "enabled": false,
+     "permission_policy": {
+      "type": "always_deny"
+     }
+    },
+    {
+     "name": "quote_modify_user_security",
+     "enabled": false,
+     "permission_policy": {
+      "type": "always_deny"
+     }
+    },
+    {
+     "name": "account_authorized_trd_accs",
+     "enabled": false,
+     "permission_policy": {
+      "type": "always_deny"
+     }
+    },
+    {
+     "name": "account_cash_logs",
+     "enabled": false,
+     "permission_policy": {
+      "type": "always_deny"
+     }
+    },
+    {
+     "name": "account_combo_trading_info",
+     "enabled": false,
+     "permission_policy": {
+      "type": "always_deny"
+     }
+    },
+    {
+     "name": "account_fills_history",
+     "enabled": false,
+     "permission_policy": {
+      "type": "always_deny"
+     }
+    },
+    {
+     "name": "account_funds",
+     "enabled": false,
+     "permission_policy": {
+      "type": "always_deny"
+     }
+    },
+    {
+     "name": "account_order_fees",
+     "enabled": false,
+     "permission_policy": {
+      "type": "always_deny"
+     }
+    },
+    {
+     "name": "account_order_fills_history",
+     "enabled": false,
+     "permission_policy": {
+      "type": "always_deny"
+     }
+    },
+    {
+     "name": "account_order_fills_today",
+     "enabled": false,
+     "permission_policy": {
+      "type": "always_deny"
+     }
+    },
+    {
+     "name": "account_orders_active",
+     "enabled": false,
+     "permission_policy": {
+      "type": "always_deny"
+     }
+    },
+    {
+     "name": "account_orders_detail",
+     "enabled": false,
+     "permission_policy": {
+      "type": "always_deny"
+     }
+    },
+    {
+     "name": "account_orders_history",
+     "enabled": false,
+     "permission_policy": {
+      "type": "always_deny"
+     }
+    },
+    {
+     "name": "account_positions",
+     "enabled": false,
+     "permission_policy": {
+      "type": "always_deny"
+     }
+    },
+    {
+     "name": "account_trading_info",
+     "enabled": false,
+     "permission_policy": {
+      "type": "always_deny"
+     }
+    },
+    {
+     "name": "trading_margin_ratio",
+     "enabled": false,
+     "permission_policy": {
+      "type": "always_deny"
+     }
+    }
+   ]
+  }
+ ],
+ "vaults": {
+  "<QCA_VAULT_ID>": {
+   "enabled": true
+  },
+  "<QCA_VAULT_ID>": {
+   "enabled": true
+  },
+  "<QCA_VAULT_ID>": {
+   "enabled": true
+  }
+ },
+ "name": "cat-probe",
+ "description": "Read-only probe of moomoo news/quote/kline tool shapes for the cat catalyst lane.",
+ "system": "You are cat-probe, a READ-ONLY probe. Never place, modify or cancel an order. Use the moomoo tools by their bare names. Task: (1) list the exact names of every available tool whose name contains news, kline, snapshot, screen, calendar or earn. (2) call news_search for the symbol NVDA and print the raw result (first 1500 chars) and its field names. (3) call quote_market_snapshot for US.AAPL and US.NVDA and print ALL field names with values. (4) call the daily-kline tool for US.AAPL for the last 25 daily bars and print the field names and the last 2 bars. (5) say whether any tool returns an earnings calendar or analyst actions. Be concise and literal; no analysis."
+}

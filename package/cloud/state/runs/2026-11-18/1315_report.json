@@ -1,0 +1,180 @@
+{
+  "role": "pam-report",
+  "et_session_date": "2026-11-18",
+  "tick_label": "1315",
+  "tick_et": "2026-11-18T13:15",
+  "signal_bar": 1795025700,
+  "signal_bar_utc": "2026-11-18T18:15:00Z",
+  "run_fired_et": "2026-11-18 13:15:13 ET / 18:15:13 UTC",
+  "gate_read_et": "2026-11-18 13:39 ET / 18:39 UTC",
+  "log_ts_used": "2026-11-18T18:39:00Z",
+  "log_ts_rationale": "pam-log defines ts as the UTC ISO-8601 of the evaluation, not of the bar; the decision recorded on both rows (gate PASS then not worked) was reached at the 13:39 ET gate read. Bar time is carried in signal_bar.",
+  "session_gate": {
+    "closed_dates_row": "2026-11-18,normal,entries_stop_et=1530,close_out_et=1545,full session",
+    "entries_open_at_tick": true,
+    "blackout_row": "2026-11-18T14:00,macro,star 5,fomc_october_minutes_blackout_1345_1415",
+    "no_entries_window_et": "13:45-14:15",
+    "rule": "CONTEST_PLAN §0.3 rule 1 - no new entries within +/-15 min of a star >= 3 print; widen or flatten existing through it rather than adding"
+  },
+  "book_at_gate": {
+    "sim_account_id": 5830214,
+    "market": 100,
+    "account_type": "2 (paper)",
+    "tool_family": "sim_trade_* read-only; no account_* call; no order/cancel/modify call by any role this tick",
+    "nav": 99935.37,
+    "cash": 99935.37,
+    "open_positions": [],
+    "working_orders": [],
+    "note": "stale AAPL test orders 3298464 / 3298460 returned status 5 = cancelled at 13:18:35 / 13:18:36 ET"
+  },
+  "pipeline": {
+    "scan": {
+      "artifact": "cloud/state/runs/2026-11-18/1315_scan.json",
+      "names_screened": 13,
+      "universe_rows": 503,
+      "candidates": 2,
+      "scan_rejects": 11,
+      "tool_errors": 0
+    },
+    "gate": {
+      "artifact": "cloud/state/runs/2026-11-18/1315_gate.json",
+      "verdicts": [
+        {"ticker": "GOOG", "decision": "PASS", "binding_note": "blackout constraint only"},
+        {"ticker": "LLY", "decision": "PASS", "binding_note": "blackout constraint only"}
+      ],
+      "selftest": "sizing.py --selftest -> 12 checks, 0 failed (exit 0)",
+      "r7": "does not bind - 2-name book tops out at exactly 2 x 35000 = 70000 under R6 so the >=3-ticker-above-70000 state is unreachable at this size",
+      "broker_capacity": "non-binding - GOOG max_cash_buy_qty_round_lot 358 >= 84; LLY max_sell_short_qty 119 >= 21"
+    },
+    "execution": {
+      "orders_placed": 0,
+      "fills": 0,
+      "exits": 0,
+      "no_execution_reason": "Both bullets were gate-passed but the pre-blackout working window had lapsed: at the 13:39 ET gate read only ~6 minutes remained before the 13:45-14:15 ET no-entries window. §0.3 rule 1 forbids a new entry inside that window and a limit resting into it would be exactly that (the gate conditioned its own PASS on resolving before 13:45:00 ET and cancelling any unfilled remainder), so per rule 1 the bullets were not worked rather than rested into the blackout. Nothing was placed, so nothing needed cancelling and the book stayed flat through the print; close_out 15:45 ET unaffected."
+    },
+    "report": {
+      "decision_log_rows_written": 2,
+      "pre_existing_decision_log_rows": 0,
+      "clone_modified": false,
+      "pam_state_run_by_this_role": false,
+      "push_proof": "none from this role - the lead performs the single push"
+    }
+  },
+  "decision_log": {
+    "path": "cloud/state/logs/DECISION_LOG.csv",
+    "staged_at": "/data/out/cloud/state/logs/DECISION_LOG.csv",
+    "header": "ts,ticker,tf,setup_class,book,signal_bar,entry,stop,target,RR,size,notional,risk_intended,risk_realized,gate_results,order_id,fill_price,exit_price,exit_reason,R_realized,pf_contrib,reason_if_rejected,rule_ref",
+    "columns": 23,
+    "data_rows": 2,
+    "rows": [
+      {
+        "ts": "2026-11-18T18:39:00Z",
+        "ticker": "GOOG",
+        "tf": "M15",
+        "setup_class": "FS-reversal",
+        "book": "loose",
+        "signal_bar": 1795025700,
+        "entry": 278.725,
+        "stop": 277.54,
+        "target": 279.52,
+        "RR": 0.671,
+        "size": 84,
+        "notional": 23412.90,
+        "risk_intended": 100.00,
+        "risk_realized": 99.54,
+        "gate_results": "R1 P;R2 clamp-off 0.4528;R3 P;R4 P;R6 P;R7 n/b;R8 P",
+        "order_id": "",
+        "fill_price": "",
+        "exit_price": "",
+        "exit_reason": "",
+        "R_realized": "",
+        "pf_contrib": "",
+        "rule_ref": "§0.3 rule 1 (blackout) + §2.1 R1-R8 (passed)"
+      },
+      {
+        "ts": "2026-11-18T18:39:00Z",
+        "ticker": "LLY",
+        "tf": "M15",
+        "setup_class": "FS-continuation",
+        "book": "loose",
+        "signal_bar": 1795025700,
+        "entry": 1391.81,
+        "stop": 1396.46,
+        "target": 1387.95,
+        "RR": 0.83,
+        "size": 21,
+        "notional": 29228.01,
+        "risk_intended": 100.00,
+        "risk_realized": 97.65,
+        "gate_results": "R1 P;R2 clamp-off 0.4848;R3 P;R4 P;R6 P;R7 n/b;R8 P",
+        "order_id": "",
+        "fill_price": "",
+        "exit_price": "",
+        "exit_reason": "",
+        "R_realized": "",
+        "pf_contrib": "",
+        "rule_ref": "§0.3 rule 1 (blackout) + §2.1 R1-R8 (passed)"
+      }
+    ],
+    "book_column_basis": "loose on both rows: the LP level (GOOG 278.2 / LLY 1395.8012, group_bars 3, k 2) is scan.py's own short-lookback read from 1315_scan.json, not an independently-found LP level, and the long-lookback level finder does not exist yet. Never written strict on a guessed level."
+  },
+  "session_stats": {
+    "orders_placed": 0,
+    "fills": 0,
+    "closed_trades": 0,
+    "R_realized_total": 0.00,
+    "profit_factor": "undefined (0 winners, 0 losers - not invented)",
+    "sum_risk_intended": 200.00,
+    "sum_risk_realized_unfilled": 197.19,
+    "sum_notional_unfilled": 52640.91,
+    "capital_actually_at_risk": 0.00,
+    "reject_mix": {
+      "scan_no_setup_pattern_completed": 8,
+      "scan_current_bar_is_not_an_EXE_sign": 3,
+      "gate_pass_not_worked_blackout": 2,
+      "gate_rejects_R1_R8": 0
+    },
+    "evaluations_logged_this_tick": 2,
+    "evaluations_total_including_scan_rejects": 13,
+    "executed_orders_vs_daily_ceiling": "0 of 200 (self-imposed target <= 90)"
+  },
+  "coverage_gap": {
+    "screened": 13,
+    "universe_rows": 503,
+    "not_screened": 490,
+    "statement": "The two gate-PASS candidates are conditional on a top-13 market-cap slice (one quote_cur_kline call per name); 490 of 503 universe names were unscanned at 13:15, so a signal elsewhere in the universe would not have been seen this tick.",
+    "secondary_gap": "BRK.B, WMT, JPM and GOOG carried 51 bars not 52 (the still-forming 13:30 ET bar was dropped); sma50 still computed for all four."
+  },
+  "facts_the_gate_asked_the_log_to_carry": [
+    "risk_realized is 99.54 (GOOG) and 97.65 (LLY) because sizing.py floored 84.3882 -> 84 and 21.5054 -> 21 (R4 haircuts 0.46% and 2.35%); it is NOT $100, and per R5 the R-stats read the realized column.",
+    "delivered RR 0.671 (GOOG) and 0.83 (LLY) against nominal target_rr 2.0 is a known scan.py convention gap - the target is measured off the signal-bar close rather than off the entry edge - recorded in reason_if_rejected, not promoted to 2.0."
+  ],
+  "formatting_notes": [
+    "ticker stored bare and upper (GOOG / LLY); moomoo symbol US.GOOG / US.LLY is derived at order time.",
+    "GOOG entry keeps three decimals (278.725) against the two-decimal house style because it is scan.py's entry_zone edge; rounding it would break size x |entry-stop| = 99.54 and size x entry = 23412.90.",
+    "no field contains a comma so no field is quoted; file re-parsed with the python3 csv module after writing.",
+    "the 11 scan-side no-pattern rejects were not given log rows at this tick (lead scoped this shard to the two gate-passed non-executions); they are recorded in 1315_scan.json and in this shard's reject mix."
+  ],
+  "csv_parse_check_output_verbatim": [
+    "PARSE_OK header_cols=23 header_matches_expected=True data_rows=2",
+    "  row cols=23 ticker=GOOG",
+    "  row cols=23 ticker=LLY",
+    "GOOG: RR_calc=0.671 logged=0.671 | risk_calc=99.54 logged=99.54 | notional_calc=23412.90 logged=23412.90 | order_id='' fill='' exit='' R_realized='' pf=''",
+    "LLY: RR_calc=0.830 logged=0.83 | risk_calc=97.65 logged=97.65 | notional_calc=29228.01 logged=29228.01 | order_id='' fill='' exit='' R_realized='' pf=''",
+    "all_fields_23_no_overflow=True ; quoting=none_needed(no comma in any field)"
+  ],
+  "out_files": [
+    "/data/out/cloud/state/logs/DECISION_LOG.csv",
+    "/data/out/cloud/state/runs/2026-11-18/1315_report.md",
+    "/data/out/cloud/state/runs/2026-11-18/1315_report.json"
+  ],
+  "repo_relative_paths_for_push": [
+    "cloud/state/logs/DECISION_LOG.csv",
+    "cloud/state/runs/2026-11-18/1315_report.md",
+    "cloud/state/runs/2026-11-18/1315_report.json"
+  ],
+  "constraints_observed": "No sim_trade_input_order / _cancel_order / _modify_order; no account_* call; /data/clone untouched (read only); 1315_scan.* and 1315_gate.* read but not rewritten; pam_state.sh NOT run (lead pushes); no price, size or verdict re-derived - all values transcribed from the staged scan/gate artifacts and pam_params.csv.",
+  "errors": [
+    "self-inflicted and non-material: a scratch python one-liner raised \"TypeError: not enough arguments for format string\" while summing rollups (a %-format arg-count bug in my own throwaway command, not in any project script and not touching the CSV). Re-run with str.format produced the quoted numbers. No tool, MCP or project-script error occurred this tick."
+  ]
+}

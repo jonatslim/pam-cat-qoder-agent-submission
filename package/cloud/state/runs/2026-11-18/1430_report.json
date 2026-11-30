@@ -1,0 +1,260 @@
+{
+ "role": "pam-4-report",
+ "tick": {
+  "et_session_date": "2026-11-18",
+  "label": "1430",
+  "timeframe": "M15",
+  "session_type": "normal full session",
+  "entries_stop_et": "15:30",
+  "close_out_et": "15:45",
+  "fire_time_utc": "2026-11-18T19:30:00Z",
+  "signal_bar_sec": 1795030200,
+  "signal_bar_ms_as_emitted": 1795030200000,
+  "signal_bar_label_et": "14:30 ET bar-END label, covers 14:15->14:30"
+ },
+ "account": {
+  "acc_id": "5830214",
+  "market": 100,
+  "title": "Moomoo x Qoder AI Paper Trading Agent Challenge",
+  "account_type": 2,
+  "tool_family": "sim_trade_* only; no account_* call made by this role",
+  "order_capability_by_this_role": "none (read/write of cloud/state files only)"
+ },
+ "scan": {
+  "source": "1430_scan.json/.md",
+  "names_scanned_count": 20,
+  "names_scanned": [
+   "AAPL",
+   "MSFT",
+   "NVDA",
+   "GOOGL",
+   "GOOG",
+   "AMZN",
+   "AVGO",
+   "META",
+   "TSLA",
+   "LLY",
+   "BRK.B",
+   "WMT",
+   "JPM",
+   "AMD",
+   "MU",
+   "V",
+   "JNJ",
+   "XOM",
+   "MA",
+   "ABBV"
+  ],
+  "names_not_scanned_cap_prefix": [],
+  "cap_prefix_non_members_skipped": [
+   "US.SPCX (SpaceX)",
+   "US.TSM (Taiwan Semiconductor)",
+   "US.BRK.A (Berkshire Hathaway-A)",
+   "US.SKHY (SK hynix)",
+   "US.ASML (ASML Holding)"
+  ],
+  "bars_per_name": 60,
+  "cadence_ms": 900000,
+  "gaps": 0,
+  "universe_floors": "all 20 pass close>2 and AVGV50>100000",
+  "screen_pagination": "has_more=true, next_key=25, total=119",
+  "errors": []
+ },
+ "signal": {
+  "ticker": "WMT",
+  "setup_class": "FS-continuation",
+  "direction": "short",
+  "level": 127.365,
+  "group_bars": 6,
+  "k": 5,
+  "entry_zone": [
+   127.15,
+   127.465
+  ],
+  "entry": 127.15,
+  "stop": 127.78,
+  "target": 126.82,
+  "stop_mode": "bar",
+  "stop_candidates": {
+   "atr": 127.8043,
+   "bar": 127.78,
+   "swing": null
+  },
+  "RR_delivered": 0.524,
+  "target_rr_nominal": 2.0,
+  "close": 127.3,
+  "atr20_exp": 0.5043,
+  "sma50": 127.3776,
+  "flow": "down",
+  "exe_sign": "bearish",
+  "book": "loose",
+  "sizing": {
+   "size": 158,
+   "qty_raw": 158.7302,
+   "notional": 20089.7,
+   "risk_intended": 100.0,
+   "risk_realized": 99.54,
+   "qty_floor_shortfall_pct": 0.46,
+   "flags": [],
+   "pass": true
+  }
+ },
+ "gate": {
+  "source": "1430_gate.json/.md",
+  "gate_read_utc": "2026-11-18T19:37:38Z",
+  "gate_read_et": "14:37:38 ET",
+  "verdict": "PASS",
+  "binding_rule": null,
+  "rules": {
+   "R1": "PASS",
+   "R2": "CLAMP OFF 0.3962 (clamp, not filter)",
+   "R3": "PASS",
+   "R4": "PASS",
+   "R6": "PASS",
+   "R7": "DOES NOT BIND",
+   "R8": "PASS"
+  },
+  "blackout": "PASS - 13:45-14:15 ET FOMC-minutes window already passed at 14:37:38 ET; next row 16:00 ET star 1 after entries_stop",
+  "entry_window": "OPEN - 53 min remaining at the read",
+  "script_vs_scan": "identical size/notional/risk/RR/flags/pass; NAV basis only 99,935.00 -> 99,935.37",
+  "errors": []
+ },
+ "execution": {
+  "entry": {
+   "order_id": "3299772",
+   "side": "SELL short",
+   "qty": 158,
+   "limit": 127.15,
+   "status": "FILLED",
+   "avg_fill_price": 127.435,
+   "create_time_utc": "2026-11-18T19:38:30Z",
+   "update_time_utc": "2026-11-18T19:38:39Z",
+   "ret_code": 0
+  },
+  "exit": {
+   "order_id": "3299774",
+   "side": "BUY to cover",
+   "qty": 158,
+   "limit": 126.82,
+   "status": "FILLED",
+   "avg_fill_price": 126.82,
+   "update_time_utc": "2026-11-18T19:56:27Z",
+   "exit_reason": "target"
+  },
+  "hold_minutes_approx": 18,
+  "stop_leg": {
+   "designed_price": 127.78,
+   "order_id": null,
+   "placed": false,
+   "reason": "sim_trade_input_order exposes only order_type 1=LIMIT / 3=MARKET, no aux_price/stop-trigger field; a native BUY STOP is not representable (STRATEGY §11 unmet by API, N55)"
+  },
+  "fill_vs_limit": "fill 127.435 is BETTER than the 127.15 sell limit; inside the §6 entry zone [127.15,127.465]; not worse than the sized edge",
+  "position_after": "FLAT (qty 0, mv 0, long_mv 0, short_mv 0; non_terminal_order_count 0)"
+ },
+ "reconcile": {
+  "source": "1500_reconcile.md + 1500_broker_snapshot.csv",
+  "as_of_et": "15:00:55 ET",
+  "book": "FLAT",
+  "resting_orders": 0,
+  "positions": [],
+  "total_asset": 100030.534,
+  "balance": 100030.534,
+  "realized_pnl_gross_usd": 97.17,
+  "nav_before_gate_read": 99935.37,
+  "cash_bridge_net": 95.164,
+  "fee_residual_usd": 2.006,
+  "fee_note": "residual not itemized by the API; not verified against a fee schedule",
+  "broker_order_match": "3299772 and 3299774 match the exec record on id/qty/limit/fill"
+ },
+ "r_basis": {
+  "column_value": 0.9762,
+  "column_basis": "sized",
+  "sized_basis": {
+   "risk_realized": 99.54,
+   "R_realized": 0.9762,
+   "arithmetic": "97.17 / 99.54 = 0.976190..."
+  },
+  "fill_basis": {
+   "risk_realized": 54.51,
+   "risk_per_share": 0.345,
+   "R_realized": 1.7826,
+   "arithmetic": "97.17 / (158 * 0.345) = 0.615 / 0.345"
+  },
+  "rejected_values": {
+   "R_realized_0.524": "nominal delivered reward:risk of the limit edge (126.82-127.15)/(127.15-127.78); not a realized multiple"
+  },
+  "why": "pam-log defines risk_realized = size x |entry-stop| on prices AS SIZED and R_realized as its companion realized multiple; one denominator per row; keeps R_realized x risk_realized exact. Fill basis recorded for transparency because it measures the capital actually at risk."
+ },
+ "pf_contrib": {
+  "column_value": 97.17,
+  "rejected_value": 52.14,
+  "why": "pam-log defines pf_contrib = R_realized x risk_realized; 0.9762 x 99.54 = 97.17 = venue realized P&L. The shard's 52.14 was 0.524 x 99.54, i.e. the same formula on the wrong R_realized, and reported profit that never hit the account.",
+  "cross_checks": {
+   "broker_today_turnover": 97.17,
+   "exec_realized_pnl_usd": 97.17,
+   "gross_recompute_158x(127.435-126.82)": 97.17
+  }
+ },
+ "d1_stop_leg": {
+  "recorded": true,
+  "where": [
+   "rule_ref",
+   "1430_report.md §5",
+   "this json"
+  ],
+  "not_in": "reason_if_rejected (nothing was rejected; the trade executed)",
+  "rule_ref_suffix": "§11 protective stop leg unrepresentable on sim_trade_input_order (N55)",
+  "impact": "short unprotected above 127.78 for the ~18 min hold; target filled first; stop/risk columns are DESIGNED values"
+ },
+ "fold_in": {
+  "rows_appended": 1,
+  "existing_rows_touched": 0,
+  "data_rows_total": 3,
+  "header_columns": 23,
+  "row": {
+   "ts": "2026-11-18T19:37:38Z",
+   "ticker": "WMT",
+   "tf": "M15",
+   "setup_class": "FS-continuation",
+   "book": "loose",
+   "signal_bar": "1795030200",
+   "entry": "127.15",
+   "stop": "127.78",
+   "target": "126.82",
+   "RR": "0.524",
+   "size": "158",
+   "notional": "20089.70",
+   "risk_intended": "100.00",
+   "risk_realized": "99.54",
+   "gate_results": "R1 P;R2 clamp-off 0.3962;R3 P;R4 P;R6 P;R7 n/b;R8 P",
+   "order_id": "3299772",
+   "fill_price": "127.435",
+   "exit_price": "126.82",
+   "exit_reason": "target",
+   "R_realized": "0.9762",
+   "pf_contrib": "97.17",
+   "reason_if_rejected": "",
+   "rule_ref": "§2.1 R1-R8 passed; §11 protective stop leg unrepresentable on sim_trade_input_order (N55)"
+  }
+ },
+ "session_context": {
+  "closed_dates": "2026-11-18 normal",
+  "blackout_13:45_14:15": "passed 22 min before the gate read",
+  "entries_open_at": "14:37 ET",
+  "flatten_required": false,
+  "flatten_note": "target closed the position at 14:56:27 ET, 49 min before close_out; 15:45 duty a no-op"
+ },
+ "numbers_unverified": [
+  {
+   "value": 2.006,
+   "what": "fee residual in the cash bridge",
+   "status": "derived by subtraction; not itemized by the API and not checked against a fee schedule"
+  }
+ ],
+ "deliverables": [
+  "cloud/state/logs/DECISION_LOG.csv",
+  "cloud/state/runs/2026-11-18/1430_report.md",
+  "cloud/state/runs/2026-11-18/1430_report.json"
+ ],
+ "transport": "not run by this role - /data/clone already at c5d9326; wrote only under /data/out; lead owns the single push"
+}

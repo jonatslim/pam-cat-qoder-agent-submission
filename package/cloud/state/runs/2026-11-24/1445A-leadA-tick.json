@@ -1,0 +1,97 @@
+{
+  "role": "pam-2-lead",
+  "half": "A",
+  "chain": "AB",
+  "tick_label": "1445A",
+  "et_session_date": "2026-11-24",
+  "signal_bar_time_key_ms": 1795549500000,
+  "signal_bar_et": "2026-11-24 14:45:00 ET",
+  "produced_at_utc": "2026-11-24T19:53:30Z",
+  "transport": {
+    "fetch_1": "FETCHED c2b461acb2d9ac8d462048d194b94ddc150fcc72 remote=c2b461acb2d9ac8d462048d194b94ddc150fcc72 mode=deepened",
+    "risk_publish": "PUSHED 04d09a66895df9aa93cb55af1f45cf15dc60ed50",
+    "fetch_2": "FETCHED 04d09a66895df9aa93cb55af1f45cf15dc60ed50 remote=04d09a66895df9aa93cb55af1f45cf15dc60ed50 mode=tip"
+  },
+  "clock": {
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "blackout_status": "open",
+    "flatten_due": false,
+    "hold_overnight": true,
+    "close_out_et": "1545",
+    "entries_stop_et": "1600"
+  },
+  "scan": {
+    "shard": "cloud/state/runs/2026-11-24/1445A-scan.json",
+    "coverage": "screened 60 / not screened 418 of 478 orderable names",
+    "names_scanned": 60,
+    "names_missing_bars": 0,
+    "signals": 3,
+    "reject_breakdown": {
+      "current_bar_is_not_an_EXE_sign": 22,
+      "no_setup_pattern_completed": 35
+    },
+    "candidates": [
+      {"symbol": "US.AAPL", "setup": "FS-continuation", "side": "long", "entry": 352.745, "stop": 352.37, "target": 353.85, "qty": 70, "risk": 26.6},
+      {"symbol": "US.NFLX", "setup": "FS-continuation", "side": "long", "entry": 59.1225, "stop": 59.015, "target": 59.405, "qty": 422, "risk": 48.53},
+      {"symbol": "US.PG", "setup": "FS-reversal", "side": "short", "entry": 172.265, "stop": 172.39, "target": 171.99, "qty": 145, "risk": 18.85}
+    ],
+    "rate_limit_notes": "quote_cur_kline returned ret_code=-11 rate limit exceeded on 10 names in round 2 (WMT..CSCO) and on all 6 HTF calls in the first HTF attempt (retry after 6-7 s); repaired with 20-30 s backoff, every name and every HTF frame was finally returned, so the tape is complete, not short."
+  },
+  "lp_verify": {
+    "file": "cloud/state/runs/2026-11-24/1445A-candidates-lp.json",
+    "result": "0 strict / 3 loose of 3",
+    "gate_input_count": 0,
+    "dropped": [
+      {"symbol": "US.AAPL", "reason": "no live unbreached low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it"},
+      {"symbol": "US.NFLX", "reason": "no live unbreached low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it"},
+      {"symbol": "US.PG", "reason": "no live unbreached high swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it"}
+    ],
+    "books_allowed": "strict",
+    "note": "books_allowed=strict in pam_params.csv, so the three loose names are deferred (deferred_not_gated) and were NOT gated; this is the params selector, not a judgement of mine."
+  },
+  "relay_to_B": "python3 /data/workspace/pam_relay.py tick --half B --chain AB - run once immediately after lp_verify returned: RELAY PREWARMED <QCA_SESSION_ID> HTTP 200 age_m=28; replacement <QCA_SESSION_ID> setup message HTTP 200",
+  "book": {
+    "flat": false,
+    "open_positions": 3,
+    "open_symbols": ["US.CRWD", "US.NVDA", "US.TSLA"],
+    "detail": [
+      {"symbol": "NVDA", "qty": "11", "cost_price": "164.715", "cur_price": "152.975", "profit": "-129.14"},
+      {"symbol": "CRWD", "qty": "-9", "cost_price": "205.54", "cur_price": "210.32", "profit": "-43.02"},
+      {"symbol": "TSLA", "qty": "7", "cost_price": "388.46", "cur_price": "383.35", "profit": "-35.77"},
+      {"symbol": "TTWO", "qty": "0", "mv": "0", "profit": "88.2", "note": "zero-qty row; its close 3311293 is status 4 terminal"}
+    ],
+    "pending_orders": 0,
+    "history_pages": 1,
+    "history_has_more": false,
+    "all_history_rows_terminal": true,
+    "evidence": "sim_trade_position_list plus sim_trade_history_order_list (acc_id 5830214, market 100) read this tick; newest order 3311293 TTWO status 4."
+  },
+  "risk_journal": {
+    "snapshot": "cloud/state/runs/2026-11-24/1445A-book-snapshot.json",
+    "snapshot_sha256": "0c13de50cd6878c6bfd08ceec9b056cb1a19e1f90f1c7a93ab73c62e563e507e",
+    "record": "cloud/state/risk/risk-a6510d3c922404dce75fb7c767b3d074953fb3ac68cbe89370d75b2fab2b871a.json",
+    "pre_publish_check": "exit 2, pass=false, reject_reasons=[risk_observation_not_persisted]",
+    "post_publish_rerun": "exit 0, pass=true, observation_persisted=true, same snapshot from refetched clone",
+    "nav": "99580.538",
+    "opening_nav": "99562.854",
+    "peak_nav": "100055.702",
+    "portfolio_drawdown_fraction": "0.004748994714963870824673240512",
+    "daily_halted": false,
+    "portfolio_halted": false,
+    "flatten_required": false,
+    "close_order_slots": 198,
+    "valid_until": "2026-11-24T19:59:16+00:00"
+  },
+  "stages": {
+    "scan": "inline by lead (HALF rule); no pam-scan child",
+    "gate": "not dispatched - lp_verify handed the strict-only gate 0 candidates, so there was nothing to size or approve",
+    "executor": "not dispatched - no candidate ready",
+    "report": "not dispatched - no halt, no flatten flag, no unconfirmed readback, no persistence failure; the shards pushed here are the evidence and the EOD fold appends them to DECISION_LOG.csv",
+    "reconcile": "not dispatched - no order was placed or amended this tick and nothing errored; the three open names keep their own pam-watch sessions, which own the stops"
+  },
+  "disagreements_recorded": [
+    "scripts/tick_heartbeat.py wrote 1445A_heartbeat.csv with reason text 'scan signals 0 of 60 names' and 'flat book'. Both are boilerplate for this tick and are wrong against my evidence: the scan produced 3 signals (AAPL, NFLX, PG) which lp_verify then classified 0 strict / 3 loose, and the book is NOT flat - 3 open positions (NVDA +11, CRWD -9, TSLA +7). Per procedure the heartbeat --rejects field only accepts the scan's reject counts and the script builds its own sentence, so I left the row untouched rather than hand-editing journal output; this shard is the authoritative account and pam-4-report should fold this tick with signals=3, strict=0, book=3 open."
+  ],
+  "params_source": "cloud/state/inputs/pam_params.csv in fetched clone c2b461a (books_allowed=strict, lp_pool_size=12, gate_max_candidates=5, pipeline_slots=5, slot_pct_nav=25, entry_order_type=market, compliance_max_age_seconds=480)"
+}

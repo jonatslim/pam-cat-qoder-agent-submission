@@ -1,0 +1,33 @@
+{
+  "role": "pam-2-lead",
+  "half": "A",
+  "date_et": "2026-11-27",
+  "label": "1445A",
+  "tick_utc": "2026-11-27T19:46:20Z",
+  "fetched_sha": "1c0d2d7ae231cd59714591e4e293805dee79e458",
+  "compliance_clock": {
+    "checked_at_et": "2026-11-27T14:45:11.477219-05:00",
+    "entries_allowed": false,
+    "reason": "outside_entry_window",
+    "entries_stop_et": "1245",
+    "close_out_et": "1245",
+    "flatten_due": true,
+    "blackout_status": "open",
+    "blackout_entries_blocked": false,
+    "session_date_et": "2026-11-27"
+  },
+  "action": "no-scan closed-window tick: entries not allowed, kline pull and scan skipped per procedure",
+  "signal_bar": 1795808700,
+  "signal_bar_utc": "2026-11-27T19:45:00Z",
+  "label_source": "wait_bar_close.py --half A printed WAIT 14.9 s for the 1445 bar + 30 s / LABEL 1445A",
+  "heartbeat": "cloud/state/runs/2026-11-27/1445A_heartbeat.csv",
+  "relay_B": "RELAY PREWARMED <QCA_SESSION_ID> HTTP 200 age_m=29; replacement <QCA_SESSION_ID> setup message HTTP 200 - fired exactly once, immediately after the scan stage was known not to run, before heartbeat/shard/push, never retried (last tick 1430A answered SKIPPED_BUSY; this tick B was reached)",
+  "pre_push_guard": "sh pam_state.sh --fetch-only -> FETCHED/STATUS 1c0d2d7 = remote tip, then git ls-tree --name-only FETCH_HEAD cloud/state/runs/2026-11-27/ | grep -c 1445A = 0 (NOT_PRESENT), so this label was unevaluated on the tip before my write; guard applied per the duplicate-fire lesson from 1430A/1245A/1145A",
+  "scan": "not run - entry window closed (outside_entry_window), procedure says no klines and no scan",
+  "gate": "not dispatched, no candidates (entry window closed)",
+  "executor": "not dispatched",
+  "report": "not dispatched, empty tick, heartbeat row folded by the next report stage",
+  "reconcile": "not dispatched, executor verified, watcher owns stops - no order sent this tick and no order path reachable",
+  "book_state": "FLAT on this tick's own read at 2026-11-27T19:46Z (sim_trade_position_list, acc 5830214, market 100, sim_trade_* family only): 7 residual rows NFLX/LIN/NEM/KO/JPM/STX/COST, every one qty=0, mv=0, qty_avbl=0, buy_avg_price=0, cost_price=0 (sum today_turnover -134.894 USD). Nothing was placed, amended or cancelled by this lead, so no new order-history read was required for the disposition; the 1430A tick read every page to has_more=false and every row was terminal (status 4/5), newest 3315533 NFLX watch-flatten filled. Calendar flatten_due is a cutoff, not a halt, and the flatten it asks for is already done.",
+  "notes": "14:45:11 ET, 120 minutes past the 1245 ET entry cutoff and past the 13:00 ET regular-session close of the early-close final contest session 2026-11-27; a MARKET entry could not be placed inside the session even if the window had been open. Signal-bar series holds the 900 s bar-END convention: 1415A 1795806900, 1430A 1795807800, 1445A 1795808700. NAV/broker state unchanged from 1430A (flat, no fills). Tool-name note for the next report stage: this session registers the broker tools only as mcp__moomoo-mcp__*; the bare names in the TICK header do not exist in this session's tool set, so the registered prefixed names were used."
+}

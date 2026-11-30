@@ -1,0 +1,51 @@
+{
+  "role": "pam-2-lead",
+  "half": "B",
+  "date_et": "2026-11-26",
+  "label": "1445B",
+  "ts_utc": "2026-11-26T19:46:08Z",
+  "transport": {
+    "fetched": "1f8ec6e9cfa32b45d08875ce1c4ef92536950d4f",
+    "remote": "1f8ec6e9cfa32b45d08875ce1c4ef92536950d4f",
+    "mode": "tip",
+    "kept": 0,
+    "match": true,
+    "note": "FETCHED SHA == remote SHA before any write, and the tip IS this session's own 1430B push; ls | grep -E '^1445' -> empty, so 1445B was fresh, not a duplicate fire. No foreign commit landed since 1430B (lead A has not shipped a 1430/1445 row at this tip)."
+  },
+  "clock": {
+    "exit_code": 2,
+    "entries_allowed": false,
+    "reason": "closed_or_unknown_session",
+    "session_date_et": "2026-11-26",
+    "now_et": "2026-11-26T14:45:49.175103-05:00",
+    "flatten_due": true,
+    "blackout": {"status": "open", "entries_blocked": false, "events": [], "min_stars": 3, "window_minutes": 15},
+    "verbatim": "entries_allowed=false, flatten_due=true, reason=closed_or_unknown_session, session_date_et=2026-11-26, now_et=2026-11-26T14:45:49.175103-05:00, blackout{status=open, entries_blocked=false, events=[], min_stars=3, window_minutes=15}, error=null",
+    "closed_dates_row": "2026-11-26,market_closed,,,Thanksgiving; no US session; SGT cron mask 2-6 already skips Fri 22:30 Sat 04:45"
+  },
+  "tick_path": "step 1 closed-date branch: clock forbids entries -> tick_heartbeat.py row with --entry-window CLOSED + this shard, push, end. No M15 klines, no scan, no lp_verify, no gate, no executor. NOT a clean-tape claim: the tape was never looked at this tick.",
+  "label_source": "python3 scripts/wait_bar_close.py --half B printed 'NOWAIT the latest bar closed more than 30 s ago' then 'LABEL 1445B'; no sleep, no hand-derived label, no waiting for a later bar.",
+  "signal_bar_convention": "1795722300 = 2026-11-26T19:45:00Z = 14:45 ET = the LABEL time itself (CORRECTED convention: signal_bar = epoch of label, time_key = bar END). Series check vs committed B rows: 1430B 1795721400 -> 1445B 1795722300, exactly +900 s, on-boundary, no gap, no repeat.",
+  "book": {
+    "acc_id": "5830214",
+    "market": 100,
+    "status": "FLAT - evidenced by this tick's own reads",
+    "position_list": "ret_code 0, ret_msg success, data.positions = []",
+    "history_order_list": "window 1795549549000000..1795722349000000 us (2 days), page_size 50, pagination.has_more=false, next_key=0 (single page, complete); 5 orders, all status 4 (filled): 3313044 NVDA SELL 11 @147.837, 3313032 TSLA SELL 7 @377.761, 3313026 CRWD BUY 9 @204.795 (watch-CRWD deadline flatten, close_out 1345 25Nov), 3311378 DASH SELL 155 @159.44, 3311366 DASH BUY 155 @159.95 (1515 fast-DASH market entry). Newest create_time 1795632327000000 = 2026-11-25 ~13:45 ET = identical row set to the 1430B read; nothing traded since, consistent with a market_closed day.",
+    "no_fabrication": "every figure verbatim from this tick's two tool answers; no order placed, amended or cancelled by this session."
+  },
+  "stages": {
+    "scan": "skipped by rule 12 / step 1 (entries_allowed=false, market_closed date)",
+    "gate": "not dispatched - no candidate file, entry window CLOSED",
+    "executor": "not dispatched - nothing approved, no order sent",
+    "report": "not dispatched, empty tick, heartbeat row folded by the next report stage (pam_ledger.py --fold is idempotent, N52)",
+    "reconcile": "not dispatched - no order sent, no halt/flatten flag/persistence failure, flat book verified above",
+    "watch": "pam-monitor stays paused; flat book, no watcher holds an open position."
+  },
+  "tooling": "broker tools in THIS session register under the mcp__moomoo-mcp__* prefixed form; both sim reads returned ret_code 0 (account 5830214/market 100). No account_*/crypto_* call made.",
+  "next_session": "2026-11-27 half_day and contest_last_session: entries stop 1245 ET, close_out 1245 ET per closed_dates row 2026-11-27,half_day,1245,1245; first live tick runs the full chain and probes one quote call early.",
+  "writes": [
+    "cloud/state/runs/2026-11-26/1445B_heartbeat.csv",
+    "cloud/state/runs/2026-11-26/1445B-leadB-tick.json"
+  ]
+}

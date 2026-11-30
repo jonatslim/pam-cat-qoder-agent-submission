@@ -1,0 +1,77 @@
+{
+  "role": "pam-2-lead",
+  "half": "B",
+  "tick_label": "0930B",
+  "et_session_date": "2026-11-23",
+  "produced_by": "lead B inline tick",
+  "transport": {
+    "fetched_sha": "0dc9d3128db369febd2c8c6787d1cdf6fd762b52",
+    "remote_sha": "0dc9d3128db369febd2c8c6787d1cdf6fd762b52",
+    "match": true
+  },
+  "clock": {
+    "cmd": "python3 scripts/compliance.py --mode clock",
+    "exit": 0,
+    "now_et": "2026-11-23T09:30:18.553096-05:00",
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "entry_window_et": "0930-1530 (entries stop 1600, close_out 1545)",
+    "blackout_status": "open",
+    "blackout_entries_blocked": false,
+    "flatten_due": false,
+    "hold_overnight": true
+  },
+  "label_source": "scripts/wait_bar_close.py --half B printed LABEL 0930B (WAIT 11.1 s for the 0930 bar + 30 s, now 09:30:18 ET)",
+  "already_evaluated": false,
+  "universe": {
+    "slice_file": "cloud/state/runs/2026-11-23/scan_slice_2026-11-23.csv",
+    "slice_present": true,
+    "scan_slice_size_param": 480,
+    "orderable_names_reported_by_driver": 478,
+    "half_B_block_names": 60,
+    "half_B_print_names": "scripts/scan_slice.py --half B --print-names"
+  },
+  "scan": {
+    "mode": "inline (no pam-scan child dispatched)",
+    "cmd": "python3 scripts/scan_slice.py --tick 0930B-scan --date 2026-11-23 --half B --slice-file /data/clone/cloud/state/runs/2026-11-23/scan_slice_2026-11-23.csv --out /data/out/cloud/state/runs/2026-11-23/0930B-scan.json --candidates-out /data/out/cloud/state/runs/2026-11-23/0930B-candidates.json",
+    "shard": "/data/out/cloud/state/runs/2026-11-23/0930B-scan.json",
+    "candidates_file": "/data/out/cloud/state/runs/2026-11-23/0930B-candidates.json",
+    "coverage": "screened 60 / not screened 418 of 478 orderable names",
+    "names_scanned": 60,
+    "names_missing_bars": 0,
+    "answer_files_harvested": 60,
+    "signal_bar_epoch_ms": 1795208400000,
+    "signal_bar_et": "2026-11-20 16:00:00 ET",
+    "signals_before_gate_cap": 0,
+    "candidate_count": 0,
+    "reject_breakdown": {
+      "current_bar_is_not_an_EXE_sign": 29,
+      "no_setup_pattern_completed": 31
+    },
+    "note": "first tick of the 2026-11-23 session: the newest closed M15 bar on the broker is still Friday 2026-11-20 16:00 ET, so this tick evaluates that bar (consistent with the known first-tick behaviour, not a data gap)"
+  },
+  "book": {
+    "acc_id": "5830214",
+    "market": 100,
+    "tool_family": "sim_trade_*",
+    "flat": true,
+    "evidence": "sim_trade_position_list data.positions == [] ; sim_trade_history_order_list page 1 returned 50 orders all in terminal status (4 filled / 5 cancelled-expired), page 2 (next_key 3296204) returned orders == [] with has_more false; that read, not a monitor shard, is the flatness evidence",
+    "orders_placed_or_amended_this_tick": 0
+  },
+  "gate": "not dispatched - candidate_count 0, book flat, nothing placed or amended, no halt reported (empty-tick short path, Florence 2026-11-20)",
+  "executor": "not dispatched - no gate-ready candidate",
+  "reconcile": "not dispatched - no order was placed this tick and the book read is flat",
+  "report": "not dispatched, empty tick, heartbeat row folded by the next report stage",
+  "heartbeat": {
+    "cmd": "python3 scripts/tick_heartbeat.py --date 2026-11-23 --label 0930B --signal-bar-epoch 1795208400000 --ts <UTC now> --entry-window OPEN --slice-size 480 --names-scanned 60 --rejects \"current_bar_is_not_an_EXE_sign=29,no_setup_pattern_completed=31\"",
+    "exit": 0,
+    "path": "/data/out/cloud/state/runs/2026-11-23/0930B_heartbeat.csv"
+  },
+  "operational_findings": [
+    "QUOTE RATE LIMIT CONTENTION: the moomoo quote_cur_kline endpoint returned ret_code -11 rate_limited for 48 of the first 60 calls. All 60 names were eventually pulled, so coverage is complete (missing=0), but the pull took ~13 minutes of paced retries instead of one turn. With pipeline_leads=8 each lead pulling 60 names, the shared login needs ~480 kline calls per M15 tick; the observed allowance was roughly 6 calls per short window. This tick started at 09:30 ET and finished the kline harvest near 09:43 ET, which is most of a quarter-hour tick budget spent on data calls alone.",
+    "sizing in the scan shard is PRELIMINARY (spread unknown, no snapshot payload passed to the driver); irrelevant this tick because there were no candidates.",
+    "no lp_verify, plan or decide calls were run because there were no candidates to gate."
+  ],
+  "stage_skips_or_errors": "none that affected the verdict; the rate_limited responses were retried to completion",
+  "next_tick_hint": "signal bar should advance to the 0945 ET bar at the next tick; expect candidates from then on"
+}

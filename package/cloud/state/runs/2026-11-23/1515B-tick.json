@@ -1,0 +1,76 @@
+{
+ "role": "pam-2-lead",
+ "half": "B",
+ "label": "1515B",
+ "date": "2026-11-23",
+ "fetch_sha": "943c388045a21ef19a0d8f381cb4db39314f4dcf",
+ "clock": "entries_allowed=True at 15:22:19 ET, window open, no blackout",
+ "signal_bar_time_key_ms": 1795464900000,
+ "scan": {
+  "names_scanned": 60,
+  "missing": 0,
+  "candidate_count": 15,
+  "reject_breakdown": "see 1515B-scan.json",
+  "rate_limit_note": "30/60 M15 klines ret_code -11 on first burst; repaired 60/60 in 3 rounds (10/round, 35s backoff)"
+ },
+ "lp_verify": {
+  "strict": [
+   "US.LOW short pool=227.4 H1 dist=0.0"
+  ],
+  "tested_loose": [
+   "US.MRNA",
+   "US.HOOD",
+   "US.MS",
+   "US.DASH",
+   "US.ETN",
+   "US.COIN",
+   "US.DE",
+   "US.TER",
+   "US.LOW",
+   "US.HLT"
+  ],
+  "not_tested_history_quota_12": [
+   "US.C",
+   "US.HWM",
+   "US.SMCI",
+   "US.AXP",
+   "US.SNPS"
+  ],
+  "note": "5 names bars=0 = history quota -12 data gap, NOT a clean tape; rerun once, identical result"
+ },
+ "gate": {
+  "plan_sha256": "f82464cdce6a43f45dd795fa32d3120b894fc1940a548e7dd2a998a233fa00e1",
+  "captured_at": "2026-11-23T20:28:29.092434+00:00",
+  "held": "US.NVDA,US.TSLA,US.CRWD",
+  "decide": "PASS US.LOW x109 short approved_order 227.48, valid_until 2026-11-23T20:36:29.092434+00:00, dispatch_ready=true",
+  "payloads": "6 broker answers saved verbatim /tmp/gate/01..06"
+ },
+ "book_at_step3": {
+  "open": "NVDA long 11 @164.715; TSLA long 7 @388.46; CRWD short 9 @205.54",
+  "qty0_closed": [
+   "LOW",
+   "GOOG",
+   "PSX",
+   "GOOGL",
+   "XOM",
+   "V",
+   "MRNA"
+  ],
+  "history": "both pages read at step 3 and fresh page set in gate payloads; has_more=false, no resting orders"
+ },
+ "executor": {
+  "thread": "sthr_00weacv9nv3swz98oo20",
+  "fast_path": true,
+  "order": "3309568 US.LOW SELL MARKET x109, order_type 3, no price (N125), create 2026-11-23T20:30:58Z",
+  "fill": "status 4, 109/109 @227.37; slippage vs ref 227.48 = 0.136 ATR20, inside 0.405 collar, no drift flag",
+  "readback": "verified=true; positions LOW -109 @227.37; history 26 rows has_more=false, 0 non-terminal",
+  "f4_recheck": "no_entry R6+R1 post-fill artifact (symbol_already_open...), flagged only, entry stands",
+  "risk": "nav 99647.677, no daily/portfolio halt, flatten_required false, observation_persisted true; snapshot low-a4-snapshot.json pushed",
+  "protection": "no stop/target orders exist (API cannot rest a stop); protection record US_LOW.json trigger 227.79 / target 226.93",
+  "watcher": "<QCA_SESSION_ID> started, owns exits",
+  "executor_push": "PUSHED 68ff0b99fb9f5db9fad2a6106a52472bc4e0a1fb, refetch match, files verified on remote tree"
+ },
+ "reconcile": "not dispatched, executor verified, watcher owns stops",
+ "report": "not dispatched per tick procedure; shards folded by next pam-4-report/EOD fold",
+ "book_after_tick": "LOW short 109 @227.37 (half B, this tick); siblings NVDA +11, TSLA +7, CRWD -9 not mine to manage"
+}

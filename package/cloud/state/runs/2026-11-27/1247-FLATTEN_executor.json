@@ -1,0 +1,99 @@
+{
+  "shard": "1247-FLATTEN",
+  "role": "pam-3-executor",
+  "mode": "FLATTEN",
+  "session_id": "<QCA_SESSION_ID>",
+  "date_et": "2026-11-27",
+  "account_id": "5830214",
+  "market": 100,
+  "dispatch": "FINAL FLATTEN, whole paper book, not conditional on flatten_due (Florence 2026-11-20, last session of the contest; Fri 27 Nov half day, NYSE closes 13:00 ET)",
+  "clock": {
+    "command": "python3 scripts/compliance.py --mode clock (from fetched clone 2546806)",
+    "exit_code": 2,
+    "now_et": "2026-11-27T12:45:45.441912-05:00",
+    "session_date_et": "2026-11-27",
+    "close_out_et": "1245",
+    "entries_stop_et": "1245",
+    "entries_allowed": false,
+    "flatten_due": true,
+    "reason": "outside_entry_window",
+    "blackout_status": "open",
+    "blackout_checked_at_et": "2026-11-27T12:45:45.441912-05:00",
+    "blackout_entries_blocked": false,
+    "blackout_events": [],
+    "note": "The clock block is present, so this clone carries the N79/N21 event_blackout check; no entry was sought and none is permitted at this hour anyway."
+  },
+  "first_book_read": {
+    "captured_at": "2026-11-27T17:45:39Z (stamped before the oldest call)",
+    "cash": {"total_asset": "99305.287", "mv": "-9642.555", "short_mv": "-9642.555", "hold": "11561.562"},
+    "positions_open": [{"symbol": "US.NFLX", "qty": "-159", "cur_price": "60.645", "cost_price": "60.447", "qty_avbl": "0"}],
+    "positions_zero": ["NEM", "KO", "JPM", "STX", "COST", "LIN"],
+    "resting_orders": [{"order_id": "3315533", "symbol": "NFLX", "side": 1, "order_type": 3, "qty": "159", "cum_qty": "0", "status": 2, "create_time_us": "1795801531000000", "text": "PAM watch-NFLX flatten deadline monitored market close x179 sess <QCA_SESSION_ID>"}],
+    "history": "sim_trade_history_order_list page_size 50: page 1 (50 rows) then next_key 3306775 -> page 2 pagination.has_more=false; every row terminal (status 4/5) except 3315533."
+  },
+  "race_decision": "3315533 was a live MARKET BUY 159 (created 17:45:31Z, 41 s before this read) filed by the pam-watch session <QCA_SESSION_ID> for exactly this flatten deadline. Under the duplicate-close rule (2026-11-20 DELL: a reconcile close and the watcher close both filled and opened an unintended short) this fire submitted NOTHING while that close was pending - no competing close, no cancel, no new leg.",
+  "fill_readback": {
+    "captured_at": "2026-11-27T17:47:09Z batch",
+    "order_id": "3315533",
+    "status": 4,
+    "qty": "179",
+    "cum_qty": "179",
+    "avg_fill_price": "60.672",
+    "update_time_us": "1795801563000000",
+    "filled_at_et": "12:46:03",
+    "note": "The venue amended the resting qty between reads (159 at 17:45:45, 179 at 17:47:09). The watch session's own read at 12:45:17 sized the residual at -179 (qty_avbl -179); this fire's first read showed -159, an interim state during the pending close. Net NFLX fills on the account are SELL 179 (3315178 @60.466) against BUY 179 (3315533 @60.672) = 0."
+  },
+  "flat_proof": {
+    "sim_trade_position_list": "all seven symbol rows qty 0 / pstn_type 0 / mv 0 (STX, COST, NFLX, LIN, NEM, KO, JPM); no nonzero signed qty remains",
+    "sim_trade_cash_info": {"balance": "99298.732", "total_asset": "99298.732", "mv": "0", "long_mv": "0", "short_mv": "0", "hold": "0"},
+    "cross_read": "cash long_mv=0 and short_mv=0 agree with positions qty=0; broker NAV 99298.732",
+    "no_status_2_order": "complete history re-read fresh (windowed time_begin 1795729710000000 / time_end 1795801830000000, page_size 50): 14 rows, pagination.has_more=false, every row status 4 or 5 - zero orders in status 1/2/3, so nothing rests on the book",
+    "compliance_book": {"pass": true, "open_positions": 0, "pending_orders": 0, "close_order_slots": 187, "nav": "99298.732", "quote_last_nflx": 60.61},
+    "orders_placed_by_this_fire": 0,
+    "orders_cancelled_by_this_fire": 0
+  },
+  "risk_evidence_chain": {
+    "snapshot": "cloud/state/runs/2026-11-27/flatten-1247-snapshot.json",
+    "snapshot_sha256": "7c29ee0d0aece431933df430c309d295c4429497067d566e11d66fa5bbd93b36",
+    "captured_at": "2026-11-27T12:46:57-05:00",
+    "history_start": "2026-11-26T16:48:30-05:00",
+    "first_run": "--mode book --record-risk exit 2 reject risk_observation_not_persisted, risk_record_path cloud/state/risk/risk-444a01505d832a8cb556627893ee8e479a71f7f45fd0a1b901ad5558d43b46db.json",
+    "push": "PUSHED 3776be0cc03cebe6f4a6b2abcefcea45d8c111b8 (journal dir + exact snapshot file)",
+    "refetch": "FETCHED 3776be0cc03cebe6f4a6b2abcefcea45d8c111b8 remote=3776be0cc03cebe6f4a6b2abcefcea45d8c111b8 (FETCHED SHA = remote SHA)",
+    "rerun": "same snapshot from the refetched clone, no --record-risk: exit 0 pass=true drawdown.observation_persisted=true valid_until 2026-11-27T17:54:57+00:00",
+    "observation_sha256": "444a01505d832a8cb556627893ee8e479a71f7f45fd0a1b901ad5558d43b46db"
+  },
+  "drawdown": {
+    "opening_nav": "99450.605",
+    "nav": "99298.732",
+    "daily_net_pnl": "-151.873",
+    "daily_loss_fraction": "0.00153 vs limit 0.02",
+    "daily_halted": false,
+    "portfolio_peak_nav": "100055.702",
+    "portfolio_drawdown_fraction": "0.00757 vs limit 0.05",
+    "portfolio_halted": false,
+    "flatten_required": false,
+    "initial_capital": "100000",
+    "note": "flatten executed on the calendar deadline, not on a halt: neither kill switch is tripped, so the trip-persistence path was not used. Original capital 100000 vs broker NAV 99298.732 = -0.70 % account return."
+  },
+  "protection": {
+    "before": "cloud/state/protection held 25 records; US_NFLX.json was the only status=open row (stop_trigger 60.94, target 59.88, target_order_id null); all 24 others already closed",
+    "action": "python3 scripts/protection.py close --symbol US.NFLX --reason eod --session-id <QCA_SESSION_ID> --dir /data/out/cloud/state/protection -> CLOSED /data/out/cloud/state/protection/US_NFLX.json (eod); record now status=closed open_qty=0 closed_reason=eod updated_at 2026-11-27T17:49:50Z",
+    "open_qty": 0,
+    "stop_trigger": "60.94",
+    "stop_mechanism": "watch_session",
+    "target_order_id": null,
+    "sibling_cancelled": null,
+    "handed_off_at_et": "12:46:03 (fill of 3315533 by <QCA_SESSION_ID>)",
+    "book_after": "positions [] nonzero: none - every row qty 0; cash mv 0 / long_mv 0 / short_mv 0",
+    "verified": true,
+    "watchers": "the per-trade pam-watch sessions own their own exit; nothing remained protected at the end of this fire because nothing remained open"
+  },
+  "exit_attribution": {
+    "NFLX": "exit filed and filled by pam-watch session <QCA_SESSION_ID> (order 3315533, MARKET BUY 179 @60.672, 12:46:03 ET) on the 12:45 close_out deadline; its shard 1245A-NFLX-watch-exit.json and snapshot watch-nflx-1246-exit-snapshot.json are already committed. This fire deliberately wrote no duplicate exit row for NFLX so the fold cannot double-count the round trip.",
+    "other_today_exits": ["COST 3315412 stop @1096.155", "LIN 3315369 stop @530.733", "NEM 3315365 stop @105.555", "KO 3315283 target @97.44", "JPM 3315224 stop @323.01", "STX 3315209 stop @490.75"]
+  },
+  "residual": {"unclosed_quantity": "none", "uncancelled_orders": "none", "alert": false},
+  "transport": "pending push in this fire's final step; every path under cloud/state/",
+  "budget_note": "One Bash fetch + stamp turn, five broker turns, one refused name (none needed); no entry chain was run because the clock blocks entries and this is a flatten."
+}

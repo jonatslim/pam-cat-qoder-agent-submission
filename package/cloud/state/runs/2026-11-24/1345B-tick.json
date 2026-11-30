@@ -1,0 +1,159 @@
+{
+ "role": "pam-2-lead",
+ "half": "B",
+ "tick_label": "1345B",
+ "session_date_et": "2026-11-24",
+ "fire_et": "2026-11-24T13:45:00-05:00",
+ "completed_utc": "2026-11-24T19:10:02Z",
+ "signal_bar": {
+  "epoch_ms": 1795545900000,
+  "et": "2026-11-24 13:45:00",
+  "note": "label taken only from wait_bar_close.py --half B (printed 1345B); this bar was not previously evaluated - no 1345B-* file existed in the fetched clone"
+ },
+ "transport": {
+  "fetched_sha": "ab735bc780376facdc53f28f4d9c0402a40ce210",
+  "source": "pam_state.sh --fetch-only, clone /data/clone; mode=tip kept=0 files=closed_dates.csv event_blackout.csv fileprobe.csv pam_params.csv"
+ },
+ "clock": {
+  "cmd": "python3 scripts/compliance.py --mode clock (from the fetched clone, no --now)",
+  "exit": 0,
+  "entries_allowed": true,
+  "reason": "entry_window",
+  "entries_stop_et": "1600",
+  "close_out_et": "1545",
+  "hold_overnight": true,
+  "flatten_due": false,
+  "blackout_status": "open",
+  "blackout_at_signal_bar": false,
+  "blackout_events": [],
+  "checked_at_et": "2026-11-24T13:58:04-05:00"
+ },
+ "universe": {
+  "slice_file": "cloud/state/runs/2026-11-24/scan_slice_2026-11-24.csv",
+  "day_slice_size": 120,
+  "half": "B",
+  "names_scanned": 60,
+  "names_missing_bars": 0,
+  "coverage": "screened 60 / not screened 418 of 478 orderable names",
+  "block_source": "scan_slice.py --slice-file ... --half B --print-names (the block was never computed by hand)"
+ },
+ "scan": {
+  "shard": "cloud/state/runs/2026-11-24/1345B-scan.json",
+  "candidates_shard": "cloud/state/runs/2026-11-24/1345B-candidates.json",
+  "candidate_count": 10,
+  "signals": 10,
+  "rejects": {
+   "current_bar_is_not_an_EXE_sign": 17,
+   "no_setup_pattern_completed": 33,
+   "total_rejected_names": 50
+  },
+  "totals": {
+   "candidate_count": 10,
+   "gross_notional_usd": 248774.15,
+   "gross_risk_realized_usd": 495.16,
+   "nav_usd": 99935,
+   "signals_before_gate_cap": 10
+  },
+  "nav_note": "99935 is static_nav_basis from pam_params.csv, the scan shard's own sizing basis, not a broker NAV read.",
+  "deferred_by_gate_cap": [],
+  "gate_max_candidates_field_in_shard": 12,
+  "gate_max_candidates_param": 5,
+  "gate_cap_label_note": "scan_slice prints lp_pool_size (12) in the position the gate-cap label sits; the authoritative pam_params.csv row is gate_max_candidates=5. Recorded as a known label discrepancy, not a params change; no candidate was deferred by any cap this tick (deferred_by_gate_cap empty, all 10 names went to lp_verify).",
+  "kline_throttle": "quote_cur_kline returned ret_code -11 (rate limit, shared login) on 10 of 60 M15 calls in the first round, then 5, then 4; repaired with 35/40/45/55/65 s backoff rounds of 2-6 calls until all 60 names were harvested (missing=0). The 4-call HTF round also came back all -11 once and was repaired the same way. No pam-scan fallback was needed.",
+  "candidates": [
+   {"symbol": "US.MS", "direction": "short", "setup_class": "FS-continuation", "entry": "169.805", "stop_trigger": "170.03", "target": "169.15", "qty": 147},
+   {"symbol": "US.HOOD", "direction": "short", "setup_class": "FS-continuation", "entry": "65.22", "stop_trigger": "65.39", "target": "64.73", "qty": 383},
+   {"symbol": "US.GE", "direction": "short", "setup_class": "FS-continuation", "entry": "317.47", "stop_trigger": "318.10", "target": "315.62", "qty": 78},
+   {"symbol": "US.ETN", "direction": "short", "setup_class": "FS-continuation", "entry": "321.85", "stop_trigger": "322.54", "target": "320.16", "qty": 77},
+   {"symbol": "US.IBM", "direction": "short", "setup_class": "FS-reversal", "entry": "234.22", "stop_trigger": "234.54", "target": "233.56", "qty": 106},
+   {"symbol": "US.ELV", "direction": "short", "setup_class": "FS-reversal", "entry": "394.48", "stop_trigger": "395.25", "target": "392.63", "qty": 63},
+   {"symbol": "US.CVS", "direction": "short", "setup_class": "FS-reversal", "entry": "81.87", "stop_trigger": "81.98", "target": "81.56", "qty": 305},
+   {"symbol": "US.ON", "direction": "short", "setup_class": "FS-continuation", "entry": "62.63", "stop_trigger": "62.81", "target": "62.21", "qty": 398},
+   {"symbol": "US.HWM", "direction": "short", "setup_class": "FS-continuation", "entry": "209.87", "stop_trigger": "210.24", "target": "208.83", "qty": 119},
+   {"symbol": "US.VLO", "direction": "long", "setup_class": "FS-reversal", "entry": "325.50", "stop_trigger": "324.68", "target": "326.98", "qty": 76}
+  ],
+  "all_ten_book_label_from_scan": "loose (scan preliminary label; every name carries flags preliminary_sizing / degraded_bullet)"
+ },
+ "lp_verify": {
+  "shard": "cloud/state/runs/2026-11-24/1345B-candidates-lp.json",
+  "cmd": "python3 scripts/lp_verify.py --candidates /data/out/cloud/state/runs/2026-11-24/1345B-candidates.json --params /data/clone/cloud/state/inputs/pam_params.csv --out /data/out/cloud/state/runs/2026-11-24/1345B-candidates-lp.json",
+  "strict": 0,
+  "gated": 0,
+  "candidates_in": 10,
+  "deferred_not_gated_count": 10,
+  "verdicts": {"MS": "loose", "HOOD": "loose", "GE": "loose", "ETN": "loose", "IBM": "loose", "ELV": "loose", "CVS": "loose", "ON": "loose", "HWM": "loose", "VLO": "loose"},
+  "strict_only": true,
+  "rule": "3-bar pivots, unbreached including the forming bar, signal range intersects or close within 1 x ATR20(M15); daily and H1 both tested, ties go to the higher frame",
+  "tolerance_atr": 1.0,
+  "wing": 3,
+  "codes_with_series": ["US.CVS", "US.ELV", "US.ETN", "US.GE", "US.HOOD", "US.HWM", "US.IBM", "US.MS", "US.ON", "US.VLO"],
+  "min_bars": {"H1": 60, "M15": 20, "daily": 60},
+  "data_completeness": "All 10 candidate names appear in codes_with_series with the required daily/H1/M15 minima and no name was reported bars=0, so strict=0 is a genuine determination on complete data, not a -12 history-quota gap. lp_verify was run in its own turn, after every HTF answer had landed; no rerun was triggered because no frame reported bars=0.",
+  "drop_reason_as_printed": "no live unbreached high swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it (US.VLO: low swing)",
+  "notes": ["mcp_9ebb7a232233a33570034b51.txt holds no kline rows - that answer file is the quote_market_snapshot payload for the block, so the note is benign and did not reduce coverage"],
+  "htf_pull": "one quote_cur_kline daily call {ktype 2, num 250, autype 1} and one H1 call {ktype 9, num 370, autype 1} per candidate, no start/end, both frames on the same autype-1 basis as the M15 scan bars"
+ },
+ "gate": "not run: books_allowed=strict in pam_params.csv and lp_verify returned 0 strict candidates, so there was nothing gateable; the 10 loose names stay in deferred_not_gated and were never gated, sized for entry, or quote_order_book/sim_trade_max_buy_sell probed. No gate_batch.py plan or decide call was issued, so no gate shard and no displaced_queue row exist for 1345B.",
+ "executor": "not dispatched: no gate hand-off, no dispatch_ready.",
+ "orders_this_tick": {"placed": 0, "amended": 0, "cancelled": 0},
+ "book": {
+  "flat": false,
+  "account": "5830214 market 100 (sim_trade_* family only; no account_* call was made this tick)",
+  "cash": {
+   "read_captured_at": "2026-11-24T19:06:36.105049+00:00",
+   "balance": "94052.335",
+   "hold": "0",
+   "long_mv": "4367.91",
+   "short_mv": "-1909.53",
+   "mv": "2458.38",
+   "max_power_long": "192472.58",
+   "total_asset": "99565.963"
+  },
+  "positions_reread_at": "2026-11-24T19:10:02Z",
+  "positions": [
+   {"symbol": "US.NVDA", "qty": 11, "cost": "164.715", "cur": "152.77", "unrealized": "-131.395"},
+   {"symbol": "US.CRWD", "qty": -9, "cost": "205.54", "cur": "211.685", "unrealized": "-55.305"},
+   {"symbol": "US.TSLA", "qty": 7, "cost": "388.46", "cur": "383.59", "unrealized": "-34.09"},
+   {"symbol": "US.TTWO", "qty": 0, "cur": "222.61", "realized_today": "88.20", "note": "short 63@223.5 (1315B entry, order 3311247) closed at target by watch-TTWO: order 3311293 market close x63, avg 222.1, status 4"}
+  ],
+  "resting_orders": 0,
+  "history": "sim_trade_history_order_list read at ~19:10Z, both pages (page1 has_more=true next_key 3305425, page2 has_more=false): 79 rows, every one terminal (status 4 or 5). Nothing is resting. The watch-TTWO target order 3311293 that was still resting at the step-3 read filled between the two reads.",
+  "half_b_slot_use": "0 of 5: none of NVDA, CRWD, TSLA, TTWO sits in the half-B block, so this lead's open/resting count against pipeline_slots (5 at slot_pct_nav 25) is zero."
+ },
+ "risk_journal": {
+  "records_read": 489,
+  "today_observations": 95,
+  "latest_persisted_observation": "cloud/state/risk/risk-7789b19e263543ed95f2985bf18740827635431ee441d711d387bb3a55ffce22.json",
+  "captured_at": "2026-11-24T18:49:31+00:00",
+  "nav": "99498.428",
+  "opening_nav": "99562.854",
+  "daily_halt_latched": false,
+  "baseline_eligible": false,
+  "snapshot_sha256": "69d2512480c62bfc81c208ff881741b8130f9e0170227fc80e4ec6d0c7794f43",
+  "produced_by": "the live pam-watch sessions (watch-crwd / watch-tsla / watch-nvda / watchttwo shards under cloud/state/runs/2026-11-24 publish their own raw snapshots and journal records); today's persisted nav range 99404.555 (16:52:14Z) to 99568.133 (14:07:19Z)",
+  "non_observation_files": "only the committed bootstrap, override.json (mode=none, fail_closed=false) and d4_status.json; no halt or manual-review record exists for 2026-11-24",
+  "ordering_method": "sorted by the captured_at field across all records; file mtimes and git order are meaningless in a fresh clone",
+  "new_observation_this_tick": false,
+  "why_not": "STAGE SKIPPED, recorded rather than glossed: no entry was sought, gated or approved this tick, so no entry-approval evidence was needed. I began the risk-skill collect for a lead-side observation (captured_at 2026-11-24T19:06:36.105049+00:00, then sim_trade_cash_info and sim_trade_position_list), but did not complete it into a published snapshot: the harness does not externalise these small account payloads to /tmp/tool-outputs, so building the snapshot means hand-retyping every raw broker answer, which is the documented source of transcription defects (stray keys, dropped update_time), and the 480 s freshness window was already spent on the -11 throttle repair. The reads above are therefore tick observation only. No lead-side compliance.py --mode book pass was obtained at 1345B, and this tick is NOT claimed healthy/CLEAN on that leg. The watcher cycles (latest 18:49:31Z, next due ~5 min later) publish the next journal record from their own complete batches."
+ },
+ "halt_status": {
+  "daily_halt": false,
+  "daily_halt_evidence": "all 95 persisted observations for 2026-11-24 carry daily_halt_latched=false; latest (18:49:31Z) nav 99498.428 vs opening_nav 99562.854",
+  "fresh_nav_vs_opening": "99565.963 (broker total_asset at 19:06:36Z) vs opening_nav 99562.854 = +3.109 (+0.0031%), against daily_loss_fraction 0.02 - nowhere near the 2% halt",
+  "portfolio_drawdown": "not recomputed by the lead: the authoritative peak belongs to the checker. Lower bound from the journal - today's max persisted nav 99568.133 against fresh 99565.963 = 0.0022%, against portfolio_drawdown_fraction 0.05; the 18:49:31Z observation reports no drawdown latch and no flatten_required field",
+  "portfolio_halted": false,
+  "flatten_required": false,
+  "override_mode": "none",
+  "cash_floor_5000": "clear (balance 94052.335)"
+ },
+ "position_review": {
+  "NVDA_unrealized_vs_risk_per_bullet": "US.NVDA +11 shows -131.395 unrealized, above risk_per_bullet=100, so a breach check was run. Its recorded protection is stop_trigger 142.63 / target 212.92 (2026-11-23 catalyst entry, exec-cat1500-NVDA.json and the 2026-11-24 monitor/watcher shards); at 152.77 price is still 7.1% ABOVE the trigger, so the stop has not fired and the position is not breached. watch-nvda is live and owns it.",
+  "recorded_disagreement": "The recorded NVDA stop implies per-trade risk of about 22.085 x 11 = 243 USD at entry against pam_params risk_per_bullet 100 (same disagreement the 0930B and 1000B lead shards recorded). The scripts' numbers stand; it is logged here for the next report stage, not resolved silently, and this lead has no order tools to act on it.",
+  "CRWD_and_TSLA": "CRWD -55.305 and TSLA -34.09 are inside risk_per_bullet; both have live watcher sessions (watch-crwd through cycle c90, watch-tsla through c15).",
+  "TTWO": "closed at target this session (+88.20 realized, order 3311293 status 4); that half-B-adjacent name is not in the half-B block, and no slot was freed or consumed by this lead.",
+  "action": "none - this session has no order tools and placed, amended or cancelled nothing."
+ },
+ "reconcile": "not dispatched: no order was placed or amended this tick, no stage reported a halt, flatten flag, unconfirmed readback or persistence failure, and the three open positions are covered by live pam-watch sessions that publish their own snapshots (latest journal record 18:49:31Z). Watcher owns stops; no pam_relay.py recon-start call was made.",
+ "report": "not dispatched, empty-tick path: 0 strict candidates after lp_verify, no gate, no executor, no halt. Heartbeat row 1345B_heartbeat.csv is folded by the next report stage via pam_ledger.py --fold (idempotent, N52). NOTE for the report stage: the heartbeat template text is inaccurate for this tick - it says \"scan signals 0 of 60 names\" and \"flat book\", whereas this tick's scan produced 10 signals (all loose, 0 strict) and the book holds NVDA +11, CRWD -9, TSLA +7. The real reject counts are carried in the heartbeat's reason_if_rejected field; the fold should not treat either statement as evidence.",
+ "skills_checked": ["pam-risk (collect/publish/refetch/check routine followed as far as the incomplete lead-side collect, and that shortfall is recorded above rather than reported as a pass)", "pam-lp-levels (strict-only rule: an absent HTF LP downgrade is a label, not a veto, but books_allowed=strict makes the lp filter the selector, so the 10 loose names were correctly not gated)", "pam-log (heartbeat row written by scripts/tick_heartbeat.py, not by hand)", "pam-exe-classify (setup classes named by scripts/scan.py: 9 FS names + US.VLO FS-reversal; not reclassified by the lead)"]
+}

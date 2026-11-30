@@ -1,0 +1,114 @@
+{
+  "ts": "2026-11-23T18:18:51+00:00",
+  "role": "cat-3-executor",
+  "mode": "entry",
+  "lane": "CAT-catalyst",
+  "tick_label": "cat1300",
+  "symbol": "US.CRWD",
+  "session_id": "cat-3-executor-cat1300-CRWD",
+  "fast_path": {
+    "verdict": "PLACE",
+    "drift": 1.51,
+    "collar_atr20": 8.3614,
+    "approved_valid_until": "2026-11-23T18:19:24.658534+00:00",
+    "position_qty_before": 0,
+    "resting_orders_before": 0,
+    "ref_price_bid": 205.61,
+    "max_sell_short_qty": 686,
+    "order_args": {
+      "acc_id": "5830214",
+      "market": 100,
+      "symbol": "US.CRWD",
+      "order_side": 2,
+      "order_type": 3,
+      "order_trade_time_type": 1,
+      "qty": "9",
+      "price_sent": null
+    }
+  },
+  "gate_prescreen": {
+    "verdict": "PASS",
+    "tickers": ["US.TSLA", "US.CRWD"],
+    "valid_until": "2026-11-23T18:19:24.658534+00:00",
+    "snapshot_sha256": "d6928acd1abacb6d90ec916ce341a18064eb08eaa10046c0695b2236fbc6efd3",
+    "note": "advisory only; the fast-path approval that authorised this order is the gate hand-off approved_order revalidated by scripts/exec_fast.py"
+  },
+  "executor_entry": {
+    "authority": "fast path (exec_fast.py verdict PLACE) placed the gate-approved market entry after a 4-read pre-order check; the full independent plan/decide cycle ran AFTER the order as the F4 recheck",
+    "order_id": "3309394",
+    "ret_code": 0,
+    "ret_msg": "success",
+    "placed_at": "2026-11-23T18:15:06+00:00",
+    "approval_to_order_seconds": 4
+  },
+  "entry_basis": {
+    "mode": "market",
+    "planned_entry": "207.12",
+    "reference_price": "206.04",
+    "estimated_fill": "206.04"
+  },
+  "fill": {
+    "cum_qty": "9",
+    "avg_fill_price": "205.54",
+    "status": 4,
+    "unfilled_remainder": "0",
+    "fill_vs_reference_price": -0.50,
+    "fill_vs_reference_note": "short sold 0.50 BELOW the market-order reference price (adverse); this difference is the price of the market order, nothing else measures it"
+  },
+  "sizing": {
+    "pass": true,
+    "size": 9,
+    "notional": 1847.79,
+    "risk_intended": 250.0,
+    "risk_realized": 242.01,
+    "per_name_cap_remaining": 23034.05,
+    "legs": {
+      "entry": {"order_type": 3, "price": null, "resting": false},
+      "stop": {"trigger": "232.20", "place": "never"},
+      "target": {"price": "156.95"}
+    }
+  },
+  "friction": {
+    "basis": "Conservative pre-trade estimate; not verified realized charges",
+    "estimated_fees": 2.971494,
+    "estimated_total_loss": 245.161494,
+    "net_target_reward": 432.088506,
+    "net_reward_risk": 1.7624648102364722,
+    "slippage_allowance": 0.18,
+    "spread": 0.02,
+    "gross_stop_risk": 242.01
+  },
+  "protection": {
+    "open_qty": -9,
+    "stop_trigger": "232.2",
+    "stop_mechanism": "watch_session",
+    "target_order_id": null,
+    "target_price": "156.95",
+    "sibling_cancelled": null,
+    "handed_off_at_et": "2026-11-23T13:15:29-05:00",
+    "canonical_record": "cloud/state/protection/US_CRWD.json (PUT then PUSHED 588c53c4d77f15de2da890eb8b0a9aa9624d02f8; clone copy verified identical)",
+    "book_after": "final reads 18:15:43Z: CRWD qty -9 cost 205.54 mv -1847.88; TSLA qty 7 cost 388.46; LOW qty 0 (closed elsewhere by its watch session 3309395); XOM/NVDA/GOOG/GOOGL/V qty 0; no resting order for US.CRWD",
+    "verified": true
+  },
+  "watch_start": "WATCH STARTED <QCA_SESSION_ID> first message HTTP 200",
+  "recheck": {
+    "verdict": "recheck_disagreement",
+    "reason_codes": ["symbol_already_open_or_pending_reconcile_first"],
+    "rule_ref_emitted_by_decide": "R6",
+    "exit_code": 2,
+    "decide_action": "no_entry",
+    "detail": "my own gate_batch --phase decide (captured_at 2026-11-23T18:15:43Z, valid_until 18:23:43Z, snapshot cloud/state/runs/2026-11-23/crwd-a2-snapshot.json, observation risk-4651cf57cfc626d9b494fb18de7388f6b50e8bc303d28a262b11c06a8425b1c5, PUSHED 26ae897c3fd0902fa8fbfafeb6f342e1648429dc then FETCHED equal) refused a SECOND entry: compliance F(symbol_already_open_or_pending_reconcile_first) while sizing P / basket P / book P(strict). The refusal is the post-fill book state, not a disagreement about direction, size, stop or target.",
+    "action_taken": "none - flag only. No cancel, no reduce, no close, no retry (F4). Position stays protected by watch session <QCA_SESSION_ID>.",
+    "blackout_block": {"status": "open", "entries_blocked": false, "checked_at_et": "2026-11-23T13:17:47.457934-05:00", "events": []}
+  },
+  "book": "strict",
+  "lp_verified": null,
+  "findings": [
+    {
+      "id": "lp_labels_absent",
+      "text": "the scan named no <HHMM>-candidates-lp.json, so every row keeps its scan book label with lp_verified absent; that is a label downgrade under N113, never a rejection"
+    }
+  ],
+  "setup_class": "CAT-catalyst",
+  "risk_params": "--params /tmp/cat/cat_params.csv (risk $250 per trade) on plan, decide and fast commands"
+}

@@ -1,0 +1,21 @@
+{
+  "shard": "TEST-ORDER-LEAD-NOTE",
+  "purpose": "two disagreements the lead records against the executor shard instead of silently resolving them; the scripts' and the broker's own fields stand as recorded",
+  "date_et": "2026-11-20",
+  "produced_at_utc": "2026-11-20T10:46:52Z",
+  "items": [
+    {
+      "field": "step4_readback.confirm / uncertainty",
+      "executor_wording": "ghost order; history says it was never born",
+      "lead_reading": "overstates what the reads support. sim_trade_history_order_list returned 21 rows and every one of them is terminal (4 filled / 5 cancelled); across all our evidence there is no example of a RESTING order appearing in that list, and this login exposes no sim order_list / active-orders read. So the correct claim is: order 3304747 is UNVERIFIABLE with the tools available, not proven absent. The cancel ret_code -5 is consistent with several states, none of which we can distinguish.",
+      "action_taken": "no second cancel attempted (Florence hard rule 5: do not retry); next ordinary monitor fire re-reads history and reports if 3304747 surfaces"
+    },
+    {
+      "field": "verdict.journal_evidence_cycle + step2_evidence.batch1",
+      "executor_claim": "valid_until = captured_at + 60 s, so the publish+refetch+recheck chain lands past the boundary; batch2 lost by ~50 ms",
+      "lead_reading": "true for batch2 (captured_at 10:40:15 + 60 s = valid_until 10:41:15, recheck 10:41:15.051). It does NOT fit batch1 as recorded: captured_at 10:34:28 but valid_until 10:39:44, i.e. 5 min 16 s later, and the batch1 recheck missed by 2 s (10:39:46). Either batch1's captured_at predates its real oldest call (the child noted batch1 first failed on schema, then was superseded), or valid_until is not anchored to the captured_at we were told about. The script's own numbers are preserved verbatim; no reinterpretation was applied to any decision.",
+      "action_taken": "flagged for the report stage / for whoever tunes compliance.py's evidence window. The operational conclusion is unchanged and is the load-bearing one: on a FLAT book with no quotes in the batch, the collect -> publish -> refetch -> check chain already costs ~60-70 s, which is the entire compliance validity window, so an entry approval cannot fit inside one child as currently sequenced."
+    }
+  ],
+  "clean_verdict": "no other number in the executor shard conflicts with the lead's independent reads (21 history rows, no 3304747, positions [], total_asset/balance/mv/hold 100041.536/100041.536/0/0)."
+}

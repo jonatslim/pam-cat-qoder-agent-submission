@@ -1,0 +1,58 @@
+{
+ "role": "pam-2-lead",
+ "half": "B",
+ "date_et": "2026-11-27",
+ "label": "1545B",
+ "tick_utc": "2026-11-27T20:46:54Z",
+ "fetched_sha": "7e00f785062e41526627b3ea4a92537287c8c3fa",
+ "fetch_mode": "tip kept=0 remote==fetched (my own 1530B tip; no new commits from lead A since)",
+ "already_evaluated_check": "no 1545B_* file existed in the fetched clone; 1530B was the last evaluated bar",
+ "compliance_clock": {
+  "checked_at_et": "2026-11-27T15:46:08.941147-05:00",
+  "entries_allowed": false,
+  "reason": "outside_entry_window",
+  "entries_stop_et": "1245",
+  "close_out_et": "1245",
+  "flatten_due": true,
+  "blackout_status": "open",
+  "blackout_entries_blocked": false,
+  "session_date_et": "2026-11-27",
+  "contest_last_session": "2026-11-27",
+  "market_closes_early_et": "1300"
+ },
+ "label_source": "scripts/wait_bar_close.py --half B printed 'NOWAIT the latest bar closed more than 30 s ago' then 'LABEL 1545B'",
+ "signal_bar": 1795812300,
+ "signal_bar_utc": "2026-11-27T20:45:00Z",
+ "action": "no-scan closed-window tick per step 1: clock blocks entries (12:45 ET half-day cutoff, early regular close 13:00 ET, last contest session), so klines, scan_slice, lp_verify, gate_batch and executor were skipped. Nothing placed, amended or cancelled.",
+ "params_divergence": {
+  "finding": "cloud/state/inputs/pam_params.csv in the FETCHED clone is NOT identical to the mounted /data/workspace/pam_params.csv (rule 5 assumes they match). diff was run this tick and the whole difference is the fleet configuration:",
+  "clone_repo": {"scan_slice_size": 120, "gate_max_candidates": 5, "lp_pool_size": 12, "pipeline_slots": 5, "slot_pct_nav": 25, "pipeline_leads": "(row absent -> 2-lead halves A/B)"},
+  "mounted": {"scan_slice_size": 480, "gate_max_candidates": 2, "lp_pool_size": 20, "pipeline_slots": 2, "slot_pct_nav": 6, "pipeline_leads": 8},
+  "materiality": "no effect on this tick (entries blocked, nothing sized or gated). It IS material for any future open-window tick: slot_pct_nav 25 vs 6 changes the per-name cap and pipeline_slots 5 vs 2 changes the displacement ceiling, and today's frozen slice is 120 rows cut 2 ways (my block = 60 names, ranks 61-120) while the mounted row describes 480 names over 8 blocks of ~60.",
+  "resolution": "recorded, not silently resolved. The scripts read the clone's params file, so the clone's numbers govern any sizing/gate arithmetic this session; the divergence is flagged for pam-4-report / Florence to reconcile before the next live session."
+ },
+ "book_read": {
+  "captured_at": "2026-11-27T20:46:15Z",
+  "acc_id": "5830214",
+  "market": 100,
+  "cash": {"ret_code": 0, "balance": "99298.732", "hold": "0", "long_mv": "0", "short_mv": "0", "mv": "0", "total_asset": "99298.732", "max_power_long": "198597.464"},
+  "positions": {"ret_code": 0, "legs": 7, "symbols": ["COST","NFLX","LIN","NEM","KO","JPM","STX"], "all_qty_zero": true, "all_mv_zero": true},
+  "order_history": {"ret_code": 0, "pages": 2, "legs": 99, "page2_has_more": false, "statuses_seen": [4, 5], "non_terminal": 0, "newest_create_time": "1795801531000000 = 2026-11-27 12:25:31 ET (order 3315533, PAM watch-NFLX flatten deadline x179)"},
+  "flat": true,
+  "flatness_evidence": "own step-3 read this tick, not a monitor shard; identical NAV and leg set to the 1530B read 15 minutes earlier (no new broker activity between the two ticks)"
+ },
+ "flatten_due": "calendar 1245 half-day cutoff, not a halt: fresh read shows mv=0, hold=0, qty=0 on every leg and 0 non-terminal orders, so there is nothing to flatten and no position was left running into the contest end.",
+ "snapshot": "no immutable risk snapshot produced: rule 15's collect/publish/refetch/check routine binds gate, executor, monitor and report, and none of those stages ran on a closed-window zero-candidate tick. The raw reads quoted above came from unmodified ret_code-0 responses; day's last raw records remain 1230B-book-snapshot.json and flatten-1247-snapshot.json on remote.",
+ "tooling": "broker reads work in THIS session under the registered mcp__moomoo-mcp__* names (the bare forms error 'does not exist in this session's tool set'); no MCP fault this tick, no delegation needed.",
+ "stages": {
+  "pam-0-health": "not dispatched",
+  "scan": "skipped (clock blocks entries)",
+  "lp_verify": "skipped",
+  "gate": "not dispatched (no candidates)",
+  "executor": "not dispatched (entries blocked, no approved candidate)",
+  "reconcile": "not dispatched - no order sent this tick, fresh read shows qty=0/mv=0 with 0 non-terminal legs, no halt or flatten flag from any stage",
+  "report": "not dispatched, empty tick, heartbeat row folded by the next report stage / EOD pam_ledger --fold"
+ },
+ "halts": {"stage_reported": "none", "note": "NAV 99298.732 unchanged from the 1530B read; the 2% daily and 5% portfolio tests belong to compliance.py against the journal, not to me"},
+ "persistence": "push of 1545B_heartbeat.csv + 1545B-tick.json in this same shell invocation; pam_state.sh PUSHED/STATUS line tee'd to /tmp/ticknotes/push_1545B.txt and remote re-verified with --fetch-only"
+}

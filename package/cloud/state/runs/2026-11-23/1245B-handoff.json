@@ -1,0 +1,48 @@
+{
+ "captured_at": "2026-11-23T17:59:55.855268+00:00",
+ "dispatch_ready": true,
+ "executor_commands": {
+  "per_symbol": {
+   "US.LOW": {
+    "decide": "cd /data/clone && python3 scripts/gate_batch.py --phase decide --plan /data/out/cloud/state/runs/2026-11-23/exec-1245B-LOW-plan.json --payload '/tmp/exec/1245B-LOW/*.json' --stage /data/out --clone /data/clone --day 2026-11-23 --label exec-1245B-LOW --exec-guard /data/out/2026-11-23/exec-1245B-LOW.guard.json --queue cloud/state/runs/2026-11-23/displaced_queue.csv",
+    "fast": "cd /data/clone && python3 scripts/exec_fast.py --handoff /data/out/cloud/state/runs/2026-11-23/1245B-handoff.json --plan /data/out/cloud/state/runs/2026-11-23/1245B-plan.json --symbol US.LOW --label 1245B-LOW --position-qty <signed qty you hold in US.LOW now, 0 if none> --resting-orders <count of non-terminal orders for US.LOW> --ref-price <live ask for a long / bid for a short> --max-qty <max_cash_buy_qty_round_lot for a long / max_sell_short_qty for a short>",
+    "guard": "/data/out/2026-11-23/exec-1245B-LOW.guard.json",
+    "plan": "cd /data/clone && python3 scripts/gate_batch.py --phase plan --candidates /data/out/cloud/state/runs/2026-11-23/1245B-plan.json --only US.LOW --held <OTHER open/resting symbols from your book read, or drop --held when flat> --exec-guard /data/out/2026-11-23/exec-1245B-LOW.guard.json --out /data/out/cloud/state/runs/2026-11-23/exec-1245B-LOW-plan.json",
+    "tmp_dir": "/tmp/exec/1245B-LOW"
+   }
+  },
+  "rules": "You own ONE symbol; use only its commands and its /tmp/exec/<tag> directory (other executors run at the same time in this sandbox). Never write a candidate file. Exit 4 = place nothing, end. Exit 3 = rewrite only the named files verbatim. Do the protection record + watch-start BEFORE any post-entry write-up.",
+  "run_verbatim": true
+ },
+ "not_dispatched": [],
+ "note": "the executor repeats the whole rule-15 cycle on its own evidence; a gate PASS is not reusable (skills/pam-risk:126)",
+ "orders": [
+  {
+   "account_id": "5830214",
+   "book": "strict",
+   "direction": "short",
+   "entry": "227.0125",
+   "estimated_fill": "227.06",
+   "lp_distance_atr": 0.6037,
+   "lp_level": 227.4,
+   "lp_source": "H1",
+   "lp_verified": true,
+   "market": 100,
+   "order_trade_time_type": 1,
+   "order_type": 3,
+   "planned_entry": "227.0125",
+   "price": null,
+   "quantity": "109",
+   "reference_price": "227.06",
+   "setup_class": "FS-reversal",
+   "snapshot_path": "/data/clone/cloud/state/runs/2026-11-23/low-a1-snapshot.json",
+   "snapshot_sha256": "f7018e6115f41c6e450b4dfabe31931e189280fa79a1a359c7f65818c5400b66",
+   "stop": "227.32",
+   "symbol": "US.LOW",
+   "target": "226.11",
+   "valid_until": "2026-11-23T18:07:55.855268+00:00"
+  }
+ ],
+ "produced_by": "gate_batch",
+ "tick_label": "1245B"
+}

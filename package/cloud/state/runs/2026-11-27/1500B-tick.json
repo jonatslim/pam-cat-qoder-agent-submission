@@ -1,0 +1,60 @@
+{
+ "role": "pam-2-lead",
+ "half": "B",
+ "date_et": "2026-11-27",
+ "label": "1500B",
+ "tick_utc": "2026-11-27T20:04:58Z",
+ "fetched_sha": "6a5dc9efae225db79a1e0c76dc11e41056430ed8",
+ "fetch_mode": "ff kept=0 remote==fetched",
+ "compliance_clock": {
+  "checked_at_et": "2026-11-27T15:00:40.867067-05:00",
+  "entries_allowed": false,
+  "reason": "outside_entry_window",
+  "entries_stop_et": "1245",
+  "close_out_et": "1245",
+  "flatten_due": true,
+  "blackout_status": "open",
+  "blackout_entries_blocked": false,
+  "session_date_et": "2026-11-27",
+  "contest_last_session": "2026-11-27",
+  "market_closes_early_et": "1300"
+ },
+ "label_source": "scripts/wait_bar_close.py --half B printed 'NOWAIT the latest bar closed more than 30 s ago' then 'LABEL 1500B'",
+ "signal_bar": 1795809600,
+ "signal_bar_utc": "2026-11-27T20:00:00Z",
+ "action": "no-scan closed-window tick: compliance clock returned entries_allowed=false (reason outside_entry_window; 12:45 ET half-day entry cutoff on 2026-11-27, the last contest session; regular session ended 13:00 ET), so per step 1 of the procedure the kline pull, scan_slice, lp_verify, gate and executor were all skipped. No order was placed, amended or cancelled by this tick.",
+ "block": {
+  "half": "B",
+  "names_in_block": 60,
+  "slice_file": "cloud/state/runs/2026-11-27/scan_slice_2026-11-27.csv",
+  "slice_rows_excl_header": 120,
+  "cut": "ranks 61-120 (2-lead mode, full coverage of the frozen slice)",
+  "head_of_block": ["US.GE", "US.PWR", "US.TJX", "US.ANET", "US.C", "US.CRM", "US.UBER", "US.HOOD", "US.NXPI", "US.IBM"]
+ },
+ "lead_tooling_defect": {
+  "summary": "This lead session could not reach the moomoo MCP tools at all this tick. Every attempt to invoke sim_trade_cash_info / sim_trade_position_list / sim_trade_history_order_list - issued both bare and mcp__moomoo-mcp__ prefixed, per the session's TOOL NAMES rule - was resolved by the harness as a Bash call instead of an MCP call, so no broker answer was returned to the lead. The session-start notice 'The MCP configuration for this session has changed' is the likely cause. Read-only non-MCP tools (Read, Bash) worked normally.",
+  "consequence": "the lead could not take its own step-3 book read, so flatness for this heartbeat is NOT self-evidenced; it was obtained through a read-only child session instead (see book_read). No raw broker payload was available to the lead, so NO compliance --mode book snapshot was produced or published this tick and NO entry approval was claimed against one.",
+  "fabrication_avoided": "no raw snapshot file was hand-written from the child's prose report; rule 14 forbids inventing raw data, so the snapshot is simply absent and recorded as absent.",
+  "child_tool_names_reported": "pam-0-health stated its own session needs the mcp__moomoo-mcp__ prefix (bare names absent from its list) and that it has no sim_trade_input_order/_cancel_order/_modify_order at all, so it cannot trade."
+ },
+ "book_read": {
+  "source": "pam-0-health read-only probe (child session sthr_00wshno7dq0w0k4k8umm), acc_id 5830214, market 100, sim_trade_* family only, 2026-11-27 20:04 UTC (15:04 ET); all calls ret_code 0, no retries",
+  "cash": "total_asset 99298.732 / balance 99298.732 / hold 0 / mv 0 / long_mv 0 / short_mv 0 / max_power_long 198597.464; no halt or baseline field is returned by this API; no data timestamp in the response",
+  "positions": "FLAT - 7 rows, every one qty=0 / qty_avbl=0 / mv=0 (NFLX, LIN, NEM, KO, JPM, STX, COST); these are zero-quantity residual records, not holdings. Sum of today's realised across them ~ -134.894 (NFLX -36.971, LIN -9.568, NEM -40.600, KO +69.670, JPM -38.885, STX -29.590, COST -48.950).",
+  "live_legs": "none - order history exhausted in 2 pages (50 + 48 = 98 rows, newest 3315533, oldest 3296204 from 2026-11-17); only status 4 (filled) and 5 (cancelled/expired) appear, no 1/2/3, so nothing resting or awaiting trigger. Cross-checked with a bounded call (time_begin 1795737600000000, time_end 1795810200000000) which returned exactly the 14 rows dated 2026-11-27, has_more=false.",
+  "last_exit": "3315533 NFLX BUY 179 @ avg_fill_price 60.672, create 1795801531 s = 12:45:31 ET, completed 12:46:03 ET - the 12:45 ET deadline flatten for the shortened session; the other six legs closed 10:12-11:50 ET",
+  "orders_placed_this_tick": 0
+ },
+ "data_integrity_note": "Reported verbatim by the probe, not repaired: order 3315172 (NEM, 'PAM 1000B-NEM fast-NEM market entry short x225') returns qty 25, cum_qty 0, status 5, yet avg_fill_price 105.352; the NEM position P&L -40.600 equals exactly 200 x (105.352 - 105.555), so the 200-share exit 3315365 paired against a 200-share fill at 105.352 under that id. The status is terminal either way, so the flat/no-resting conclusion is unaffected; flagged for the bookkeeper (ledger row for NEM 1000B) rather than edited - cloud/state/risk journal and DECISION_LOG are immutable (rule 14).",
+ "flatten_due_note": "flatten_due=true here is the calendar close_out 12:45 ET on the 27 Nov half day, not a risk trip. The read above shows qty=0 / mv=0 on every symbol and zero non-terminal orders, so there is no residual exposure to reduce, nothing to cancel and no halt to persist. No daily or portfolio halt was reported by --mode clock or by any stage; NAV 99298.732 is 0.70% below the 100000 contest initial capital, inside the 2% daily and 5% portfolio limits.",
+ "scan": "not run (closed entry window)",
+ "lp_verify": "not run (closed entry window)",
+ "gate": "not dispatched, no candidates (entry window closed)",
+ "executor": "not dispatched",
+ "reconcile": "not dispatched - no order was sent this tick, the 1500B read shows the book flat (qty=0, mv=0, hold=0) with zero non-terminal legs, and the 12:45 ET deadline flatten already closed the day's last position (NFLX 3315533 at 12:46:03 ET). No halt, flatten flag or persistence failure to audit; watcher owns any residual stop.",
+ "report": "not dispatched, empty tick, heartbeat row folded by the next report stage; the lead-tooling defect and the 3315172 record inconsistency above are recorded here so the EOD report (last session of the contest) can fold them with this shard.",
+ "heartbeat": "cloud/state/runs/2026-11-27/1500B_heartbeat.csv",
+ "params_note": "cloud/state/inputs/pam_params.csv at 6a5dc9e read this tick: books_allowed=strict, entry_order_type=market, gate_max_candidates=5, lp_pool_size=12, pipeline_slots=5, slot_pct_nav=25, exec_fast_path=1, executor_budget_seconds=240, compliance_max_age_seconds=480, hold_overnight=1, scan_slice_size=120. DIFFERENCE recorded, not resolved: the MOUNTED copy /data/workspace/pam_params.csv differs from the clone copy - mounted says scan_slice_size=480, gate_max_candidates=2, lp_pool_size=20, pipeline_slots=2, slot_pct_nav=6 and carries a pipeline_leads=8 row that the clone does not; the clone carries the 2-lead 5x25 rows. Rule 5 makes the clone copy authoritative for the tick and this tick used no sizing, so no trade consequence; the fleet is evidently moving to 8 leads x 2 slots x 6% NAV with a 480-name slice, which changes each half's block, and that needs Florence's sign-off before a lead picks one. The frozen slice file for 2026-11-27 is 120 rows, so --half B still yields ranks 61-120 = 60 names.",
+ "prior_bar_note": "1430B already evaluated and committed (1430B_heartbeat.csv, 1430B-tick.json on the fetched tip); nothing rewritten for that bar. This shard covers 1500B only.",
+ "persistence": "pending - pam_state.sh must print PUSHED or remote-verified NO_LOCAL_CHANGES"
+}

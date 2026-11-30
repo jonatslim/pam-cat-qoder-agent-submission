@@ -1,0 +1,107 @@
+{
+  "mode": "MONITOR",
+  "role": "pam-3-executor",
+  "tick_et": "2026-11-19T09:27:43-05:00",
+  "account_id": "5830214",
+  "market": 100,
+  "result": "CLEAN",
+  "clock": {
+    "now_et": "2026-11-19T09:28:34.352591-05:00",
+    "session_date_et": "2026-11-19",
+    "entries_allowed": false,
+    "reason": "outside_entry_window (pre-open 09:28 ET; normal entries 09:30-15:30 ET)",
+    "entries_stop_et": "1530",
+    "close_out_et": "1545",
+    "flatten_due": false,
+    "date_specific_deadline": "none today; Nov 25 13:45 ET and Nov 27 12:45 ET do not apply to 2026-11-19"
+  },
+  "book": {
+    "positions": 0,
+    "position_list_raw": "sim_trade_position_list -> {\"ret_code\":0,\"ret_msg\":\"success\",\"data\":{\"positions\":[]}}",
+    "resting_orders": 0,
+    "history_pages": 1,
+    "history_has_more": false,
+    "history_orders_returned": 20,
+    "terminal_states_only": true,
+    "fills_since_et_midnight": 0,
+    "note": "Only non-terminal-looking item today is order 3301097 (DOC probe, status 5 cancelled, cum_qty 0, created 08:46:02 ET) - cancelled, not a fill, so ET-midnight fill count stays 0. Every PAM-labelled leg (META 3299828/3299829, WMT 3299772/3299774) is terminal from 2026-11-18.",
+    "nav": "100041.536",
+    "balance": "100041.536",
+    "mv": "0"
+  },
+  "nav_report": {
+    "initial_capital": "100000",
+    "broker_nav": "100041.536",
+    "account_return_since_start_pct": "0.04153600",
+    "frozen_daily_opening_nav": "100041.536",
+    "baseline_eligible_and_persisted": true,
+    "daily_net_pnl": "0.000",
+    "daily_loss_fraction": "0",
+    "daily_loss_limit": "0.02",
+    "portfolio_peak_nav": "100041.536",
+    "portfolio_drawdown_fraction": "0",
+    "portfolio_drawdown_limit": "0.05",
+    "peak_basis": "maximum observed broker NAV; unobserved historical intraday peaks are unknown",
+    "strategy_log_pnl": "not restated here; gross risk_realized preserved in the decision log"
+  },
+  "halt_and_alert_state": {
+    "daily_halted": false,
+    "portfolio_halted": false,
+    "flatten_required": false,
+    "liquidity_alert": false,
+    "broker_remaining_liquidity": null,
+    "trips": []
+  },
+  "quota": {
+    "close_order_slots": 196,
+    "executed_orders_lookback": 4,
+    "quota_basis": "unique filled order IDs in conservative rolling lookback; partial cancellations count once",
+    "orders_placed_this_tick": 0
+  },
+  "protection": {
+    "open_qty": 0,
+    "stop_trigger": null,
+    "stop_mechanism": "none",
+    "target_order_id": null,
+    "sibling_cancelled": null,
+    "handed_off_at_et": null,
+    "book_after": "sim_trade_position_list -> positions: [] (09:27:43 ET batch); sim_trade_history_order_list -> 20 orders, has_more=false, no NEW/PARTIAL leg",
+    "verified": true,
+    "note": "Nothing open, so no protection record is required and nothing is unmanaged. stop_mechanism=none states plainly that there is no resting stop and nothing to watch - the platform holds no native stop order at all (sim_trade_input_order only takes Limit/Market)."
+  },
+  "shard_search": "searched cloud/state/runs/2026-11-19/*_exec*.json (0904, 0909, 0916, 0920, 0923): all report open_qty 0, no stop_trigger, nothing handed off; consistent with this fresh read. No unmanaged position claimed by any prior shard.",
+  "orders_placed": [],
+  "orders_cancelled": [],
+  "orders_modified": [],
+  "exits": [],
+  "evidence": {
+    "captured_at": "2026-11-19T09:27:43-05:00",
+    "snapshot_path": "cloud/state/runs/2026-11-19/20261119-092743-m2-book-snapshot.json",
+    "snapshot_sha256": "ccac7ff4d7f37c9fcb509a44c6f73711cf8cd6f7c6447cbf5ac12caa619b6b37",
+    "risk_record": "cloud/state/risk/risk-446926a73574cd81506950bb302ea6c609d84323b6c78f8d69e0683926a8e8ea.json",
+    "risk_record_sha256": "446926a73574cd81506950bb302ea6c609d84323b6c78f8d69e0683926a8e8ea",
+    "valid_until": "2026-11-19T14:28:43+00:00",
+    "post_publish_check": "compliance.py --mode book on the SAME snapshot from the refetched clone -> exit 0, pass=true, drawdown.observation_persisted=true at 09:28:34 ET, inside valid_until",
+    "published_commits": "risk observation PUSHED e2a73f79a2c022854aaaafca58fdf7142cec60e4; refetch FETCHED e2a73f79a2c022854aaaafca58fdf7142cec60e4 == remote"
+  },
+  "attempts": [
+    {
+      "attempt": 1,
+      "captured_at": "2026-11-19T09:26:22-05:00",
+      "outcome": "REJECT stale evidence - compliance --mode book exited 2 with incomplete_or_invalid_evidence: stale or future broker snapshot (63 s old at check, 60 s limit). No risk_record_path, so no observation was created and nothing needed publishing.",
+      "snapshot": "cloud/state/runs/2026-11-19/20261119-092622-m1-book-snapshot.json (retained as diagnostic, unpublished)"
+    },
+    {
+      "attempt": 2,
+      "captured_at": "2026-11-19T09:27:43-05:00",
+      "outcome": "PASS after collapsed chain: snapshot write + --record-risk in one call, then push + refetch + recheck in one call, landing 9 s before valid_until."
+    }
+  ],
+  "actions_not_taken": [
+    "no entry, no target leg, no close - MONITOR never opens or protects; book is flat",
+    "no order cancellation needed - 0 resting orders",
+    "attempt-1 stale snapshot retained as diagnostic rather than edited or deleted (journal immutability)"
+  ],
+  "friction_estimate_note": "No position, so no friction estimate this tick. Historical gross risk_realized in the decision log stays unchanged; any checker friction estimate belongs only in shards, never as verified fees. Broker actual fees/interest remain unverified (verified_fees/verified_interest were null).",
+  "run_state": "COMPLETE - book flat, no resting legs, no halt, baseline frozen and persisted, CLEAN claim backed by a post-publish book check"
+}

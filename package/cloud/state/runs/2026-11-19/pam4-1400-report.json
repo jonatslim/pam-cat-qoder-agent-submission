@@ -1,0 +1,281 @@
+{
+ "schema": "pam-4-report-tick-shard-v1",
+ "role": "pam-4-report",
+ "et_session_date": "2026-11-19",
+ "tick_label": "1400",
+ "model": "Efficient",
+ "authority": "reporting only - NO order tools used; read-only sim_trade_* on acc_id 5830214 market 100 only; no account_* call was made",
+ "transport": {
+  "fetch_leg_1": "FAIL - `sh /data/workspace/pam_state.sh --fetch-only` printed `+ 868e5de...6aea132 main -> origin/main (forced update)` then `fatal: refusing to merge unrelated histories`; no FETCHED line, exit non-zero. Recovery was NOT a hand reset: I first proved the stale clone held zero local-only content (comm -23 of cloud/state/risk trees main vs origin/main = 0 names; `git status --porcelain` empty; `git diff --stat main origin/main -- cloud/state` = 3 additions on the remote side only, no deletions) and moved it aside to /tmp/clone-stale-868e5de so the transport itself re-cloned.",
+  "fetch_leg_1_local_HEAD_before_recovery": "868e5dedf5b70f9b43a641fbaadd02f4bab15a21",
+  "fetch_leg_1_origin_main": "6aea132f9a307e4ac8df293791fca9d3119030ce",
+  "fetch_pre_publish": "FETCHED 6aea132f9a307e4ac8df293791fca9d3119030ce remote=6aea132f9a307e4ac8df293791fca9d3119030ce (re-clone; equal SHAs)",
+  "origin_main_at_push_time": "6aea132..859764a (branch moved again mid-fire, as it has all session)",
+  "push_risk_observation": "PUSHED 3d5cbc97ed2e71fb85f35d3aa9be7e3c62707bda run 2026-11-19 1400-book-191246 (pam-unknown): risk observation  [cloud/state/risk/risk-8e7473a6...json | 11 +++ , cloud/state/runs/2026-11-19/pam4-191246-1400-book-snapshot.json | 21 +]",
+  "post_refetch": "FETCHED 3d5cbc97ed2e71fb85f35d3aa9be7e3c62707bda remote=3d5cbc97ed2e71fb85f35d3aa9be7e3c62707bda (equal); clone HEAD == that SHA",
+  "remote_tree_proof_at_3d5cbc97": {
+   "snapshot_blob": "a3ae28c58d8badbdfd703208488f4c4d90d9a8a4",
+   "observation_blob": "295580d516afb1899060b97f588dde9e53bb94ef",
+   "risk_journal_records_at_this_SHA": 114
+  },
+  "attestation_method": "records attested by recomputed content hashes, not git ancestry (clone is --depth 5 and origin/main is force-moved by concurrent roles)"
+ },
+ "raw_evidence": {
+  "snapshot_abs_path": "/data/out/cloud/state/runs/2026-11-19/pam4-191246-1400-book-snapshot.json",
+  "snapshot_bytes_sha256": "8a15153dcdaced8c119f5d0dc7d18a04ca8a6186d98684b52993eafa94e46358",
+  "snapshot_canonical_sha256_compliance": "c390f7ffe778026ae6e2594f0660382b3061094af658bf528569e1a5abf3f61e",
+  "observation_abs_path": "/data/out/cloud/state/risk/risk-8e7473a6806e9b700aa359835baed08e07dad1eadaca588f409bfcc8a37ea5bb.json",
+  "observation_file_sha256": "0d0d6403eb64289e2eaa76899df1e518739edc4c05a56aeebb998f5a7662297b",
+  "captured_at": "2026-11-19T19:12:46+00:00",
+  "book_leg_checked_at": "2026-11-19T19:13:10+00:00 (age 24 s)",
+  "report_leg_checked_at": "2026-11-19T19:13:41+00:00 (age 55 s, inside valid_until 19:13:46Z by 5 s)",
+  "calls": [
+   "sim_trade_cash_info(acc_id=5830214)",
+   "sim_trade_position_list(acc_id=5830214,market=100)",
+   "sim_trade_history_order_list(acc_id=5830214,market=100,time_begin=1794614400000000,time_end=1795119000000000,page_size=50)"
+  ],
+  "pagination": "one page only; pagination.has_more=false, next_key=0 - followed to exhaustion, no page dropped",
+  "history_start": "1794614400000000 = 2026-11-14T00:00:00Z (at/before contest_first_session 2026-11-17 and at/before now-24h, unfiltered)",
+  "re_read_confirmation": "the three reads were repeated after the stamp; cash, positions and all 20 history rows returned byte-identical to the body, so the recorded raw text is the in-window response, not a transcription",
+  "book_state": "flat - positions []; cash total_asset 100041.536 balance 100041.536 hold 0 mv 0; 20/20 history rows terminal (status 4 filled or 5 cancelled), zero pending/resting"
+ },
+ "compliance_legs": {
+  "book_mode_pre_publish": {
+   "exit": 2,
+   "pass": false,
+   "reject_reasons": [
+    "risk_observation_not_persisted"
+   ],
+   "observation_persisted": false,
+   "risk_record_path": "/data/out/cloud/state/risk/risk-8e7473a6806e9b700aa359835baed08e07dad1eadaca588f409bfcc8a37ea5bb.json",
+   "interpretation": "NOT a halt - this is exactly the not-yet-persisted-observation leg the skill warns about; its remedy was the push below"
+  },
+  "book_mode_json_verbatim": "{\n  \"account_id\": \"5830214\",\n  \"account_net_change_since_start\": \"41.536\",\n  \"account_return_since_start_pct\": \"0.04153600\",\n  \"blackout\": {\n    \"checked_at_et\": \"2026-11-19T14:13:11.020993-05:00\",\n    \"entries_blocked\": false,\n    \"error\": null,\n    \"events\": [],\n    \"min_stars\": 3,\n    \"status\": \"open\",\n    \"window_minutes\": 15\n  },\n  \"broker_remaining_liquidity\": null,\n  \"captured_at\": \"2026-11-19T19:12:46+00:00\",\n  \"clock\": {\n    \"close_out_et\": \"1545\",\n    \"entries_allowed\": true,\n    \"entries_stop_et\": \"1530\",\n    \"flatten_due\": false,\n    \"now_et\": \"2026-11-19T14:13:11.020993-05:00\",\n    \"reason\": \"entry_window\",\n    \"session_date_et\": \"2026-11-19\"\n  },\n  \"close_order_slots\": 196,\n  \"corporate_action_adjustments\": null,\n  \"daily_net_pnl\": \"0.000\",\n  \"drawdown\": {\n    \"daily_halted\": false,\n    \"daily_loss_fraction\": \"0\",\n    \"daily_loss_limit\": \"0.02\",\n    \"daily_net_pnl\": \"0.000\",\n    \"daily_trip\": null,\n    \"entry_allowed\": false,\n    \"flatten_required\": false,\n    \"observation_persisted\": false,\n    \"observation_sha256\": \"8e7473a6806e9b700aa359835baed08e07dad1eadaca588f409bfcc8a37ea5bb\",\n    \"opening_nav\": \"100041.536\",\n    \"peak_basis\": \"maximum observed broker NAV; unobserved historical intraday peaks are unknown\",\n    \"portfolio_drawdown_fraction\": \"0\",\n    \"portfolio_drawdown_limit\": \"0.05\",\n    \"portfolio_halted\": false,\n    \"portfolio_peak_nav\": \"100041.536\",\n    \"portfolio_trip\": null,\n    \"reject_reasons\": [\n      \"risk_observation_not_persisted\"\n    ],\n    \"reset_policy\": \"daily: next valid session with verified opening NAV; portfolio: no automatic reset\",\n    \"session_date_et\": \"2026-11-19\"\n  },\n  \"executed_orders_lookback\": 4,\n  \"initial_capital\": \"100000\",\n  \"initial_margin_requirement_estimate\": \"0.00\",\n  \"liquidity_alert\": false,\n  \"maintenance_headroom_estimate\": \"100041.536\",\n  \"maintenance_requirement_estimate\": \"0.00\",\n  \"mode\": \"book\",\n  \"nav\": \"100041.536\",\n  \"open_positions\": 0,\n  \"open_symbols\": [],\n  \"pass\": false,\n  \"pending_orders\": 0,\n  \"quota_basis\": \"unique filled order IDs updated in conservative rolling lookback; partial cancellations count once\",\n  \"reject_reasons\": [\n    \"risk_observation_not_persisted\"\n  ],\n  \"risk_observation\": {\n    \"account_id\": \"5830214\",\n    \"baseline_eligible\": true,\n    \"captured_at\": \"2026-11-19T19:12:46+00:00\",\n    \"daily_halt_latched\": false,\n    \"kind\": \"observation\",\n    \"nav\": \"100041.536\",\n    \"opening_nav\": \"100041.536\",\n    \"schema\": 1,\n    \"snapshot_sha256\": \"c390f7ffe778026ae6e2594f0660382b3061094af658bf528569e1a5abf3f61e\"\n  },\n  \"risk_record_path\": \"/data/out/cloud/state/risk/risk-8e7473a6806e9b700aa359835baed08e07dad1eadaca588f409bfcc8a37ea5bb.json\",\n  \"snapshot_sha256\": \"c390f7ffe778026ae6e2594f0660382b3061094af658bf528569e1a5abf3f61e\",\n  \"valid_until\": \"2026-11-19T19:13:46+00:00\",\n  \"verified_fees\": null,\n  \"verified_interest\": null\n}\n",
+  "report_mode_post_publish": {
+   "exit": 0,
+   "pass": true,
+   "reject_reasons": [],
+   "observation_persisted": true,
+   "entry_allowed": true,
+   "flatten_required": false,
+   "daily_halted": false,
+   "portfolio_halted": false,
+   "liquidity_alert": false,
+   "valid_until": "2026-11-19T19:13:46+00:00"
+  },
+  "report_mode_json_verbatim": "{\n  \"account_id\": \"5830214\",\n  \"account_net_change_since_start\": \"41.536\",\n  \"account_return_since_start_pct\": \"0.04153600\",\n  \"blackout\": {\n    \"checked_at_et\": \"2026-11-19T14:13:41.142976-05:00\",\n    \"entries_blocked\": false,\n    \"error\": null,\n    \"events\": [],\n    \"min_stars\": 3,\n    \"status\": \"open\",\n    \"window_minutes\": 15\n  },\n  \"broker_remaining_liquidity\": null,\n  \"captured_at\": \"2026-11-19T19:12:46+00:00\",\n  \"clock\": {\n    \"close_out_et\": \"1545\",\n    \"entries_allowed\": true,\n    \"entries_stop_et\": \"1530\",\n    \"flatten_due\": false,\n    \"now_et\": \"2026-11-19T14:13:41.142976-05:00\",\n    \"reason\": \"entry_window\",\n    \"session_date_et\": \"2026-11-19\"\n  },\n  \"close_order_slots\": 196,\n  \"corporate_action_adjustments\": null,\n  \"daily_net_pnl\": \"0.000\",\n  \"drawdown\": {\n    \"daily_halted\": false,\n    \"daily_loss_fraction\": \"0\",\n    \"daily_loss_limit\": \"0.02\",\n    \"daily_net_pnl\": \"0.000\",\n    \"daily_trip\": null,\n    \"entry_allowed\": true,\n    \"flatten_required\": false,\n    \"observation_persisted\": true,\n    \"observation_sha256\": \"8e7473a6806e9b700aa359835baed08e07dad1eadaca588f409bfcc8a37ea5bb\",\n    \"opening_nav\": \"100041.536\",\n    \"peak_basis\": \"maximum observed broker NAV; unobserved historical intraday peaks are unknown\",\n    \"portfolio_drawdown_fraction\": \"0\",\n    \"portfolio_drawdown_limit\": \"0.05\",\n    \"portfolio_halted\": false,\n    \"portfolio_peak_nav\": \"100041.536\",\n    \"portfolio_trip\": null,\n    \"reject_reasons\": [],\n    \"reset_policy\": \"daily: next valid session with verified opening NAV; portfolio: no automatic reset\",\n    \"session_date_et\": \"2026-11-19\"\n  },\n  \"executed_orders_lookback\": 4,\n  \"initial_capital\": \"100000\",\n  \"initial_margin_requirement_estimate\": \"0.00\",\n  \"liquidity_alert\": false,\n  \"maintenance_headroom_estimate\": \"100041.536\",\n  \"maintenance_requirement_estimate\": \"0.00\",\n  \"mode\": \"report\",\n  \"nav\": \"100041.536\",\n  \"open_positions\": 0,\n  \"open_symbols\": [],\n  \"pass\": true,\n  \"pending_orders\": 0,\n  \"quota_basis\": \"unique filled order IDs updated in conservative rolling lookback; partial cancellations count once\",\n  \"reject_reasons\": [],\n  \"risk_observation\": {\n    \"account_id\": \"5830214\",\n    \"baseline_eligible\": true,\n    \"captured_at\": \"2026-11-19T19:12:46+00:00\",\n    \"daily_halt_latched\": false,\n    \"kind\": \"observation\",\n    \"nav\": \"100041.536\",\n    \"opening_nav\": \"100041.536\",\n    \"schema\": 1,\n    \"snapshot_sha256\": \"c390f7ffe778026ae6e2594f0660382b3061094af658bf528569e1a5abf3f61e\"\n  },\n  \"snapshot_sha256\": \"c390f7ffe778026ae6e2594f0660382b3061094af658bf528569e1a5abf3f61e\",\n  \"valid_until\": \"2026-11-19T19:13:46+00:00\",\n  \"verified_fees\": null,\n  \"verified_interest\": null\n}\n",
+  "no_now_flag": true,
+  "clean_claim_basis": "CLEAN is permitted this tick only because BOTH conditions hold: flat book with zero resting orders AND a fresh post-publish checker result with pass=true and drawdown.observation_persisted=true. The pre-publish book leg's exit 2 is an evidence-persistence observation, not a halt."
+ },
+ "risk_state_reported": {
+  "initial_capital_USD": "100000 (contest parameter, distinct from NAV)",
+  "broker_nav_USD": "100041.536",
+  "account_net_change_since_start_USD": "41.536",
+  "account_return_since_start_pct": "0.04153600",
+  "frozen_daily_opening_NAV": "100041.536 (baseline_eligible true on this observation; verified this session, not remembered)",
+  "daily_net_pnl_USD": "0.000",
+  "daily_loss_fraction": "0",
+  "daily_loss_limit": "0.02",
+  "daily_halt_latched": false,
+  "daily_trip": null,
+  "portfolio_peak_NAV": "100041.536",
+  "portfolio_drawdown_fraction": "0",
+  "portfolio_drawdown_limit": "0.05",
+  "portfolio_halted": false,
+  "portfolio_trip": null,
+  "peak_basis": "maximum observed broker NAV; unobserved historical intraday peaks are unknown",
+  "reset_policy": "daily: next valid session with verified opening NAV; portfolio: no automatic reset (manual review only, and review is not reset authority)",
+  "strategy_log_pnl_vs_broker_NAV": "the 41.536 NAV change since inception is NOT attributable to this strategy alone: it is broker account-level NAV movement over 2026-11-17..19 including the logged META/WMT round trips (pf_contrib 13.22 + 52.14 = 65.36 gross fills) plus unverified fees/interest/corporate actions. The two figures stay distinct.",
+  "verified_fees": null,
+  "verified_interest": null,
+  "corporate_action_adjustments": null,
+  "residual_is_not_fees": true,
+  "friction_estimates_separate": "scan shards carry preliminary fee-only estimates (static_nav_basis 99935, risk_per_bullet 100, no live NBBO spread consumed by scan_slice snapshots()); those are estimates, not broker charges, and one full spread is a scenario not an empirical slippage guarantee. No candidate reached sizing.py or compliance entry legs this tick, so no approved friction bundle exists for 1400.",
+  "quota": "executed_orders_lookback 4 unique executed order IDs in the conservative rolling window; pending_orders 0; close_order_slots 196 of contest_max_orders 200; open_positions 0 of 100",
+  "clock": {
+   "entries_allowed": true,
+   "reason": "entry_window",
+   "entries_stop_et": "1530",
+   "close_out_et": "1545",
+   "flatten_due": false,
+   "session_date_et": "2026-11-19",
+   "blackout": {
+    "status": "open",
+    "events": [],
+    "entries_blocked": false,
+    "min_stars": 3,
+    "window_minutes": 15
+   }
+  },
+  "broker_remaining_liquidity": "unknown (null from the checker); margin headroom is an estimate, not verified remaining liquidity"
+ },
+ "pipeline_this_tick": {
+  "lead_clock_check": "compliance.py --mode clock exit 0 at 2026-11-19T14:00:16 ET",
+  "scan": {
+   "driver": "scripts/scan_slice.py (scripts/scan.py verbatim)",
+   "exit": 0,
+   "names_scanned": 60,
+   "names_missing_bars": 0,
+   "signals": 0,
+   "rejected_names": 60,
+   "reject_breakdown": {
+    "current_bar_is_not_an_EXE_sign": 29,
+    "no_setup_pattern_completed": 31
+   },
+   "candidate_count": 0,
+   "coverage": "screened 60 of 478 orderable names - a frozen liquidity-slice cap, NOT a ranking; 418 names were never screened this tick",
+   "signal_bar_time_key_ms": 1795114800000,
+   "signal_bar_et": "2026-11-19 14:00:00 ET",
+   "note": "first scan attempt used the tool name without the mcp__ prefix and every call returned \"Tool 'moomoo-mcp__quote_cur_kline' does not exist in this session's tool set\" (verbatim error, quoted from the lead shard); 60 bars came from --payload, answer_files_harvested 0"
+  },
+  "lp_verify": {
+   "exit": 0,
+   "verdict": "0 strict / 0 loose of 0",
+   "strict": 0,
+   "loose": 0,
+   "notes": [],
+   "generated_at": "2026-11-19T19:07:05.253369+00:00"
+  },
+  "gate": "not dispatched (chain stops when a stage returns nothing); R1-R8 never evaluated - no merit reject exists for any name",
+  "executor": "not dispatched; 0 orders placed, amended or cancelled this tick; monitor owns every stop",
+  "reconcile": "not dispatched by the lead; this report fire performed the equivalent independent read-only check itself and it passed"
+ },
+ "decision_log": {
+  "file": "cloud/state/logs/DECISION_LOG.csv",
+  "base_bytes": 115607,
+  "base_sha256": "ca4f56766c3b740a... (remote blob at FETCHED 3d5cbc97)",
+  "staged_bytes": 119272,
+  "appended_bytes": 3665,
+  "append_only_proof": "staged.startswith(remote_blob) == True",
+  "columns_per_row": "23 for all 93 lines incl header",
+  "lines_missing_CR": 0,
+  "CRLF_fold": "row re-serialised with csv.writer(lineterminator='\\r\\n'); log stays CRLF",
+  "collision_check": "no pre-existing row for tick 1400 (grep '1400' on the remote blob returned nothing; no ts 2026-11-19T19:0*/NONE row) - one row appended, none duplicated",
+  "precedent_followed": "row 7 of the committed log (2026-11-19T14:34:58Z, ticker NONE, rule_ref no_candidates) - one row per tick evaluation, ticker=NONE sentinel, setup_class blank, all prices/size/notional/risk_realized blank (rejects leave size blank; risk_realized is size x |entry-stop| by definition), risk_intended blank as on the two prior zero-candidate rows, book=loose from params books_allowed, rule_ref=no_candidates. No per-name row format was invented.",
+  "row_verbatim_first_6_fields": [
+   "2026-11-19T19:07:05Z",
+   "NONE",
+   "M15",
+   "",
+   "loose",
+   "1795114800"
+  ],
+  "ts_rationale": "lp_verify generated_at 2026-11-19T19:07:05Z is the last evidenced moment of the evaluation that produced the decision (scan+LP verdict); the bar time already lives in signal_bar. Not a remembered value."
+ },
+ "session_book_comparison": {
+  "command": "python3 scripts/book_compare.py --log <consolidated staged DECISION_LOG.csv> --json --out /data/out/2026-11-19/book_compare.json",
+  "exit": 0,
+  "inconclusive_below": 30,
+  "data_rows_analysed": 92,
+  "table": {
+   "loose": {
+    "closed_trades": 2,
+    "win_rate": null,
+    "avg_R": 0.345,
+    "gross_profit_usd": 65.36,
+    "gross_loss_usd": 0.0,
+    "profit_factor": null,
+    "pf_conclusive": false,
+    "rejects": 70
+   },
+   "strict": {
+    "closed_trades": 0,
+    "win_rate": null,
+    "avg_R": null,
+    "gross_profit_usd": 0.0,
+    "gross_loss_usd": 0.0,
+    "profit_factor": null,
+    "pf_conclusive": false,
+    "rejects": 0
+   }
+  },
+  "dispositions": {
+   "loose": {
+    "awaiting_gate": 6,
+    "closed": 2,
+    "no_reason": 0,
+    "open": 0,
+    "passed_no_order": 8,
+    "rejected": 70,
+    "tick_note": 6
+   },
+   "strict": {
+    "awaiting_gate": 0,
+    "closed": 0,
+    "no_reason": 0,
+    "open": 0,
+    "passed_no_order": 0,
+    "rejected": 0,
+    "tick_note": 0
+   }
+  },
+  "rejects_by_reason_loose": [
+   [
+    "strict_equity_allowlist_required",
+    48
+   ],
+   [
+    "outside_shortlist_cut",
+    25
+   ],
+   [
+    "stale_or_breached_signal",
+    13
+   ],
+   [
+    "gate_attempt_budget_exhausted",
+    7
+   ],
+   [
+    "evidence-validity-window",
+    4
+   ],
+   [
+    "degraded_bullet",
+    3
+   ],
+   [
+    "duplicate_exposure",
+    1
+   ],
+   [
+    "entry_above_market",
+    1
+   ],
+   [
+    "fee_aware_sizing_or_book_limit",
+    1
+   ],
+   [
+    "lp_breached",
+    1
+   ],
+   [
+    "risk-observation-not-persisted-remote",
+    1
+   ]
+  ],
+  "rejects_by_reason_strict": [],
+  "comparison_verbatim": {
+   "note": "no rows carry strict yet, nothing to compare"
+  },
+  "reading": "The LP filter has NOT yet earned or lost its keep on this evidence: no committed row carries book=strict, so there is nothing to compare. Both books are INCONCLUSIVE - 2 closed trades against dashboard.INCONCLUSIVE_N=30 - so the loose profit factor is a sample, not a result.",
+  "profit_factor": "undefined: gross_loss 0.00 (2 closed trades both winners). Reported as undefined, never 0, 1.0 or infinity.",
+  "R_realized_sum_from_log": "0.68912 over 2 closed loose trades (META stop +0.16512 pf_contrib 13.22 risk_realized 80.08 order 3299822; WMT target +0.524 pf_contrib 52.14 risk_realized 99.54 order 3299772)",
+  "gross_fill_pnl_USD": "65.36 (sum of positive pf_contrib; equals book_compare gross_profit_usd)"
+ },
+ "honesty_limits": [
+  "This report fire cannot prove what happened between 14:00:16 ET and 19:12:46Z in other roles' sandboxes; it relies on the lead's own shard text for the scan/lp numbers and re-verifies only the book state and the compliance legs it collected itself.",
+  "origin/main moved again during this fire (6aea132 -> 859764a -> 3d5cbc97 push target). Counts here are 'at SHA 3d5cbc97', not standing totals; a later force-move can drop commits.",
+  "The 60-name slice is a cap, not a ranking: 418 orderable names were never screened at 14:00, so 'signals 0' means 'none of the 60 slice names completed a setup on the 14:00 bar', not 'the tape had nothing'.",
+  "No name reached R1-R8 this tick, so there is no merit verdict to report; the tick must not be counted as evidence for or against any rule.",
+  "Broker fees, financing and corporate actions remain unverified (null); NAV movement is not decomposed into strategy P&L beyond the logged gross fills."
+ ],
+ "staged_not_pushed_by_this_role": [
+  "cloud/state/runs/2026-11-19/pam4-1400-report.json",
+  "cloud/state/runs/2026-11-19/pam4-1400-report.md",
+  "cloud/state/logs/DECISION_LOG.csv (staged fold)",
+  "/data/out/2026-11-19/book_compare.json (outside cloud/state - do not let a broad-path push sweep it)",
+  "already pushed by me (my only authorised push): cloud/state/risk/risk-8e7473a6806e9b70...json + cloud/state/runs/2026-11-19/pam4-191246-1400-book-snapshot.json at SHA 3d5cbc97"
+ ]
+}

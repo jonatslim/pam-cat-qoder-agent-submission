@@ -1,0 +1,238 @@
+{
+  "name": "PAM frozen-cohort evaluation protocol",
+  "version": 1,
+  "frozen_at_utc": "2026-11-19T13:22:34Z",
+  "git_commit": "e5992f77a53d8eb3d96febd9f411160a191b5199",
+  "dirty_at_freeze": [
+    "cloud/files/file_ids.json",
+    "cloud/skills/skill_ids.json"
+  ],
+  "window": {
+    "cohort_first_session_et": "2026-11-20",
+    "cohort_last_session_et": "2026-11-27",
+    "note": "Nov 19 was mid-planning at freeze; its runs stay retrospective smoke data, never pooled into the frozen cohort."
+  },
+  "capital": {
+    "contest_initial_usd": 100000,
+    "pam_basis": "live paper account 5830214 NAV; static_nav_basis 99935 stays a sizing input only",
+    "baseline_basis": "shadow calculation from contest_initial_usd; no order is ever placed for a baseline"
+  },
+  "runners": {
+    "pam": "recorded decisions from cloud/state/runs shards of the frozen cohort, replayed offline",
+    "spy_buy_hold": "100000 / SPY forward-adjusted close at cohort start, held to final close; ETF reference only, not a contest strategy, carries overnight risk PAM does not",
+    "cash": "flat 100000, 0% yield assumption, no fees"
+  },
+  "sha256_at_freeze": {
+    "scripts/scan.py": "da6bc9b9360f454de0ef9e74e6a6bc35bee1ddc1a88f9e7e0f3e8710fffb364c",
+    "scripts/sizing.py": "2cfbf1339965102e1e1fe3e5c05197988edb3d18121ae890a281837260648d42",
+    "scripts/compliance.py": "49304155e05a4469ac6ae65103308a6097f65c54c6d477f9b7aa3092fe1ae5a5",
+    "scripts/dashboard.py": "0629dd3e29e5679503c9f49694a8ae207726cd94eb71e9ee00bd99ef7bdec889",
+    "cloud/state/inputs/pam_params.csv": "5cad5e25edc3950b277612a0737c53ffcbdae94cc9fdbeba175a7792434891f7",
+    "cloud/state/inputs/closed_dates.csv": "659ce14989c96e3fe9f7b2035cd0ac5609eb365107fae02a4814f8180193ce5c",
+    "cloud/state/inputs/event_blackout.csv": "0da3da0a523b537a4214d6099dd0b37e8e8ecc27f18c2e12b0cbe4c39bb158f8",
+    "cloud/universe/sp500_moomoo.csv": "1e9ec4820beaed65f7416b017523682acd6a5c44c4e5b38dc22f2cd9cee44652",
+    "cloud/templates/pam-0-health.json": "3057354fde45859918d19ff49bb2d6b931617aa7db7274b767126588ac9fdfc6",
+    "cloud/templates/pam-1-scan.json": "27eafcfdb85aab41a417e3a3ecc99ef769b5b6a9508e4014ed3782580b447cb1",
+    "cloud/templates/pam-2-gate.json": "1bdae2518857aef4e63438a08a10580f749095d5c1a7fcab0d642e30cf783209",
+    "cloud/templates/pam-3-executor.json": "ab3a02b3caa8da68e8f656eff901cba03a7ff3071fe0e339de0ce52e7f082595",
+    "cloud/templates/pam-4-report.json": "2e1acaf62f452adbec553bf9ce3221fa292d22f2e496332298df0b810d7cce29",
+    "cloud/templates/pam-lead.json": "fe549473a7c9fe80015fe8498dbf4ebda758d446e79f60915552040ea2795e2a"
+  },
+  "modeled_friction": {
+    "label": "MODELED assumption from supplied contest terms; not broker-billed evidence",
+    "platform_fee_usd_per_executed_order": 0.99,
+    "sell_activity_fee_usd_per_share": 0.000166,
+    "sell_activity_fee_cap_usd": 8.3,
+    "commission_usd": 0.0,
+    "slippage_bps_per_fill": 5.0,
+    "slippage_direction": "adverse to the trade",
+    "charged_on": "executed orders with cum_qty > 0, once per order id; partial-fill events share one platform fee",
+    "order_fee_basis_assumption": "platform fee per executed order assumed; broker treatment of unfilled orders unverified"
+  },
+  "replay_rules": [
+    "fills only from bars strictly after the decision timestamp",
+    "recorded side, quantity and limit price are honored; never re-decided",
+    "loose/strict labels are preserved, never upgraded",
+    "stop/target hits within one M15 bar are reported as ambiguity bounds, not proven paths",
+    "missing bars, prices or corporate actions stay gaps; never fabricated",
+    "if a scenario makes a later recorded action impossible, the branch stops and reports divergence",
+    "no annualization, no significance claim from this sample size"
+  ],
+  "capture_honesty": "quote files carry fetched_at set when ingested locally; a file fetched after the fact is labeled retrospective history, never pre-committed evidence",
+  "inputs_dir": "evaluation/inputs",
+  "results_dir": "evaluation/results",
+  "amendments": [
+    {
+      "applied_utc": "2026-11-19T13:40:00Z",
+      "file": "scripts/dashboard.py",
+      "sha256_before": "0629dd3e29e5679503c9f49694a8ae207726cd94eb71e9ee00bd99ef7bdec889",
+      "sha256_after": "111b8b59937263f20d40b575995d6e5858390de6882940787692c2f36ff16c2e",
+      "reason": "added the FROZEN-BASELINE RACE panel and modeled-friction aggregation; the decision scripts scan/sizing/compliance are unchanged"
+    },
+    {
+      "applied_utc": "2026-11-19T13:40:00Z",
+      "file": "scripts/fetch_inputs.py",
+      "sha256": "739258d7eee887b566d52dc345d71974539a47e14930dfad365e7a5ab70b14e0",
+      "reason": "new read-only quote collector; prints MCP fetch recipes and ingests saved responses into timestamped CSVs; never a decision-maker"
+    },
+    {
+      "applied_utc": "2026-11-19T19:38:12Z",
+      "file": "scripts/fetch_inputs.py",
+      "sha256_before": "739258d7eee887b566d52dc345d71974539a47e14930dfad365e7a5ab70b14e0",
+      "sha256_after": "7f4dc460728f0e90789aa56a2a120d0a161270d98058f74fafa6370b8e413316",
+      "reason": "measured on the live 2026-11-19 SPY row: moomoo omits `open` mid-session, so a missing leg is kept as a gap instead of refusing the whole response (replay rule 5); the selftest now runs in a temp dir so it can no longer re-stamp real evidence. Quote collection only, never a decision-maker."
+    },
+    {
+      "applied_utc": "2026-11-19T19:38:12Z",
+      "file": "scripts/frozen_baseline_fetch.py",
+      "sha256": "3fa363c413360b5ec40aff4e98dde3de8c818bc3ad46fb2f382141fd68461b8c",
+      "reason": "new read-only per-close quote fetcher for the judged cohort: decides what a session owes, journals fetched_at/lag/session_state, refuses a session that has not happened yet. Read-only by construction (one MCP tool allowed, every order tool disallowed)."
+    },
+    {
+      "applied_utc": "2026-11-19T19:38:12Z",
+      "file": "scripts/dashboard_v2.py",
+      "sha256": "0edee98ea2af0dc1ec5d5c5ff19c89ad083732beb35c2641e809a40fcb277e0f",
+      "reason": "new judge/operator console, rendered from the same saved evidence offline; it copies the v1 parsing layer and never imports or writes v1. Presentation only, never a decision-maker."
+    },
+    {
+      "applied_utc": "2026-11-19T19:38:12Z",
+      "file": "scripts/dashboard.py",
+      "sha256_before": "111b8b59937263f20d40b575995d6e5858390de6882940787692c2f36ff16c2e",
+      "sha256_after": "2073c49facb2bd2e5a7aa3ba8037880c68a4a5f1f9362c6791c9d2d348d9f524",
+      "reason": "N106: the SPY shadow anchor now reads window.cohort_first_session_et from this protocol instead of the first observed trade, and a provisional mid-session anchor is labelled; reject classes were split into strategy/infrastructure/broker. Presentation and aggregation only."
+    },
+    {
+      "applied_utc": "2026-11-19T19:52:00Z",
+      "file": "scripts/frozen_baseline_fetch.py",
+      "sha256_before": "3fa363c413360b5ec40aff4e98dde3de8c818bc3ad46fb2f382141fd68461b8c",
+      "sha256_after": "91bdea31492e05181a4f18154530aef80b0799f2d0dc08fad010a59da4914128",
+      "reason": "a session is now 'covered' only when its newest journal row says session_state=closed, so a provisional mid-session capture leaves it owed and the post-flatten run needs no --force; an unknown state reads as owed too. Quote collection only, never a decision-maker."
+    },
+    {
+      "applied_utc": "2026-11-19T20:02:00Z",
+      "file": "scripts/sizing.py",
+      "sha256_before": "c75b06cd4c2f9ccd994a8a2eba96db56230f095a2cd775e232c5c7c37cb6bfdd",
+      "sha256_after": "80c592431f430286049c228339f54bd23e8545e5ddea0a4ad39979e9251c3b6b",
+      "reason": "second post-freeze move by another worker: 5a66653 (N119 sizing arms for a market entry leg). Recorded decisions stay the evidence; replay never re-sizes (replay_rules 2)."
+    },
+    {
+      "applied_utc": "2026-11-19T20:02:00Z",
+      "file": "scripts/compliance.py",
+      "sha256_before": "3049a7cac6fd695f9292b860783beaa3f1415adb408b76f9ac043bc3f2e197f2",
+      "sha256_after": "920a0fd0ba219ff28b0cda8c84b579ec3d395a51dd8af6ed6e1fca42965b74db",
+      "reason": "second post-freeze move by other workers: 5a66653 + d06ea22 (N119 market entry leg across params, gate collector, ledger vocab and tests). Recorded decisions stay the evidence; replay never re-gates (replay_rules 2)."
+    },
+    {
+      "applied_utc": "2026-11-19T19:38:12Z",
+      "file": "scripts/scan.py",
+      "sha256_before": "da6bc9b9360f454de0ef9e74e6a6bc35bee1ddc1a88f9e7e0f3e8710fffb364c",
+      "sha256_after": "6649a30756daeea9a050928c249d85a67dd8de16cfc817d9f9701a5c7948cc39",
+      "reason": "changed after the freeze by another worker: c8570df (N56/N59 UR1/DR1 pivot window N=3, UR2/DR2 omitted). The cohort's evidence stays the per-fire logs those runs wrote; replay reads the log and never re-decides (replay_rules 2)."
+    },
+    {
+      "applied_utc": "2026-11-19T19:38:12Z",
+      "file": "scripts/sizing.py",
+      "sha256_before": "2cfbf1339965102e1e1fe3e5c05197988edb3d18121ae890a281837260648d42",
+      "sha256_after": "c75b06cd4c2f9ccd994a8a2eba96db56230f095a2cd775e232c5c7c37cb6bfdd",
+      "reason": "changed after the freeze by another worker: e595338 (N84 stop is a monitor trigger, never an order; N92 every leg lands on the tick). Recorded decisions are the evidence, never a re-scan (replay_rules 2)."
+    },
+    {
+      "applied_utc": "2026-11-19T19:38:12Z",
+      "file": "scripts/compliance.py",
+      "sha256_before": "49304155e05a4469ac6ae65103308a6097f65c54c6d477f9b7aa3092fe1ae5a5",
+      "sha256_after": "3049a7cac6fd695f9292b860783beaa3f1415adb408b76f9ac043bc3f2e197f2",
+      "reason": "changed after the freeze by other workers: 49a3950 (N110 broker-reject gate + capacity queue), 0e6515c (N113 loose book via books_allowed), aa664a3 (N79/N21/N25 event blackout enforced at the entry check), e595338 (N84/N92). Recorded decisions are the evidence, never a re-scan (replay_rules 2)."
+    },
+    {
+      "applied_utc": "2026-11-19T20:12:00Z",
+      "file": "scripts/dashboard.py",
+      "sha256_before": "2073c49facb2bd2e5a7aa3ba8037880c68a4a5f1f9362c6791c9d2d348d9f524",
+      "sha256_after": "2b26c6cb00a1514657ba743116665485cc4ed3e1ab7e03a70cab2797c616ed7e",
+      "reason": "N99 footgun fix by this lane: `--fixture` without `--out` used to overwrite the LIVE dashboard/index.html (measured: it printed 0 rows / MISSING FIRES over the real page). --out now resolves to dashboard/fixture-preview.html in fixture mode and fixture mode prints a clock note. No rendered byte of a live or fixture page changes: re-checked with --check on all four pages, and the race math is untouched."
+    },
+    {
+      "applied_utc": "2026-11-19T20:40:00Z",
+      "file": "scripts/fetch_inputs.py",
+      "sha256_before": "7f4dc460728f0e90789aa56a2a120d0a161270d98058f74fafa6370b8e413316",
+      "sha256_after": "10209bc3e2c0b5c4021a0763ef143be075b78cc28db2e94698ceb0fccbf60d03",
+      "reason": "N105 corrections measured live this session. (1) The recorded claim that kline `end` is EXCLUSIVE and that start == end returns nothing was WRONG: the MCP schema says yyyy-MM-dd inclusive, and this session the call with end=2026-11-19, num=15 returned 20261030 through 20261119 -- the named session is the LAST row the response contains. Recipes now ask for the session itself. (2) parse_bars reports moomoo's own `settle_price` marker as `settled`: the capture written at 20:17:17Z carried it on all fourteen settled rows and on none of the 19 Nov row, and the identical call at 20:26:21Z was still unmarked with its close having moved 716.67 -> 717.62. (3) This revision also corrects the previous version of this entry, which stamped those observations 14:19 ET and 15:47 ET: ET is UTC-5 all season, so those hours were read one window late, and nothing was in fact sampled inside the 15:45-16:00 ET window. The marker reading itself is unchanged. Selftest 16 -> 20."
+    },
+    {
+      "applied_utc": "2026-11-19T20:40:00Z",
+      "file": "scripts/frozen_baseline_fetch.py",
+      "sha256_before": "91bdea31492e05181a4f18154530aef80b0799f2d0dc08fad010a59da4914128",
+      "sha256_after": "5488660cc43d630ca2bff46071a2b8e74c287378f44f04ce40669e9ca59b1413",
+      "reason": "N105: the settle marker outranks the calendar. ingest_one downgrades a calendar-closed capture to `live` whenever the rows it ingested carry no settle_price, so a still-printing bar can never close out a cohort session; --dry-run and the NOTICE report it, and the plan end date follows the inclusive semantics. Evidence is the 20:17:17Z / 20:26:21Z pair (15:17 and 15:26 ET, both inside the session). WHY the calendar alone is not enough is a rule fact, not a measurement: 15:45 ET is our own flatten deadline while the exchange prints at 16:00. The gap between them has not been sampled yet, so no claim is made that a post-flatten capture would be unmarked -- the first post-close run measures it. Until then the marker stays the authority, because the absence of the exchange's own marker is not proof of settlement. Selftest 39 -> 42."
+    },
+    {
+      "applied_utc": "2026-11-19T20:40:00Z",
+      "file": "scripts/dashboard.py",
+      "sha256_before": "2b26c6cb00a1514657ba743116665485cc4ed3e1ab7e03a70cab2797c616ed7e",
+      "sha256_after": "279a9787df79135d115188244632accbf3545926db48a56eb21fbae97fe36ee5",
+      "reason": "N106/N105 in the renderer: the FROZEN-BASELINE RACE anchor's provisional banner was decided by the calendar alone and hard-coded 're-run after 15:45 ET'. 15:45 is OUR flatten, not the exchange's print. anchor_is_provisional now takes the fetch log's own session_state (live outranks the clock; closed settles it; no journal falls back to the calendar), the banner names the marker and says 'after the 16:00 ET bell', and four selftest cases pin it (143 -> 147 checks, 0 failed). This revision also corrects the timing wording of the earlier draft, which quoted 15:47 ET for captures taken at 20:17:17Z and 20:26:21Z -- that is 15:17 and 15:26 ET with ET at UTC-5, both inside the session. Behavior is unchanged; the four committed pages re-verified byte-for-byte with --check."
+    },
+    {
+      "applied_utc": "2026-11-19T20:38:19Z",
+      "file": "cloud/state/inputs/pam_params.csv",
+      "sha256_before": "5cad5e25edc3950b277612a0737c53ffcbdae94cc9fdbeba175a7792434891f7",
+      "sha256_after": "484e9856ef280f0b11bd4257f645e46934d342be0cf0111301d89988b7a337c0",
+      "reason": "changed after the freeze by another lane: 013464a fix(lead-text): the inline tick probes the capacity shape the plan prints; my artefact label moves N119 -> N125, d06ea22 feat(entry): N119 market entry leg across params, gate collector, ledger vocab and tests, 6b43a50 feat(scan): slice 60 -> 15 stopgap; today's frozen slice trimmed to top 15, 2473a14 feat(params): capacity_hold_bars=3 (N110 - \u00a72.4/D9 capacity displaces, does not veto), 0e6515c feat(books): N113 Part 1 - let the loose book trade via books_allowed (+2 earlier). a judgment-input table, so this is the most load-bearing line of the drift: the number the roles read is now this one, and every decision already recorded stays as it was written (replay_rules 2). Recorded by this lane so the judged artifact stays traceable -- no claim that any of it was wrong."
+    },
+    {
+      "applied_utc": "2026-11-19T20:38:19Z",
+      "file": "cloud/templates/pam-0-health.json",
+      "sha256_before": "3057354fde45859918d19ff49bb2d6b931617aa7db7274b767126588ac9fdfc6",
+      "sha256_after": "8dc22818796d1a1fa77dda4b0598cfc4af2105c05182faae8f8676edf59e1585",
+      "reason": "changed after the freeze by another lane: 2e87369 docs(entry): N119 market entry taught to the roles and to the gate collector, e595338 fix(orders): N84 stop is a monitor trigger, never an order; N92 every leg lands on the tick, a445fde feat(scan): N12 liquidity-bounded scan slice, deploy Templates; N6 ATR result. the deployed role body moved with these commits; the schedule fires the template, so what the cloud actually ran is preserved in that fire's own log rather than here (replay_rules 2). Recorded by this lane so the judged artifact stays traceable -- no claim that any of it was wrong."
+    },
+    {
+      "applied_utc": "2026-11-19T20:38:19Z",
+      "file": "cloud/templates/pam-1-scan.json",
+      "sha256_before": "27eafcfdb85aab41a417e3a3ecc99ef769b5b6a9508e4014ed3782580b447cb1",
+      "sha256_after": "d7b93848240ac976a5dc9a48c1d3fcba0a542f27a1a98f0a2d81064de2cc8d03",
+      "reason": "changed after the freeze by another lane: 2e87369 docs(entry): N119 market entry taught to the roles and to the gate collector, 50aff10 fix(scan): pam-1-scan must not read the driver source before running it (14:30 ET tick spent ~80 s and 8 turns on sed/cat of scan_slice.py), 6f41423 chore(N89): upload pam-log as <QCA_SKILL_ID> and rebind the five mounting roles, 85cc176 chore(deploy): N113 - rebuilt skill zips, new skill ids, templates rebound to them, 0e6515c feat(books): N113 Part 1 - let the loose book trade via books_allowed (+4 earlier). the deployed role body moved with these commits; the schedule fires the template, so what the cloud actually ran is preserved in that fire's own log rather than here (replay_rules 2). Recorded by this lane so the judged artifact stays traceable -- no claim that any of it was wrong."
+    },
+    {
+      "applied_utc": "2026-11-19T20:38:19Z",
+      "file": "cloud/templates/pam-2-gate.json",
+      "sha256_before": "1bdae2518857aef4e63438a08a10580f749095d5c1a7fcab0d642e30cf783209",
+      "sha256_after": "7a9e2ba21e338de9ad4fdca61aee0bd877384ed748c75440c1e5740cd0211963",
+      "reason": "changed after the freeze by another lane: 013464a fix(lead-text): the inline tick probes the capacity shape the plan prints; my artefact label moves N119 -> N125, 98013b8 merge(w-market): integrate concurrent worker commits (push retry 1), 2e87369 docs(entry): N119 market entry taught to the roles and to the gate collector, f7d6784 fix(gate): pam-2-gate must not read the scripts or run --help; plan before decide (14:30 ET gate spent ~4.5 of ~6.5 min exploring gate_batch.py), 9449c5c Merge origin/main into wt-ledger-tmp (W-gate gate_batch landed; keep N89 rebind + N83/N91 text) (+8 earlier). the deployed role body moved with these commits; the schedule fires the template, so what the cloud actually ran is preserved in that fire's own log rather than here (replay_rules 2). Recorded by this lane so the judged artifact stays traceable -- no claim that any of it was wrong."
+    },
+    {
+      "applied_utc": "2026-11-19T20:38:19Z",
+      "file": "cloud/templates/pam-3-executor.json",
+      "sha256_before": "ab3a02b3caa8da68e8f656eff901cba03a7ff3071fe0e339de0ce52e7f082595",
+      "sha256_after": "245f4dd843e7160ae6199d47f2b8dbc951948f495ee1c2e35f93b17c09069f18",
+      "reason": "changed after the freeze by another lane: aa60add merge(w-market): integrate concurrent worker commits (push retry 1), 013464a fix(lead-text): the inline tick probes the capacity shape the plan prints; my artefact label moves N119 -> N125, 60fb2bf fix(monitor): MONITOR step 0a early exit - a flat, fully-terminal book at/after 0930 ET answers monitor=CLEAN and ends (no clone, no compliance, no observation, no push, no skill reads); full chain unchanged otherwise, dbf84c0 feat(lead): inline tick - the lead runs scan and gate itself with the scripts (no pam-1-scan/pam-2-gate children); report child only when something was placed or the book is not flat; executor must not read the scripts, 2e87369 docs(entry): N119 market entry taught to the roles and to the gate collector (+8 earlier). the deployed role body moved with these commits; the schedule fires the template, so what the cloud actually ran is preserved in that fire's own log rather than here (replay_rules 2). Recorded by this lane so the judged artifact stays traceable -- no claim that any of it was wrong."
+    },
+    {
+      "applied_utc": "2026-11-19T20:38:19Z",
+      "file": "cloud/templates/pam-4-report.json",
+      "sha256_before": "2e1acaf62f452adbec553bf9ce3221fa292d22f2e496332298df0b810d7cce29",
+      "sha256_after": "1f5d377c1a6a6a95c50c8f95b9a25e2e8c29dd9db2c25cfb88a373c4685c37ba",
+      "reason": "changed after the freeze by another lane: 2e87369 docs(entry): N119 market entry taught to the roles and to the gate collector, 6f41423 chore(N89): upload pam-log as <QCA_SKILL_ID> and rebind the five mounting roles, a36c0ba feat(N89/N91/N83): executor exit vocabulary, report fold contract, monitor step 0, 85cc176 chore(deploy): N113 - rebuilt skill zips, new skill ids, templates rebound to them, e595338 fix(orders): N84 stop is a monitor trigger, never an order; N92 every leg lands on the tick (+1 earlier). the deployed role body moved with these commits; the schedule fires the template, so what the cloud actually ran is preserved in that fire's own log rather than here (replay_rules 2). Recorded by this lane so the judged artifact stays traceable -- no claim that any of it was wrong."
+    },
+    {
+      "applied_utc": "2026-11-19T20:38:19Z",
+      "file": "cloud/templates/pam-lead.json",
+      "sha256_before": "fe549473a7c9fe80015fe8498dbf4ebda758d446e79f60915552040ea2795e2a",
+      "sha256_after": "a5e7a7f3cb752078e320e3faeda4a8fdf93098994e1551084383ec750713e1c6",
+      "reason": "changed after the freeze by another lane: 716521a feat(lead): efficient tick - one prep command, flat evidence from the lead's own broker read, skip already-evaluated bars, no report child per tick, RECONCILE only when the executor result is not clean, c79ac71 merge(w-market): origin/main into wt-market-tmp (push retry 1), c16b0df fix(scan): scan_slice harvests /tmp/tool-outputs/mcp_*.txt by content; lead falls back to --payload once (15:15 ET tick found no bars for all 15 names), 013464a fix(lead-text): the inline tick probes the capacity shape the plan prints; my artefact label moves N119 -> N125, dbf84c0 feat(lead): inline tick - the lead runs scan and gate itself with the scripts (no pam-1-scan/pam-2-gate children); report child only when something was placed or the book is not flat; executor must not read the scripts (+10 earlier). the deployed role body moved with these commits; the schedule fires the template, so what the cloud actually ran is preserved in that fire's own log rather than here (replay_rules 2). Recorded by this lane so the judged artifact stays traceable -- no claim that any of it was wrong."
+    },
+    {
+      "applied_utc": "2026-11-19T20:38:19Z",
+      "file": "scripts/compliance.py",
+      "sha256_before": "3049a7cac6fd695f9292b860783beaa3f1415adb408b76f9ac043bc3f2e197f2",
+      "sha256_after": "ebb65a6b905b0bbf134cba763ae49e11832aae4f86e0318fb5cb90787e8ce3d9",
+      "reason": "changed after the freeze by another lane: c79ac71 merge(w-market): origin/main into wt-market-tmp (push retry 1), 2c5bd48 feat(d4): the per-strategy kill switch is live in code, not just in the plan, 013464a fix(lead-text): the inline tick probes the capacity shape the plan prints; my artefact label moves N119 -> N125, d06ea22 feat(entry): N119 market entry leg across params, gate collector, ledger vocab and tests, 5a66653 feat(entry): N119 sizing+compliance arms for a market entry leg (+4 earlier). recorded decisions in DECISION_LOG stay the evidence; replay reads the log and never re-decides (replay_rules 2). Recorded by this lane so the judged artifact stays traceable -- no claim that any of it was wrong."
+    },
+    {
+      "applied_utc": "2026-11-19T20:38:19Z",
+      "file": "scripts/sizing.py",
+      "sha256_before": "c75b06cd4c2f9ccd994a8a2eba96db56230f095a2cd775e232c5c7c37cb6bfdd",
+      "sha256_after": "ba3c20e848c411dde95c039f6a937d57bafb599a964412b510b89b8419322e27",
+      "reason": "changed after the freeze by another lane: 013464a fix(lead-text): the inline tick probes the capacity shape the plan prints; my artefact label moves N119 -> N125, 5a66653 feat(entry): N119 sizing+compliance arms for a market entry leg, e595338 fix(orders): N84 stop is a monitor trigger, never an order; N92 every leg lands on the tick. recorded decisions in DECISION_LOG stay the evidence; replay reads the log and never re-decides (replay_rules 2). Recorded by this lane so the judged artifact stays traceable -- no claim that any of it was wrong."
+    }
+  ]
+}

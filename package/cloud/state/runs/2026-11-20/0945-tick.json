@@ -1,0 +1,150 @@
+{
+  "kind": "tick",
+  "tick_label": "0945",
+  "session_date_et": "2026-11-20",
+  "produced_by": "pam-2-lead",
+  "written_at_utc": "2026-11-20T15:02:30Z",
+  "inline_tick": true,
+  "children_created": ["pam-3-executor (sthr_00w2qrd55po8wcmgnp8o)"],
+  "transport": {
+    "fetch": "FETCHED ef36b76f5a0c784c0f8c30f42e118009bd7cfafb remote=ef36b76f5a0c784c0f8c30f42e118009bd7cfafb mode=tip",
+    "rule": 1
+  },
+  "clock": {
+    "command": "python3 scripts/compliance.py --mode clock",
+    "exit": 0,
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "now_et": "2026-11-20T09:45:12.728875-05:00",
+    "session_date_et": "2026-11-20",
+    "blackout": {"status": "open", "events": []},
+    "close_out_et": "1545",
+    "flatten_due": false
+  },
+  "slice": {
+    "file": "cloud/state/runs/2026-11-20/scan_slice_2026-11-20.csv",
+    "status": "frozen day slice reused as-is, 60 names, no *_full60.csv used",
+    "pam_scan_dispatched": false
+  },
+  "flat_book_evidence": {
+    "source": "my own step-3 reads, not a monitor shard",
+    "sim_trade_position_list": {"positions": []},
+    "sim_trade_history_order_list": {"rows": 21, "all_terminal_status_4_or_5": true, "pagination_has_more": false},
+    "live_orders": 0,
+    "book": "FLAT",
+    "executor_final_reread": {"history_rows": 22, "filled": 6, "cancelled": 16, "live": 0, "positions": [], "mv": "0"}
+  },
+  "scan": {
+    "shard": "cloud/state/runs/2026-11-20/0945-scan.json",
+    "coverage": "screened 60 / not screened 418 of 478 orderable names",
+    "signal_bar_time_key_ms": 1795185900000,
+    "signal_bar_et": "2026-11-20 09:45:00 ET",
+    "scanned": 60,
+    "missing": 0,
+    "signals": 4,
+    "rejected_names": 56,
+    "notes": "first real regular-session bar of the day: unlike the 0930 tick (which evaluated the 2026-11-19 16:00 close bar and lost everything to overnight drift), this bar is today's own open",
+    "signals_detail": [
+      {"symbol": "US.CRWD", "setup_class": "UR", "direction": "short", "entry": "234.715", "zone": [228.5, 234.715], "stop": "240.93", "target": "217.07", "qty": 15, "risk": 93.3, "pass": true},
+      {"symbol": "US.LRCX", "setup_class": "UR", "direction": "short", "entry": "195.4", "zone": [191.3, 195.4], "stop": "199.5", "target": "184.22", "qty": 23, "risk": 94.3, "pass": true},
+      {"symbol": "US.MA", "setup_class": "DR", "direction": "long", "entry": "631.8563", "zone": [631.8563, 637.04], "stop": "626.6725", "target": "645.2175", "qty": 18, "risk": 93.38, "pass": true},
+      {"symbol": "US.KLAC", "setup_class": "UR", "direction": "short", "entry": "136.4932", "zone": [133.8365, 136.4932], "stop": "139.15", "target": "129.57", "qty": 36, "risk": 95.76, "pass": true}
+    ]
+  },
+  "lp_verify": {
+    "file": "cloud/state/runs/2026-11-20/0945-candidates-lp.json",
+    "strict": 0,
+    "loose": 4,
+    "lp_verified_all": false,
+    "bars": {"daily": 250, "H1": 441},
+    "bars_zero": false,
+    "note": "lp_verify ran in its own turn AFTER all 8 history answers had landed; no bars=0, so no rerun was needed",
+    "vetoes": 0
+  },
+  "gate": {
+    "plan": "cloud/state/runs/2026-11-20/0945-plan.json",
+    "plan_sha256": "5473b8f350f6cfd7142540841be5c509666870c43c94882593c5a69f62b76b81",
+    "captured_at": "2026-11-20T14:49:11.878154+00:00",
+    "history_start": "2026-11-19T13:49:11.878154+00:00",
+    "broker_calls": 12,
+    "evidence_files": [
+      "01_sim_trade_cash_info.json", "02_sim_trade_position_list.json", "03_sim_trade_history_order_list.json",
+      "04_quote_market_snapshot.json", "05_quote_order_book_CRWD.json", "06_quote_order_book_LRCX.json",
+      "07_quote_order_book_MA.json", "08_quote_order_book_KLAC.json",
+      "09_sim_trade_max_buy_sell_CRWD.json", "10_sim_trade_max_buy_sell_LRCX.json",
+      "11_sim_trade_max_buy_sell_MA.json", "12_sim_trade_max_buy_sell_KLAC.json"
+    ],
+    "evidence_persistence": "all 12 answers are under 100 KB, none were persisted by the harness, so each was saved VERBATIM by me to /tmp/gate/ before decide",
+    "decide": {
+      "exit": 0,
+      "shard": "cloud/state/runs/2026-11-20/0945.json",
+      "csv": "cloud/state/runs/2026-11-20/0945-gate.csv",
+      "handoff": "cloud/state/runs/2026-11-20/0945-handoff.json",
+      "candidates": 4,
+      "compliance_pass": 2,
+      "dispatchable": 2,
+      "displaced": 0,
+      "evidence_not_persisted": 0,
+      "expired_at_check": 0,
+      "orders_placed_by_gate": 0,
+      "refusal_code": null,
+      "nav": "100041.536",
+      "verdicts": [
+        {"symbol": "US.CRWD", "pass": false, "rule_ref": "entry_drift_beyond_collar"},
+        {"symbol": "US.LRCX", "pass": true, "approved": "x16 at 193.84 market short, stop 199.5, target 184.22", "valid_until": "2026-11-20T14:51:11.878154+00:00"},
+        {"symbol": "US.MA", "pass": false, "rule_ref": "entry_drift_beyond_collar"},
+        {"symbol": "US.KLAC", "pass": true, "approved": "x27 at 135.82 market short, stop 139.15, target 129.57", "valid_until": "2026-11-20T14:51:11.878154+00:00"}
+      ]
+    },
+    "rule15_gate_leg": "gate_batch published its own 4 risk observations + raw snapshots: PUSHED 559ea07c326adbf6fa64788c0d4df2c8980080e2, then FETCHED 559ea07c326adbf6fa64788c0d4df2c8980080e2 = remote; observation_persisted satisfied for the gate leg",
+    "halts": {"daily_halted": false, "portfolio_halted": false, "flatten_required": false}
+  },
+  "executor": {
+    "dispatched": true,
+    "handoff_path": "/data/out/cloud/state/runs/2026-11-20/0945-handoff.json",
+    "thread": "sthr_00w2qrd55po8wcmgnp8o",
+    "verdict": "no_entry",
+    "orders_placed": 0,
+    "legs_resting": 0,
+    "verified": true,
+    "shards": ["cloud/state/runs/2026-11-20/0945-executor.json", "cloud/state/runs/2026-11-20/0945-executor.csv"],
+    "pushes": ["PUSHED 20ef4e1cdf8e0954e01ae7b0772420da11d51225", "amendment PUSHED 0b5c4f8c0e14c19c382c403c6b59f335d9b55f91"],
+    "attempts": {
+      "US.LRCX": "3 of 3 spent, never produced a pass",
+      "attempt_1": "captured_at 14:52:46.657105Z, full honest cycle; entry check at 14:54:51Z exit 2 pass=false verbatim 'incomplete_or_invalid_evidence: stale or future broker snapshot' - evidence age 125 s against compliance_max_age_seconds 120; the publish/refetch/check chain itself took 6 s, the between-turn gap took the rest",
+      "attempt_2": "input_error: [Errno 2] No such file or directory '.../lrcx-e2-snapshot.json'; no observation published",
+      "attempt_3": "same defect: '.../lrcx-e3-snapshot.json' missing; no observation published; budget exhausted",
+      "US.KLAC": "never evaluated - serial order required LRCX placed and read back verified first, which never happened; no evidence cycle, no approval, no sizing verdict"
+    },
+    "root_cause_verbatim": "I rewrote /tmp/mk2.py to an 8-arg signature while /tmp/chain2.sh still called it with the old 9-arg order, so `lbl` received the quantity and the snapshot was written as `16-snapshot.json`",
+    "protection": {"open_qty": 0, "stop_trigger": null, "target_order_id": null, "stop_mechanism": "none", "watcher_started": false, "note": "no position exists, so nothing is unprotected"}
+  },
+  "classification_review": {
+    "rejects_citing_absent_lp_alone": 0,
+    "disagreement_recorded": false,
+    "note": "CRWD and MA were refused by entry_drift_beyond_collar (a real rule), LRCX and KLAC died on an approval-lapse infrastructure failure; neither is a book/LP veto. Both LRCX and KLAC carried book=loose with lp_verified=false and books_allowed=strict|loose permits them; the classify rule stands - absent LP only downgrades the label.",
+    "rule": "N113"
+  },
+  "disagreements_and_findings": [
+    "TIMING WALL: the gate's valid_until was 14:51:11.878154Z and my decide turn finished at 14:51:07Z, i.e. the hand-off was already 4 s from expiry when it was written, so it was structurally impossible for the executor to reuse it. This is not a rule-15 violation (stage success is not approval, the executor must cycle its own evidence), but it does mean the 120 s window measured from MY captured_at cannot survive a plan turn + a 12-call turn + a save/decide turn. The scripts' answers win and I record, not resolve: for the next tick the executor should be told to build its evidence and run the whole collect->publish->refetch->check chain inside ONE shell invocation from pre-typed compact raw JSON, and to `ls` the snapshot path before its first compliance call so a path mismatch fails in under a second instead of burning an attempt.",
+    "Two of the three failed attempts were self-inflicted tooling defects inside the executor's own scratch scripts (/tmp/mk2.py vs /tmp/chain2.sh signature drift), not broker or transport failures. Nothing in the repo was modified (rule 9: writes only under cloud/state/).",
+    "Coverage note: the scan evaluated today's own 09:45 bar and produced 4 signals, which confirms the 0930-tick finding that the session's first tick only ever sees yesterday's 16:00 close bar."
+  ],
+  "not_dispatched": {
+    "reconcile": "not dispatched, executor verified, watcher owns stops; book flat, zero orders placed or amended, no halt, no flatten flag, no unconfirmed readback",
+    "report": "not dispatched, no halt, no flatten flag, no unconfirmed readback and no persistence failure; gate/executor/lead shards are the evidence and the EOD fold (pam_ledger.py --fold) turns them into DECISION_LOG rows, including these two approval_lapsed_at_executor infrastructure rows",
+    "pam_scan_child": "not dispatched, inline scan succeeded with missing=0",
+    "pam_gate_child": "not dispatched, gate run inline by me per the INLINE TICK block"
+  },
+  "params_used": {
+    "risk_per_bullet": 100,
+    "compliance_max_age_seconds": 120,
+    "scan_kline_num": 370,
+    "scan_slice_size": 60,
+    "books_allowed": "strict|loose",
+    "sim_account_id": "5830214",
+    "market": 100,
+    "entry_window": "0930-1530 ET",
+    "close_out_et": "1545"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "tick": "10:30 ET M15, 2026-11-19",
+  "shard": "1115_report",
+  "role": "pam-4-report",
+  "outcome_one_line": "A candidate queue fired and the gate PASSED one name, and the LEAD VOIDED that pass — this tick has NO ENTRY and NO ORDER.",
+  "timeline": {
+    "10:30:15 ET lead clock": "entries_allowed=true reason=entry_window entries_stop_et=1530 close_out_et=1545 flatten_due=false; sha 96c3c2565c35b2e19880aedfc276318737a5aade = remote; event_blackout single 2026-11-19 10:00 ET macro star 2, below >=3 threshold",
+    "scan": "signal bar time_key 1795101300000 (10:15->10:30 ET); forming bar 1795102200000 dropped; 60/478 orderable names screened; 46/60 bearish EXE sign after +3-8% gap-up; 30 qualifying (27 UR short, 1 FS-continuation, 2 FS-reversal, 1 DR long=WMT); 8 sized preliminary fee-only, NO spread, NO account reads, static_nav_basis 99935 (NOT initial capital): NVDA 53/96.41 MU 4/78.16 AMD 8/89.04 META 16/94.40 AAPL 100/90.00 (degraded_bullet, qty_floor_shortfall_pct 0.2686, notional 34906.00 within 94 of 35000 cap) SNDK 4/94.87 MSFT 30/95.70 AMZN 58/95.99; sum open notional 94870.27; 22 more qualifying capacity-blocked verbatim 'R3/R8 notional $X plus estimated fee reserve $2.9x exceeds spendable $64.73 (binding limit: cash_floor)' — CAPACITY blocks, NOT merit rejects",
+    "gate": "strictly serial, STOPPED at first PASS -> candidates 2-8 (MU, AMD, META, AAPL, SNDK, MSFT, AMZN) NEVER EVALUATED. PASS NVDA short 52 @154.66, target 153.59, stop TRIGGER 156.47 (no native stop; on breach order_type 3 MARKET), risk_at_placed 94.12; sizing.size 52 corrects scan 53 (spread 0.02, R1 $100 inclusive at 53 = 100.4457 > 100). Attempt 1 rejected 'incomplete_or_invalid_evidence: stale or future broker snapshot' (89s > 60s, never published); attempt 2 PASSED: snapshot 105242-nvda-gate-entry-snapshot.json sha256 abe35e1ba4cca8d552e8d7fd5f9a97e0e880db6010d2057bc22037cdb6f2ef2a, observation risk-cc17914b4b4a61d83791dab3122b7117b67c7a5e857a4308842bb492c31f12f6.json, PUSHED b0165f5, shards c3126c37 + amended 76ba401c; valid_until 2026-11-19T15:53:42+00:00. Gate disclosures: NVDA last 154.66 vs market mid ~2.65 pts below sized sell limit; book=strict provenance conflict; post-publish --fetch-only printed 'FAIL clone has local changes or unpublished risk records; no entry permitted' masked by '| tail -1'",
+    "lead_decision": "APPROVAL VOIDED, nothing executed (recorded as the lead's decision, mine). Reason 1: PASS depends on candidate.book=strict; no producer in this build emits a strict/loose label (scan.py/sizing.py emit no such field; compliance admits entry only on strict; honest log label per conventions is loose). Label supplied by dispatch mandate, not independent LP evidence — relabeling to convert a rejection is forbidden; gate itself flagged the PASS conditional. Reason 2: valid_until expired; signal bar closed 31 min before executor cycle began; 2 of 3 evidence attempts spent.",
+    "executor_reconcile": "RECONCILE=CLEAN open=0 resting=0; clock 11:04:28 ET entry_window; snapshot 160642-reconcile-snapshot.json captured 16:06:42Z file sha 6ff361410f221915749ef08c7c307f630336cf1676132d36d867919a647aafbd compliance snapshot_sha 6d11f2264a9f800809f488adca147737ddbd830d4d66e50b7692e7e6412a1ac8; observation risk-defc95f7cd59822f653703c9c9594ef61c7f006716a59502a055e7fd764289c8.json; PUSHED c309359; final check exit 0 pass=true reject_reasons=[] observation_persisted=true daily_halted=false portfolio_halted=false flatten_required=false daily_net_pnl 0.000 opening_nav 100041.536 peak_nav 100041.536 close_order_slots 196 executed_orders_lookback 4 pending_orders 0 open_positions 0 liquidity_alert=false valid_until 16:07:42Z checked 16:07:30Z (48s). Stale attempt-1 snapshot 160457-reconcile-snapshot.json (77s, no paired observation) committed as immutable evidence, NOT an approval. Order 3301097 (DOC probe, other fire) already status 5 cum_qty 0; nothing cancelled. pam-monitor 160559_monitor_executor.json already covers the book.",
+    "report_cycle_this_fire": "drift received df12944->3bb4898 (concurrent fires incl. m1 observation 160941); FETCHED 3bb4898f51035cd04451779ec339ba9435e62fcb = remote; fresh batch captured_at 2026-11-19T16:15:56+00:00 on 5830214 market 100 via sim_trade_* only (cash, positions, ALL history pages=1, has_more=false, 20 rows; history_start 2026-11-16T00:00:00Z at/before Nov-17 inception AND at/before now-24h); snapshot cloud/state/runs/2026-11-19/20261119-161556-r5-report-snapshot.json compliance snapshot_sha256 3ba0eecb01344b8f62aa57f8ffeacceb749d355fca001f3695216c404c49be80; book --record-risk exit 2 reject_reasons [risk_observation_not_persisted] WITH risk_record_path returned (UNPERSISTED observation, not a halt — all halt flags false); immediately pushed BOTH explicit paths (journal dir + exact snapshot filename): PUSHED 268c506fe1f186ebd7842a9adccb099daa0e69b3; --fetch-only: FETCHED 268c506fe1f186ebd7842a9adccb099daa0e69b3 = remote, clone contains risk-190f2cce...json + raw snapshot; SAME snapshot re-run from clone --mode report (no --record-risk, no --now, default clone journal): exit 0 pass=true reject_reasons=[] drawdown.observation_persisted=true valid_until 2026-11-19T16:16:56+00:00 (checked ~16:16:38Z, 42s from oldest call); clock exit 0 entries_allowed=true reason=entry_window. First collect batch 16:13:55Z superseded BEFORE publication (would have been stale mid-chain + 2 transcription fixes needed); only corrected batch published; draft discarded, nothing rewritten after publication."
+  },
+  "numbers_distinct": {
+    "initial_capital_contest_terms": "100000",
+    "static_nav_basis": "99935 — R3/R8 sizing basis, NOT initial capital, NOT used here",
+    "broker_nav_fresh": "100041.536 (cash_info total_asset/balance; mv 0; realized/unrealized null; positions []; history 1 page 20 rows all terminal)",
+    "account_change_since_start": "+41.536",
+    "account_return_since_start_pct": "0.04153600",
+    "attribution": "NOT attributed wholly to this strategy; NAV moves from all session activity plus any non-evidenced charges",
+    "strategy_log_pnl_2026-11-19": "0.00 (no entries or fills today; all of today's rows are rejects/capacity-blocks/voids)",
+    "gross_fills_today": "0.00 (20 history rows include only Nov17-18 executed IDs 3299772/3299774/3299822/3299828; none today)",
+    "residual_note": "41.536 - 110.16 (Nov-18 raw-fill gross: WMT (127.435-126.82)*158 = 97.17; META (615.472-615.24)*56 = 12.99) = -68.62/63 — a RESIDUAL, NOT verified fees; actual fees, interest and corporate actions stay UNKNOWN unless individually broker-evidenced; 4.8%/6.0% financing assumptions are not verified charges",
+    "R_stats_from_log": {
+      "executed_round_trips": 2,
+      "sum_R_realized": "0.6891 (WMT 0.524 + META 0.165)",
+      "sum_risk_realized_gross": "179.62",
+      "gross_win": "65.38",
+      "gross_loss": "0.00",
+      "profit_factor": "undefined (not infinity) while gross loss is 0.00"
+    },
+    "quota": {
+      "unique_executed_order_ids_rolling_24h": 4,
+      "count_basis": "unique executed order IDs from script lookback, not rows or fills",
+      "close_order_slots": 196,
+      "cap": "200 pending organiser clarification",
+      "reserved_per_proposed_entry": "3 slots (reservations are not executions)",
+      "positions": "0 open of cap 100"
+    }
+  },
+  "friction_estimates_separate_from_actual_fees": {
+    "estimate_only": true,
+    "scope": "NVDA bullet (voided) — estimates only, live nowhere as actual broker charges",
+    "gross_stop_risk": "94.588",
+    "estimated_fees": "2.978632 ($0.99*3 + min(52*0.000166, 8.30*1))",
+    "assumed_slippage_scenario": "1.04 (one full spread per share — assumed scenario, NOT an empirical guarantee; gaps and adverse fills can exceed $100)",
+    "estimated_total_loss": "98.606632",
+    "net_target_reward": "51.153368",
+    "net_reward_risk": "0.51876",
+    "RR_delivered": "0.583 (no 2R floor applied; known gap vs nominal 2.0)",
+    "note": "kept separate from actual broker fees, interest and corporate actions, which are individually unevidenced"
+  },
+  "halt_state": "daily_halted=false portfolio_halted=false flatten_required=false trips null; frozen daily opening NAV 100041.536 (verified baseline); daily net 0.000 of 0.02 limit; peak 100041.536 of 0.05 limit; unobserved historical intraday peaks UNKNOWN, not reconstructed; portfolio halt has NO auto reset and requires manual review — review itself is not reset authority",
+  "escalation_open": "Entries are STRUCTURALLY BLOCKED until the user/build decides whether a genuine strict-LP producer is wired into the candidate JSON (scan.py/sizing.py emit no book field; compliance admits entry only on strict; asserting the label is not evidence). Today's queue therefore yields 1 gate PASS voided by lead + 0 entries; 22 capacity blocks are a distinct R3/R8 cash-floor condition.",
+  "discrepancies_carried_not_resolved": [
+    "pam_state.sh commits signed '(pam-unknown)' via TEMPLATE default",
+    "compliance.py --mode book emits no strict/loose field — same producer gap; the checker also enforces strict at entry while the honest label per conventions is loose",
+    "concurrent fires commit to the same remote mid-cycle (observed drift: 2176f96 -> df12944 during one fire; this fire received df12944 -> 3bb4898 and pushed on b41fdb6 -> 268c506)",
+    "prior roles piped git output through 'tail -1', masking a FAIL fetch message; this fire ran every git step unpiped with full logs"
+  ],
+  "conventions": "Final contest valuation uses the FINAL competition day's REGULAR close, not after-hours fills; Nov 27 13:00 ET last-session mapping is PROVISIONAL until the organiser confirms; weekly Friday 22:00 ET is a separate valuation convention, not permission to trade; options remain disabled; no expiry trading or reset features; 5830214 read via sim_trade_* only (5809095 decoy untouched; no account_* call made)."
+}

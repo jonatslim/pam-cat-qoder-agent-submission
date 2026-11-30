@@ -1,0 +1,111 @@
+{
+  "role": "pam-2-lead",
+  "half": "A",
+  "chain": "AB",
+  "date": "2026-11-23",
+  "label": "1530A",
+  "tick_time_et": "2026-11-23 15:30 ET (label from wait_bar_close.py --half A: 'LABEL 1530A', wait 10.1 s for the 1530 bar + 30 s)",
+  "verdict": "NO TRADE",
+  "summary": "15:30 ET bar evaluated with full 60/60 slice-A coverage (missing=0). scan_slice found 8 setups (all pass=True) and rejected 52 names; lp_verify cut the strict-only shortlist to 0 strict of 8, so the gate was not dispatched (books_allowed=strict; deferred/loose names are never gated). Book is NOT flat, so this is not an unqualified empty tick, and two candidates (GS, UBER) were NOT TESTED because the broker refused their history pulls - that is a data gap, not a clean tape.",
+  "clock": {
+    "source": "python3 scripts/compliance.py --mode clock (fetched clone, sha 4584955737f8cd1a591f476192bb615b50453ed0 == remote)",
+    "entries_allowed": true,
+    "state": "entry_window",
+    "now_et": "15:30:16",
+    "blackout": "status open, entries_blocked false, events none",
+    "close_out_nominal": "1545",
+    "entries_stop_et": "1600",
+    "flatten_due": false,
+    "hold_overnight": 1
+  },
+  "scan": {
+    "driver": "scripts/scan_slice.py --tick 1530A-scan --date 2026-11-23 --half A --slice-file cloud/state/runs/2026-11-23/scan_slice_2026-11-23.csv",
+    "signal_bar_epoch_ms": 1795465800000,
+    "signal_bar_et": "2026-11-23 15:30:00",
+    "coverage": "screened 60 of slice-A 60 names; not screened 418 of 478 orderable names; missing=0",
+    "signals": 8,
+    "rejected_names": 52,
+    "candidates": [
+      "MU FS-continuation long 707.93 zone [707.93,711.16] stop 704.7 target 714.7802 qty 30 risk 96.90",
+      "AVGO FS-reversal short 312.82 zone [311.96,312.82] stop 313.68 target 310.96 qty 79 risk 67.94",
+      "GOOGL FS-continuation long 283.341 zone [283.341,283.7515] stop 282.9306 target 284.2194 qty 88 risk 36.91",
+      "GOOG FS-continuation long 280.825 zone [280.825,281.25] stop 280.4 target 281.62 qty 88 risk 37.84",
+      "TXN FS-continuation long 290.01 zone [290.01,290.88] stop 289.14 target 291.65 qty 86 risk 74.82",
+      "GS FS-continuation long 824.7175 zone [824.7175,826.315] stop 823.1201 target 829.3099 qty 30 risk 48.00",
+      "KO FS-continuation short 96.155 zone [96.06,96.155] stop 96.25 target 95.92 qty 259 risk 25.90",
+      "UBER FS-reversal long 64.4425 zone [64.4425,64.54] stop 64.345 target 64.715 qty 387 risk 40.64"
+    ]
+  },
+  "lp_verify": {
+    "driver": "scripts/lp_verify.py --candidates 1530A-candidates.json --params cloud/state/inputs/pam_params.csv --out 1530A-candidates-lp.json",
+    "result": "0 strict / 8 loose of 8; strict-only: 0 go to the gate, 8 dropped or deferred",
+    "runs": "ran twice (procedure allows one rerun after confirming payload files exist); identical result both times",
+    "tested_loose": ["MU", "AVGO", "GOOGL", "GOOG", "TXN", "KO"],
+    "not_tested": {
+      "names": ["GS", "UBER"],
+      "reason": "ret_code -12 history_quota_exceeded 'no quota for a new historical target' on both the daily (ktype 2, num 250, no start) and H1 (ktype 9, num 370, start 2026-08-25) pulls; three backoff rounds (35 s, 40 s, immediate) all refused. No payload file exists for either history frame, so lp_verify prints bars=0 'not tested'.",
+      "handling": "recorded as a DATA GAP, not a clean reject and not a clean tape. Under books_allowed=strict a not-tested name cannot be gated, so no entry was possible for GS or UBER this tick regardless."
+    }
+  },
+  "gate": "not dispatched - strict-only shortlist empty (0 candidates in 1530A-candidates-lp.json)",
+  "executor": "not dispatched - no candidate ready",
+  "reconcile": "not dispatched - no order placed or amended this tick; nothing to audit. Stops on the open positions are owned by their pam-watch sessions.",
+  "report": "not dispatched, empty strict shortlist; heartbeat row folded by the next report stage (pam_ledger.py --fold is idempotent)",
+  "book": {
+    "account": "5830214 / market 100 (sim_trade_* only)",
+    "source": "sim_trade_position_list + sim_trade_history_order_list (2 pages, has_more=false on page 2) read at 15:31 ET",
+    "flat": false,
+    "open_positions": [
+      "NVDA long +11 @164.715 (half A)",
+      "TSLA long +7 @388.46 (half A)",
+      "CRWD short -9 @205.54 (half A)",
+      "LOW short -109 @227.37 (half B)"
+    ],
+    "zero_qty_rows": ["GOOGL", "MRNA", "GOOG", "V", "XOM", "PSX"],
+    "resting_orders": "none - every history row returned status 4 (filled) or 5 (cancelled)",
+    "half_A_slot_use": "3 of 5 pipeline_slots held by half-A names (NVDA, TSLA, CRWD); LOW counts against half B"
+  },
+  "relay_B": {
+    "command": "python3 /data/workspace/pam_relay.py tick --half B --chain AB --tick-file /data/workspace/tick_prompt.txt",
+    "fired": "immediately after the first lp_verify call returned, before heartbeat/shard/gate/push",
+    "output": "RELAY SKIPPED_BUSY <QCA_SESSION_ID> status=running age_m=29",
+    "retried": false,
+    "note": "chain relay does not queue while lead B's session is still running, so half B did not receive the 1530A wake; per procedure this call is made once and never retried."
+  },
+  "data_call_notes": [
+    "TOOL-NAME DEVIATION: this session registers the moomoo tools as mcp__moomoo-mcp__quote_cur_kline etc.; the procedure's bare names are not callable in my tool list. All broker calls used the registered names, same account (5830214 / market 100), same shapes and parameters.",
+    "M15 kline pull (ktype 7, num 370, autype 1): all 60 slice-A names returned ret_code 0 - no -11 throttle this tick, no repair rounds needed.",
+    "quote_market_snapshot for the 60-name block: ret_code 0, 164 KB payload.",
+    "Daily pulls (ktype 2, num 250, autype 1, end 2026-11-23, no start): 6 of 8 ok (MU, AVGO, GOOGL, GOOG, TXN, KO); GS and UBER refused ret_code -12.",
+    "H1 pulls (ktype 9, num 370, autype 1, start 2026-08-25, end 2026-11-23): the same 6 ok, GS and UBER refused -12, confirming the quota is per historical TARGET and the new-target pool is exhausted for this login (consistent with the 1515A tick, which lost 6 names the same way).",
+    "History payloads are transient under /tmp/tool-outputs; durable evidence is the published scan/candidates/lp shards plus this tick shard."
+  ],
+  "heartbeat_boilerplate_caveat": "1530A_heartbeat.csv reason text is the script template and is FALSE in two respects: it prints 'scan signals 0 of 60 names' while scan_slice printed signals=8 / rejected_names=52, and its trailing clause says 'flat book' while the book holds NVDA +11, TSLA +7, CRWD -9 and LOW -109. The authoritative text is the rejects column. pam-4-report must fold the rejects column, not the template wording.",
+  "params_used": {
+    "source": "cloud/state/inputs/pam_params.csv (fetched sha 4584955737f8cd1a591f476192bb615b50453ed0)",
+    "books_allowed": "strict",
+    "gate_max_candidates": 5,
+    "lp_pool_size": 20,
+    "scan_slice_size": 120,
+    "scan_kline_num": 370,
+    "pipeline_slots": 5,
+    "slot_pct_nav": 25,
+    "entry_order_type": "market",
+    "entry_max_drift_atr": 0.5,
+    "compliance_max_age_seconds": 480,
+    "exec_fast_path": 1,
+    "executor_budget_seconds": 240,
+    "quota_day_reset_sgt": 1700,
+    "hold_overnight": 1,
+    "capacity_hold_bars": 3,
+    "sim_account_id": 5830214,
+    "sim_market_id": 100
+  },
+  "shards_pushed": [
+    "cloud/state/runs/2026-11-23/1530A-scan.json",
+    "cloud/state/runs/2026-11-23/1530A-candidates.json",
+    "cloud/state/runs/2026-11-23/1530A-candidates-lp.json",
+    "cloud/state/runs/2026-11-23/1530A_heartbeat.csv",
+    "cloud/state/runs/2026-11-23/1530A-tick.json"
+  ]
+}

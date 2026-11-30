@@ -1,0 +1,22 @@
+{
+  "schema": 1,
+  "produced_by": "pam-2-lead",
+  "role": "evidence-disclosure",
+  "day": "2026-11-23",
+  "label": "1215A",
+  "defect": "Hand-saved gate payload /tmp/gate/04_quote_market_snapshot.json (attempt 1) carried a stray key \"pre_change_val_note\": null in the US.XOM row that the broker never returned - a transcription defect, third known instance of the 1145/1445 class. Field was null-valued and not used by sizing/spread; bid/ask/last values were verbatim.",
+  "affected_records_attempt_1": {
+    "snapshot": "cloud/state/runs/2026-11-23/v-a4-snapshot.json",
+    "snapshot_payload_sha256": "8d2821c36fd920fb5cabebc92034c8d120636c5998f8f347672168066bcd4eb1",
+    "risk_observation": "cloud/state/risk/risk-80799ae308bc2623be5f51dc97f3aa383d3b9afa60d009690e2afc090e47c47f.json"
+  },
+  "clean_records_attempt_2": {
+    "snapshot": "cloud/state/runs/2026-11-23/v-a5-snapshot.json",
+    "snapshot_payload_sha256": "bd1663a087f2801e05cefe92587e28ba2fb9504e74871f9f458e177a9ecb7959",
+    "risk_observation": "cloud/state/risk/risk-2336fd30519b92e7393d4c4e8bbf7526f14d7066aeda45dc6fb164d926bd8799.json",
+    "handoff": "cloud/state/runs/2026-11-23/1215A-handoff.json (regenerated on attempt-2 evidence, same plan captured_at 2026-11-23T17:19:34.007351+00:00, inside the 480 s window)"
+  },
+  "verdicts": "Both decide rounds printed identical PASS dispatch_ready US.V short x24 MARKET valid_until 2026-11-23T17:27:34.007351+00:00.",
+  "action": "Immutable records not edited (rule 14). Executor sthr_00wdtei1534002qk24uu was sent a correction: the hand-off file is authoritative and names v-a5; the v-a4 reference from the lead's first message is superseded and disclosed here. Any later report stage must not read v-a4 as clean raw data.",
+  "remedy_process": "corrected payload re-saved verbatim from the same broker answers, re-decided once (attempt 2), disclosure pushed; no file timestamps touched."
+}

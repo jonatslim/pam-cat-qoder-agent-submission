@@ -1,0 +1,68 @@
+{
+  "tick_label": "1245",
+  "et_session_date": "2026-11-20",
+  "role": "pam-2-lead",
+  "phase": "tick",
+  "clock": {
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "now_et": "2026-11-20T12:45:12.793733-05:00"
+  },
+  "scan": {
+    "slice_size": 60,
+    "scanned": 60,
+    "signals": 2,
+    "candidates": [
+      {
+        "symbol": "US.LLY",
+        "setup_class": "FS-reversal",
+        "direction": "long",
+        "book": "loose",
+        "entry": "1352.3933",
+        "stop": "1350.2467",
+        "target": "1355.9733",
+        "quantity": 25,
+        "lp_verified": false
+      },
+      {
+        "symbol": "US.STX",
+        "setup_class": "FS-reversal",
+        "direction": "long",
+        "book": "loose",
+        "entry": "459.8425",
+        "stop": "457.18",
+        "target": "464.5",
+        "quantity": 36,
+        "lp_verified": false
+      }
+    ]
+  },
+  "gate": {
+    "candidates": 2,
+    "compliance_pass": 1,
+    "dispatchable": 1,
+    "approved_order": {
+      "symbol": "US.LLY",
+      "quantity": 25,
+      "order_type": 3,
+      "reference_price": "1352.62",
+      "valid_until": "2026-11-20T17:55:38.431874+00:00"
+    },
+    "rejected": [
+      {
+        "symbol": "US.STX",
+        "rule_ref": "broker_untradeable"
+      }
+    ],
+    "handoff_path": "/data/out/cloud/state/runs/2026-11-20/1245-handoff.json"
+  },
+  "executor": {
+    "dispatched": true,
+    "thread_id": "sthr_00w36m18yvbwg9xurvqk",
+    "result": "timeout/unknown",
+    "reason": "valid_until expired before executor produced a shard or readback; no 1245-executor.json",
+    "order_placed": "unknown"
+  },
+  "reconcile": "dispatched: python3 /data/workspace/pam_relay.py recon-start --reason \"1245 executor timeout: valid_until 2026-11-20T17:55:38Z expired with no executor shard or readback, order state for US.LLY unknown\"",
+  "report": "not dispatched, reconcile started; heartbeat and shards folded by report stage"
+}

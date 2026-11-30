@@ -1,0 +1,83 @@
+{
+ "role": "pam-2-lead",
+ "kind": "tick_shard",
+ "tick_label": "1045",
+ "et_session_date": "2026-11-20",
+ "signal_bar_time_key_ms": 1795189500000,
+ "ts": "2026-11-20T15:51:34Z",
+ "inline_execution": "scan and gate run inline by lead (Florence 2026-11-20); no pam-scan/pam-gate children dispatched",
+ "clock": {
+  "entries_allowed": true,
+  "reason": "entry_window",
+  "now_et": "2026-11-20T10:45:21.809322-05:00",
+  "session_date_et": "2026-11-20",
+  "blackout_status": "open",
+  "entries_stop_et": "1600",
+  "close_out_et": "1545",
+  "flatten_due": false,
+  "hold_overnight": true
+ },
+ "slice": {
+  "file": "cloud/state/runs/2026-11-20/scan_slice_2026-11-20.csv",
+  "scan_slice_size": 60,
+  "names_scanned": 60,
+  "missing_bars": 0,
+  "coverage": "screened 60 / not screened 418 of 478 orderable names"
+ },
+ "scan": {
+  "shard": "cloud/state/runs/2026-11-20/1045-scan.json",
+  "candidates": "cloud/state/runs/2026-11-20/1045-candidates.json",
+  "candidates_lp": "cloud/state/runs/2026-11-20/1045-candidates-lp.json",
+  "signals": 2,
+  "candidate_count": 2,
+  "rejected_names": 58,
+  "rejects": "58 rejects: 12 current_bar_is_not_an_EXE_sign (TSLA META INTC WMT LLY UNH V CAT AES PG PEP TJX), 46 no_setup_pattern_completed",
+  "setups": "NOW UR short (zone 91.435-91.8975 stop 92.36 target 90.94) | CRM UR short (zone 186.75-187.8825 stop 189.015 target 184.765), both book loose, signal bar close 10:45 ET"
+ },
+ "lp_verify": {
+  "strict": 0,
+  "loose": 2,
+  "of": 2,
+  "h1_bars": 441,
+  "daily_bars": 0,
+  "note": "rerun once after confirming answer files, as required. The H1 frames were read (441 bars each) but both daily frames came back bars=0: the two daily quote_history_kline answers were small enough to stay inline, and the harness only writes answers above ~100 KB to /tmp/tool-outputs, so lp_verify had no daily bytes to read. lp_verified=false on both; per the classify rule an unverified level downgrades the label to loose, it does not veto, and books_allowed=strict|loose admits loose, so both went to the gate anyway."
+ },
+ "gate": {
+  "shard": "cloud/state/runs/2026-11-20/1045.json",
+  "csv": "cloud/state/runs/2026-11-20/1045-gate.csv",
+  "plan": "cloud/state/runs/2026-11-20/1045-plan.json",
+  "plan_sha256": "367e5100a1f40539e345986133e2324f86bbd3b3395575be83a46939854f6924",
+  "action": "no_entry",
+  "dispatch_ready": false,
+  "captured_at": "2026-11-20T15:48:48.070632+00:00",
+  "valid_until": "2026-11-20T15:52:48.070632+00:00",
+  "expired_at_check": 0,
+  "compliance_pass": 0,
+  "dispatchable": 0,
+  "orders_placed_by_gate": 0,
+  "evidence_persisted": true,
+  "transport": "gate_batch pushed its own observations + raw snapshots: PUSHED 6541e3b114aa3cf1bb834dc1e2cb309443996df5, refetch FETCHED 6541e3b == remote; drawdown.observation_persisted=true for both candidates (NOW 7c9a0f61..., CRM 6ae0aab8...)",
+  "results": [
+   {"symbol": "US.NOW", "book": "loose", "lp_verified": false, "dispatchable": false, "rule_ref": "entry_drift_beyond_collar", "detail": "UR short: logged zone top 91.8975 (entry_place 91.89) vs live bid 91.17 / ask 91.33, quote last 91.20, entry_vs_last_pct 0.765 on atr20 1.0476 -> off-zone beyond entry_max_drift_atr 0.5; sizing P at diagnostic size 81 (notional 7387.2, risk_realized 93.96, spread 0.03 known, net_target_reward 15.65 positive, RR 2.07); book P(loose); dispatch F", "attempt_used": 4},
+   {"symbol": "US.CRM", "book": "loose", "lp_verified": false, "dispatchable": false, "rule_ref": "entry_drift_beyond_collar", "detail": "UR short: logged zone top 187.8825 (entry_place 187.88) vs live bid 186.86 / ask 186.93, quote last 186.895, entry_vs_last_pct 0.528 on atr20 1.6296 -> off-zone beyond entry_max_drift_atr 0.5; sizing P at diagnostic size 43 (notional 8034.98, risk_realized 92.66, spread 0.07 known, net_target_reward 84.10 positive, RR 2.753); book P(loose); dispatch F", "attempt_used": 1}
+  ],
+  "attempt_bound_disagreement": "gate_batch reported attempt_used 4 for US.NOW, above the three-complete-attempts-per-decision bound in rule 15. Recorded, not resolved here: nothing was approved on any attempt (compliance pass=false throughout), so the bound protected no stale approval this tick, and the script's number stands as the shard record. Worth a look by the next report stage."
+ },
+ "books_disagreement_note": "Both rejections cite the N125 market-entry drift collar, not an absent HTF LP. The gate ran both books as loose with books_allowed=strict|loose and passed book P(loose), so the classify rule (an absent LP downgrades the label, it does not veto) was not contradicted. Nothing to record against pam-4-report.",
+ "book_at_tick": {
+  "flat": true,
+  "positions": 0,
+  "pending_orders": 0,
+  "nav": "100041.536",
+  "evidence": "lead step-3 read: sim_trade_position_list positions=[] and sim_trade_history_order_list 22 rows all terminal (status 4 or 5, has_more=false); gate re-read the same window as 2 terminal status-5 rows over the plan lookback and nothing was placed or amended this tick"
+ },
+ "executor": "not dispatched: dispatch_ready=false, no candidate cleared the gate",
+ "reconcile": "not dispatched: no order placed or amended this tick, book flat on lead's own read, no halt, no flatten flag, no unconfirmed readback, no persistence failure",
+ "report": "not dispatched, no stage halt/flatten/persistence failure and no bookkeeper judgement needed; the 1045-gate.csv rows NOW/CRM are the reject evidence and are folded by the next report stage / EOD pam_ledger.py --fold (N52)",
+ "gaps": [
+  "the 1030 ET bar was never evaluated: the previous fire was a setup-only instruction (reply READY, trade nothing), so no 1030-scan shard exists; no skip is implied by this tick",
+  "daily-frame LP evidence for both candidates could not be read by lp_verify (harness does not persist sub-100 KB answers); lp_verified=false carried honestly rather than claimed"
+ ],
+ "next": "no entry this tick; both 1045 UR shorts died on the drift collar inside 70 seconds of the bar close, so the tape is moving faster than the 240 s evidence cycle can re-price",
+ "stages_skipped_or_failed": []
+}

@@ -1,0 +1,105 @@
+{
+  "role": "pam-2-lead",
+  "half": "B",
+  "tick_label": "0945B",
+  "et_session_date": "2026-11-24",
+  "signal_bar_time_key_ms": 1795531500000,
+  "signal_bar_et": "2026-11-24 09:45:00 ET",
+  "label_source": "scripts/wait_bar_close.py --half B printed NOWAIT + LABEL 0945B",
+  "transport": {
+    "fetched_sha": "f8de2c5eea40e3cf338a54bb87fbdd7c1b3cb76d",
+    "remote_sha": "f8de2c5eea40e3cf338a54bb87fbdd7c1b3cb76d",
+    "match": true
+  },
+  "clock": {
+    "script": "scripts/compliance.py --mode clock",
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "now_et": "2026-11-24T09:51:51.562803-05:00",
+    "blackout_status": "open",
+    "blackout_events": [],
+    "flatten_due": false,
+    "hold_overnight": true,
+    "close_out_et": "1545"
+  },
+  "params_read_from": "cloud/state/inputs/pam_params.csv (fetched clone)",
+  "params_used": {
+    "books_allowed": "strict",
+    "scan_slice_size": 120,
+    "scan_kline_num": 370,
+    "gate_max_candidates": 5,
+    "lp_pool_size": 20,
+    "pipeline_slots": 5,
+    "slot_pct_nav": 25,
+    "entry_order_type": "market",
+    "executor_budget_seconds": 240,
+    "compliance_max_age_seconds": 480,
+    "hold_overnight": 1
+  },
+  "slice": {
+    "file": "cloud/state/runs/2026-11-24/scan_slice_2026-11-24.csv",
+    "half_B_names": 60,
+    "coverage": "screened 60 / not screened 418 of 478 orderable names",
+    "names_missing_bars": 0
+  },
+  "data_calls": {
+    "m15_klines": "60 names, ktype 7 num 370 autype 1",
+    "throttle_note": "first turn returned -11 rate limit exceeded on 41 of 60 kline calls; repaired in 3 further rounds (11/12/8 names) with 25-30 s backoff; final coverage missing=0, so this is not a short scan",
+    "snapshot": "one quote_market_snapshot for the 60-name block",
+    "account": "sim_trade_position_list + sim_trade_history_order_list (acc_id 5830214, market 100)",
+    "htf_history": "for the 6 candidates only: quote_cur_kline daily (ktype 2 num 250 autype 1) and H1 (ktype 9 num 370 autype 1), 12 calls, all returned ret_code 0"
+  },
+  "book": {
+    "flat": false,
+    "positions": [
+      {"symbol": "US.TSLA", "qty": 7, "cost_price": "388.46", "cur_price": "387.665"},
+      {"symbol": "US.NVDA", "qty": 11, "cost_price": "164.715", "cur_price": "156.45"},
+      {"symbol": "US.CRWD", "qty": -9, "cost_price": "205.54", "cur_price": "212.08"}
+    ],
+    "resting_orders": "sim_trade_history_order_list for 2026-11-24 returned orders=[] with has_more=false, so no live order and no fill today",
+    "note": "hold_overnight=1 carried these three in; none is in half B's block, and this tick placed and amended nothing. Per-position pam-watch sessions own the stops."
+  },
+  "scan": {
+    "shard": "/data/out/cloud/state/runs/2026-11-24/0945B-scan.json",
+    "candidates": "/data/out/cloud/state/runs/2026-11-24/0945B-candidates.json",
+    "signals": 6,
+    "rejected_names": 54,
+    "reject_breakdown": {
+      "no_setup_pattern_completed": 46,
+      "current_bar_is_not_an_EXE_sign": 8
+    },
+    "candidate_list": [
+      {"symbol": "US.AMGN", "setup_class": "DR", "side": "long"},
+      {"symbol": "US.GLW", "setup_class": "UR", "side": "short"},
+      {"symbol": "US.PWR", "setup_class": "UR", "side": "short"},
+      {"symbol": "US.TER", "setup_class": "UR", "side": "short"},
+      {"symbol": "US.ETN", "setup_class": "UR", "side": "short"},
+      {"symbol": "US.KEYS", "setup_class": "UR", "side": "short"}
+    ],
+    "totals": {
+      "nav_usd": 99935,
+      "gross_notional_usd": 39995.01,
+      "gross_risk_realized_usd": 568.28,
+      "signals_before_gate_cap": 6
+    }
+  },
+  "lp_verify": {
+    "shard": "/data/out/cloud/state/runs/2026-11-24/0945B-candidates-lp.json",
+    "strict": 0,
+    "loose": 6,
+    "gated": 0,
+    "deferred_not_gated": ["US.AMGN", "US.GLW", "US.PWR", "US.TER", "US.ETN", "US.KEYS"],
+    "reason": "no live unbreached swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it (per candidate)",
+    "bars_zero_frames": "none - every candidate returned both HTF frames with data"
+  },
+  "dispositions": {
+    "gate": "not dispatched: books_allowed=strict and lp_verify kept 0 strict candidates, so the gated list is empty and the loose names are never gated",
+    "executor": "not dispatched: nothing cleared the gate",
+    "reconcile": "not dispatched: no order was placed or amended this tick, no halt, no flatten flag, no unconfirmed readback, no persistence failure; the book is non-flat only from overnight carries, and each position's own pam-watch session owns its stop",
+    "report": "not dispatched, empty-gate tick; heartbeat row folded by the next report stage (N52)"
+  },
+  "heartbeat": "/data/out/cloud/state/runs/2026-11-24/0945B_heartbeat.csv",
+  "heartbeat_caveat": "scripts/tick_heartbeat.py writes fixed boilerplate that claims a flat book and no signals; both are templates, not this tick's evidence. The truth for this bar: 6 scan signals, all lp=loose, 0 gated, and the book holds TSLA/NVDA/CRWD carried overnight.",
+  "evidence_note": "raw broker and kline answers were persisted by the harness under /tmp/tool-outputs and consumed by scan_slice.py and lp_verify.py themselves; nothing was transcribed or re-rounded (rule 6). No immutable risk snapshot was produced this tick because no entry decision was reached - the collect/publish/refetch/check routine runs against a gated candidate, and there were none.",
+  "disagreements": []
+}

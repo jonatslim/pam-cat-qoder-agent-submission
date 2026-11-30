@@ -1,0 +1,56 @@
+{
+  "mode": "WATCH",
+  "symbol": "US.MRNA",
+  "session_id": "<QCA_SESSION_ID>",
+  "account": "5830214",
+  "market": 100,
+  "date_et": "2026-11-23",
+  "record": {
+    "direction": "short",
+    "qty": -61,
+    "entry_fill": "211.083",
+    "stop_trigger": "212.31",
+    "target_price": "209.37",
+    "target_order_id": null,
+    "source": "cloud/state/protection/US_MRNA.json (written_by_session exec-1345B-MRNA)"
+  },
+  "watch_cycles": {
+    "healthy_cadence": "quote+date every 45-60s outside 0.3% band, 15-25s inside it",
+    "risk_observations_persisted": ["w-mrna-c5","w-mrna-c15","w-mrna-c20","w-mrna-c25","w-mrna-c30","w-mrna-c35","w-mrna-exit","w-mrna-post"],
+    "last_clock": {"now_et": "2026-11-23T14:32:15-05:00", "entries_allowed": true, "flatten_due": false, "close_out_et": "1545", "hold_overnight": true, "blackout_status": "open"}
+  },
+  "stop_never_traded": {"max_price_seen": "212.30 (day high, quote high_price)", "trigger": "212.31", "closest_last": "212.105 at 14:06:17 ET, 0.096% under"},
+  "exit": {
+    "exit_reason": "target",
+    "mechanism": "watcher market close on price through the recorded target level; no target leg ever rested on the book",
+    "breach_quote": {"last_price": "209.305", "at_et": "2026-11-23T14:40:09-05:00", "target": "209.37"},
+    "race_check": "history (21 rows, has_more=false) read at 14:40:20 ET showed no MRNA close pending or filled; only row was filled entry 3309439 at 13:56:42 ET",
+    "pre_close_evidence": {"label": "w-mrna-exit", "captured_at": "2026-11-23T19:40:20Z", "final": "pass=True persisted=True slots=179 daily=False port=False flatten_req=False", "commit": "531c884"},
+    "sibling_target_leg": "none (target_order_id null, post-2026-11-20 11:30 record) - nothing to cancel",
+    "order": {"order_id": "3309499", "side": "BUY", "qty": "61", "order_type": "market(3)", "order_trade_time_type": 1, "submitted_et": "2026-11-23T14:41:22-05:00", "status": "4 filled", "avg_fill_price": "209.16", "fill_et": "2026-11-23T14:41:24-05:00"},
+    "residual_after": "MRNA qty 0 (position readback at 14:41:26 ET), no live orders",
+    "gross_pnl": 117.303,
+    "gross_math": "61 x (211.083 - 209.16) = 117.303, broker position today_turnover 117.303",
+    "friction_estimate": "unverified: one full spread on the 0.21 favourable difference between target 209.37 and fill 209.16 is a scenario, not measured fees; scripts/scan fee model not re-run here"
+  },
+  "post_exit": {
+    "snapshot": "cloud/state/runs/2026-11-23/w-mrna-post-snapshot.json",
+    "captured_at": "2026-11-23T19:41:25Z",
+    "rows": 22,
+    "final": "pass=True persisted=True slots=178 daily=False port=False flatten_req=False",
+    "broker_nav_total_asset": "99630.307",
+    "cash_balance": "95819.7422",
+    "commit": "70d93e1",
+    "protection_record": {"status": "closed", "closed_reason": "target", "closed_by_session": "<QCA_SESSION_ID>", "pushed_to": "cloud/state/protection/US_MRNA.json"}
+  },
+  "protection": {
+    "open_qty": -61,
+    "stop_trigger": "212.31",
+    "stop_mechanism": "watch_session",
+    "target_order_id": null,
+    "sibling_cancelled": null,
+    "handed_off_at_et": "2026-11-23T14:41:24-05:00",
+    "book_after": "MRNA qty 0 qty_avbl 0; remaining book belongs to other sessions (CRWD -9, TSLA +7); no live orders for MRNA",
+    "verified": true
+  }
+}

@@ -1,0 +1,126 @@
+{
+ "decision_log_row": "cloud/state/runs/2026-11-20/1126_watch-dell.csv",
+ "et_time_exit": "2026-11-20T11:29:30-05:00",
+ "et_time_started": "2026-11-20T11:17:00-05:00",
+ "exit": {
+  "exit_price": "283.945",
+  "exit_reason": "stop",
+  "gross_trade_pnl_estimate": "-70.31 (entry fill 288.128 -> 283.945 close, plus -4.99 round trip on the duplicate fill); fees not verified",
+  "mechanism": "monitor-fired MARKET close at trigger 284.41",
+  "monitor_session_id": "<QCA_SESSION_ID>",
+  "race": "the 11:25 reconcile fire closed the same position concurrently; this watcher's close became the duplicate and was corrected within 80 s"
+ },
+ "halt_checks": {
+  "clock": {
+   "close_out_et": "1545",
+   "flatten_due": false,
+   "hold_overnight": true
+  },
+  "post_exit_book": {
+   "close_order_slots": 194,
+   "evidence": "cloud/state/runs/2026-11-20/dell-w2-postexit-snapshot.json",
+   "nav": "99940.896",
+   "pass": false,
+   "rejects": [
+    "risk_observation_not_persisted"
+   ],
+   "risk_record_sha256": "1de391f5c55915f675c042e40aa0e135382fa435c99f560f073196178999a2c1",
+   "snapshot_sha256": "affa39b3e3fe7db72a8f3c472e746d386536b0c332d3508811202e63e5224b75"
+  },
+  "pre_exit_book": {
+   "close_order_slots": 197,
+   "daily_halted": false,
+   "evidence": "cloud/state/runs/2026-11-20/dell-w1-snapshot.json",
+   "flatten_required": false,
+   "nav": "99957.867",
+   "opening_nav": "100041.536",
+   "pass": false,
+   "portfolio_halted": false,
+   "rejects": [
+    "risk_observation_not_persisted"
+   ],
+   "risk_record_sha256": "2cd6b66e2e3afbb46a20958eca8712d97d284dfe314f097795605807e7fc3f0e",
+   "snapshot_sha256": "c67192c08d903e16507b2cebe98f1d6b52d08781e59361f9a412fddee5077d11"
+  }
+ },
+ "mode": "WATCH",
+ "orders": [
+  {
+   "note": "target SELL-limit 18@290.61 cancelled before the stop close",
+   "order_id": "3305338",
+   "status": "5 cancelled cum_qty 0"
+  },
+  {
+   "note": "CONCURRENT fire, not this session: PAM 1100 reconcile SELL-market 18 filled 283.945 at 11:25:59 ET - it closed the long",
+   "order_id": "3305413",
+   "status": "4 filled"
+  },
+  {
+   "note": "this session SELL-market 18 filled 283.56 at 11:26:45 ET - submitted on a residual read taken before 3305413 settled, so it was a duplicate and OPENED a short 18",
+   "order_id": "3305417",
+   "status": "4 filled"
+  },
+  {
+   "note": "this session BUY-market 18 filled 283.837 at 11:27:21 ET - flattened the unintended short; net cost of the double fill ~ -0.277 x 18 = -4.99 gross",
+   "order_id": "3305425",
+   "status": "4 filled"
+  }
+ ],
+ "protection": {
+  "book_after": "positions DELL qty 0, V qty 0; every history row terminal (status 4/5), has_more=false",
+  "handed_off_at_et": "2026-11-20T11:29:30-05:00",
+  "open_qty": 0,
+  "sibling_cancelled": "3305338",
+  "stop_mechanism": "watch_session",
+  "stop_trigger": "284.41",
+  "target_order_id": "3305338",
+  "verified": true
+ },
+ "protection_record": "cloud/state/protection/US_DELL.json",
+ "record": {
+  "direction": "long",
+  "entry_fill": "288.128",
+  "open_qty": 18,
+  "stop_trigger": "284.41",
+  "target_order_id": "3305338",
+  "target_price": "290.61",
+  "written_by_session": "pam3-exec-2026-11-20-1100"
+ },
+ "role": "pam-3-executor",
+ "session_id": "<QCA_SESSION_ID>",
+ "symbol": "US.DELL",
+ "watch_cycles": [
+  {
+   "action": "HOLD",
+   "bid": "n-a",
+   "last": "286.545",
+   "state": "open 18",
+   "t_et": "1117"
+  },
+  {
+   "action": "HOLD (buffer thin, tightened cadence)",
+   "last": "284.7469",
+   "pos_cur": "284.30",
+   "state": "open 18",
+   "t_et": "1119"
+  },
+  {
+   "action": "HOLD (bounce)",
+   "bid_nasdaq": "285.65",
+   "state": "open 18",
+   "t_et": "1120:30"
+  },
+  {
+   "action": "HOLD",
+   "last": "285.22",
+   "state": "open 18",
+   "t_et": "1121-1123"
+  },
+  {
+   "action": "BREACH: target 3305338 cancelled (status 5), quota-verified market close",
+   "state": "open 18",
+   "t_et": "1124:13",
+   "tape": "prints 284.41/284.39/284.35(x139)/284.33/284.30"
+  }
+ ]
+}

@@ -1,0 +1,169 @@
+{
+ "role": "pam-3-executor",
+ "mode": "entry",
+ "tick": "1200A",
+ "label": "1200A-XOM",
+ "session_id": "e1044248-1623-4430-bb18-c32139299c95",
+ "account": {
+  "acc_id": "5830214",
+  "market": 100,
+  "type": "paper sim_trade_*"
+ },
+ "now_et": "2026-11-23T12:07 ET (order create_time 17:05:20Z)",
+ "fast_path": {
+  "command": "scripts/exec_fast.py --handoff 1200A-handoff.json --plan 1200A-plan.json --symbol US.XOM --label 1200A-XOM --position-qty 0 --resting-orders 0 --ref-price 158.32 --max-qty 524",
+  "verdict": "PLACE",
+  "drift": 0.3325,
+  "collar_atr20": 0.3819,
+  "approved_valid_until": "2026-11-23T17:12:11.947535+00:00",
+  "pre_order_reads": {
+   "positions": "book flat apart from zero-qty rows (GOOGL/GOOG/V/NVDA qty 0); XOM qty 0",
+   "history_pages": "2 pages, has_more=false, no XOM row, 0 non-terminal orders",
+   "live_ask": 158.32,
+   "max_cash_buy_qty_round_lot": 524,
+   "cash_before": {
+    "total_asset": "99532.158",
+    "balance": "99532.158"
+   }
+  }
+ },
+ "gate_prescreen": {
+  "pass": true,
+  "symbol": "US.XOM",
+  "direction": "long",
+  "quantity": "62",
+  "order_type": 3,
+  "price": null,
+  "order_trade_time_type": 1,
+  "setup_class": "FS-reversal",
+  "entry": "157.9875",
+  "planned_entry": "157.9875",
+  "reference_price": "158.21",
+  "estimated_fill": "158.21",
+  "stop": "157.775",
+  "target": "158.505",
+  "book": "strict",
+  "lp_verified": true,
+  "lp_source": "H1",
+  "lp_level": 158.271002974,
+  "lp_distance_atr": 0.1715,
+  "captured_at": "2026-11-23T17:04:11.947535+00:00",
+  "valid_until": "2026-11-23T17:12:11.947535+00:00",
+  "snapshot_path": "cloud/state/runs/2026-11-23/xom-a1-snapshot.json",
+  "snapshot_sha256": "97bb357b0ed7303d5d9300c72d9fe99952b52d9f00e6a375011549e3c26440f5",
+  "authority_note": "advisory pre-screen; the order was authorised by the fast-path PLACE verdict on my own fresh reads"
+ },
+ "order": {
+  "order_id": "3309271",
+  "symbol": "US.XOM",
+  "side": "BUY",
+  "order_type": 3,
+  "qty": 62,
+  "price_sent": null,
+  "order_trade_time_type": 1,
+  "text": "PAM 1200A-XOM fast-XOM market entry long x62",
+  "create_time_utc": "2026-11-23T17:05:20Z",
+  "status": 4,
+  "status_text": "FILLED",
+  "cum_qty": 62,
+  "avg_fill_price": 158.27,
+  "unfilled_remainder": 0,
+  "entry_basis": {
+   "mode": "market",
+   "planned_entry": "157.9875",
+   "reference_price": "158.21",
+   "estimated_fill": "158.21"
+  },
+  "market_order_cost": {
+   "fill_minus_reference": 0.06,
+   "fill_minus_reference_pct": "0.038%",
+   "dollars": 3.72
+  },
+  "approval_to_order_seconds": "~15 (fast PLACE turn -> broker create_time 17:05:20Z; no shard/JSON open between)"
+ },
+ "recheck": {
+  "verdict": "recheck_disagreement",
+  "action_taken": "none - flag only; no cancel, no reduce, no close, no retry",
+  "captured_at": "2026-11-23T17:06:02.362514+00:00",
+  "valid_until": "2026-11-23T17:14:02.362514+00:00",
+  "pass": false,
+  "rule_ref": "R6 + R1",
+  "reject_reasons": [
+   "symbol_already_open_or_pending_reconcile_first",
+   "fee_aware_sizing_or_book_limit"
+  ],
+  "why": "the independent recheck re-ran on evidence taken AFTER the fill, so the book already holds the 62-share long it is being asked to approve (compliance open_positions=1, open_symbols=[US.XOM], pending_orders=0); the degraded sizing (size 0, flags degraded_bullet) is the same already-open condition. Neither reason contradicts the fast-path authority, which was evaluated on a flat book at 17:05:0xZ with drift 0.3325 inside the 0.3819 collar.",
+  "close_order_slots": 191,
+  "executed_orders_lookback": 9,
+  "snapshot_path": "cloud/state/runs/2026-11-23/xom-a2-snapshot.json",
+  "snapshot_sha256": "090a1659f87c2f280b62cae6b3fa96e7deb43defc7a7ac99ce2e8c8f8c95804d",
+  "observation_persisted": true,
+  "risk_observation_sha256": "83de988c096ba0bd1c9fa204542b4c85c16df5ca571d1dab2a12111ee2130f7c",
+  "published_and_refetched": true,
+  "transport_pushed": "8a387f7d0c179f4ab82b893114cc1f173cdb131a",
+  "blackout": {
+   "status": "open",
+   "entries_blocked": false,
+   "events": [],
+   "min_stars": 3,
+   "window_minutes": 15,
+   "checked_at_et": "2026-11-23T12:06:38.068842-05:00"
+  },
+  "clock": {
+   "entries_allowed": true,
+   "flatten_due": false,
+   "hold_overnight": true,
+   "close_out_et": "1545",
+   "reason": "entry_window"
+  },
+  "drawdown": {
+   "daily_halted": false,
+   "flatten_required": false,
+   "daily_net_pnl": "45.646",
+   "opening_nav": "99486.762",
+   "nav": "99532.408"
+  },
+  "exec_guard": {
+   "file": "/data/out/2026-11-23/exec-1200A-XOM.guard.json",
+   "started_at": "2026-11-23T17:06:02.362116+00:00",
+   "budget_seconds": 240.0,
+   "exit": 0
+  }
+ },
+ "protection": {
+  "open_qty": 62,
+  "direction": "long",
+  "entry_fill": 158.27,
+  "stop_trigger": 157.775,
+  "target_price": 158.505,
+  "target_order_id": null,
+  "sibling_cancelled": null,
+  "stop_mechanism": "watch_session",
+  "canonical_record": "cloud/state/protection/US_XOM.json",
+  "canonical_pushed": "469f1181fff1ba8603a31a22fbc7fd2f6f3cde24",
+  "watch_start": "WATCH STARTED <QCA_SESSION_ID> first message HTTP 200",
+  "handed_off_at_et": "2026-11-23T12:05:5x ET",
+  "book_after": {
+   "positions": "XOM qty 62 qty_avbl 62 cost 158.27 mv 9813.36; GOOGL/GOOG/V/NVDA qty 0",
+   "history": "3309271 status 4 cum 62 avg 158.27; no non-terminal XOM row; has_more=false",
+   "cash": {
+    "balance": "89718.428",
+    "mv": "9813.98",
+    "total_asset": "99532.408",
+    "max_power_long": "189250.836"
+   }
+  },
+  "verified": true
+ },
+ "friction_estimate": {
+  "estimated_fees": 0.0,
+  "estimate_only": true,
+  "friction_order_reserve": 3,
+  "note": "checker estimate, not verified realised charges; kept out of risk_realized"
+ },
+ "readback_proofs": {
+  "stop_side_not_filed": true,
+  "no_target_order_placed": true,
+  "orders_placed": 1
+ }
+}

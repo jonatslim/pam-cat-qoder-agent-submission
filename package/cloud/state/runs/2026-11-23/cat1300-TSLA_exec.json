@@ -1,0 +1,102 @@
+{
+  "ts": "2026-11-23T18:22:40+00:00",
+  "role": "cat-3-executor",
+  "mode": "entry",
+  "lane": "CAT-catalyst",
+  "tick_label": "cat1300",
+  "symbol": "US.TSLA",
+  "session_id": "cat-3-executor-cat1300-TSLA",
+  "fast_path": {
+    "verdict": "PLACE",
+    "drift": 0.55,
+    "collar_atr20": 11.0392,
+    "approved_valid_until": "2026-11-23T18:19:24.658534+00:00",
+    "position_qty_before": 0,
+    "resting_orders_before": 0,
+    "ref_price_ask": 388.64,
+    "max_cash_buy_qty_round_lot": 181,
+    "order_args": {
+      "acc_id": "5830214",
+      "market": 100,
+      "symbol": "US.TSLA",
+      "order_side": 1,
+      "order_type": 3,
+      "order_trade_time_type": 1,
+      "qty": "7"
+    }
+  },
+  "gate_prescreen": {
+    "verdict": "PASS",
+    "tickers": ["US.TSLA", "US.CRWD"],
+    "valid_until": "2026-11-23T18:19:24.658534+00:00",
+    "snapshot_sha256": "29a6e08b7fba5f06165fbaba56112283264ebd2fddc7e3f8c32bd2d630c80bff",
+    "note": "advisory only; authority for a placed order is the fast-path check plus this executor's own entry evidence"
+  },
+  "executor_entry": {
+    "status": "recheck_budget_exhausted",
+    "reason_code": "recheck_budget_exhausted",
+    "rule_ref": "approval_lapsed_at_executor",
+    "detail": "F4 independent recheck ran gate_batch --phase plan (captured_at 2026-11-23T18:18:24.259606+00:00, plan_sha256 480754d5f7831739a138e92c7d6532954fd63f52cf1d171d83b4e01a49f3c7c5) and --phase decide --attempt 2, which returned EXEC_BUDGET_EXHAUSTED elapsed_seconds 242 budget_seconds 240 exit 4. Round 1 decide (attempt 1) had returned evidence_unavailable: no quote row for US.CRWD, because CRWD became an open position mid-recheck and my first --held list (LOW only) no longer covered the book. The 240 s executor budget was consumed by re-collecting a complete raw batch, not by a compliance refusal.",
+    "effect": "flag only; per FAST PATH F4 the recheck never cancels, reduces or closes the position and never retries the entry",
+    "blackout_block": "not observed in either decide output (round 1 carried only evidence_unavailable, round 2 carried only the budget abort), so this tick's compliance blackout answer is unrecorded; the mounted /data/workspace/event_blackout.csv shows no star>=3 window covering 18:14 ET (dispatch 13:14 ET)"
+  },
+  "order": {
+    "order_id": "3309393",
+    "ret_code": 0,
+    "ret_msg": "success",
+    "placed_at": "2026-11-23T18:14:58+00:00",
+    "create_time_us": "1795457698000000",
+    "approval_to_order_seconds": "not separately timed; the fast PLACE and the submission were consecutive turns, and the broker create_time 1795457698 s is 266 s before the gate valid_until 1795457964 s",
+    "price_sent": null,
+    "entry_basis": {
+      "mode": "market",
+      "planned_entry": "388.09",
+      "reference_price": "388.13",
+      "estimated_fill": "388.13"
+    }
+  },
+  "fill": {
+    "cum_qty": "7",
+    "avg_fill_price": "388.46",
+    "status": 4,
+    "slippage_vs_reference_price": 0.33,
+    "unfilled_remainder": "0",
+    "readback": "sim_trade_history_order_list order 3309393 status 4 cum_qty 7 avg_fill_price 388.46; sim_trade_position_list TSLA qty 7 cost 388.46"
+  },
+  "protection": {
+    "open_qty": 7,
+    "stop_trigger": "354.97",
+    "stop_mechanism": "watch_session",
+    "target_order_id": null,
+    "target_price": "454.33",
+    "sibling_cancelled": null,
+    "handed_off_at_et": "2026-11-23T13:18:00-05:00",
+    "book_after": "sim_trade_position_list: TSLA qty 7 (cost 388.46), CRWD qty -9, all other symbols qty 0",
+    "verified": true,
+    "canonical_record": "cloud/state/protection/US_TSLA.json (protection.py put -> PUT /data/out/cloud/state/protection/US_TSLA.json, direction long, entry fill 388.46, trigger 354.97, target 454.33, session cat-3-executor-cat1300-TSLA)"
+  },
+  "watch_start": "WATCH STARTED <QCA_SESSION_ID> first message HTTP 200",
+  "recheck": "recheck_budget_exhausted (exit 4, elapsed 242 s of 240 s); no verdict obtained on the independent entry chain",
+  "post_entry_book_snapshot_note": "post-entry NAV/book captured inside the recheck batch (cash total_asset 99523.677, balance 95697.546) but the batch was never published via --mode book --record-risk because the decide budget closed first",
+  "evidence_paths": {
+    "plan": "/data/out/cloud/state/runs/2026-11-23/exec-cat1300-TSLA-plan.json",
+    "guard": "/data/out/2026-11-23/exec-cat1300-TSLA.guard.json",
+    "raw_payload_dir": "/tmp/exec/cat1300-TSLA/",
+    "payload_files": [
+      "01_sim_trade_cash_info.json",
+      "02_sim_trade_position_list.json",
+      "03_sim_trade_history_order_list.json",
+      "04_quote_market_snapshot.json",
+      "05_quote_order_book.json",
+      "06_sim_trade_max_buy_sell_TSLA.json"
+    ]
+  },
+  "book": "strict",
+  "setup_class": "CAT-catalyst",
+  "risk_params": "/tmp/cat/cat_params.csv (CAT risk $250 per trade)",
+  "friction_estimate": {
+    "gross_stop_risk": "7 x |388.09-354.97| = 231.84",
+    "estimated_fees": "0.99*3 + min(7*0.000166, 8.30) ~= 2.98 (script estimate, not verified broker fees)",
+    "note": "estimate only; risk_realized stays gross"
+  }
+}

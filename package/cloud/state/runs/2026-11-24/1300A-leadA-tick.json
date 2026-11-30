@@ -1,0 +1,467 @@
+{
+ "kind": "lead_tick_shard",
+ "role": "pam-2-lead",
+ "half": "A",
+ "leads": null,
+ "label": "1300A",
+ "tf": "M15",
+ "et_session_date": "2026-11-24",
+ "signal_bar": "2026-11-24 13:00:00 ET",
+ "signal_bar_time_key_ms": 1795543200000,
+ "produced_at_utc": "2026-11-24T18:08:40Z",
+ "tick_label_source": "scripts/wait_bar_close.py --half A printed LABEL 1300A at the D3 wait; label used verbatim in every filename",
+ "transport": {
+  "tick_start_fetch": "FETCHED f8199a81e468630199b5df94252e7abc74d506b6 remote=f8199a81 mode=ff kept=0 files=closed_dates.csv event_blackout.csv fileprobe.csv pam_params.csv (13:00 ET fetch; this line is from the fetch turn, not from /tmp/ticknotes_1300A.txt, which starts at 18:05:32)",
+  "pam_state_sha256": "161b56be5fee6fdf359d88fba99675380f970a43a26fc31a21893f93b4437c05",
+  "risk_publish": "PUSHED 37356b96776dc0fd3dc0da9321958bebda1f2ead 37356b9 run 2026-11-24 1300A-book (pam-unknown): risk observation ...d7b2c408d2da3934ac4fdf991401236d059cfbcdf9.json | 11 + .../state/runs/2026-11-24/1300A-book-snapshot.json | 327 +",
+  "post_publish_refetch": "FETCHED 37356b96776dc0fd3dc0da9321958bebda1f2ead remote=37356b96776dc0fd3dc0da9321958bebda1f2ead mode=tip kept=0",
+  "journal_on_remote_after_refetch": "cloud/state/risk/risk-f26fe4c4d68047ee1b84fbd7b2c408d2da3934ac4fdf991401236d059cfbcdf9.json 324 bytes and cloud/state/runs/2026-11-24/1300A-book-snapshot.json 8630 bytes both listed in the clone after the refetch"
+ },
+ "params_read_from": "/data/clone/cloud/state/inputs/pam_params.csv",
+ "params_load_bearing": {
+  "books_allowed": "strict",
+  "scan_slice_size": 120,
+  "scan_kline_num": 370,
+  "gate_max_candidates": 5,
+  "lp_pool_size": 12,
+  "entry_order_type": "market",
+  "pipeline_slots": 5,
+  "slot_pct_nav": 25,
+  "compliance_max_age_seconds": 480,
+  "hold_overnight": 1,
+  "cash_floor": 5000,
+  "risk_per_bullet": 100,
+  "per_ticker_notional_cap": 35000,
+  "entry_window": "0930-1530 ET",
+  "close_out_et": 1545
+ },
+ "compliance_clock": {
+  "cmd": "/usr/bin/python3 /data/clone/scripts/compliance.py --mode clock",
+  "exit": 0,
+  "output": {
+   "blackout": {
+    "checked_at_et": "2026-11-24T13:05:16.505254-05:00",
+    "entries_blocked": false,
+    "error": null,
+    "events": [],
+    "min_stars": 3,
+    "status": "open",
+    "window_minutes": 15
+   },
+   "close_out_et": "1545",
+   "entries_allowed": true,
+   "entries_stop_et": "1600",
+   "flatten_due": false,
+   "hold_overnight": true,
+   "now_et": "2026-11-24T13:05:16.505254-05:00",
+   "reason": "entry_window",
+   "session_date_et": "2026-11-24"
+  },
+  "stderr": ""
+ },
+ "slice": {
+  "file": "cloud/state/runs/2026-11-24/scan_slice_2026-11-24.csv",
+  "frozen_size": 120,
+  "half_A_block_names": 60,
+  "first_names": [
+   "US.NVDA",
+   "US.MU",
+   "US.AMD",
+   "US.AAPL",
+   "US.TSLA",
+   "US.MSFT",
+   "US.AMZN",
+   "US.AVGO",
+   "US.GOOGL",
+   "US.META"
+  ],
+  "block_source": "scripts/scan_slice.py --half A --print-names (one command; the block was not worked out by hand)"
+ },
+ "data_calls": {
+  "m15_kline_tool": "quote_cur_kline",
+  "per_symbol_calls": 60,
+  "ktype": 7,
+  "num": 370,
+  "autype": 1,
+  "answer_files_harvested": 60,
+  "payloads_ingested": 60,
+  "names_missing_bars": [],
+  "names_scanned": 60,
+  "htf_frames": "quote_cur_kline daily (ktype 2, num 250, autype 1) and H1 (ktype 9, num 370, autype 1) for the 2 candidate names only, no start/end",
+  "htf_codes_with_series": [
+   "US.CVX",
+   "US.STX"
+  ],
+  "snapshot_answer_files_harvested": 0,
+  "throttle_note": "ret_code -11 shared-login rate-limit answers were returned on part of the first M15 pass and were repaired in rounds of 10 names with ~45 s sleeps between rounds; the exact -11 name count for this tick is NOT recorded in /tmp/ticknotes_1300A.txt (that log starts at the lp_verify turn), so it is stated qualitatively and not as a number here. Final state is authoritative from the scan shard: 60 calls, 60 payloads ingested, 0 names missing bars, no MISSING BARS line, so no pam-scan fallback was needed."
+ },
+ "scan": {
+  "shard": "/data/out/cloud/state/runs/2026-11-24/1300A-scan.json",
+  "coverage": "screened 60 / not screened 418 of 478 orderable names",
+  "candidate_count": 2,
+  "rejects": 58,
+  "reject_breakdown_counts": {
+   "current_bar_is_not_an_EXE_sign": 23,
+   "no_setup_pattern_completed": 35
+  },
+  "gross_notional_usd": 49932.23,
+  "gross_risk_realized_usd": 116.62,
+  "sizing_status": "PRELIMINARY - fee+spread estimate only, NOT approval; the gate pulls the live book and reruns compliance.py --mode entry for the exact qty",
+  "sizing_all_pass": true,
+  "universe": {
+   "csv": "cloud/universe/sp500_moomoo.csv",
+   "excluded": [
+    {
+     "file": "cloud/universe/untradeable_2026-11-19.csv",
+     "rows": 25
+    }
+   ],
+   "orderable_names": 478,
+   "rows": 503
+  }
+ },
+ "candidates": {
+  "symbol": "US.STX",
+  "direction": "short",
+  "book": "loose",
+  "setup_classes": null,
+  "exe_sign": "bearish",
+  "flow": "down",
+  "entry": 489.255,
+  "entry_zone": [
+   487.51,
+   489.255
+  ],
+  "level": 489.3099,
+  "atr20": 7.2246,
+  "notional": 24951.75,
+  "flags": [
+   "preliminary_sizing",
+   "degraded_bullet"
+  ],
+  "legs": {
+   "entry": {
+    "estimated_fill": "489.25",
+    "order_side": 2,
+    "order_type": 3,
+    "price": null,
+    "quantity": "51",
+    "reference_price": "489.25",
+    "resting": false,
+    "side": "sell"
+   },
+   "est": {
+    "entry_order_type": "market",
+    "fill_basis": "market_reference",
+    "planned_entry": "489.25"
+   },
+   "flags": [],
+   "risk_at_placed": 89.25,
+   "stop": {
+    "on_breach": {
+     "order_side": 1,
+     "order_type": 3,
+     "price": null,
+     "quantity": "fresh_residual_open_qty_from_position_list",
+     "side": "buy"
+    },
+    "order_side": 1,
+    "order_type": null,
+    "place": "never",
+    "price": null,
+    "resting": false,
+    "side": "buy",
+    "trigger": "491.00",
+    "why": "no stop order exists on order_type {1,3}; a close-side limit at the market fills immediately and is a flatten, not a stop"
+   },
+   "target": {
+    "order_side": 1,
+    "order_type": 1,
+    "price": "486.03",
+    "resting": true,
+    "side": "buy"
+   },
+   "tick": "0.01"
+  },
+  "rationale": "FS-continuation short on signal bar 1795543200000 (13:00 ET), close 488.5125, scan.py stop_mode=bar target_rr=2.0; atr20_exp=7.2246, flow=down, sma50=499.8053, close_position_in_range=0.286; level=489.3099 expansion_in_atr=None pivot_offset=None group_bars=4; sizing.py on NAV 99935, spread=None (unknown: preliminary, size is an upper bound); flags=preliminary_sizing,degraded_bullet; PRELIMINARY si"
+ },
+ "candidates_all": [
+  {
+   "symbol": "US.STX",
+   "direction": "short",
+   "book": "loose",
+   "setup_classes": null,
+   "exe_sign": "bearish",
+   "flow": "down",
+   "entry": 489.255,
+   "entry_zone": [
+    487.51,
+    489.255
+   ],
+   "level": 489.3099,
+   "atr20": 7.2246,
+   "notional": 24951.75,
+   "flags": [
+    "preliminary_sizing",
+    "degraded_bullet"
+   ],
+   "legs": {
+    "entry": {
+     "estimated_fill": "489.25",
+     "order_side": 2,
+     "order_type": 3,
+     "price": null,
+     "quantity": "51",
+     "reference_price": "489.25",
+     "resting": false,
+     "side": "sell"
+    },
+    "est": {
+     "entry_order_type": "market",
+     "fill_basis": "market_reference",
+     "planned_entry": "489.25"
+    },
+    "flags": [],
+    "risk_at_placed": 89.25,
+    "stop": {
+     "on_breach": {
+      "order_side": 1,
+      "order_type": 3,
+      "price": null,
+      "quantity": "fresh_residual_open_qty_from_position_list",
+      "side": "buy"
+     },
+     "order_side": 1,
+     "order_type": null,
+     "place": "never",
+     "price": null,
+     "resting": false,
+     "side": "buy",
+     "trigger": "491.00",
+     "why": "no stop order exists on order_type {1,3}; a close-side limit at the market fills immediately and is a flatten, not a stop"
+    },
+    "target": {
+     "order_side": 1,
+     "order_type": 1,
+     "price": "486.03",
+     "resting": true,
+     "side": "buy"
+    },
+    "tick": "0.01"
+   },
+   "rationale": "FS-continuation short on signal bar 1795543200000 (13:00 ET), close 488.5125, scan.py stop_mode=bar target_rr=2.0; atr20_exp=7.2246, flow=down, sma50=499.8053, close_position_in_range=0.286; level=489.3099 expansion_in_atr=None pivot_offset=None group_bars=4; sizing.py on NAV 99935, spread=None (unknown: preliminary, size is an upper bound); flags=preliminary_sizing,degraded_bullet; PRELIMINARY si"
+  },
+  {
+   "symbol": "US.CVX",
+   "direction": "short",
+   "book": "loose",
+   "setup_classes": null,
+   "exe_sign": "bearish",
+   "flow": "up",
+   "entry": 209.925,
+   "entry_zone": [
+    209.7,
+    209.925
+   ],
+   "level": 210.17,
+   "atr20": 0.7136,
+   "notional": 24980.48,
+   "flags": [
+    "preliminary_sizing",
+    "degraded_bullet"
+   ],
+   "legs": {
+    "entry": {
+     "estimated_fill": "209.92",
+     "order_side": 2,
+     "order_type": 3,
+     "price": null,
+     "quantity": "119",
+     "reference_price": "209.92",
+     "resting": false,
+     "side": "sell"
+    },
+    "est": {
+     "entry_order_type": "market",
+     "fill_basis": "market_reference",
+     "planned_entry": "209.92"
+    },
+    "flags": [],
+    "risk_at_placed": 27.37,
+    "stop": {
+     "on_breach": {
+      "order_side": 1,
+      "order_type": 3,
+      "price": null,
+      "quantity": "fresh_residual_open_qty_from_position_list",
+      "side": "buy"
+     },
+     "order_side": 1,
+     "order_type": null,
+     "place": "never",
+     "price": null,
+     "resting": false,
+     "side": "buy",
+     "trigger": "210.15",
+     "why": "no stop order exists on order_type {1,3}; a close-side limit at the market fills immediately and is a flatten, not a stop"
+    },
+    "target": {
+     "order_side": 1,
+     "order_type": 1,
+     "price": "209.40",
+     "resting": true,
+     "side": "buy"
+    },
+    "tick": "0.01"
+   },
+   "rationale": "FS-reversal short on signal bar 1795543200000 (13:00 ET), close 209.775, scan.py stop_mode=bar target_rr=2.0; atr20_exp=0.7136, flow=up, sma50=208.1367, close_position_in_range=0.1512; level=210.17 expansion_in_atr=None pivot_offset=None group_bars=5; sizing.py on NAV 99935, spread=None (unknown: preliminary, size is an upper bound); flags=preliminary_sizing,degraded_bullet; PRELIMINARY sizing onl"
+  }
+ ],
+ "lp_verify": {
+  "shard": "/data/out/cloud/state/runs/2026-11-24/1300A-candidates-lp.json",
+  "generated_at": "2026-11-24T18:05:32.482493+00:00",
+  "candidates_in": 2,
+  "strict": 0,
+  "loose": 0,
+  "strict_only": true,
+  "verdicts": {
+   "CVX": "loose",
+   "STX": "loose"
+  },
+  "deferred_not_gated": [
+   {
+    "book": "loose",
+    "symbol": "US.STX",
+    "why": "loose"
+   },
+   {
+    "book": "loose",
+    "symbol": "US.CVX",
+    "why": "loose"
+   }
+  ],
+  "codes_with_series": [
+   "US.CVX",
+   "US.STX"
+  ],
+  "notes": [
+   "mcp_87d7689a4303d226025dc13f.txt holds no kline rows",
+   "mcp_deefa7228bf8bccede0a333b.txt holds no kline rows"
+  ],
+  "rule": "3-bar pivots, unbreached including the forming bar, signal range intersects or close within 1 x ATR20(M15); daily and H1 both tested, ties go to the higher frame",
+  "bars_zero_rerun_needed": false,
+  "reading": "both candidates tested against daily and H1 series and both came back loose: no live unbreached high swing on either frame intersects the signal bar or sits within 1 x ATR20 of it. books_allowed=strict, so neither is gated and neither may be traded; the loose names stay in deferred_not_gated and were NOT sent to the gate."
+ },
+ "gate": {
+  "dispatched": false,
+  "reason": "lp_verify returned 0 strict candidates, so there is nothing to gate. gate_batch.py plan/decide were never called this tick; no approved_order exists for any name.",
+  "held_book_for_next_stage": "US.TSLA, US.NVDA, US.CRWD (3 open, 0 resting) - recorded so the next tick can pass --held"
+ },
+ "executor": {
+  "dispatched": false,
+  "reason": "no gate hand-off: dispatch_ready cannot exist with 0 strict candidates"
+ },
+ "relay": {
+  "cmd": "python3 /data/workspace/pam_relay.py tick --half B --chain AB --tick-file /data/workspace/tick_prompt.txt",
+  "output_verbatim": "RELAY SENT <QCA_SESSION_ID> HTTP 200 age_m=14",
+  "exit": 0,
+  "timing": "fired in the SAME Bash call immediately after lp_verify returned, 18:05:32Z, once, not retried"
+ },
+ "book_evidence": {
+  "snapshot": "/data/out/cloud/state/runs/2026-11-24/1300A-book-snapshot.json",
+  "snapshot_sha256": "b350a750a43754a1a58101d6ef18150d438c36e4387691d9241e0d765b1f330b",
+  "captured_at": "2026-11-24T18:07:00.401631+00:00",
+  "history_start": "2026-11-23T18:07:00.401631+00:00",
+  "first_leg": "exit 2, pass=false, reject risk_observation_not_persisted, risk_record_path returned -> published with the exact snapshot path -> refetched -> SAME snapshot rerun",
+  "rerun_exit": 0,
+  "pass": true,
+  "reject_reasons": [],
+  "valid_until": "2026-11-24T18:15:00.401631+00:00",
+  "risk_record_path": "/data/out/cloud/state/risk/risk-f26fe4c4d68047ee1b84fbd7b2c408d2da3934ac4fdf991401236d059cfbcdf9.json",
+  "nav": "99468.654",
+  "open_positions": 3,
+  "open_symbols": [
+   "US.CRWD",
+   "US.NVDA",
+   "US.TSLA"
+  ],
+  "pending_orders": 0,
+  "close_order_slots": 200,
+  "quota_day": "2026-11-24",
+  "executed_orders_lookback": 0,
+  "daily_net_pnl": "-94.200",
+  "drawdown": {
+   "daily_halted": false,
+   "daily_loss_fraction": "0.0009461359956595860540518454804",
+   "daily_loss_limit": "0.02",
+   "daily_net_pnl": "-94.200",
+   "daily_trip": null,
+   "entry_allowed": true,
+   "flatten_required": false,
+   "observation_persisted": true,
+   "observation_sha256": "f26fe4c4d68047ee1b84fbd7b2c408d2da3934ac4fdf991401236d059cfbcdf9",
+   "opening_nav": "99562.854",
+   "peak_basis": "maximum observed broker NAV; unobserved historical intraday peaks are unknown",
+   "portfolio_drawdown_fraction": "0.005867211845657731730271604111",
+   "portfolio_drawdown_limit": "0.05",
+   "portfolio_halted": false,
+   "portfolio_peak_nav": "100055.702",
+   "portfolio_trip": null,
+   "reject_reasons": [],
+   "reset_policy": "daily: next valid session with verified opening NAV; portfolio: no automatic reset",
+   "session_date_et": "2026-11-24"
+  },
+  "account_net_change_since_start": "-531.346",
+  "account_return_since_start_pct": "-0.53134600",
+  "blackout": {
+   "checked_at_et": "2026-11-24T13:08:28.091719-05:00",
+   "entries_blocked": false,
+   "error": null,
+   "events": [],
+   "min_stars": 3,
+   "status": "open",
+   "window_minutes": 15
+  },
+  "clock": {
+   "close_out_et": "1545",
+   "entries_allowed": true,
+   "entries_stop_et": "1600",
+   "flatten_due": false,
+   "hold_overnight": true,
+   "now_et": "2026-11-24T13:08:28.091719-05:00",
+   "reason": "entry_window",
+   "session_date_et": "2026-11-24"
+  },
+  "liquidity_alert": false,
+  "broker_remaining_liquidity": null,
+  "flatness": "NOT flat: 3 open positions (TSLA long 7 @388.46 cur 384.83; NVDA long 11 @164.715 cur 153.213; CRWD short 9 @205.54 cur 214.61) and 0 resting orders - every one of the 11 history rows in the window is terminal (status 4 or 5). This read, not a monitor shard, is the flatness evidence.",
+  "hold_overnight_note": "positions carried because hold_overnight=1; no exit was due at 13:00 ET and no stop or target was hit or managed this tick"
+ },
+ "halt_state": {
+  "daily_halt_latched": false,
+  "portfolio_halt": false,
+  "flatten_required": false,
+  "basis": "the book rerun above: pass=true, reject_reasons empty, daily_halt_latched false in the persisted observation, drawdown object below verbatim"
+ },
+ "heartbeat": {
+  "shard": "/data/out/cloud/state/runs/2026-11-24/1300A_heartbeat.csv",
+  "ts": "2026-11-24T18:08:01Z",
+  "caveat": "tick_heartbeat.py writes fixed boilerplate - \"scan signals 0 of 60 names\" and \"flat book\" - regardless of the tick. Truth for this tick: scan produced 2 candidates (US.STX, US.CVX), both loose and therefore not gatable under books_allowed=strict, so no candidate reached the gate and nothing was placed; the book is NOT flat (3 positions). The row was left as the script wrote it; this note is the correction, and the next report stage folds it with pam_ledger.py --fold."
+ },
+ "reconcile": {
+  "dispatched": false,
+  "reason": "no order was sent or amended this tick and no stage reported a halt, flatten flag, unconfirmed readback or persistence failure; the watch sessions own the stops for the 3 carried positions"
+ },
+ "report": {
+  "dispatched": false,
+  "reason": "no halt, flatten flag, unconfirmed readback or persistence failure; the scan, lp, book-snapshot, risk observation, heartbeat and this shard are the evidence, and the EOD report folds every shard of the session with pam_ledger.py --fold (N52)"
+ },
+ "files_this_tick": [
+  "/data/out/cloud/state/runs/2026-11-24/1300A-scan.json",
+  "/data/out/cloud/state/runs/2026-11-24/1300A-candidates.json",
+  "/data/out/cloud/state/runs/2026-11-24/1300A-candidates-lp.json",
+  "/data/out/cloud/state/runs/2026-11-24/1300A-book-snapshot.json",
+  "/data/out/cloud/state/runs/2026-11-24/1300A_heartbeat.csv",
+  "/data/out/cloud/state/runs/2026-11-24/1300A-leadA-tick.json"
+ ]
+}

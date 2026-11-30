@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "produced_by": "pam-2-lead",
+  "role": "lead-tick",
+  "day": "2026-11-23",
+  "label": "1215A",
+  "half": "A",
+  "tick_et": "2026-11-23 12:15 ET (bar 1795454100000, evaluated ~12:16-12:20 ET)",
+  "fetched": "pam_state.sh --fetch-only OK before tick; re-used session",
+  "clock": "compliance.py --mode clock exit=0 entries_allowed=true blackout=false window OPEN to 1600 ET",
+  "slice": "scan_slice_2026-11-23.csv re-frozen at 120 names; half A block = 60 names via scan_slice.py --half A --print-names",
+  "scan": {
+    "names_scanned": 60,
+    "missing": 0,
+    "signals": 9,
+    "rejected_names": 51,
+    "rate_limit_note": "quote_cur_kline ret_code -11 on 32 names (GS->UBER) in first turn; retried after printed 32s window, then UBER again after 46s window; all 60 covered, no data loss",
+    "shard": "cloud/state/runs/2026-11-23/1215A-scan.json",
+    "candidates": 9
+  },
+  "lp_verify": {
+    "strict": 1,
+    "loose": 8,
+    "strict_names": [
+      "US.V short lp 408.735 dist 0.703 ATR (H1)"
+    ],
+    "loose_names": [
+      "MSFT",
+      "AMZN",
+      "INTC",
+      "MRVL",
+      "AMAT",
+      "ADI",
+      "COHR",
+      "CAT"
+    ],
+    "note": "all 8 loose longs deferred, not gated (strict-only books_allowed); no bars=0, first run",
+    "file": "cloud/state/runs/2026-11-23/1215A-candidates-lp.json"
+  },
+  "book_read": "XOM long 62 @158.27 (my 1200A fill, watcher owns exits); all history rows terminal incl. 3309271 status 4; NAV 99508.228 at gate read; half-A slots 5, 1 spent (XOM)",
+  "gate": {
+    "plan": "cloud/state/runs/2026-11-23/1215A-plan.json captured_at 2026-11-23T17:19:34.007351+00:00 plan_sha256 26031a33b08e091f24cf9c872e45158facca63486fd88a771813fe242f5ae9f2 --held US.XOM",
+    "calls": "6 broker calls one turn (cash, positions, history 1 page has_more=false, snapshot V+XOM, order_book V, max_buy_sell V order_type 3); all answers saved verbatim /tmp/gate/01..06 (06 named _V)",
+    "decide": "PASS dispatch_ready=true: US.V short x24 MARKET at 410.13 (planned 410.22), stop 410.7, target 409.28, order_trade_time_type 1, valid_until 2026-11-23T17:27:34.007351+00:00; summary {candidates:1, compliance_pass:1, dispatchable:1, displaced:0, evidence_not_persisted:0, expired_at_check:0, orders_placed_by_gate:0}. TWO decide rounds: attempt-1 payload had a stray null key (transcription, see 1215A-evidence-disclosure.json), corrected re-save + re-decide inside the 480 s window, identical PASS; hand-off regenerated on clean v-a5 evidence (payload sha bd1663a087f2801e05cefe92587e28ba2fb9504e74871f9f458e177a9ecb7959)",
+    "gate_csv": "cloud/state/runs/2026-11-23/1215A-gate.csv",
+    "handoff": "cloud/state/runs/2026-11-23/1215A-handoff.json snapshot v-a5-snapshot.json sha bd1663a087f2801e05cefe92587e28ba2fb9504e74871f9f458e177a9ecb7959 (v-a4/8d2821c3 attempt-1 record disclosed, immutable)"
+  },
+  "executor": "DONE verified:true. Order 3309316 US.V SELL 24 MARKET tts1, status 4, fill 410.11 (ref 410.13, planned 410.22; drift 0.04 ATR-units vs collar 0.5 ATR/0.8925 -> no breach). Fast pre-order check 17:20Z: qty 0, 0 resting, bid 410.18/ask 410.26, max_sell_short 384 -> PLACE, approval->order ~25 s. Lead v-a5 correction arrived post-fill, approved order unchanged, no second leg. Protection cloud/state/protection/US_V.json sha 709b9aeca43f3b3b7d96b0f9b84b5321df77f2bddea756135f917580e84290a8 (short 24 @410.11, stop 410.7, target 409.28, no target leg); watcher <QCA_SESSION_ID> running. F4 independent recheck no_entry R6+R1 -> recheck_disagreement flag-only (known post-fill shape). Post-entry NAV 99510.148, readback V -24 / XOM +62, 0 pending. Executor pushed 84796d4c, 9ac9999e (obs 35384ac6 + v-a6), b3d3566 = tip; shards 1215A-V_exec.json + 1215A-V_exec.csv (size 24, notional 9842.64, RR 1.96).",
+  "reconcile": "not dispatched, executor verified, watcher owns stops (<QCA_SESSION_ID>)",
+  "report": "not dispatched, per Florence 2026-11-20; EOD pam_ledger --fold folds this tick's shards",
+  "push": {
+    "lead_shards": "PUSHED 93f04c05080dadfdc78d098307cb0ccfddf41c24",
+    "final_refetch": "FETCHED b3d3566 = remote tip (executor shards + this tick shard on top)"
+  }
+}

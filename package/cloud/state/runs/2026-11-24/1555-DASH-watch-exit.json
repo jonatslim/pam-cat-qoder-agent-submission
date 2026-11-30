@@ -1,0 +1,75 @@
+{
+  "action": "exit",
+  "mode": "WATCH",
+  "session_id": "<QCA_SESSION_ID>",
+  "symbol": "US.DASH",
+  "direction": "long",
+  "et_time": "2026-11-24T15:55:00-05:00",
+  "utc_time": "2026-11-24T20:55:00Z",
+  "trade": {
+    "entry_order_id": "3311366",
+    "entry_fill": "159.95",
+    "entry_basis_reference_price": "159.97",
+    "stop_trigger": "159.52",
+    "target_price": "160.50",
+    "exit_order_id": "3311378",
+    "exit_fill": "159.44",
+    "exit_reason": "stop",
+    "mechanism": "watch_session fired a MARKET close; no stop leg rests on this venue (legs.stop place:never)",
+    "qty": 155,
+    "gross_realized": "-79.05",
+    "market_order_cost_vs_trigger": "-0.08 per share x155 = -12.40 (fill 159.44 vs trigger 159.52)"
+  },
+  "breach_detection": {
+    "quote_last": "159.4764",
+    "trigger": "159.52",
+    "at_or_through": true,
+    "cycle": "full (positions+ALL history+quote+clock)"
+  },
+  "pre_close_validation": {
+    "chain": "collect/publish/refetch/check per rule 15; first snapshot rejected stale (window lapsed during 80-row verbatim batch), second passed",
+    "history_complete": true,
+    "history_rows_at_close": 80,
+    "no_competing_dash_close_pending_or_filled_5min": true,
+    "book2": {
+      "snapshot": "/data/out/cloud/state/runs/2026-11-24/watch-dash-stop2-snapshot.json",
+      "captured_at": "2026-11-24T20:46:19.779087+00:00",
+      "valid_until": "2026-11-24T20:54:19.779087+00:00",
+      "close_order_slots": 197,
+      "nav": "99510.793",
+      "reject_reasons": ["risk_observation_not_persisted"],
+      "risk_record": "cloud/state/risk/risk-7148722e3a37d65eab18083a9ed36fcaaeabdc3a0e5a9453e389da3fde54e4a2.json",
+      "published": "PUSHED c5290e7be12036c3460932e67f654c62924b4b93"
+    }
+  },
+  "readbacks": {
+    "close_order": "3311378 status 4 FILLED cum_qty 155 avg_fill_price 159.44",
+    "position_after": "DASH qty 0 (book rows TSLA 7, NVDA 11, CRWD -9 belong to their own symbols/sessions)",
+    "post_exit_cash_total_asset": "99527.736"
+  },
+  "post_exit_observation": {
+    "snapshot": "/data/out/cloud/state/runs/2026-11-24/watch-dash-post-snapshot.json",
+    "captured_at": "2026-11-24T20:50:23.113135+00:00",
+    "order_rows": 81,
+    "all_terminal": true,
+    "risk_record": "cloud/state/risk/risk-dedc0e841df9bff05568b1158c441b62a281684abe0bb38ed2152dc979d000b8.json",
+    "close_order_slots": 196,
+    "flatten_required": false,
+    "halt_required": null
+  },
+  "protection": {
+    "open_qty": 155,
+    "stop_trigger": "159.52",
+    "stop_mechanism": "watch_session",
+    "target_order_id": null,
+    "sibling_cancelled": "none (no leg rested; watcher was the only exit)",
+    "handed_off_at_et": null,
+    "book_after": "DASH qty 0; close 3311378 status 4",
+    "verified": true
+  },
+  "fallback_schedule": "<QCA_SCHEDULE_ID> LEFT ACTIVE: this book still carries TSLA/NVDA/CRWD; the every-minute monitor is their fallback guardian and step 0a pauses only a proven-flat book",
+  "authorising_approval": {
+    "gate_prescreen": "1515 tick exec-1515-DASH-gate.csv PASS valid_until 2026-11-24T20:39:17.823460+00:00",
+    "executor_entry": "exec-1515-DASH.json attempt 3 pass, market entry order 3311366"
+  }
+}

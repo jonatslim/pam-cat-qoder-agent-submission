@@ -1,0 +1,61 @@
+{
+ "role": "pam-2-lead",
+ "half": "B",
+ "date_et": "2026-11-27",
+ "label": "1515B",
+ "tick_utc": "2026-11-27T20:16:30Z",
+ "fetched_sha": "65374adc5ce29e4e672063587a6fe0394464e35a",
+ "fetch_mode": "tip kept=0 remote==fetched",
+ "compliance_clock": {
+  "checked_at_et": "2026-11-27T15:16:07.978482-05:00",
+  "entries_allowed": false,
+  "reason": "outside_entry_window",
+  "entries_stop_et": "1245",
+  "close_out_et": "1245",
+  "flatten_due": true,
+  "blackout_status": "open",
+  "blackout_entries_blocked": false,
+  "session_date_et": "2026-11-27",
+  "contest_last_session": "2026-11-27",
+  "market_closes_early_et": "1300"
+ },
+ "label_source": "scripts/wait_bar_close.py --half B printed 'NOWAIT the latest bar closed more than 30 s ago' then 'LABEL 1515B'",
+ "signal_bar": 1795810500,
+ "signal_bar_utc": "2026-11-27T20:15:00Z",
+ "action": "no-scan closed-window tick: clock returned entries_allowed=false (outside_entry_window; 12:45 ET half-day entry cutoff, regular session ended 13:00 ET, last contest session), so klines, scan_slice, lp_verify, gate and executor were skipped per step 1. Nothing placed, amended or cancelled; no candidate existed to gate.",
+ "block": {
+  "half": "B",
+  "names_in_block": 60,
+  "slice_file": "cloud/state/runs/2026-11-27/scan_slice_2026-11-27.csv",
+  "slice_rows_excl_header": 120,
+  "cut": "ranks 61-120 (2-lead mode, full coverage of the frozen slice)",
+  "block_reverified": "scan_slice.py --half B --print-names re-run this session (60 names); head US.GE, US.PWR, US.TJX, US.ANET, US.C"
+ },
+ "lead_tooling_defect": {
+  "summary": "Second consecutive tick in which this lead session cannot route broker/quote MCP calls. The probe this tick again returned shell-shaped output instead of a broker payload for sim_trade_position_list. Observed at 15:00 ET (1500B) and 15:16 ET (1515B). Read and Bash tools work; the session opened with 'The MCP configuration for this session has changed.'",
+  "consequence": "no raw broker payload reached the lead, so NO immutable snapshot file exists for this tick and NO compliance.py --mode book observation was produced or published. Nothing was fabricated: rule 14 forbids writing a raw record from prose, and rule 7 says report the failure verbatim.",
+  "impact_on_entries": "none this tick (the clock refused entries anyway). If this fault is still present during an OPEN entry window, that tick must be no-entry by construction, because neither the gate's 480 s evidence batch nor the executor's raw payloads can be collected here.",
+  "flatness_evidence_route": "delegated to a read-only pam-0-health child session (sthr_00wsix1eg8gzknvevbqb), which holds the mcp__moomoo-mcp__* prefixed tools and reported having NO sim_trade_input_order/_cancel_order/_modify_order at all, so it cannot trade."
+ },
+ "book_read": {
+  "source": "pam-0-health read-only probe, acc_id 5830214, market 100, sim_trade_* family only, at 15:16:33 ET (1795810593); every call ret_code 0 / success, no retries",
+  "cash": "total_asset 99298.732 | balance 99298.732 | hold 0 | mv 0 (long_mv 0, short_mv 0) | max_power_long 198597.464; realized_profit/unrealized_profit null; the API returns no data timestamp and no halt/baseline field",
+  "positions": "FLAT - 7 rows, all qty=0 / qty_avbl=0 / mv=0 / cost_price=0 (NEM, KO, JPM, STX, COST, NFLX, LIN); residual realised P&L per row -40.600 / +69.670 / -38.885 / -29.590 / -48.950 / -36.971 / -9.568, sum -134.894",
+  "live_legs": "none - 98 history rows over 2 pages (has_more=false on page 2); status distribution 75x4 (filled) + 23x5 (cancelled/expired), zero rows with status 1/2/3, so nothing resting, pending, partial or awaiting trigger",
+  "newest_leg": "3315533 NFLX BUY 179 @ 60.672, create 12:45:31 ET - the 12:45 ET deadline flatten; 14 orders created today (3315172..3315533), previous trading day in the list 2026-11-25",
+  "post_cutoff_check": "NO order created at or after 15:04 ET (threshold 1795809840 s): newest create_time 1795801531 s is 8309 s earlier, i.e. no post-deadline leg from any lead on this shared account",
+  "orders_placed_this_tick": 0,
+  "data_quality_caveat": "the probe reports sim_trade_history_order_list with an explicit time_begin returned ret_code 0 but an EMPTY orders list (both a 3-day and a ~90-day window); only time_begin=0 returned data. Matches the known silent-filter behaviour - the flat/no-resting/no-post-15:04 conclusions rest on the full time_begin=0 pagination, not on the windowed calls."
+ },
+ "flatten_due_note": "flatten_due=true is the calendar close_out 12:45 ET on the 27 Nov half day, not a risk trip. The read shows qty=0 / mv=0 everywhere, hold=0 and zero non-terminal orders, so there is no residual exposure to reduce and nothing to persist. No daily or portfolio halt reported by --mode clock or by any stage. NAV 99298.732 is 0.701% below the 100000 contest initial capital - inside the 2% daily and 5% portfolio limits.",
+ "scan": "not run (closed entry window)",
+ "lp_verify": "not run (closed entry window)",
+ "gate": "not dispatched, no candidates (entry window closed)",
+ "executor": "not dispatched",
+ "reconcile": "not dispatched - no order was sent this tick, the 1515B read shows the book flat (qty=0, mv=0, hold=0) with 75 filled + 23 cancelled/expired and zero non-terminal legs, and no leg created after the 12:45 ET deadline. Nothing to audit; watcher owns any residual stop.",
+ "report": "not dispatched, empty tick, heartbeat row folded by the next report stage (pam_ledger.py --fold); the persistent lead-session MCP fault is recorded above for the EOD report of this last contest session.",
+ "heartbeat": "cloud/state/runs/2026-11-27/1515B_heartbeat.csv",
+ "params_read_from": "cloud/state/inputs/pam_params.csv at 65374ad (unchanged from 6a5dc9e): books_allowed=strict, entry_order_type=market, gate_max_candidates=5, lp_pool_size=12, pipeline_slots=5, slot_pct_nav=25, scan_slice_size=120, hold_overnight=1, compliance_max_age_seconds=480, contest_last_session=2026-11-27, market_closes_early_et=1300. The mounted /data/workspace copy still diverges (480 / pipeline_leads=8 / gate 2 / slots 2 / 6%) and was NOT adopted; clone copy governs per rule 5 - carried from the 1500B shard, unresolved, for Florence.",
+ "prior_bar_note": "1500B already evaluated and committed (65374ad). This shard covers 1515B only.",
+ "persistence": "pending - pam_state.sh must print PUSHED or remote-verified NO_LOCAL_CHANGES"
+}

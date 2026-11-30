@@ -1,0 +1,41 @@
+{
+ "role": "pam-3-executor",
+ "mode": "MONITOR",
+ "session_date_et": "2026-11-19",
+ "tick_et": "2026-11-19T11:02:46-05:00",
+ "action": "none",
+ "monitor": "CLEAN",
+ "account": {"acc_id": "5830214", "market": 100, "family": "sim_trade_*"},
+ "clock": "{\"close_out_et\":\"1545\",\"entries_allowed\":true,\"entries_stop_et\":\"1530\",\"flatten_due\":false,\"now_et\":\"2026-11-19T11:00:18.811031-05:00\",\"reason\":\"entry_window\",\"session_date_et\":\"2026-11-19\"}",
+ "deadline": {"entries_stop_et": "1530", "close_out_et": "1545", "flatten_due": false, "note": "Normal full session; Nov 25 13:45 and Nov 27 12:45 date-specific deadlines not applicable on 2026-11-19."},
+ "book": {
+  "open_positions": 0, "pending_orders": 0, "nav": "100041.536", "balance": "100041.536", "hold": "0", "long_mv": "0", "short_mv": "0", "mv": "0",
+  "opening_nav": "100041.536", "daily_net_pnl": "0.000", "daily_loss_fraction": "0", "daily_halted": false,
+  "portfolio_peak_nav": "100041.536", "portfolio_drawdown_fraction": "0", "portfolio_halted": false,
+  "flatten_required": false, "liquidity_alert": false, "close_order_slots": 196, "executed_orders_lookback": 4,
+  "initial_capital": "100000", "account_return_since_start_pct": "0.04153600",
+  "position_list_raw": "{\"ret_code\":0,\"ret_msg\":\"success\",\"data\":{\"positions\":[]}}"
+ },
+ "protection": {
+  "open_qty": 0, "stop_trigger": null, "stop_mechanism": "none", "target_order_id": null, "sibling_cancelled": null, "handed_off_at_et": null,
+  "book_after": "{\"ret_code\":0,\"ret_msg\":\"success\",\"data\":{\"positions\":[]}}",
+  "verified": true,
+  "note": "Fresh reads this tick (captured_at 16:02:26Z): positions [], cash total_asset 100041.536, 20 history rows in ONE page with pagination.has_more=false, statuses only 4 (filled) / 5 (cancelled), newest create_time 1795098362000000 (order 3301097 DOC probe, cum_qty 0, cancelled). Bounds decoded current-year: time_begin 1794499260000000 = 2026-11-12T16:00:18Z, time_end 1795107660000000 = 2026-11-19T17:01Z, so the empty book is not a wrong-window artifact. Scanned all 40 2026-11-19 *exec*/*executor* shards: no record with open_qty>0, therefore no unmanaged position and no recorded stop trigger to compare against a quote. No order submitted, none cancelled; no close-side limit filed (N84); MONITOR places no entries or target legs and does not loop."
+ },
+ "evidence": {
+  "snapshot": "cloud/state/runs/2026-11-19/20261119-160226-m2-book-snapshot.json",
+  "snapshot_sha256": "6dbb59511c0eaf585845709a20ce89147f1b16b41798f62a3f225f0a29a7c2c5",
+  "risk_record": "cloud/state/risk/risk-2a90cc3f0d83d610fdfdcab8ba382e118f8991dd4d67d6d03da09ae36e423e59.json",
+  "risk_record_sha256": "2a90cc3f0d83d610fdfdcab8ba382e118f8991dd4d67d6d03da09ae36e423e59",
+  "captured_at": "2026-11-19T16:02:26+00:00",
+  "history_start": "2026-11-18T15:02:26+00:00 (captured_at minus 25h, computed not typed; actual query time_begin 1794499260000000 = 2026-11-12T16:00:18Z)",
+  "valid_until": "2026-11-19T16:03:26+00:00",
+  "checked_at_utc": "2026-11-19T16:02:46Z (20s inside window)",
+  "attempts": "2 evidence batches this tick: attempt 1 (captured_at 16:00:50Z) was burned by two failed in-chain snapshot builds - I hand-typed a 20-tuple row list and asserted ORDER equality while the committed page lists 3299828 before 3299829, then hit a JSON-literal syntax error; record-risk returned stale or future broker snapshot with NO risk_record_path, and only the raw snapshot was committed at f162e5a. Attempt 2 asserted SET equality on (order_id,status,cum_qty) plus row count, max create_time, all-terminal, per-page ret_code/ret_msg/has_more, cash and positions, and passed in one chain.",
+  "collection": "cash 100041.536 / positions [] / 1 history page has_more=false (20 rows, statuses [4,5], ids 3301097..3296204 all terminal)",
+  "publication": "record-risk exit 2 risk_observation_not_persisted (expected pre-publish) with risk_record_path -> PUSHED 20608b6 with BOTH explicit paths (cloud/state/risk + exact snapshot file) -> FETCHED 20608b6 = remote 20608b6, observation and raw snapshot present in clone",
+  "post_publish_check": "exit 0 pass=true reject_reasons=[] drawdown.observation_persisted=true entry_allowed=true using clone journal /data/clone/cloud/state/risk (never staging), no --now; opening NAV 100041.536 is the previously frozen session baseline, not backfilled; daily/portfolio halted false, flatten_required false, liquidity_alert false, close_order_slots 196"
+ },
+ "decision_log_row": "MONITOR tick: flat CLEAN audit, no candidate, no order, no fill, no exit; historical gross risk_realized unchanged and no new friction estimate. pam-report owns DECISION_LOG.csv fold-in.",
+ "next_fire": "minute clock owns the next tick; this run did not loop or sleep"
+}

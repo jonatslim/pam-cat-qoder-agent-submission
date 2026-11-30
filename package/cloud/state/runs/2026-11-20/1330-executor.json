@@ -1,0 +1,126 @@
+{
+  "role": "pam-3-executor",
+  "mode": "entry",
+  "tick_label": "1330",
+  "session_date_et": "2026-11-20",
+  "session_id": "pam3-exec-2026-11-20-1330",
+  "account_id": "5830214",
+  "market": 100,
+  "written_at_utc": "2026-11-20T18:41:35+00:00",
+  "clone_head_fetched": "45a60f82796dae72dca0a50206d5b40707308fd5",
+  "clock": {
+    "now_et": "2026-11-20T13:41:35.243295-05:00",
+    "reason": "entry_window",
+    "entries_allowed": true,
+    "entries_stop_et": "1600",
+    "close_out_et": "1545",
+    "flatten_due": false,
+    "hold_overnight": true,
+    "blackout_status": "open",
+    "blackout_events": []
+  },
+  "book_at_start": {
+    "positions": [],
+    "history_rows_terminal_only": ["3306195 not yet present"],
+    "matching_lead_read": true
+  },
+  "gate_prescreen": {
+    "handoff": "cloud/state/runs/2026-11-20/1330-handoff.json",
+    "captured_at": "2026-11-20T18:32:42.430397+00:00",
+    "valid_until": "2026-11-20T18:40:42.430397+00:00",
+    "tickers": ["US.WMT"],
+    "advisory_only": true,
+    "reused_as_authority": false
+  },
+  "symbols": [
+    {
+      "symbol": "US.WMT",
+      "verdict": "PLACED_AND_FILLED",
+      "gate_prescreen": {
+        "qty": "269",
+        "entry": "129.71",
+        "stop": "129.9",
+        "target": "129.3",
+        "valid_until": "2026-11-20T18:40:42.430397+00:00"
+      },
+      "executor_entry_attempt_1": {
+        "plan": "cloud/state/runs/2026-11-20/exec-WMT-plan.json",
+        "captured_at": "2026-11-20T18:35:07.381552+00:00",
+        "entry_checked_at": "2026-11-20T18:35:53.140566+00:00",
+        "valid_until": "2026-11-20T18:43:07.381552+00:00",
+        "snapshot": "cloud/state/runs/2026-11-20/wmt-a2-snapshot.json",
+        "snapshot_sha256": "dc88ac8a4f1930591a96c55af6eb0e1a25ddf0d3fb744dcb2d57eb3517c13a9f",
+        "pass": true,
+        "observation_persisted": true,
+        "close_order_slots": 185,
+        "blackout": "open",
+        "book": "strict",
+        "lp_verified": true,
+        "approved_order": {
+          "account_id": "5830214",
+          "market": 100,
+          "symbol": "US.WMT",
+          "direction": "short",
+          "order_type": 3,
+          "price": null,
+          "quantity": "269",
+          "order_trade_time_type": 1,
+          "planned_entry": "129.71",
+          "reference_price": "129.84",
+          "estimated_fill": "129.84"
+        },
+        "entry_basis": {
+          "mode": "market",
+          "planned_entry": "129.71",
+          "reference_price": "129.84",
+          "estimated_fill": "129.84"
+        },
+        "order_placed_at": "2026-11-20T18:36:12+00:00",
+        "approval_to_order_seconds": 19,
+        "order_id": "3306195",
+        "readback": {
+          "status": 4,
+          "cum_qty": "269",
+          "avg_fill_price": "129.805",
+          "position_qty": "-269"
+        },
+        "market_order_slippage_vs_reference": -0.035,
+        "remainder_cancelled": "none required - order fully filled",
+        "target_leg": {
+          "placed": false,
+          "reason": "Florence 2026-11-20: watcher is the only exit; no target order rests on the book",
+          "target_price": "129.30"
+        },
+        "stop_leg": {
+          "place": "never",
+          "trigger": "129.90",
+          "on_breach": "MARKET buy, fresh residual qty from position list"
+        },
+        "protection": {
+          "open_qty": -269,
+          "stop_trigger": "129.90",
+          "stop_mechanism": "watch_session",
+          "target_order_id": null,
+          "sibling_cancelled": null,
+          "handed_off_at_et": "2026-11-20T13:36:12-05:00",
+          "book_after": "WMT short -269 @129.805; no resting orders",
+          "verified": true,
+          "canonical_record": "cloud/state/protection/US_WMT.json (PUSHED 0eb227809db2b0d06acdba39337678e1b1f127a4)"
+        }
+      }
+    }
+  ],
+  "watcher": {
+    "per_trade_watch_start": "WATCH STARTED <QCA_SESSION_ID> first message HTTP 200",
+    "fallback_schedule_unpause": "not needed"
+  },
+  "nav_after_entries": {
+    "post_entry_nav_at_18_36_57Z": "99680.136",
+    "daily_halted": false,
+    "portfolio_halted": false,
+    "flatten_required": false,
+    "observation_persisted": true,
+    "observation_sha256": "e28fa479678df995797e10ff0152b7bf8e420a089d857cd0deca4b112e4cb0c9"
+  },
+  "friction_note": "Friction figures in the gate_batch verdict are checker estimates, not verified broker fees; gross risk_realized is unchanged."
+}

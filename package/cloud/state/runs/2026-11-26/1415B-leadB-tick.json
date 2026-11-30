@@ -1,0 +1,99 @@
+{
+  "role": "pam-2-lead",
+  "half": "B",
+  "date_et": "2026-11-26",
+  "label": "1415B",
+  "ts_utc": "2026-11-26T19:15:57Z",
+  "source": "mounted pam_state.sh",
+  "transport": {
+    "script_sha256": "161b56be5fee6fdf359d88fba99675380f970a43a26fc31a21893f93b4437c05",
+    "fetched": "4dc0d0d7e8df01e93dc669d2e1468671b73f38cb",
+    "remote": "4dc0d0d7e8df01e93dc669d2e1468671b73f38cb",
+    "mode": "tip",
+    "kept": 0,
+    "match": true,
+    "note": "FETCHED SHA == remote SHA, and the fetched tip IS this session's own 1400B push (4dc0d0d7). git log at that tip: 4dc0d0d (my 1400B) on top of aa3c2f2 (lead A 1400A) on top of 5869dbb (1345A note2) - so exactly one foreign commit landed between my 1400B fetch and this fetch, and it is lead A's 1400A shard; pam_params.csv and the frozen slice are untouched in that range. No params or slice change reached this tick."
+  },
+  "clock": {
+    "ran": "python3 scripts/compliance.py --mode clock from the fetched clone (stdout captured to /tmp/clock_next.json, exit code captured separately)",
+    "exit_code": 2,
+    "checked_at_et": "2026-11-26T14:15:43.508995-05:00",
+    "entries_allowed": false,
+    "reason": "closed_or_unknown_session",
+    "session_date_et": "2026-11-26",
+    "flatten_due": true,
+    "blackout_status": "open",
+    "blackout_entries_blocked": false,
+    "blackout_events": [],
+    "blackout_window_minutes": 15,
+    "blackout_min_stars": 3,
+    "verbatim": "entries_allowed=false, flatten_due=true, reason=closed_or_unknown_session, session_date_et=2026-11-26, now_et=2026-11-26T14:15:43.508995-05:00, blackout{status=open, entries_blocked=false, events=[], min_stars=3, window_minutes=15}, error=null"
+  },
+  "closed_dates_row": "2026-11-26,market_closed,,,Thanksgiving; no US session; SGT cron mask 2-6 already skips Fri 22:30 Sat 04:45",
+  "tick_path": "step 1 closed-date branch: the clock forbids entries -> scripts/tick_heartbeat.py row with --entry-window CLOSED, plus this shard, then end. No M15 klines pulled, no scan, no lp_verify, no gate, no executor. This is NOT a clean-tape claim: the tape was never looked at this tick.",
+  "label_source": "python3 scripts/wait_bar_close.py --half B printed 'NOWAIT the latest bar closed more than 30 s ago' then 'LABEL 1415B'; no sleep, no hand-derived label, no waiting for a later bar. signal_bar_epoch 1795719600 = date -u -d '2026-11-26 19:00:00' +%s = 14:00 EST = the OPEN of the bar that closed at the label (label-minus-15 convention), built by fixed UTC offset rather than ZoneInfo.",
+  "bar_series_check": "committed B epochs re-read at this tick: 1300B 1795715100, 1315B 1795716000, 1330B 1795716900, 1345B 1795717800, 1400B 1795718700 - exactly 900 s apart, and this row 1795719600 continues that series with no gap and no repeat.",
+  "duplicate_fire_check": "ls cloud/state/runs/2026-11-26 | grep -E '^1415' -> 'NO 1415 YET' at the fetched tip, so this bar was not previously evaluated by any lead.",
+  "book": {
+    "acc_id": "5830214",
+    "market": 100,
+    "status": "FLAT - evidenced by my own reads this tick, not by a monitor shard",
+    "position_list": "ret_code 0, ret_msg success, data.positions = [] (19:15Z)",
+    "history_order_list": "window 1795547749000000..1795720549000000 us (2 days), page_size 50, pagination.has_more=false, next_key=0 (single page, complete), 5 orders returned; all five status 4 (filled) - no status 1/2/3 row, so nothing is resting or live and there is no competing order to cancel",
+    "orders_in_window": "3313044 NVDA SELL 11 filled 147.837 (watch-NVDA deadline flatten, close_out 1345 25Nov); 3313032 TSLA SELL 7 filled 377.761; 3313026 CRWD SELL 9 filled 204.795; 3311378 DASH SELL 155 filled 159.44 (watch-DASH stop, trigger 159.52); 3311366 DASH BUY 155 filled 191.946 (1515 fast-DASH market entry)",
+    "latest_activity": "newest create_time 1795632327000000 = 2026-11-25 ~18:45Z = 13:45 ET, the 25 Nov early_flatten deadline flattens; identical row set to the 1400B read, i.e. nothing has traded in the 14 minutes between the two ticks - consistent with a market_closed day on which fills are impossible.",
+    "no_fabrication": "every figure above is verbatim from this tick's two tool answers; no number re-derived or re-rounded by hand"
+  },
+  "tooling": {
+    "read_tools": "WORKING: sim_trade_position_list and sim_trade_history_order_list both ret_code 0 this tick, account 5830214 / market 100 (the challenge book); no account_* or crypto_* call made",
+    "name_form_note": "this session registers the broker tools under the mcp__moomoo-mcp__* prefixed form; the bare names asserted by my TOOL NAMES block are not in my function list, so I called the registered prefixed names and both succeeded",
+    "unverified": "quote_cur_kline / quote_market_snapshot / quote_order_book and the sim_trade_input_order family remain unexercised this session (nothing needed on a closed date); probe one quote call at the 2026-11-27 first tick before relying on the scan/gate chain"
+  },
+  "params_read": {
+    "books_allowed": "strict",
+    "scan_slice_size": 120,
+    "gate_max_candidates": 5,
+    "lp_pool_size": 12,
+    "pipeline_slots": 5,
+    "slot_pct_nav": 25,
+    "pipeline_leads": "absent from the clone -> 2-way half cut (A ranks 1-60, B ranks 61-120), full coverage",
+    "entry_order_type": "market",
+    "entry_max_drift_atr": 0.5,
+    "exec_fast_path": 1,
+    "hold_overnight": 1,
+    "compliance_max_age_seconds": 480,
+    "executor_budget_seconds": 240,
+    "sim_account_id": "5830214",
+    "market_id": 100,
+    "contest_last_session": "2026-11-27"
+  },
+  "params_conflict_note": "carried from setup, still unresolved: the MOUNTED /data/workspace/pam_params.csv differs from the clone's committed row set (mounted scan_slice_size=480, gate_max_candidates=2, lp_pool_size=20, pipeline_slots=2, slot_pct_nav=6, plus a pipeline_leads=8 row the clone does not have). Clone values used, per rule 5's priority on the fetched clone and because the frozen 2026-11-26 slice is 120 rows = the clone's scan_slice_size. Recorded, not silently resolved.",
+  "slice": {
+    "file": "cloud/state/runs/2026-11-26/scan_slice_2026-11-26.csv",
+    "rows": 120,
+    "b_block_names": 60,
+    "b_block_endpoints": "first US.GE, last US.COF (block re-derived with scan_slice.py --half B --print-names at this fire, not carried over from the setup turn)",
+    "note": "present and valid, but NOT scanned this tick (entry window CLOSED)"
+  },
+  "halt_flags": {
+    "daily_halt": "not evaluated this tick - no compliance --mode book/--entry batch was run, because entries are forbidden on a closed session so there is nothing to approve and no approval to validate; no stage reported a halt",
+    "portfolio_halt": "not reported by any stage this tick",
+    "flatten_due_note": "flatten_due=true is the closed-day default under hold_overnight=1, as at 1215B..1400B; it is NOT a drawdown trip and NOT a flatten command. The book is independently verified flat above, so there is nothing to close and the rule 16 safe-reduction path is not needed."
+  },
+  "stages": {
+    "scan": "skipped by rule 12 / step 1 (entries_allowed=false, market_closed date) - explicitly NOT a clean-tape claim",
+    "gate": "not dispatched - no candidate file exists and the entry window is CLOSED",
+    "executor": "not dispatched - nothing approved; this session placed, amended or cancelled no order this tick",
+    "report": "not dispatched, empty tick, heartbeat row folded by the next report stage (pam_ledger.py --fold is idempotent, so the evaluation still gets its DECISION_LOG row - N52)",
+    "reconcile": "not dispatched - no order sent this tick and no stage reported a halt, flatten flag, unconfirmed readback or persistence failure; nothing to audit",
+    "watch": "pam-monitor stays paused per standing instruction. The heartbeat's closing phrase 'the minute monitor owns stops' is tick_heartbeat.py template text, corrected here: stop ownership belongs to the per-position pam-watch sessions, and with a flat book (all positions closed by the 25 Nov 13:45 ET deadline flattens) no watcher holds an open position across this holiday."
+  },
+  "observation_carried": "the signal_bar convention cutover flagged in the 1400B shard still stands and was re-confirmed against the committed rows at this tick: 0915B..1245B carry the epoch of the label time itself (one bar late), 1300B onward use label-minus-15; that is why 1245B and 1300B share 1795715100. Nothing edited (rule 14); left for the next pam-4-report pass to reconcile against the A-side rows.",
+  "a_side_note": "corrected in place before push (my first draft of this field was wrong and is not being shipped): lead A DID cover 1400 - commit aa3c2f2 added cloud/state/runs/2026-11-26/1400A_heartbeat.csv + 1400A-leadA-tick.json at 19:00:42Z, between my 1400B fetch (5869dbb) and my 1400B push (4dc0d0d). Latest A label on the remote is 1400A; no 1415A yet at this fetch.",
+  "next_session": "2026-11-27 is the half_day and the contest_last_session: NYSE shuts 13:00 ET, entries stop 1245 ET, close_out 1245 ET (closed_dates row '2026-11-27,half_day,1245,1245'). The 15-minute buffer does not survive a 3.5 h session, so its first tick takes the full chain - fresh slice freeze check, B-block kline pull, scan, lp_verify (strict-only), gate plan+decide, executor per symbol - and the last entry-eligible bar is 1245.",
+  "writes": [
+    "cloud/state/runs/2026-11-26/1415B_heartbeat.csv",
+    "cloud/state/runs/2026-11-26/1415B-leadB-tick.json"
+  ],
+  "a_side_epoch_observation": "cross-half epoch disagreement, reported not resolved: A's 1400A heartbeat row carries signal_bar 1795720800 (= 19:20 UTC = 14:20 EST, the open of the bar ending 14:35) for a 1400 label. Under the label-minus-15 convention this series has used since 1300B, 1400 = 13:45 EST open = 1795718700, which is the epoch in my own 1400B row. A's own commit messages (5869dbb, e5e78dc) flag the same class of drift on its side, so neither half is obviously canonical from the log alone; a per-bar join across halves will not match on signal_bar for these rows. pam_ledger.py --fold keys on ts, so no row is lost."
+}

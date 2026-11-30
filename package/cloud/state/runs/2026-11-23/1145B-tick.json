@@ -1,0 +1,95 @@
+{
+  "role": "pam-2-lead tick shard",
+  "tick_label": "1145B",
+  "half": "B",
+  "et_session_date": "2026-11-23",
+  "produced_by": "pam-2-lead (inline tick: scan and gate performed by the lead itself, no pam-scan/pam-gate children)",
+  "transport": {
+    "fetch": "sh /data/workspace/pam_state.sh --fetch-only -> FETCHED 25d38d393bbdebe3b4c27de60e7e7e7741102feb remote=25d38d393bbdebe3b4c27de60e7e7e7741102feb mode=tip kept=0",
+    "fetched_sha_equals_remote_sha": true
+  },
+  "compliance_clock": {
+    "command": "python3 scripts/compliance.py --mode clock",
+    "exit": 0,
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "now_et": "2026-11-23T11:45:19.453651-05:00",
+    "session_date_et": "2026-11-23",
+    "blackout": {
+      "status": "open",
+      "entries_blocked": false,
+      "events": []
+    },
+    "flatten_due": false,
+    "hold_overnight": true
+  },
+  "label_source": "python3 scripts/wait_bar_close.py --half B -> 'WAIT 10.2 s for the 1145 bar + 30 s (now 11:45:19 ET)', 'LABEL 1145B' (one call, no hand-derived label, no wait for a later bar)",
+  "already_evaluated_check": "no cloud/state/runs/2026-11-23/1145B-scan.json existed in the fetched clone, so this bar was not yet evaluated",
+  "universe": {
+    "slice_file": "cloud/state/runs/2026-11-23/scan_slice_2026-11-23.csv",
+    "slice_size": 120,
+    "orderable": 478,
+    "block": "half B, 60 names, obtained from ONE command: python3 scripts/scan_slice.py --slice-file ... --half B --print-names",
+    "params_source": "cloud/state/inputs/pam_params.csv in the fetched clone",
+    "books_allowed": "strict",
+    "gate_max_candidates": 5,
+    "lp_pool_size": 20
+  },
+  "scan": {
+    "mode": "inline (no pam-scan child dispatched)",
+    "command": "python3 scripts/scan_slice.py --tick 1145B-scan --date 2026-11-23 --half B --slice-file /data/clone/cloud/state/runs/2026-11-23/scan_slice_2026-11-23.csv --out /data/out/cloud/state/runs/2026-11-23/1145B-scan.json --candidates-out /data/out/cloud/state/runs/2026-11-23/1145B-candidates.json",
+    "signal_bar": 1795452300000,
+    "signal_bar_et": "2026-11-23 11:45:00 ET",
+    "names_scanned": 60,
+    "names_missing_bars": 0,
+    "signals": 2,
+    "rejects": 58,
+    "reject_breakdown": {
+      "current_bar_is_not_an_EXE_sign": 13,
+      "no_setup_pattern_completed": 45
+    },
+    "shard": "cloud/state/runs/2026-11-23/1145B-scan.json"
+  },
+  "htf_lp_verification": {
+    "command": "python3 scripts/lp_verify.py --candidates /data/out/cloud/state/runs/2026-11-23/1145B-candidates.json --params /data/clone/cloud/state/inputs/pam_params.csv --out /data/out/cloud/state/runs/2026-11-23/1145B-candidates-lp.json",
+    "history_pulls": "one daily (ktype 2, num 250, autype 1, end 2026-11-23, no start) and one H1 (ktype 9, num 370, autype 1, end 2026-11-23, start 2026-08-25) per candidate, for US.MRNA and US.TGT only",
+    "strict": 0,
+    "loose": 2,
+    "strict_only": true,
+    "go_to_gate": 0,
+    "deferred_not_gated": [
+      {
+        "symbol": "US.MRNA",
+        "direction": "long",
+        "book": "loose",
+        "why": "no live unbreached low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it"
+      },
+      {
+        "symbol": "US.TGT",
+        "direction": "short",
+        "book": "loose",
+        "why": "no live unbreached high swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it"
+      }
+    ],
+    "shard": "cloud/state/runs/2026-11-23/1145B-candidates-lp.json"
+  },
+  "book": {
+    "positions_read": "sim_trade_position_list acc_id 5830214 market 100 -> GOOG, V, GOOGL, NVDA, all qty 0 / mv 0",
+    "history_read": "sim_trade_history_order_list acc_id 5830214 market 100 (page 1, time_begin 2026-11-22T00:00Z, 50 rows) -> every row terminal (status 4 filled or 5 cancelled); has_more=true on older pre-session rows, none of them open",
+    "flat": true,
+    "note": "US.V short x15 opened by lead B at 10:45 ET (order 3308996) was closed by pam-watch-V stop 3309163 at 11:14:02 ET, avg fill 411.189, realised -20.68 USD; US.NVDA short x36 opened by lead A at 10:34 ET was closed by its watcher target 3309103 at 10:59 ET, +104.148 USD. Both legs are terminal and both positions now read qty 0."
+  },
+  "verdicts": {
+    "gate": "not dispatched - strict-only mode: lp_verify returned 0 candidates to gate, so per the tick procedure this is the empty-tick short path; the two loose names are in deferred_not_gated and are never gated while books_allowed=strict",
+    "executor": "not dispatched - no candidate passed the gate",
+    "reconcile": "not dispatched - nothing was placed or amended this tick, the book is flat and every stage answered; the per-position pam-watch sessions own their stops",
+    "report": "not dispatched, empty tick, heartbeat row folded by the next report stage (pam_ledger.py --fold is idempotent, N52 holds)"
+  },
+  "operational_findings": [
+    "FIRST TWO scan_slice RUNS EXITED 3 with MISSING BARS for 40 of my 60 names. Root cause was mine, not the API's: I read --print-names through `tail -20` and therefore pulled quote_cur_kline for only 20 names. Verified against the shard (per_name had 20 entries, names_missing_bars intersected my block in 40 names), pulled the remaining 40, and the final run reported scanned=60 missing=0 signals=2 with no EXIT 3.",
+    "Shared-login quote throttle hit during the second batch: 10 calls (ROST, HWM, GILD, UNP, WFC, ACN, MPC, PWR, T, ADBE) returned ret_code -11 'rate limit exceeded, retry after 26-27s'. One 40 s backoff, then all 10 returned ret_code 0. No bars were invented; the driver's own harvest (answer_files_harvested=60) is the only source of candles.",
+    "scan_slice emitted three benign harvest notes for non-M15 payloads ('no usable kline_list' in the market-snapshot file and in the TGT daily/H1 history files); those files are for lp_verify, not the M15 scan.",
+    "No stage reported a halt, flatten flag, unconfirmed readback or persistence failure."
+  ],
+  "next_tick_hint": "MRNA long and TGT short are both loose-book this bar; if either becomes strict on a later bar it reaches the gate. Books_allowed is still strict (Florence 2026-11-21)."
+}

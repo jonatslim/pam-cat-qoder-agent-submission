@@ -1,0 +1,136 @@
+{
+  "label": "exec-1000A-NFLX",
+  "tick_label": "1000A",
+  "role": "pam-3-executor",
+  "session_id": "pam-3-executor-1000A",
+  "et_date": "2026-11-27",
+  "symbol": "US.NFLX",
+  "direction": "short",
+  "path": "fast",
+  "fast_verdict": "PLACE",
+  "fast": {
+    "drift": 0.087,
+    "collar_atr20": 0.2221,
+    "ref_price_used": 60.53,
+    "max_qty_used": 2391,
+    "position_qty_used": 0,
+    "resting_orders_used": 0,
+    "printed_order": {
+      "acc_id": "5830214",
+      "market": 100,
+      "symbol": "US.NFLX",
+      "order_side": 2,
+      "order_type": 3,
+      "order_trade_time_type": 1,
+      "qty": "179",
+      "text": "PAM 1000A-NFLX fast-NFLX market entry short x179"
+    },
+    "verdict_et": "2026-11-27T10:12:49-05:00"
+  },
+  "gate_prescreen": {
+    "handoff": "cloud/state/runs/2026-11-27/1000A-handoff.json",
+    "plan": "cloud/state/runs/2026-11-27/1000A-plan.json",
+    "attempt": "a2",
+    "captured_at": "2026-11-27T15:10:55.339458+00:00",
+    "valid_until": "2026-11-27T15:18:55.339458+00:00",
+    "approved_qty": 179,
+    "planned_entry": "60.617",
+    "stop_trigger": "60.94",
+    "target": "59.88",
+    "atr20": "0.4442",
+    "book": "strict",
+    "lp_verified": true
+  },
+  "entry_basis": {
+    "mode": "market",
+    "planned_entry": "60.617",
+    "reference_price": 60.53,
+    "estimated_fill": 60.41
+  },
+  "executor_entry": {
+    "snapshot": "cloud/state/runs/2026-11-27/exec-1000A-NFLX-snapshot.json",
+    "snapshot_sha256": "248c3180e01cd2257a590e4f4fb46aac6301e6c54854cdf884492db284915773",
+    "captured_at": "2026-11-27T15:13:58.313799+00:00",
+    "valid_until": "2026-11-27T15:21:58.313799+00:00",
+    "entry_checked_at": "2026-11-27T10:15:17-05:00",
+    "order_placed_at": "2026-11-27T15:12:53+00:00",
+    "approval_to_order_seconds": 118,
+    "approval_to_order_note": "bounded from the fast-path PLACE stamp (15:12:49Z) to broker create_time (15:12:53Z) = 4 s; the 118 s figure is gate captured_at to order, which is the evidence window, not the 30 s verdict-to-order bound",
+    "note": "fast path placed the order BEFORE this independent evidence batch, per exec_fast_path=1; this batch is the post-order recheck"
+  },
+  "order": {
+    "order_id": "3315178",
+    "qty": 179,
+    "side": "SELL",
+    "order_type": 3,
+    "order_trade_time_type": 1,
+    "status": 4,
+    "create_time_us": 1795792373000000,
+    "update_time_us": 1795792383000000,
+    "avg_fill_price": "60.466",
+    "cum_qty": "179"
+  },
+  "fill_vs_reference": {
+    "fill": 60.466,
+    "reference": 60.53,
+    "adverse_cost_per_share": -0.064,
+    "planned_entry": "60.617",
+    "adverse_vs_planned_per_share": -0.151,
+    "spread_at_entry": 0.01,
+    "note": "market short filled 0.064 below the 60.53 bid reference (favourable); 0.151 below the planned 60.617"
+  },
+  "recheck": "disagreement",
+  "recheck_disagreement": {
+    "reason_codes": ["R6", "R1", "R8"],
+    "decide_action": "no_entry",
+    "detail": "The independent --phase decide ran on a snapshot taken AFTER the fill, so the batch's own positions block already carried NFLX -179 (entry capacity spent -> R6/R1) and the aggregate gross book with the sibling 1000A/1000B openings was at the NAV bound (R8). These are post-entry artifacts of the fast-path ordering, not a fresh rejection of the trade.",
+    "authority": "The approval that authorised the order was the gate a2 approval (valid_until 15:18:55Z) plus the exec_fast PLACE verdict; quantity 179 matched the approved size exactly.",
+    "action_taken": "FLAGGED only: no cancel, no reduce, no close, no retry, per the fast-path rule."
+  },
+  "post_order_book_state": {
+    "mode": "book",
+    "pass": true,
+    "reject_reasons": [],
+    "drawdown_observation_persisted": true,
+    "flatten_required": false,
+    "daily_halt": null,
+    "portfolio_halt": null,
+    "close_order_slots": 196,
+    "liquidity_alert": false,
+    "open_symbols": ["US.JPM", "US.KO", "US.NEM", "US.NFLX", "US.STX"],
+    "pending_orders": 0,
+    "broker_nav": "99459.943",
+    "clock": {"now_et": "2026-11-27T10:15:42-05:00", "entries_stop_et": "1245", "close_out_et": "1245", "flatten_due": false, "reason": "entry_window"},
+    "risk_record_path": "cloud/state/risk/risk-aee25ce4f16220578f38393b9d928cee850b848efd27ccfd5fd21c0cb11dfbc2.json"
+  },
+  "blackout": {
+    "status": "open",
+    "entries_blocked": false,
+    "events": [],
+    "min_stars": 3,
+    "window_minutes": 15,
+    "checked_at_et": "2026-11-27T10:15:28-05:00",
+    "note": "verdict carried the blackout block; N113 missing-block condition does not apply"
+  },
+  "protection": {
+    "open_qty": 179,
+    "direction": "short",
+    "entry_fill": "60.466",
+    "stop_trigger": "60.94",
+    "target_price": "59.88",
+    "target_order_id": null,
+    "stop_mechanism": "watch_session",
+    "watch_start_line": "WATCH STARTED <QCA_SESSION_ID> first message HTTP 200",
+    "sibling_cancelled": null,
+    "handed_off_at_et": "2026-11-27T10:13:20-05:00",
+    "canonical_record": "cloud/state/protection/US_NFLX.json",
+    "book_after": "sim_trade_position_list 2026-11-27T15:13:58Z: NFLX qty -179 avail -179 cost 60.466; no resting NFLX order (history page has_more=false, NFLX row status 4 cum 179)",
+    "verified": true
+  },
+  "friction_estimate": {
+    "label": "estimate only, never verified fees",
+    "note": "one full spread at entry = 0.13/share scenario; gross risk_realized kept as |60.466-60.94|*179 = 84.87"
+  },
+  "verified": true,
+  "publish": "PUSHED 0ba2d84367ed3971c5ff8b3ba31cec20872e1032 (risk dir + exec-1000A-NFLX-snapshot.json + protection/US_NFLX.json), refetch FETCHED 0ba2d84 = remote"
+}

@@ -1,0 +1,73 @@
+{
+  "role": "pam-2-lead H",
+  "tick_label": "0930H",
+  "et_session_date": "2026-11-23",
+  "produced_at_utc": "2026-11-23T14:41:30Z",
+  "transport": {
+    "fetched_sha": "0dc9d3128db369febd2c8c6787d1cdf6fd762b52",
+    "remote_sha": "0dc9d3128db369febd2c8c6787d1cdf6fd762b52",
+    "match": true
+  },
+  "clock": {
+    "cmd": "python3 scripts/compliance.py --mode clock",
+    "exit": 0,
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "now_et": "2026-11-23T09:39:31-05:00",
+    "blackout_at_signal_bar": false,
+    "hold_overnight": true,
+    "flatten_due": false,
+    "entries_stop_et": "1600"
+  },
+  "half": {
+    "letter": "H",
+    "leads": 8,
+    "names_in_block": 58,
+    "slice_file": "cloud/state/runs/2026-11-23/scan_slice_2026-11-23.csv",
+    "slice_rows": 478
+  },
+  "scan": {
+    "signal_bar_time_key_ms": 1795208400000,
+    "signal_bar_et": "2026-11-20 16:00:00 ET",
+    "coverage": "screened 58 / not screened 420 of 478 orderable names",
+    "names_missing_bars": 0,
+    "candidate_count": 2,
+    "reject_breakdown_counts": {"no_setup_pattern_completed": 32, "current_bar_is_not_an_EXE_sign": 24},
+    "note_signal_bar": "first tick of the Monday session: quote_cur_kline held no 2026-11-23 M15 bars yet at 09:30 ET, so the newest bar is Friday 2026-11-20 16:00 ET (expected; 0930 drift-collar behaviour)"
+  },
+  "candidates": [
+    {"symbol": "US.BG", "setup_class": "FS-continuation", "direction": "short", "scan_book": "loose", "entry": 91.07, "stop": 91.39, "target": 90.41, "qty_prelim": 68, "risk_prelim": 21.76},
+    {"symbol": "US.NWS", "setup_class": "FS-reversal", "direction": "long", "entry": 27.8275, "stop": 27.715, "target": 28.025, "qty_prelim": 224, "risk_prelim": 25.76}
+  ],
+  "lp_verify": {
+    "out": "cloud/state/runs/2026-11-23/0930H-candidates-lp.json",
+    "strict": 0,
+    "loose": 2,
+    "BG": "no live unbreached high swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+    "NWS": "no live unbreached low swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it",
+    "history_frames": "daily num=250 no start + H1 num=370 start=2026-08-25 pulled for both names; four payload files present before lp_verify ran; no bars=0 reported"
+  },
+  "gate": "not dispatched: books_allowed=strict (pam_params N113, strict only) and lp_verify returned 0 strict of 2, so no candidate was eligible",
+  "executor": "not dispatched: no gate hand-off",
+  "reconcile": "not dispatched: no order placed or amended this tick",
+  "report": "not dispatched, empty tick, heartbeat row folded by the next report stage",
+  "book_evidence": {
+    "acc_id": "5830214",
+    "market": 100,
+    "sim_trade_position_list": "positions=[]",
+    "sim_trade_history_order_list": "page 1 = 50 rows, every status terminal (4 filled / 5 cancelled); page 2 (next_key 3296204) = 0 rows, has_more=false",
+    "flat": true
+  },
+  "disagreements_recorded": [
+    "tick_heartbeat.py wrote the template text 'scan signals 0 of 58 names'; the scan shard says candidate_count=2 with 0 strict after lp_verify. The script's own numbers are left untouched and the discrepancy is recorded here for pam-4-report rather than edited in the CSV.",
+    "sizing spread_source in the scan shard: 'no snapshot payload given: spread unknown, sizing is preliminary and an upper bound' - the 58-name quote_market_snapshot answer was persisted to /tmp/tool-outputs but the driver did not harvest it (bars_pull.snapshot_answer_files_harvested=0). No order was at risk this tick because nothing reached the gate."
+  ],
+  "evidence_paths": [
+    "cloud/state/runs/2026-11-23/0930H-scan.json",
+    "cloud/state/runs/2026-11-23/0930H-candidates.json",
+    "cloud/state/runs/2026-11-23/0930H-candidates-lp.json",
+    "cloud/state/runs/2026-11-23/0930H_heartbeat.csv",
+    "cloud/state/runs/2026-11-23/0930H-tick.json"
+  ],
+  "rate_limit_note": "shared moomoo limiter: the first 61-call turn returned 54 rate_limited ret_code -11; klines were re-pulled in paced batches of 7-10 with back-off sleeps and completed 58/58 with missing=0"
+}

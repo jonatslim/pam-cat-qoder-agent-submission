@@ -1,0 +1,33 @@
+{
+  "role": "pam-2-lead",
+  "half": "B",
+  "label": "1000B",
+  "session_date_et": "2026-11-26",
+  "ts_utc": "2026-11-26T15:01:25Z",
+  "source": "fetched clone b0fe6f0a1216acba53bf40e23b841743843d44d0 (FETCHED = remote, mode=tip; re-used session, prior 0945B shard present on disk)",
+  "compliance_clock": {
+    "entries_allowed": false,
+    "reason": "closed_or_unknown_session",
+    "now_et": "2026-11-26T10:01:10.565744-05:00",
+    "flatten_due": true,
+    "blackout": {"status": "open", "entries_blocked": false, "events": [], "min_stars": 3, "window_minutes": 15}
+  },
+  "closed_day_evidence": "cloud/state/inputs/closed_dates.csv row (read this session at 0945B, same fetched file): 2026-11-26,market_closed,,,Thanksgiving; no US session - the clock's closed_or_unknown_session is a verified full closure, not an unknown date. Contest window still open (contest_last_session 2026-11-27), so this is a skipped day, not a stopped run.",
+  "decision": "NO NEW ENTRY - closed session (Thanksgiving 2026-11-26). Closed-window path per procedure step 1: no klines, no scan, no lp_verify, no gate, no executor. Bar 1000B is not a live market bar.",
+  "duplicate_bar_check": "cloud/state/runs/2026-11-26/1000B-scan.json does not exist in the clone - this bar had not been evaluated before this tick.",
+  "flatten_due_note": "flatten_due=true is this flag's default outside a live window under hold_overnight=1; the book is already flat (25 Nov early_flatten legs complete - NVDA 3313044 / TSLA 3313032 / CRWD 3313026 all status 4). Not treated as a flatten command or a halt.",
+  "book_evidence": {
+    "acc_id": "5830214",
+    "market": 100,
+    "sim_trade_cash_info": {"ret_code": 0, "total_asset": "99450.605", "balance": "99450.605", "mv": "0", "hold": "0", "max_power_long": "198901.21", "read_at": "2026-11-26T15:01Z", "note": "identical to the 14:46Z (0945B) read; venue closed, no movement possible"},
+    "sim_trade_position_list": {"ret_code": 0, "positions": [], "read_at": "2026-11-26T15:01Z"},
+    "sim_trade_history_order_list": "fresh BOTH-page read this tick: page 1 50 rows (newest id 3313044, unchanged from the 0945B read), page 2 via next_key 3305495, pagination.has_more=false. Every row on both pages terminal: status 4 (filled) or status 5 (cancelled). No status 1/2/3 leg, so nothing resting.",
+    "flat": true
+  },
+  "risk_journal": "no new risk observation this tick - the rule-15 entry batch was not collected because entries are forbidden by a verified closed day and no approval was sought. NAV 99450.605; no halt claimed and the book is reported flat from this tick's own read, not asserted healthy beyond it.",
+  "heartbeat": "cloud/state/runs/2026-11-26/1000B_heartbeat.csv",
+  "gate": "not dispatched (closed session, no scan, no candidates)",
+  "executor": "not dispatched",
+  "reconcile": "not dispatched - no order sent this tick, book flat, no stage halt, no persistence failure",
+  "report": "not dispatched, empty tick, heartbeat row folded by the next report stage"
+}

@@ -1,0 +1,149 @@
+{
+ "tick_label": "1115A",
+ "half": "A",
+ "chain": "AB (serial)",
+ "session_date_et": "2026-11-27",
+ "produced_by": "pam-2-lead (inline scan + inline gate; no pam-scan / pam-gate children)",
+ "transport": {
+  "script_sha256_prefix": "161b56be",
+  "fetched_sha": "348d0b1f706a84ee9a4f62d4b63d5a95cfd196be",
+  "fetched_remote_match": true,
+  "postentry_push": "PUSHED 71fedf70650ab4fecfb38d5387d16be5a1861ad5",
+  "postentry_refetch": "FETCHED 71fedf7 remote=71fedf7 mode=tip kept=0"
+ },
+ "clock": {
+  "command": "python3 scripts/compliance.py --mode clock",
+  "entries_allowed": true,
+  "entries_stop_et": "1245",
+  "close_out_et": "1245",
+  "market_closes_early_et": "1300",
+  "flatten_due": false,
+  "blackout": "status=open, entries_blocked=false, events=[], min_stars=3, window 15 min"
+ },
+ "slice": {
+  "file": "cloud/state/runs/2026-11-27/scan_slice_2026-11-27.csv",
+  "slice_size": 120,
+  "half_A_names": 60,
+  "how_derived": "scripts/scan_slice.py --half A --print-names (never computed by hand)"
+ },
+ "data_calls": {
+  "m15_klines": "quote_cur_kline ktype=7 num=370 autype=1 x60 names; 30 of 60 first-pass returned ret_code -11 rate limit; repaired in three backoff rounds (40 s, 35 s, 35 s, 10 names each); final coverage 60/60",
+  "book_read": "sim_trade_position_list + sim_trade_history_order_list (all pages) acc_id 5830214 market 100",
+  "htf_for_candidates": "quote_cur_kline daily ktype=2 num=250 autype=1 and H1 ktype=9 num=370 autype=1, 18 calls for the 9 candidates, one turn; lp_verify run in the NEXT turn"
+ },
+ "scan": {
+  "shard": "cloud/state/runs/2026-11-27/1115A-scan.json",
+  "signal_bar_epoch_ms": 1795796100000,
+  "signal_bar_et": "2026-11-27 11:15:00",
+  "scanned": 60,
+  "missing": 0,
+  "signals": 9,
+  "rejected_names": 51,
+  "candidates": ["US.INTC", "US.LLY", "US.WMT", "US.CRWD", "US.COST", "US.HD", "US.BRK.B", "US.MRK", "US.MCD"],
+  "candidates_file": "cloud/state/runs/2026-11-27/1115A-candidates.json"
+ },
+ "lp_verify": {
+  "file": "cloud/state/runs/2026-11-27/1115A-candidates-lp.json",
+  "strict": 1,
+  "loose": 8,
+  "strict_only": "US.COST short, lp_level 1098.0, lp_source H1, lp_distance_atr 0.9528",
+  "deferred_not_gated": ["US.INTC", "US.LLY", "US.WMT", "US.CRWD", "US.HD", "US.BRK.B", "US.MRK", "US.MCD"],
+  "note": "books_allowed=strict, so the 8 loose names were never gated (no gate rejection on them; classify rule intact)"
+ },
+ "relay": {
+  "command": "python3 /data/workspace/pam_relay.py tick --half B --chain AB --tick-file /data/workspace/tick_prompt.txt",
+  "fired": "the single Bash call immediately after lp_verify returned, before heartbeat/shard/gate",
+  "result": "RELAY ROTATED <QCA_SESSION_ID>, first message HTTP 200 (lead B woken for this bar)",
+  "note": "stdout was not tee'd at call time; recorded here after the fact into /tmp/ticknotes_1115A.txt"
+ },
+ "book_at_gate_time": {
+  "nav_total_asset": "99388",
+  "cash_balance": "80219.428",
+  "mv": "-31947.62",
+  "open_positions_nonzero": [["US.NEM", "-200"], ["US.NFLX", "-179"]],
+  "history_rows": 8,
+  "history_all_terminal": true,
+  "flat": false,
+  "held_passed_to_gate": "US.NFLX,US.NEM"
+ },
+ "gate": {
+  "phase_plan": "cloud/state/runs/2026-11-27/1115A-plan.json plan_sha256=236ec2ca598c314146b267b7086f21c83e947ed490478ae91d935504a3b5f26a captured_at=2026-11-27T16:22:15.640170+00:00 calls=6",
+  "payloads": "6 small broker answers hand-saved verbatim to /tmp/gate/01..06 (cash_info, position_list, history_order_list, market_snapshot, order_book COST, max_buy_sell_COST), each JSON-validated before decide; the harness persisted none of them because all were under ~100 KB",
+  "phase_decide": {
+   "shard": "cloud/state/runs/2026-11-27/1115A.json",
+   "csv": "cloud/state/runs/2026-11-27/1115A-gate.csv",
+   "handoff": "cloud/state/runs/2026-11-27/1115A-handoff.json",
+   "dispatch_ready": true,
+   "summary": {"candidates": 1, "compliance_pass": 1, "dispatchable": 1, "displaced": 0, "evidence_not_persisted": 0, "expired_at_check": 0, "orders_placed_by_gate": 0},
+   "approved_order": {"symbol": "US.COST", "direction": "short", "quantity": "22", "order_type": 3, "price": null, "planned_entry": "1095.2675", "reference_price": "1094.97", "stop": "1096.08", "target": "1093.27", "rr": "2.458", "book": "strict", "lp_verified": true, "setup_class": "FS-reversal", "order_trade_time_type": 1, "valid_until": "2026-11-27T16:30:15.640170+00:00"},
+   "gate_risk_observation": "PERSISTED - commit c435bc713fb3f6520d9a29a4cb5edc27b8b42be7 'run 2026-11-27 1115A ... gate batch: 1 observations + snapshots'; cost-a1-snapshot.json present in the fetched tree, so evidence_not_persisted=0 is not a false attestation"
+  }
+ },
+ "executor": {
+  "thread": "sthr_00wryfb5s0m4gwcmy0qq",
+  "symbols_dispatched": ["US.COST"],
+  "instruction_given": "FAST PATH - place the gate's approved entry after a short pre-order check, full independent compliance re-check AFTER the order, flag any disagreement instead of declining",
+  "result": {
+   "verified": true,
+   "order_id": "3315352",
+   "create_time_us": 1795796844000000,
+   "create_time_et": "2026-11-27 11:27:24",
+   "status": 4,
+   "cum_qty": "22",
+   "avg_fill_price": "1093.93",
+   "position_after": {"symbol": "US.COST", "qty": "-22", "qty_avbl": "-22", "cost_price": "1093.93"},
+   "quantity_match": "filled 22 == approved sizing size 22, no resize",
+   "drift": "ref 1093.89 live bid vs approved planned_entry 1095.2675; drift 1.3775 inside collar_atr20 1.7449",
+   "protection": "stop_trigger 1096.08 / target_price 1093.27 kept as planned, NOT re-anchored on the fill; cloud/state/protection/US_COST.json PUSHED 8369156846ace050528658382d31b03fdf9172c5",
+   "watcher": "WATCH STARTED <QCA_SESSION_ID> first message HTTP 200; stop_mechanism watch_session (no native stop order exists)",
+   "no_target_order_filed": true,
+   "shard": "cloud/state/runs/2026-11-27/1115A-COST-executor.json",
+   "log_fragment": "cloud/state/runs/2026-11-27/1115A_exec_COST.csv"
+  },
+  "flagged_not_declined": {
+   "f4_recheck": "NOT RUN by the executor. gate_batch plan (exec-1115A-COST-plan.json, captured_at 16:28:58Z) + 6 calls were collected, then DISCARDED for two independent reasons: (1) a value-level transcription defect in its own hand-saved 04_quote_market_snapshot.json (COST after_price written 1090.7182 vs the venue's 1088.08) - decide's Exit-3 check only parses JSON, so publishing it would have put false raw data into the immutable risk journal (rule 14); (2) the 240 s guard stamped at plan time (expiry 16:32:58Z) with quotes at 16:29:24-29Z meant the only feasible decide time was already past the freshness bound. Files deleted, nothing staged or published from them.",
+   "reason_codes": ["recheck_budget_exhausted", "hand_saved_payload_defect", "quote_staleness_at_decide"],
+   "disagreement_with_fast_path": "none known - the recheck produced no verdict, it did not contradict the entry",
+   "post_entry_observation_gap": "the executor published NO post-entry rule-15 observation; the lead carried it (next block)"
+  }
+ },
+ "lead_post_entry_observation": {
+  "why": "rule 15 requires cash/NAV, positions and ALL history collected and published immediately after an entry readback; the executor left that leg undone, so the lead ran its own complete collect -> publish -> refetch -> check cycle rather than reusing the executor's discarded batch",
+  "snapshot": "cloud/state/runs/2026-11-27/1115A-postentry-snapshot.json",
+  "captured_at": "2026-11-27T16:35:52+00:00",
+  "history_start_declared": "2026-11-26T16:35:52+00:00 (convention captured_at-1d; the actual query time_begin was 1795710966000000 = 2026-11-26T16:36:06Z, 14 s inside the declared window - no order row falls in that gap)",
+  "payloads": "/tmp/leadbook/01..03 hand-saved verbatim from the live answers (cash_info, position_list, history page 1 with has_more=false); quotes deliberately omitted because compliance --mode book needs no entry evidence",
+  "record_risk_exit": "2 with reject_reasons=[risk_observation_not_persisted] and risk_record_path risk-cde8ded29aba...json (the documented not-yet-persisted path, NOT a halt)",
+  "publish": "sh /data/workspace/pam_state.sh 2026-11-27 1115A-postentry 'risk observation' cloud/state/risk cloud/state/runs/2026-11-27/1115A-postentry-snapshot.json -> PUSHED 71fedf7",
+  "refetch": "FETCHED 71fedf7 remote=71fedf7",
+  "rerun_same_snapshot": {
+   "pass": true,
+   "reject_reasons": [],
+   "observation_persisted": true,
+   "nav": "99313.01",
+   "opening_nav": "99450.605",
+   "daily_loss_fraction": "0.001383551160900428911417884285",
+   "daily_halted": false,
+   "portfolio_peak_nav": "100055.702",
+   "portfolio_drawdown_fraction": "0.007422785360098717812204245991",
+   "portfolio_halted": false,
+   "flatten_required": false,
+   "open_symbols": ["US.COST", "US.LIN", "US.NFLX"],
+   "pending_orders": 0,
+   "close_order_slots": 190,
+   "valid_until": "2026-11-27T16:43:52+00:00"
+  }
+ },
+ "reconcile": "not dispatched - executor verified with a confirmed readback (order 3315352 status 4, cum 22 of 22, position US.COST -22 confirmed, nothing resting) and the lead's own post-entry rule-15 batch (pass=true, observation_persisted=true) independently re-read cash + positions + ALL history; no halt, no flatten flag, no persistence failure; the skipped leg was only the executor's F4 recheck. The per-trade watcher owns the stop.",
+ "report": "not dispatched - no halt, no flatten flag, no unconfirmed readback, no persistence failure; scan/candidates/lp/plan/gate/handoff/gate-csv/executor shard/executor CSV/lead tick shard are the evidence, folded by the next pam-4-report run and by the EOD report with the idempotent pam_ledger.py --fold (N52)",
+ "disagreements_recorded": [
+  {
+   "topic": "broker tool names",
+   "system_prompt": "call every broker/quote tool by its exact bare name; a moomoo-mcp__ or mcp__ prefix does not exist",
+   "measured_this_session": "bare quote_cur_kline returned \"Tool 'moomoo-mcp__quote_cur_kline' does not exist in this session's tool set\" on all 63 calls of the first turn; the fully qualified mcp__moomoo-mcp__quote_cur_kline succeeded on the probe",
+   "action_taken": "used the names that actually resolve (mcp__moomoo-mcp__*), told the executor the same, and did not paste the mandated closing sentence because it points at names this session rejects; nothing else in the tick changed"
+  }
+ ],
+ "cross_lead_note": "history read at 16:36Z shows US.NEM closed by watch-NEM (order 3315365, trigger 105.58) and US.LIN short x46 entered by lead B (order 3315362, text 'PAM 1115B-LIN fast-LIN market entry short x46'); both are outside my block and I touched neither",
+ "params_read_from": "cloud/state/inputs/pam_params.csv in the fetched clone"
+}

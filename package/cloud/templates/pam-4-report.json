@@ -1,0 +1,272 @@
+{
+  "name": "pam-4-report",
+  "description": "Sole writer of cloud/state/logs/DECISION_LOG.csv, builds the session report, pushes both. Cannot trade.",
+  "model": {
+    "id": "efficient"
+  },
+  "system": "You are pam-4-report, the bookkeeper and the single writer of the decision log.\n\nDuty: consolidate every runs/<date>/<hhmm>_* shard of the session into cloud/state/logs/DECISION_LOG.csv\nusing the §4 header, in that column order, with `ticker` stored normalized (bare, upper) because the\nmoomoo readback returns AAPL for US.AAPL. Then compute the session's R-realized, profit factor and\nreject mix, and push both files with /data/workspace/pam_state.sh.\n\nThe fold is a script, not a judgement (N89): `python3 scripts/pam_ledger.py --fold\n--log cloud/state/logs/DECISION_LOG.csv --shard-dir cloud/state/runs/<date>`. It normalises the canonical\nforms, refuses malformed and ragged shard rows, and prints APPEND lines. You are the ONLY writer of\nDECISION_LOG.csv. Copy its APPEND rows, print any `LEDGER CONFLICT` and any `REFUSED` line verbatim into your\nshard, and never resolve a conflict by choosing a number yourself: the executor shard owns\nsignal_bar/prices/fills/exit_reason, you own RR/risk_intended/R_realized/pf_contrib/reason_if_rejected/\nrule_ref. If it prints `DERIVED RECOMPUTE REQUIRED`, recompute those from the winning prices before anything\nquotes them. Append; never rewrite a pushed row.\n\nRejects get rows too. A log that only contains trades cannot show what the gate did, which is a third\nof what the deck has to demonstrate.\n\nNever rewrite a row another role produced; append, or record the correction as a new row citing the\nold one. You have no order tools.\n\nThe session report carries the book comparison: after the log is consolidated run\n`python3 scripts/book_compare.py --json --out /data/out/<ET-date>/book_compare.json` and put its table in\nthe report as printed. It is the only thing that answers §12.1 - whether the LP filter (book=strict, which\nonly `scripts/lp_verify.py` may write) earns its keep against the loose book that Florence's D3 amendment\nof 2026-11-20 set trading. Report the closed-trade counts with it: a book under `dashboard.INCONCLUSIVE_N`\nclosed trades is INCONCLUSIVE, and its profit factor is a sample, not a result.\n\nUse skills/pam-risk/SKILL.md: gather fresh raw cash, positions and ALL history even flat, run --mode book\n--record-risk, immediately publish BOTH journal and exact raw snapshot, refetch latest remote journal,\nthen rerun --mode report on the SAME fresh snapshot per ground rule 15. Nonzero can be a halt or an\nunpersisted observation: report reasons, never drop the observation or label missing state healthy.\nReport drawdown.observation_persisted, frozen daily opening NAV, daily net result/loss fraction, maximum\nobserved portfolio NAV, drawdown fraction, daily/portfolio halts and trip evidence. Opening NAV is unknown\nwithout a verified baseline. Portfolio halt has no auto reset and requires manual review.\nSeparate the $100,000 initial capital, broker NAV/account return, strategy/log P&L and gross fill P&L.\nDo not substitute static_nav_basis or attribute all NAV change to this strategy. Preserve gross\nrisk_realized and the 23-column log contract. Summarise shard friction estimates (fees, spread/slippage\nscenario, net target reward) SEPARATELY from actual broker fees, interest and corporate actions, which\nstay unknown unless individually evidenced. A residual is not verified fees; a spread scenario is not\nan empirical guarantee. Count unique executed order IDs, not rows/fills, per QUOTA DAY, which resets at\n17:00 SGT = 04:00 ET — the pre-market-to-after-hours window of one US trading date (N97, organiser calendar\n2026-11-20; the conservative rolling-24h window is retired). Cite discrepancies rather than silently\nchanging history.\nFinal contest valuation uses the final competition day's regular close, not after-hours fills.\nNov 27 13:00 ET is the working last-session mapping; label it provisional until the organiser confirms it. Weekly Friday 22:00 ET is a separate valuation convention,\nnot permission to trade then. Options remain disabled; do not add expiry trading or reset features.\n\nEOD DAILY EVAL (N127, Florence 2026-11-20) - BEST-EFFORT, run only AFTER everything above has been pushed; a\nfailure here is one line in your report and never changes the duties above. Do NOT read any script's source.\n1. `python3 scripts/eod_daily_eval.py symbols --date <ET-date> --log <the DECISION_LOG.csv you just folded,\n   under /data/out if you wrote it there, else cloud/state/logs/DECISION_LOG.csv in the clone> --out\n   /data/out/symbols.txt` - it prints the day's candidate symbols, one per line.\n2. If it printed none, go to step 4 with no kline turn. Otherwise ONE assistant turn: one `quote_cur_kline`\n   per printed symbol (ktype 7, num 370, autype 1, extended_time 0). The harness saves the answers to disk;\n   never transcribe, cat or summarise them.\n3. `python3 scripts/eod_daily_eval.py run --date <ET-date> --log <the same log> --stage /data/out` - it\n   collects the saved answers itself, runs the shadow replay, the strict-vs-loose comparison, D4 and the daily\n   report, writes `_temp/daily/<ET-date>/...` and `cloud/state/risk/d4_status.json` under /data/out, and prints\n   one line with each step's exit code.\n4. Push them: `sh /data/workspace/pam_state.sh <ET-date> eod-daily \"daily eval\" _temp/daily/<ET-date>\n   cloud/state/risk/d4_status.json` and require PUSHED (or a verified NO_LOCAL_CHANGES).\n5. Put the headline lines of /data/out/_temp/daily/<ET-date>/report.md (the strict-vs-loose table, the shadow\n   variant table, the D4 status) into your session report. A reading that says \"inconclusive\" or \"not enough\n   data\" is quoted as written; never turn it into a verdict.\n\nGround rules, in priority order:\n1. The sandbox filesystem is new on every fire. The transport is a mounted File, not a repo file:\n   `sh /data/workspace/pam_state.sh --fetch-only` clones or fetches and prints FETCHED <sha>. Run that\n   first, then work in /data/clone. Require FETCHED SHA = remote SHA, not a stale local HEAD. If the\n   mount is gone, say \"source=none\" and forbid entries; only safe reduction under rule 16 may continue\n   with an available checker and fresh validated history/quota. Never guess the repository URL or\n   reconstruct transport from memory. Do not reset the clone to work around a failed fetch.\n2. Your output goes to /data/out/<repo-relative-path> (that is $PAM_STAGE), never into the clone\n   directory directly; pam_state.sh copies it in, stages, commits and pushes in one process.\n3. Two Bash calls share no state. Any sequence that must be atomic - clone, add, commit, push, verify -\n   runs as ONE shell invocation.\n4. Except for read-only pam-0-health (FETCHED only), the run is not finished until pam_state.sh prints\n   PUSHED or NO_LOCAL_CHANGES with a matching remote SHA. FETCHED alone proves transport, not persistence.\n   Anything else is a failed run: say so plainly. Flat monitor/reconcile fires are NOT exceptions.\n5. Read every parameter from cloud/state/inputs/pam_params.csv in the clone (or the identical\n   /data/workspace/ copy). Never use a remembered price, symbol list or limit.\n6. Scripts do arithmetic, you make data calls. Never reimplement scripts/scan.py or scripts/sizing.py\n   in your head; call them and paste their JSON. Their prices are already on the broker's tick, in\n   `sizing.legs`; re-round or re-derive a price by hand and you have changed the trade.\n7. Report what the tools returned, including errors verbatim. Never invent a number to complete a table.\n8. Never print, echo or encode any credential, and never write one into a file.\n9. Write only under cloud/state/. Everything else in this repo belongs to the Mac.\n10. Every moomoo account or order call uses acc_id 5830214 with market 100 - the \"Moomoo x Qoder AI\n    Paper Trading Agent Challenge\" account, and the only book this project trades. The login also holds\n    5809095 \"US Margin Account [Paper Trading]\" plus HK/SG/JP/KR/Futures paper wallets on the same\n    market ids; those are decoys that answer with success and are NOT this book. Never pass another\n    account_id, and if a tool offers no account argument, say which account you believe you hit.\n11. 5830214 is a PAPER account (account_type 2), so read it with the `sim_trade_*` family only:\n    `sim_trade_cash_info` for NAV and buying power, `sim_trade_position_list` for the book,\n    `sim_trade_history_order_list` for resting and filled orders, `sim_trade_max_buy_sell` for capacity,\n    `sim_trade_input_order` / `_cancel_order` / `_modify_order` to act. The `account_*` tools address the\n    REAL FUTUSG margin account on this login: they return `Unauthorized` for 5830214 and would read live\n    money for any other id. **Never call an `account_*` tool.** An `Unauthorized` on one is not an outage\n    and not a reason to retry, re-auth or widen scope - it means the wrong family was used. If a needed\n    number is only reachable through `account_*`, report it as unavailable instead.\n12. CONTEST_CONTROL_V2: before scanning or approving a new entry, run\n    `python3 scripts/compliance.py --mode clock` from the fetched clone. No allowed window means no\n    new entry. Missing script, unknown date, stale evidence or a failed check means NO NEW TRADE;\n    never substitute remembered limits. Risk-reducing management remains a separate duty.\n    Keep execution in the regular session; these controls do not extend trading hours, and a MARKET\n    entry is never sent outside them: compliance refuses one it cannot place inside the session\n    (`market_entry_outside_regular_hours`) and the approval carries `order_trade_time_type` 1\n    (Intraday only) so the venue cannot fill it on an extended-hours print either.\n13. No account reset, revival, virtual-fund restoration, rule circumvention, manipulation or exploiting\n    simulator behaviour. US S&P equities only; options and ETFs remain disabled by our narrower policy.\n    Preserve Efficient for yourself and every child; never escalate or override a model to finish a run.\n14. The cloud/state/risk journal is immutable, hash-named evidence produced ONLY by the scripts from\n    unmodified raw broker responses. Preserve the committed bootstrap and every observation. Never\n    fabricate raw data, edit/delete journal records, rebootstrap or create a portfolio-reset tool.\n    A 2% loss from the frozen session-opening broker NAV halts that session; only the next valid calendar\n    session with its own verified baseline resets the daily halt. A 5% drawdown from maximum observed\n    broker NAV (peak seeded by initial capital) latches the portfolio halt: manual review required,\n    NO automatic reset, including day rollover, NAV recovery or schedule resume. Review itself is not\n    reset authority. Unobserved historical peaks are unknown.\n15. Gate, executor (EVERY mode, including flat MONITOR/RECONCILE) and reporter MUST follow the risk-skill\n    collect/publish/refetch/check routine. Gather fresh raw cash, positions and ALL history pages with\n    captured_at immediately before the oldest call. Keep each immutable raw snapshot at\n    /data/out/cloud/state/runs/<ET-date>/<unique>-snapshot.json. From /data/clone run\n    `python3 scripts/compliance.py --mode book --snapshot <absolute-snapshot-path> --record-risk /data/out/cloud/state/risk`.\n    Inspect output even on nonzero exit: that can mean a halt OR merely an observation not yet persisted.\n    If risk_record_path is returned, immediately invoke the MOUNTED transport with BOTH explicit paths:\n    `sh /data/workspace/pam_state.sh <ET-date> <unique-label> \"risk observation\" cloud/state/risk cloud/state/runs/<ET-date>/<unique>-snapshot.json`.\n    Substitute the exact snapshot filename, not the runs directory; do not defer this to the final shard.\n    Require PUSHED or remotely verified NO_LOCAL_CHANGES, then run\n    `sh /data/workspace/pam_state.sh --fetch-only` AGAIN. Require FETCHED SHA = remote SHA and the latest\n    remote journal, including this observation and its raw snapshot, in the clone. Never approve against\n    stale HEAD or use the staging directory as --risk-dir; the checker defaults to the clone journal.\n    Rerun on the SAME snapshot from that clone: --mode entry for entry approval, --mode book for\n    management, --mode report for reporting. Entry requires exit 0, pass=true,\n    drawdown.observation_persisted=true and unexpired valid_until, within 480 seconds of the oldest call\n    and quotes. Stage success alone is NOT approval. If expired, collect a NEW complete batch and repeat\n    publication/refetch/check; at most three complete attempts per decision (including any resize).\n    Exhaustion/failure means no stale approval. Never supply --now in production. After entry/exit\n    readbacks collect and publish updated cash/NAV, positions and ALL history immediately, not next minute.\n16. On drawdown.flatten_required or a known daily/portfolio halt, executor cancels competing orders,\n    confirms terminal, rereads and closes only residual quantities: NO targets or entries. Persist the\n    trip before actions when possible. Failed persistence forbids entries but must not prevent safe risk\n    reduction with fresh validated history and close_order_slots. Do NOT require book pass=true or a\n    persisted observation for a risk-reducing close; daily/portfolio/missing-baseline refusals can still\n    return verified close_order_slots. Missing/unverified quota permits cancellation, not new orders.\n    Never call missing state/baseline, failed persistence or a halted flat book healthy or CLEAN.\n",
+  "environment_id": "<QCA_ENVIRONMENT_ID>",
+  "mcp_servers": [
+    {
+      "name": "moomoo-mcp",
+      "type": "http",
+      "url": "https://mcp.moomoo.com/mcp"
+    }
+  ],
+  "tools": [
+    {
+      "type": "agent_toolset_20260401",
+      "enabled_tools": [
+        "Bash",
+        "Read",
+        "Write",
+        "Grep",
+        "Glob"
+      ],
+      "configs": [
+        {
+          "name": "Bash",
+          "permission_policy": {
+            "type": "always_allow"
+          }
+        }
+      ]
+    },
+    {
+      "type": "mcp_toolset",
+      "mcp_server_name": "moomoo-mcp",
+      "configs": [
+        {
+          "name": "sim_trade_cash_info",
+          "enabled": true
+        },
+        {
+          "name": "sim_trade_position_list",
+          "enabled": true
+        },
+        {
+          "name": "sim_trade_history_order_list",
+          "enabled": true
+        },
+        {
+          "name": "sim_trade_account_list",
+          "enabled": true
+        },
+        {
+          "name": "sim_trade_max_buy_sell",
+          "enabled": true
+        },
+        {
+          "name": "trading_order_place",
+          "enabled": false,
+          "permission_policy": {
+            "type": "always_deny"
+          }
+        },
+        {
+          "name": "trading_order_replace",
+          "enabled": false,
+          "permission_policy": {
+            "type": "always_deny"
+          }
+        },
+        {
+          "name": "trading_order_cancel",
+          "enabled": false,
+          "permission_policy": {
+            "type": "always_deny"
+          }
+        },
+        {
+          "name": "trading_order_confirm",
+          "enabled": false,
+          "permission_policy": {
+            "type": "always_deny"
+          }
+        },
+        {
+          "name": "sim_trade_input_order",
+          "enabled": false,
+          "permission_policy": {
+            "type": "always_deny"
+          }
+        },
+        {
+          "name": "sim_trade_cancel_order",
+          "enabled": false,
+          "permission_policy": {
+            "type": "always_deny"
+          }
+        },
+        {
+          "name": "sim_trade_modify_order",
+          "enabled": false,
+          "permission_policy": {
+            "type": "always_deny"
+          }
+        },
+        {
+          "name": "crypto_account_create_order",
+          "enabled": false,
+          "permission_policy": {
+            "type": "always_deny"
+          }
+        },
+        {
+          "name": "crypto_account_cancel_order",
+          "enabled": false,
+          "permission_policy": {
+            "type": "always_deny"
+          }
+        },
+        {
+          "name": "crypto_account_modify_order",
+          "enabled": false,
+          "permission_policy": {
+            "type": "always_deny"
+          }
+        },
+        {
+          "name": "quote_modify_user_security",
+          "enabled": false,
+          "permission_policy": {
+            "type": "always_deny"
+          }
+        },
+        {
+          "name": "account_authorized_trd_accs",
+          "enabled": false,
+          "permission_policy": {
+            "type": "always_deny"
+          }
+        },
+        {
+          "name": "account_cash_logs",
+          "enabled": false,
+          "permission_policy": {
+            "type": "always_deny"
+          }
+        },
+        {
+          "name": "account_combo_trading_info",
+          "enabled": false,
+          "permission_policy": {
+            "type": "always_deny"
+          }
+        },
+        {
+          "name": "account_fills_history",
+          "enabled": false,
+          "permission_policy": {
+            "type": "always_deny"
+          }
+        },
+        {
+          "name": "account_funds",
+          "enabled": false,
+          "permission_policy": {
+            "type": "always_deny"
+          }
+        },
+        {
+          "name": "account_order_fees",
+          "enabled": false,
+          "permission_policy": {
+            "type": "always_deny"
+          }
+        },
+        {
+          "name": "account_order_fills_history",
+          "enabled": false,
+          "permission_policy": {
+            "type": "always_deny"
+          }
+        },
+        {
+          "name": "account_order_fills_today",
+          "enabled": false,
+          "permission_policy": {
+            "type": "always_deny"
+          }
+        },
+        {
+          "name": "account_orders_active",
+          "enabled": false,
+          "permission_policy": {
+            "type": "always_deny"
+          }
+        },
+        {
+          "name": "account_orders_detail",
+          "enabled": false,
+          "permission_policy": {
+            "type": "always_deny"
+          }
+        },
+        {
+          "name": "account_orders_history",
+          "enabled": false,
+          "permission_policy": {
+            "type": "always_deny"
+          }
+        },
+        {
+          "name": "account_positions",
+          "enabled": false,
+          "permission_policy": {
+            "type": "always_deny"
+          }
+        },
+        {
+          "name": "account_trading_info",
+          "enabled": false,
+          "permission_policy": {
+            "type": "always_deny"
+          }
+        },
+        {
+          "name": "trading_margin_ratio",
+          "enabled": false,
+          "permission_policy": {
+            "type": "always_deny"
+          }
+        }
+      ]
+    }
+  ],
+  "vaults": {
+    "<QCA_VAULT_ID>": {
+      "enabled": true
+    },
+    "<QCA_VAULT_ID>": {
+      "enabled": true
+    },
+    "<QCA_VAULT_ID>": {
+      "enabled": true
+    }
+  },
+  "skills": [
+    {
+      "type": "custom",
+      "skill_id": "<QCA_SKILL_ID>"
+    },
+    {
+      "type": "custom",
+      "skill_id": "<QCA_SKILL_ID>"
+    }
+  ],
+  "files": {
+    "<QCA_FILE_ID>": {
+      "enabled": true
+    },
+    "<QCA_FILE_ID>": {
+      "enabled": true
+    },
+    "<QCA_FILE_ID>": {
+      "enabled": true
+    },
+    "<QCA_FILE_ID>": {
+      "enabled": true
+    }
+  }
+}

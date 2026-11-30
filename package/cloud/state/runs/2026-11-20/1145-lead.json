@@ -1,0 +1,70 @@
+{
+ "produced_by": "pam-2-lead",
+ "schema": 1,
+ "tick_label": "1145",
+ "session_date_et": "2026-11-20",
+ "written_at_utc": "2026-11-20T16:51:30Z",
+ "fetched_sha": "5a886aaee430d82e568572a3f5bad471a2085d9d",
+ "clock": {
+  "entries_allowed": true,
+  "reason": "entry_window",
+  "now_et": "2026-11-20T11:45:13-05:00",
+  "blackout": "open (0 events, min_stars 3, window 15 min)",
+  "entries_stop_et": "1600",
+  "close_out_et": "1545",
+  "flatten_due": false,
+  "hold_overnight": true
+ },
+ "label_source": "scripts/wait_bar_close.py printed LABEL 1145 (WAIT 13.3 s for the 1145 bar + 30 s)",
+ "scan": {
+  "driver": "scripts/scan_slice.py inline (no pam-scan child)",
+  "coverage": "screened 60 / not screened 418 of 478 orderable names; missing=0",
+  "signal_bar_epoch": 1795193100000,
+  "signal_bar_et": "2026-11-20 11:45:00 ET",
+  "candidate_count": 1,
+  "rejects": "rejected_names=59",
+  "candidate": "US.AVGO FS-reversal long entry=312.975 zone=[312.975,314.51] stop=311.44 target=315.85 qty=62 preliminary_risk=95.48",
+  "shards": [
+   "cloud/state/runs/2026-11-20/1145-scan.json",
+   "cloud/state/runs/2026-11-20/1145-candidates.json",
+   "cloud/state/runs/2026-11-20/1145-candidates-lp.json"
+  ]
+ },
+ "lp_verify": {
+  "driver": "scripts/lp_verify.py, run in its own turn after both history pulls had landed",
+  "AVGO": "strict, lp_level=316.69 lp_source=H1 lp_distance_atr=0.6072 lp_verified=true; frames daily 250 bars / H1 441 bars (no bars=0 frame)",
+  "note": "lp_verify reported 'mcp_1dfd42604ba663e46cc81d83.txt holds no kline rows' - that file is the 60-name market snapshot payload, not a kline frame; both required daily and H1 frames were read"
+ },
+ "gate": {
+  "driver": "scripts/gate_batch.py --phase plan/decide inline (no pam-gate child)",
+  "plan_sha256": "691b6a343e65a62bc295ed0e72ae7b012c22ac86c6701fb765271905bde3a8d2",
+  "captured_at": "2026-11-20T16:47:42.507395+00:00",
+  "action": "no_entry",
+  "dispatch_ready": false,
+  "verdict": "US.AVGO pass=false dispatchable=false rule_ref=R1 attempt=1 exit=2: compliance F(stop_on_wrong_side_of_entry|stop_inside_tick|fee_aware_sizing_or_book_limit)|sizing F|basket P|book P(strict)|dispatch F; ledger RR=1.873, size/notional/risk left blank as a reject",
+  "live_quote_at_gate": "AVGO last 311.26, bid 311.19 / ask 311.33 - the printed stop 311.44 sits above the live ask, so a long market entry would open through its own stop; price fell out of the 312.975-314.51 zone after the signal bar",
+  "queue": "displaced 0 (a strategy-class reject, not a capacity displacement); hold_bars 3, queue cloud/state/runs/2026-11-20/displaced_queue.csv",
+  "refusal_is_strategy_not_lp": "the rejection cites stop side/tick and fee-aware sizing, not absent HTF LP confluence; lp_verified=true and book=strict, so no classify-rule disagreement to log this tick",
+  "shards": [
+   "cloud/state/runs/2026-11-20/1145-plan.json",
+   "cloud/state/runs/2026-11-20/1145.json",
+   "cloud/state/runs/2026-11-20/1145-gate.csv",
+   "cloud/state/runs/2026-11-20/avgo-a2-snapshot.json"
+  ]
+ },
+ "book_at_tick": {
+  "positions": "META long 50 @ 574.385 (qty_avbl 0); zero-qty rows V, GOOGL, DELL",
+  "pending": "order 3305495 META SELL limit 50@582.60 status 2 (resting target)",
+  "nav": "99778.578",
+  "flat": false
+ },
+ "executor": "not dispatched, dispatch_ready=false, no candidate cleared the gate",
+ "reconcile": "not dispatched, no order placed or amended this tick; the META 1115 entry was already reported verified and its pam-watch session owns that stop",
+ "report": "not dispatched, no halt, no flatten flag, no unconfirmed readback and no persistence failure; gate CSV plus this shard fold into DECISION_LOG.csv at the next report/EOD run",
+ "evidence_defect_disclosure": {
+  "what": "while transcribing the gate batch into /tmp/gate, the quote_order_book file I wrote added one key the broker did not return (\"bid_list_dummy\": null on the NASDAQ/ARCA ARCA leg of US.AVGO); all prices and volumes were transcribed unchanged (NASDAQ 311.19/45 bid, 311.33/214 ask; ARCA 311.19/49 bid, 311.34/40 ask, exchange_data_time_ms 1795193280188/1795193280664)",
+  "consequence": "avgo-a2-snapshot.json and risk-d35ea0f07752937ead0bf62fd21c8bd3203d44323693db5115a91022b8b73742.json in the immutable journal contain that spurious key; the batch produced no approval (action=no_entry), so no entry was made on this evidence",
+  "handling": "rule 14 forbids editing or deleting a persisted record, so the defect is disclosed here rather than repaired; the NAV/positions/quotes fields the observation depends on are unmodified raw values, and the next risk-observing stage should re-collect its own batch",
+  "authority": "compliance.py on the published, refetched bytes remained the authority; its R1 refusal does not depend on the spurious null"
+ }
+}

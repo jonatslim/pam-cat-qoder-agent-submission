@@ -1,0 +1,243 @@
+{
+  "role": "pam-gate",
+  "tick_et": "2026-11-18T14:45",
+  "tick_label": "1445",
+  "signal_bar": 1795031100,
+  "run_fired_et": "2026-11-18 20:12:40 UTC",
+  "gate_read_utc": "2026-11-18T20:15:27Z (= 15:15:27 ET)",
+  "transport": "pam_state.sh was NOT run for this read-only gate shard per instruction; scan artifact read from /data/out/cloud/state/runs/2026-11-18/1445_scan.json and params from /data/clone/cloud/state/inputs/pam_params.csv (identical to /data/workspace/pam_params.csv).",
+  "params_file": "/data/clone/cloud/state/inputs/pam_params.csv",
+  "params_used": {
+    "risk_per_bullet": "100 USD (R1)",
+    "per_ticker_notional_cap": "35000 USD (R1+R6)",
+    "atr_clamp_threshold": "0.29 pct_of_close (R2, clamp not filter)",
+    "max_open_notional_pct_nav": "100 pct (R3)",
+    "cash_floor": "5000 USD (R8)",
+    "min_tickers_above": "70000 USD_of_open_notional, min_tickers_required 3 (R7)",
+    "min_quantity": "1 share (R4)",
+    "static_nav_basis": "99935 USD",
+    "sim_account_id": "5830214 (market 100, account_type 2 paper)",
+    "entry_window_start_et": "0930",
+    "entry_window_end_et": "1530",
+    "close_out_et": "1545"
+  },
+  "account_reads": {
+    "family": "sim_trade_* ONLY; no account_* tool was called; no sim_trade_input_order / _cancel_order / _modify_order was called (gate does not trade).",
+    "note": "5830214 = \"Moomoo x Qoder AI Paper Trading Agent Challenge\", account_type 2, market_id 100 — the only book this project trades per ground rule 10.",
+    "sim_trade_cash_info_5830214": {
+      "ret_code": 0,
+      "ret_msg": "success",
+      "data": {
+        "balance": "100030.534",
+        "hold": "0",
+        "long_mv": "0",
+        "max_power_long": "200061.068",
+        "mv": "0",
+        "realized_profit": null,
+        "short_mv": "0",
+        "total_asset": "100030.534",
+        "unrealized_profit": null
+      }
+    },
+    "sim_trade_position_list_5830214_market100": {
+      "ret_code": 0,
+      "ret_msg": "success",
+      "data": {
+        "positions": [
+          {
+            "buy_avg_price": "0",
+            "cost_price": "0",
+            "cur_price": "126.6",
+            "market": 100,
+            "mv": "0",
+            "profit": "97.17",
+            "profit_ratio": "0",
+            "pstn_id": "724190",
+            "pstn_type": 0,
+            "qty": "0",
+            "qty_avbl": "0",
+            "realized_profit": null,
+            "stock_name": "Walmart",
+            "symbol": "WMT",
+            "today_buy_avg_price": null,
+            "today_buy_qty": null,
+            "today_buy_turnover": null,
+            "today_profit": null,
+            "today_sell_avg_price": null,
+            "today_sell_qty": null,
+            "today_sell_turnover": null,
+            "today_turnover": "97.17",
+            "unrealized_profit": null
+          }
+        ]
+      },
+      "gate_reading": "One position row for WMT with qty=0 and mv=0 (effectively flat; today_turnover 97.17 is prior realized P&L, not an open notional). No other positions."
+    },
+    "sim_trade_history_order_list_5830214_market100": {
+      "window_us": [1763442000000000, 1763503200000000],
+      "ret_code": 0,
+      "ret_msg": "success",
+      "pagination": {
+        "has_more": false,
+        "next_key": "0"
+      },
+      "data": {
+        "orders": []
+      },
+      "gate_reading": "ZERO working or historical orders in today's 05:00-22:00 UTC window. Book is clear for new entry."
+    },
+    "sim_trade_max_buy_sell_capacity_META": {
+      "limit_order_US.META_615.265": {
+        "ret_code": 0,
+        "data": {
+          "max_buy_back_qty": "0",
+          "max_cash_buy_qty_round_lot": "162",
+          "max_margin_buy_qty_round_lot": "325",
+          "max_sell_qty_round_lot": "0",
+          "max_sell_short_qty": "270",
+          "required_im_long": null,
+          "required_im_short": null
+        },
+        "vs_size": "56 <= 162"
+      },
+      "market_order_US.META": {
+        "ret_code": 0,
+        "data": {
+          "max_buy_back_qty": "0",
+          "max_cash_buy_qty_round_lot": "135",
+          "max_margin_buy_qty_round_lot": "270",
+          "max_sell_qty_round_lot": "0",
+          "max_sell_short_qty": "270",
+          "required_im_long": null,
+          "required_im_short": null
+        },
+        "vs_size": "56 <= 135"
+      }
+    },
+    "quote_market_snapshot_US.META": {
+      "ret_code": 0,
+      "ret_msg": "success",
+      "data": {
+        "snapshot_list": [
+          {
+            "code": "US.META",
+            "name": "Meta Platforms",
+            "last_price": 615.8,
+            "bid_price": 615.71,
+            "bid_vol": 28,
+            "ask_price": 615.8,
+            "ask_vol": 80,
+            "data_date": "2026-11-18",
+            "update_time": 1795032885721,
+            "sec_status": "NORMAL",
+            "suspension": false
+          }
+        ]
+      },
+      "gate_reading": "Live price 615.80 (ask 615.80 / bid 615.71) is above the scan entry_zone [614.55, 615.265]. Not absurdly far, but a limit at 615.265 is below the current market and may not fill without a retracement."
+    }
+  },
+  "live_book": {
+    "nav": 100030.534,
+    "cash": 100030.534,
+    "open_notional": 0.0,
+    "open_positions": [
+      {
+        "ticker": "WMT",
+        "symbol": "WMT",
+        "qty": 0,
+        "mv": 0,
+        "note": "flat position row, today_turnover 97.17 is realized P&L"
+      }
+    ],
+    "resting_orders": []
+  },
+  "rules_reference": "CONTEST_PLAN.md §2.1 R1-R8 table and §0.3 derived blackout rules.",
+  "verdicts": [
+    {
+      "ticker": "META",
+      "moomoo_symbol": "US.META",
+      "setup_class": "FS-reversal",
+      "direction": "bull (long)",
+      "decision": "PASS",
+      "size_shares": 56,
+      "notional_usd": 34454.84,
+      "risk_usd": 80.08,
+      "rules": {
+        "R1": "PASS — script risk_realized 80.08 USD <= risk_per_bullet 100 USD (stop_distance 1.43, qty_raw 56.8861 floored to 56).",
+        "R2": "CLAMP OFF — atr20_pct_of_close 0.4321 >= atr_clamp_threshold 0.29, so the ATR floor does not bind. The per-name cap binds instead (qty_for_cap 56.8861 < qty_for_risk 69.9301), producing flag degraded_bullet. R2 is a clamp, not a filter, so nothing vetoes the setup.",
+        "R3": "PASS — projected_open_notional 34,454.84 vs book_cap 100,030.53 (100% NAV); spendable_before_this 95,030.53 >= notional 34,454.84.",
+        "R4": "PASS — size 56 >= min_quantity 1 share (floor shortfall 1.5576%).",
+        "R6": "PASS — per_name_cap_remaining 35,000.00 (live book holds no META notional); notional 34,454.84 <= 35,000, one bullet in the name.",
+        "R7": "DOES NOT BIND — reading from CONTEST_PLAN line 295: reject the entry that would create a <=2-name book with Σ open > 70,000. Projected 1-name book is 34,454.84, far under 70,000. With R6's 35,000 cap a 2-name book tops out at exactly 70,000 and cannot exceed it, so R7 stays latent.",
+        "R8": "PASS — cash 100,030.534 - 34,454.84 = 65,575.69 after the fill, floor 5,000 intact; script spendable_by_cash 95,030.53 > notional.",
+        "blackout": "PASS — event_blackout.csv rows for 2026-11-18: the 14:00 macro star-5 FOMC-minutes blackout (13:45-14:15 ET) has ended by 14:45 ET; the 16:00 macro star-1 event is after entries_stop 15:30 ET and below the blackout threshold anyway.",
+        "entry_window": "OPEN — closed_dates.csv 2026-11-18,normal,entries_stop_et=1530,close_out_et=1545; tick 14:45 ET is inside 09:30-15:30 ET. Gate read at 15:15:27 ET leaves ~14.5 minutes to work the order before 15:30 ET, above the ~5-minute minimum threshold."
+      },
+      "sizing_json_verbatim": {
+        "RR": 0.522,
+        "atr20_pct_of_close": 0.4321,
+        "book": {
+          "book_cap": 100030.53,
+          "cash_floor": 5000.0,
+          "nav": 100030.534,
+          "open_names": [],
+          "open_notional": 0,
+          "projected_names": 1,
+          "projected_open_notional": 34454.84,
+          "spendable_before_this": 95030.53
+        },
+        "direction": "long",
+        "entry": 615.265,
+        "flags": [
+          "degraded_bullet"
+        ],
+        "moomoo_symbol": "US.META",
+        "notional": 34454.84,
+        "pass": true,
+        "per_name_cap_remaining": 35000.0,
+        "qty_floor_shortfall_pct": 1.5576,
+        "qty_raw": 56.8861,
+        "reject_reasons": [],
+        "risk_intended": 100.0,
+        "risk_realized": 80.08,
+        "risk_realized_pct_of_intended": 80.08,
+        "rule_ref": "\u00a72.1 R1-R8",
+        "size": 56,
+        "stop": 613.835,
+        "stop_distance": 1.43,
+        "target": 616.0108,
+        "ticker": "META"
+      },
+      "command": "python3 /data/clone/scripts/sizing.py --params /data/clone/cloud/state/inputs/pam_params.csv --ticker META --entry 615.265 --stop 613.835 --target 616.0108 --atr20 2.6572 --close 614.9229 --nav 100030.534 --direction long",
+      "exit_code": 0,
+      "conditions_on_the_pass": [
+        "Work and resolve the order before 15:30:00 ET; the nominal working window is ~14.5 minutes from the gate read.",
+        "Live META price 615.80 is above the scan entry_zone [614.55, 615.265]. A buy-limit at 615.265 is below the current market and may only fill on a retracement; immediate marketable execution would be ~615.80 and would change the delivered R/R.",
+        "Stop must be managed manually — sim_trade_input_order supports LIMIT/MARKET only; no native stop order API exists on this paper account.",
+        "Delivered RR 0.522 vs nominal target_rr 2.0 is pam-scan's output (target measured off signal-bar close, not entry edge), not an R1-R8 breach; recorded as-is.",
+        "Flag degraded_bullet is set because the $35,000 per-name cap binds before the $100 risk budget, not because the ATR clamp is binding. atr20_pct_of_close 0.4321 is above the 0.29 threshold."
+      ]
+    }
+  ],
+  "selftest": "python3 /data/clone/scripts/sizing.py --params /data/clone/cloud/state/inputs/pam_params.csv --selftest -> 12 checks, 0 failed (exit 0)",
+  "script_vs_scan_disagreements": [
+    "NAV basis: pam-scan sized against static_nav_basis 99,935. This gate used live total_asset 100,030.534. Sizing.py returned identical size 56 / notional 34,454.84 / risk_realized 80.08 — no cap changed state.",
+    "degraded_bullet reason: scan note says the flag is 'because the ATR clamp is binding'. Re-running scripts/sizing.py with the same inputs shows degraded_bullet is set because qty_for_cap (56.8861) < qty_for_risk (69.9301), i.e. the per-name cap binds, NOT because of ATR. The below_atr_floor flag is absent because atr20_pct_of_close 0.4321 >= 0.29. The flag itself is real; the scan's stated reason is incorrect.",
+    "Book basis: live book is effectively flat (WMT qty=0/mv=0), matching scan's empty open_names assumption. No projected-book disagreement.",
+    "Sizing arithmetic is otherwise identical to scan's sizing_json_verbatim: size 56, notional 34,454.84, risk 80.08, RR 0.522."
+  ],
+  "risk_facts_not_blockers": [
+    "Coverage: pam-scan screened 13 of 503 universe names (top-13 by market-cap rank). 490 names unscanned at this tick; this PASS is conditional on that being the whole candidate set for 14:45.",
+    "Session clock: gate read at 15:15:27 ET leaves ~14.5 minutes before entries_stop 15:30 ET and 30 minutes before close_out 15:45 ET. No blackout overlap remains.",
+    "R7 latent: projected book after this bullet is 1 name / 34,454.84, far below the 70,000 trigger. A later second or third name that pushes Σ open above 70,000 is the moment R7 is actually exercised.",
+    "Executed risk is under budget by R6/R4 interaction: risk_realized 80.08 vs intended 100.00; per R5 the log must carry the realized number.",
+    "Delivered R is far from nominal: RR 0.522 vs target_rr 2.0. Not an R1-R8 veto (bar stop/target come from scan), recorded here so the deviation is not lost."
+  ],
+  "errors": [],
+  "out_files": [
+    "/data/out/cloud/state/runs/2026-11-18/1445_gate.json",
+    "/data/out/cloud/state/runs/2026-11-18/1445_gate.md"
+  ],
+  "constraints_observed": "Read-only: no sim_trade_input_order / _cancel_order / _modify_order, no account_* call, no pam_state.sh. /data/clone untouched; 1445_scan.* untouched. Output written only under /data/out/cloud/state/runs/2026-11-18/."
+}

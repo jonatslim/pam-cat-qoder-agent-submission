@@ -1,0 +1,61 @@
+{
+  "role": "pam-2-lead",
+  "half": "A",
+  "date_et": "2026-11-25",
+  "label": "1545A",
+  "signal_bar_epoch": 1795639500,
+  "signal_bar_et": "2026-11-25T15:45:00-05:00",
+  "ts_utc": "2026-11-25T20:47:30Z",
+  "source": "fetched clone 7183b6327511192d673f182948e84fd19d2672b9 (== remote; tip is lead A's own 1530A push)",
+  "transport": {
+    "fetch": "FETCHED 7183b6327511192d673f182948e84fd19d2672b9 remote=7183b6327511192d673f182948e84fd19d2672b9 mode=tip kept=0",
+    "pam_state_sh_sha256": "161b56be5fee6fdf359d88fba99675380f970a43a26fc31a21893f93b4437c05"
+  },
+  "clock": {
+    "command": "python3 scripts/compliance.py --mode clock (no --now)",
+    "now_et": "2026-11-25T15:45:16.069328-05:00",
+    "session_date_et": "2026-11-25",
+    "entries_allowed": false,
+    "reason": "outside_entry_window",
+    "entries_stop_et": "1300",
+    "close_out_et": "1345",
+    "flatten_due": true,
+    "blackout_status": "open",
+    "blackout_entries_blocked": false,
+    "blackout_events": [],
+    "verdict": "NO NEW ENTRY - closed entry window; special early-flatten session (25 Nov), hold_overnight=1 does not apply to special sessions"
+  },
+  "tick_path": "closed entry window -> heartbeat only: no kline pull, no scan, no lp_verify, no gate, no executor (procedure step 1)",
+  "label_source": "wait_bar_close.py --half A printed 'WAIT 11.5 s for the 1545 bar + 30 s (now 15:45:18 ET)' then 'LABEL 1545A'",
+  "bar_already_evaluated_check": "cloud/state/runs/2026-11-25/1545A-scan.json absent; earlier A heartbeats 1500A/1515A/1530A present",
+  "chain_relay": "python3 /data/workspace/pam_relay.py tick --half B --chain AB --tick-file /data/workspace/tick_prompt.txt -> 'RELAY PREWARMED <QCA_SESSION_ID> HTTP 200 age_m=29; replacement <QCA_SESSION_ID> setup message HTTP 200' (once, not retried; fired before the heartbeat and this shard; the relay chose a replacement lead-B session because the prior one was 29 min old)",
+  "book": {
+    "acc_id": 5830214,
+    "market": 100,
+    "family": "sim_trade_* only; no account_* / crypto_* call made",
+    "position_list": "ret_code 0; 3 rows TSLA (pstn_id 726093), NVDA (726136), CRWD (726094), each qty=0, qty_avbl=0, mv=0 -> no open quantity",
+    "history_order_list": "ret_code 0; newest rows identical to the 15:30 ET read and all terminal: 3313044 NVDA SELL x11 status 4 fill 147.837, 3313032 TSLA SELL x7 status 4 fill 377.761, 3313026 CRWD BUY x9 status 4 fill 204.795 (all the 13:45 ET watch deadline flattens), then 3311378 DASH status 4, 3311366 DASH status 4; no PENDING/NEW/PARTIAL row; has_more true for older terminal history",
+    "flat": true,
+    "unchanged_since_previous_tick": true,
+    "flatness_evidence": "own fresh 15:45 ET read, not a monitor shard"
+  },
+  "actions": {
+    "orders_placed_or_amended": 0,
+    "note": "lead holds no order tools; nothing sent"
+  },
+  "flatten": "flatten_due=true, already satisfied by the 13:45 ET watch flattens; zero residual quantity on the fresh read, so no risk-reducing close was required",
+  "gate": "not dispatched - no candidate file (clock forbids scan)",
+  "executor": "not dispatched - no gate approval",
+  "reconcile": "not dispatched - no order sent this tick, book flat on fresh read, no halt/flatten flag/persistence failure, no stage error",
+  "report": "not dispatched, empty tick, heartbeat row folded by the next report stage (pam_ledger.py --fold, N52)",
+  "files": [
+    "cloud/state/runs/2026-11-25/1545A_heartbeat.csv",
+    "cloud/state/runs/2026-11-25/1545A-leadA-tick.json"
+  ],
+  "universe": {
+    "slice_file": "cloud/state/runs/2026-11-25/scan_slice_2026-11-25.csv",
+    "slice_rows": 120,
+    "half_A_names": 60
+  },
+  "tooling_note": "broker tools are registered in this session as mcp__moomoo-mcp__*; bare names are not callable here, so reads used the registered names"
+}

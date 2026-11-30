@@ -1,0 +1,78 @@
+{
+  "role": "pam-2-lead",
+  "half": "B",
+  "date_et": "2026-11-26",
+  "label": "1315B",
+  "ts_utc": "2026-11-26T18:15:47Z",
+  "source": "mounted pam_state.sh",
+  "transport": {
+    "script_sha256": "161b56be5fee6fdf359d88fba99675380f970a43a26fc31a21893f93b4437c05",
+    "fetched": "5fa0dc30f65b206234d0d73f082afc1c327f3271",
+    "remote": "5fa0dc30f65b206234d0d73f082afc1c327f3271",
+    "mode": "tip",
+    "match": true,
+    "note": "FETCHED SHA == remote SHA; re-used session fetch, no tip movement since my 1300B push"
+  },
+  "clock": {
+    "checked_at_et": "2026-11-26T13:15:37.973330-05:00",
+    "entries_allowed": false,
+    "reason": "closed_or_unknown_session",
+    "session_date_et": "2026-11-26",
+    "flatten_due": true,
+    "blackout_status": "open",
+    "blackout_entries_blocked": false,
+    "blackout_events": [],
+    "exit_code": 2
+  },
+  "closed_dates_row": "2026-11-26,market_closed,,,Thanksgiving; no US session; SGT cron mask 2-6 already skips Fri 22:30 Sat 04:45",
+  "tick_path": "clock forbids entries on a closed date -> scripts/tick_heartbeat.py row with --entry-window CLOSED and end; no HTF/M15 klines pulled, no scan, no lp_verify, no gate, no executor",
+  "label_source": "scripts/wait_bar_close.py --half B -> 'NOWAIT' then 'LABEL 1315B'; no sleep, no hand-derived label; signal_bar_epoch 1795716000 = date -u -d '2026-11-26 18:00:00' +%s, the bar-open convention used by every B heartbeat today (0915B..1300B)",
+  "duplicate_fire_check": "no 1315B artifact existed at the fetched tip (grep 1315 -> NO 1315 YET); latest B label was 1300B",
+  "params_read": {
+    "books_allowed": "strict",
+    "gate_max_candidates": 5,
+    "lp_pool_size": 12,
+    "scan_slice_size": 120,
+    "pipeline_slots": 5,
+    "slot_pct_nav": 25,
+    "entry_order_type": "market",
+    "exec_fast_path": 1,
+    "hold_overnight": 1,
+    "compliance_max_age_seconds": 480,
+    "sim_account_id": "5830214",
+    "market_id": 100,
+    "contest_last_session": "2026-11-27"
+  },
+  "slice": {
+    "file": "cloud/state/runs/2026-11-26/scan_slice_2026-11-26.csv",
+    "rows": 120,
+    "note": "not scanned this tick (entry window CLOSED)"
+  },
+  "book": {
+    "acc_id": "5830214",
+    "market": 100,
+    "status": "FLAT - position_list re-read this tick (18:15:47Z), ret_code 0, data.positions = []; full 2-page history terminal check done at 1245B in this same session; closed market day, no fills possible in between, nothing placed or amended by this session",
+    "no_fabrication": "positions=[] verbatim from this turn's tool answer"
+  },
+  "tooling": {
+    "read_tools": "WORKING: sim_trade_position_list succeeded this tick (mcp__moomoo-mcp__ registry names in this session)",
+    "unverified": "quote_cur_kline / quote_market_snapshot / quote_order_book and sim_trade_input_order family still not exercised (nothing needed on a closed date); probe one quote call at the 2026-11-27 first tick before relying on the scan/gate chain"
+  },
+  "halt_flags": {
+    "daily_halt": "not evaluated - no compliance book/entry batch run (entries forbidden on a closed session); no halt reported by any stage",
+    "portfolio_halt": "not reported",
+    "flatten_due_note": "closed-day default under hold_overnight=1 (same as 1215B..1300B); book verified flat, nothing to close. NOT a trip."
+  },
+  "stages": {
+    "scan": "skipped by rule (entries_allowed=false, closed date) - NOT a clean-tape claim",
+    "gate": "not dispatched - no candidates, entry window CLOSED",
+    "executor": "not dispatched - nothing approved, no order placed or amended this tick",
+    "report": "not dispatched, empty tick, heartbeat row folded by the next report stage",
+    "reconcile": "not dispatched - no order sent this tick; book verified flat this tick, nothing to audit"
+  },
+  "next_session": "2026-11-27 half_day (contest_last_session): entries_stop 1245 ET, close_out 1245 ET",
+  "writes": [
+    "cloud/state/runs/2026-11-26/1315B_heartbeat.csv",
+    "cloud/state/runs/2026-11-26/1315B-leadB-tick.json"
+  ]
+}

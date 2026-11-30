@@ -1,0 +1,143 @@
+{
+  "role": "pam-3-executor",
+  "mode": "RECONCILE",
+  "tick": "M15 2026-11-19 11:45:00 ET",
+  "session_date_et": "2026-11-19",
+  "produced_at_utc": "2026-11-19T16:58:30+00:00",
+  "account": {"acc_id": "5830214", "market": 100, "family": "sim_trade_*", "name": "Moomoo x Qoder AI Paper Trading Agent Challenge"},
+  "state": "flat",
+  "clean_claim_permitted": true,
+  "orders_found": {
+    "positions": 0,
+    "resting_or_unconfirmed_orders": 0,
+    "history_rows_in_window": 20,
+    "history_status_set": [4, 5],
+    "status_legend": "4=filled, 5=cancelled; no 1/2/3 (pending/new/partial) rows present",
+    "pending_orders_per_checker": 0,
+    "executed_orders_lookback_24h": 4,
+    "newest_order_row": {"order_id": "3301097", "symbol": "DOC", "status": 5, "cum_qty": "0", "note": "N8 phase2 orderability probe, cancelled before this tick; not a PAM-labelled resting leg"}
+  },
+  "actions_taken": {
+    "orders_placed": 0,
+    "orders_cancelled": 0,
+    "orders_amended": 0,
+    "positions_closed": 0,
+    "reason": "Book flat and every history row terminal; no residual quantity and no resting leg to cancel, so rule-16 risk reduction had nothing to do. No target leg and no entry placed (RECONCILE forbids both). No second watcher started - pam-monitor owns every stop."
+  },
+  "broker_read": {
+    "cash_raw": {"ret_code": 0, "ret_msg": "success", "data": {"balance": "100041.536", "hold": "0", "long_mv": "0", "max_power_long": "200083.072", "mv": "0", "realized_profit": null, "short_mv": "0", "total_asset": "100041.536", "unrealized_profit": null}},
+    "positions_raw": {"ret_code": 0, "ret_msg": "success", "data": {"positions": []}},
+    "history_pages": 1,
+    "history_pagination": {"has_more": false, "next_key": "0"},
+    "history_window_us": {"time_begin": "1794700800000000", "time_end": "1795107435000000", "covers_contest_inception_2026-11-17": true}
+  },
+  "drawdown_and_halts": {
+    "nav": "100041.536",
+    "opening_nav": "100041.536",
+    "baseline_eligible": true,
+    "daily_halted": false,
+    "daily_loss_fraction": "0",
+    "daily_net_pnl": "0.000",
+    "portfolio_halted": false,
+    "portfolio_peak_nav": "100041.536",
+    "portfolio_drawdown_fraction": "0",
+    "flatten_required": false,
+    "liquidity_alert": false,
+    "maintenance_headroom_estimate": "100041.536",
+    "close_order_slots": 196,
+    "note": "opening_nav equals current NAV because this session's first qualifying observation was persisted by this cycle; prior-day fills (META, WMT) net to zero open exposure. account_return_since_start_pct 0.04153600 on initial_capital 100000 is broker NAV, not strategy P&L."
+  },
+  "clock": {
+    "now_et": "2026-11-19T11:58:03.618424-05:00",
+    "session_date_et": "2026-11-19",
+    "reason": "entry_window",
+    "entries_allowed": true,
+    "entries_stop_et": "1530",
+    "close_out_et": "1545",
+    "flatten_due": false,
+    "blackout_status": "open",
+    "blackout_entries_blocked": false,
+    "blackout_events": []
+  },
+  "evidence_cycle": {
+    "captured_at": "2026-11-19T16:57:15+00:00",
+    "snapshot_path": "/data/out/cloud/state/runs/2026-11-19/m15-1145-reconcile-b-snapshot.json",
+    "snapshot_sha256": "47abbce38ff66df7e701db8bb589649f3995a665e4a10024f5bddc23ac379d8c",
+    "attempt_1": {
+      "captured_at": "2026-11-19T16:53:10+00:00",
+      "outcome": "stale at check time (63s elapsed in-cycle, exceeding compliance_max_age_seconds=60)",
+      "recorded_reject_reason": "incomplete_or_invalid_evidence: stale or future broker snapshot",
+      "risk_record_produced": false,
+      "published_snapshot": "cloud/state/runs/2026-11-19/m15-1145-reconcile-snapshot.json (commit ee2c831406896b44d9bb97bca9d99083b5571b14); retained as immutable evidence, no observation derived from it"
+    },
+    "attempt_2_pre_publish_book": {
+      "exit_code": 2,
+      "pass": false,
+      "reject_reasons": ["risk_observation_not_persisted"],
+      "risk_record_path": "/data/out/cloud/state/risk/risk-e94d8a6abc99364a3fa2ca12753adfffca1b2fdf8f4836c9b87271097e663f35.json",
+      "observation_sha256": "e94d8a6abc99364a3fa2ca12753adfffca1b2fdf8f4836c9b87271097e663f35"
+    },
+    "publish": {
+      "command_paths": ["cloud/state/risk", "cloud/state/runs/2026-11-19/m15-1145-reconcile-b-snapshot.json"],
+      "result": "PUSHED 33e3b4575594444ea826c26123de54664f108c9a",
+      "note": "origin had advanced to 7f65336 (concurrent scan retry) during the cycle; transport rebased and landed 33e3b45"
+    },
+    "refetch": {"result": "FETCHED 33e3b4575594444ea826c26123de54664f108c9a remote=33e3b4575594444ea826c26123de54664f108c9a"},
+    "post_publish_book": {
+      "exit_code": 0,
+      "pass": true,
+      "risk_dir_used": "/data/clone-rec/cloud/state/risk (clone journal default, never staging)",
+      "valid_until": "2026-11-19T16:58:15+00:00",
+      "full_json": {
+        "account_id": "5830214",
+        "account_net_change_since_start": "41.536",
+        "account_return_since_start_pct": "0.04153600",
+        "blackout": {"checked_at_et": "2026-11-19T11:58:03.564990-05:00", "entries_blocked": false, "error": null, "events": [], "min_stars": 3, "status": "open", "window_minutes": 15},
+        "broker_remaining_liquidity": null,
+        "captured_at": "2026-11-19T16:57:15+00:00",
+        "clock": {"close_out_et": "1545", "entries_allowed": true, "entries_stop_et": "1530", "flatten_due": false, "now_et": "2026-11-19T11:58:03.564990-05:00", "reason": "entry_window", "session_date_et": "2026-11-19"},
+        "close_order_slots": 196,
+        "corporate_action_adjustments": null,
+        "daily_net_pnl": "0.000",
+        "drawdown": {"daily_halted": false, "daily_loss_fraction": "0", "daily_loss_limit": "0.02", "daily_net_pnl": "0.000", "daily_trip": null, "entry_allowed": true, "flatten_required": false, "observation_persisted": true, "observation_sha256": "e94d8a6abc99364a3fa2ca12753adfffca1b2fdf8f4836c9b87271097e663f35", "opening_nav": "100041.536", "peak_basis": "maximum observed broker NAV; unobserved historical intraday peaks are unknown", "portfolio_drawdown_fraction": "0", "portfolio_drawdown_limit": "0.05", "portfolio_halted": false, "portfolio_peak_nav": "100041.536", "portfolio_trip": null, "reject_reasons": [], "reset_policy": "daily: next valid session with verified opening NAV; portfolio: no automatic reset", "session_date_et": "2026-11-19"},
+        "executed_orders_lookback": 4,
+        "initial_capital": "100000",
+        "initial_margin_requirement_estimate": "0.00",
+        "liquidity_alert": false,
+        "maintenance_headroom_estimate": "100041.536",
+        "maintenance_requirement_estimate": "0.00",
+        "mode": "book",
+        "nav": "100041.536",
+        "open_positions": 0,
+        "open_symbols": [],
+        "pass": true,
+        "pending_orders": 0,
+        "quota_basis": "unique filled order IDs updated in conservative rolling lookback; partial cancellations count once",
+        "reject_reasons": [],
+        "risk_observation": {"account_id": "5830214", "baseline_eligible": true, "captured_at": "2026-11-19T16:57:15+00:00", "daily_halt_latched": false, "kind": "observation", "nav": "100041.536", "opening_nav": "100041.536", "schema": 1, "snapshot_sha256": "47abbce38ff66df7e701db8bb589649f3995a665e4a10024f5bddc23ac379d8c"},
+        "snapshot_sha256": "47abbce38ff66df7e701db8bb589649f3995a665e4a10024f5bddc23ac379d8c",
+        "valid_until": "2026-11-19T16:58:15+00:00",
+        "verified_fees": null,
+        "verified_interest": null
+      }
+    }
+  },
+  "transport_note": {
+    "declared_clone": "/data/clone",
+    "declared_clone_fetch_result": "FAILED: 'fatal: Not possible to fast-forward, aborting.' exit 128 - local HEAD 2aaa66b diverged from origin/main (6 local-only commits incl. 6490b1c docs(N93/N97/N100) touching CONTEST_PLAN.md/PENDING.md/_temp, and 3 unpushed risk-observation commits; 6 remote-only commits incl. 17e2308 and fb1d3ff)",
+    "reset_performed": false,
+    "resolution": "Used the mounted transport's own documented PAM_WORK override to clone the same remote into /data/clone-rec (FETCHED cb96e5a = remote cb96e5a). /data/clone left untouched, so the unpushed local docs commits remain recoverable. Repo URL and credentials came from the mounted script, never guessed.",
+    "action_for_lead": "The user/Mac-owned /data/clone holds unpushed docs commits (6490b1c) plus a merge (2aaa66b). Until that branch is reconciled or reset by its owner, every role that trusts PAM_WORK=/data/clone will fail --fetch-only."
+  },
+  "protection": {
+    "open_qty": 0,
+    "stop_trigger": null,
+    "stop_mechanism": "none",
+    "target_order_id": null,
+    "sibling_cancelled": null,
+    "handed_off_at_et": null,
+    "book_after": "{\"ret_code\":0,\"ret_msg\":\"success\",\"data\":{\"positions\":[]}}",
+    "verified": true,
+    "note": "stop_mechanism none because there is no open position to watch; nothing is unmanaged."
+  }
+}

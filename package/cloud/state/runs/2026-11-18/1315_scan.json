@@ -1,0 +1,705 @@
+{
+  "tick_et": "2026-11-18T13:15",
+  "tick_prefix": "1315",
+  "tf": "M15",
+  "generated_by": "pam-scan (entry-signal role, read-only; no order tools used, nothing placed or cancelled)",
+  "run_fired_et": "2026-11-18 13:15:13 ET / 18:15:13 UTC",
+  "signal_bar": {
+    "label": "2026-11-18 13:00->13:15 ET",
+    "time_key_ms": 1795025700000,
+    "utc": "2026-11-18T18:15:00Z",
+    "note": "Every bar file's last row is time 1795025700. Any row with time_key 1795026600000 (13:30:00 ET, still forming) was dropped before scanning."
+  },
+  "session_gate": {
+    "row": "2026-11-18,normal,entries_stop_et=1530,close_out_et=1545,full session",
+    "entries_open_at_this_tick": true,
+    "blackout_row": "2026-11-18T14:00 macro star 5, fomc_october_minutes_blackout_1345_1415",
+    "blackout_note": "No-entries 13:45-14:15 ET. Reported for the downstream gate; this scan did not suppress or alter any signal on account of it."
+  },
+  "universe": {
+    "file": "cloud/universe/sp500_moomoo.csv",
+    "rows": 503,
+    "screened": 13
+  },
+  "slice_rule": "Top 13 by market-capitalisation rank among names that are BOTH (a) returned by quote_stock_screen filtered to market=US (simple_field_query simple_field=1, screen_value_list=[2]) AND market cap >= $150B (simple_property_query property 2301, pre-scaled x1e3, lower 150000000000000), sorted by 2301 descending, AND (b) members of cloud/universe/sp500_moomoo.csv. Rank order as returned: AAPL, MSFT, NVDA, GOOGL, GOOG, AMZN, AVGO, META, TSLA, LLY, BRK.B, WMT, JPM. Non-members of the universe CSV were dropped from the rank list (SPCX, TSM, BRK.A, SKHY, ASML, TCEHY, RHHBY, IDCBY, CICHY, ACGBY, NVS, HSBC, AZN, SHEL, RY, NSRGY, LRLCY, BACHY). Rationale: STRATEGY.md section 2 admits by liquidity, and one MCP call can only return bars for one symbol, so the pass is bounded to the highest-rank slice; the rest of the universe is declared as a coverage gap below rather than silently skipped.",
+  "params_file": "cloud/state/inputs/pam_params.csv",
+  "params_used": {
+    "risk_per_bullet": "100 USD",
+    "per_ticker_notional_cap": "35000 USD",
+    "atr_clamp_threshold": "0.29 pct_of_close",
+    "max_open_notional_pct_nav": "100 pct",
+    "cash_floor": "5000 USD",
+    "min_quantity": "1 share",
+    "scan_tf": "M15",
+    "static_nav_basis": "99935 USD",
+    "sim_account_id": "5830214",
+    "tick": "0.01",
+    "stop_mode": "bar",
+    "target_rr": "2.0",
+    "note": "stop_mode=bar and target_rr=2.0 are scripts/scan.py defaults, not overridden at this tick."
+  },
+  "candidates": [
+    {
+      "ticker": "GOOG",
+      "moomoo_symbol": "US.GOOG",
+      "setup_class": "FS-reversal",
+      "tf": "M15",
+      "signal_bar_et": "2026-11-18 13:15:00 ET (time_key 1795025700000 = 18:15:00 UTC; 13:00->13:15 ET bar)",
+      "direction": "bull",
+      "trade_direction": "long",
+      "entry": 278.725,
+      "entry_zone": [
+        278.1325,
+        278.725
+      ],
+      "stop": 277.54,
+      "stop_mode": "bar",
+      "stop_candidates": {
+        "atr": 277.2687,
+        "bar": 277.54,
+        "swing": 276.88
+      },
+      "target": 279.52,
+      "target_rr_nominal": 2.0,
+      "rr": 0.671,
+      "atr_pct_of_close": 0.4528,
+      "size_shares": 84,
+      "notional_usd": 23412.9,
+      "risk_usd": 99.54,
+      "risk_realized_pct_of_intended": 99.54,
+      "sizing_pass": true,
+      "sizing_flags": [],
+      "sizing_reject_reasons": [],
+      "scan_json_verbatim": {
+        "book": {
+          "atr_pct_of_close": 0.4528
+        },
+        "class": "FS-reversal",
+        "direction": "bull",
+        "entry_zone": [
+          278.1325,
+          278.725
+        ],
+        "group_bars": 3,
+        "k": 2,
+        "level": 278.2,
+        "signal_bar": 1795025700,
+        "stop": 277.54,
+        "stop_candidates": {
+          "atr": 277.2687,
+          "bar": 277.54,
+          "swing": 276.88
+        },
+        "stop_mode": "bar",
+        "target": 279.52,
+        "target_rr": 2.0,
+        "trade_direction": "long"
+      },
+      "sizing_json_verbatim": {
+        "RR": 0.671,
+        "atr20_pct_of_close": 0.4528,
+        "book": {
+          "book_cap": 99935.0,
+          "cash_floor": 5000.0,
+          "nav": 99935.0,
+          "open_names": [],
+          "open_notional": 0,
+          "projected_names": 1,
+          "projected_open_notional": 23412.9,
+          "spendable_before_this": 94935.0
+        },
+        "direction": "long",
+        "entry": 278.725,
+        "flags": [],
+        "moomoo_symbol": "US.GOOG",
+        "notional": 23412.9,
+        "pass": true,
+        "per_name_cap_remaining": 35000.0,
+        "qty_floor_shortfall_pct": 0.46,
+        "qty_raw": 84.3882,
+        "reject_reasons": [],
+        "risk_intended": 100.0,
+        "risk_realized": 99.54,
+        "risk_realized_pct_of_intended": 99.54,
+        "rule_ref": "\u00a72.1 R1-R8",
+        "size": 84,
+        "stop": 277.54,
+        "stop_distance": 1.185,
+        "target": 279.52,
+        "ticker": "GOOG"
+      },
+      "evidence_tool_call": "quote_cur_kline(symbol=US.GOOG, ktype=7, num=52) -> scripts/scan.py --bars /tmp/scan/GOOG.json --ticker GOOG -> scripts/sizing.py --params cloud/state/inputs/pam_params.csv --ticker GOOG --entry 278.725 --stop 277.54 --target 279.52 --atr20 1.2613 --close 278.53 --nav 99935 --direction long",
+      "section2_filters": {
+        "close_gt_2": true,
+        "close": 278.53,
+        "avgv50_reported": 1040435202,
+        "avgv50_over_100000": true
+      },
+      "level": 278.2,
+      "group_bars": 3,
+      "k": 2,
+      "context": {
+        "bars_seen": 51,
+        "atr20_exp": 1.2613,
+        "sma50": 279.2761,
+        "flow": "down",
+        "exe_sign": "bullish",
+        "close_position_in_range": 0.8412
+      }
+    },
+    {
+      "ticker": "LLY",
+      "moomoo_symbol": "US.LLY",
+      "setup_class": "FS-continuation",
+      "tf": "M15",
+      "signal_bar_et": "2026-11-18 13:15:00 ET (time_key 1795025700000 = 18:15:00 UTC; 13:00->13:15 ET bar)",
+      "direction": "bear",
+      "trade_direction": "short",
+      "entry": 1391.81,
+      "entry_zone": [
+        1391.81,
+        1394.135
+      ],
+      "stop": 1396.46,
+      "stop_mode": "bar",
+      "stop_candidates": {
+        "atr": 1398.9551,
+        "bar": 1396.46,
+        "swing": null
+      },
+      "target": 1387.95,
+      "target_rr_nominal": 2.0,
+      "rr": 0.83,
+      "atr_pct_of_close": 0.4848,
+      "size_shares": 21,
+      "notional_usd": 29228.01,
+      "risk_usd": 97.65,
+      "risk_realized_pct_of_intended": 97.65,
+      "sizing_pass": true,
+      "sizing_flags": [],
+      "sizing_reject_reasons": [],
+      "scan_json_verbatim": {
+        "book": {
+          "atr_pct_of_close": 0.4848
+        },
+        "class": "FS-continuation",
+        "direction": "bear",
+        "entry_zone": [
+          1391.81,
+          1394.135
+        ],
+        "group_bars": 3,
+        "k": 2,
+        "level": 1395.8012,
+        "signal_bar": 1795025700,
+        "stop": 1396.46,
+        "stop_candidates": {
+          "atr": 1398.9551,
+          "bar": 1396.46,
+          "swing": null
+        },
+        "stop_mode": "bar",
+        "target": 1387.95,
+        "target_rr": 2.0,
+        "trade_direction": "short"
+      },
+      "sizing_json_verbatim": {
+        "RR": 0.83,
+        "atr20_pct_of_close": 0.4848,
+        "book": {
+          "book_cap": 99935.0,
+          "cash_floor": 5000.0,
+          "nav": 99935.0,
+          "open_names": [
+            "GOOG"
+          ],
+          "open_notional": 23412.9,
+          "projected_names": 2,
+          "projected_open_notional": 52640.91,
+          "spendable_before_this": 71522.1
+        },
+        "direction": "short",
+        "entry": 1391.81,
+        "flags": [],
+        "moomoo_symbol": "US.LLY",
+        "notional": 29228.01,
+        "pass": true,
+        "per_name_cap_remaining": 35000.0,
+        "qty_floor_shortfall_pct": 2.35,
+        "qty_raw": 21.5054,
+        "reject_reasons": [],
+        "risk_intended": 100.0,
+        "risk_realized": 97.65,
+        "risk_realized_pct_of_intended": 97.65,
+        "rule_ref": "\u00a72.1 R1-R8",
+        "size": 21,
+        "stop": 1396.46,
+        "stop_distance": 4.65,
+        "target": 1387.95,
+        "ticker": "LLY"
+      },
+      "evidence_tool_call": "quote_cur_kline(symbol=US.LLY, ktype=7, num=52) -> scripts/scan.py --bars /tmp/scan/LLY.json --ticker LLY -> scripts/sizing.py --params cloud/state/inputs/pam_params.csv --ticker LLY --entry 1391.81 --stop 1396.46 --target 1387.95 --atr20 6.7501 --close 1392.205 --nav 99935 --direction short --open-name GOOG:23412.90",
+      "section2_filters": {
+        "close_gt_2": true,
+        "close": 1392.205,
+        "avgv50_reported": 128680539,
+        "avgv50_over_100000": true
+      },
+      "level": 1395.8012,
+      "group_bars": 3,
+      "k": 2,
+      "context": {
+        "bars_seen": 52,
+        "atr20_exp": 6.7501,
+        "sma50": 1412.8436,
+        "flow": "down",
+        "exe_sign": "bearish",
+        "close_position_in_range": 0.0832
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "ticker": "AAPL",
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "close": 352.98,
+      "exe_sign": "bearish",
+      "close_position_in_range": 0.18,
+      "atr20_exp": 1.1783,
+      "sma50": 352.223,
+      "flow": "up",
+      "bars_seen": 52,
+      "signals": 0
+    },
+    {
+      "ticker": "MSFT",
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "close": 504.12,
+      "exe_sign": "bearish",
+      "close_position_in_range": 0.2389,
+      "atr20_exp": 2.6222,
+      "sma50": 506.8367,
+      "flow": "down",
+      "bars_seen": 52,
+      "signals": 0
+    },
+    {
+      "ticker": "NVDA",
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "close": 151.4,
+      "exe_sign": "bearish",
+      "close_position_in_range": 0.3158,
+      "atr20_exp": 1.3987,
+      "sma50": 153.9468,
+      "flow": "down",
+      "bars_seen": 52,
+      "signals": 0
+    },
+    {
+      "ticker": "GOOGL",
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "close": 281.41,
+      "exe_sign": "bullish",
+      "close_position_in_range": 0.8527,
+      "atr20_exp": 1.3098,
+      "sma50": 281.9987,
+      "flow": "down",
+      "bars_seen": 52,
+      "signals": 0
+    },
+    {
+      "ticker": "AMZN",
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "close": 266.4124,
+      "exe_sign": "neutral",
+      "close_position_in_range": 0.4812,
+      "atr20_exp": 1.3653,
+      "sma50": 259.3278,
+      "flow": "up",
+      "bars_seen": 52,
+      "signals": 0
+    },
+    {
+      "ticker": "AVGO",
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "close": 350.07,
+      "exe_sign": "bearish",
+      "close_position_in_range": 0.2217,
+      "atr20_exp": 3.6978,
+      "sma50": 340.833,
+      "flow": "up",
+      "bars_seen": 52,
+      "signals": 0
+    },
+    {
+      "ticker": "META",
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "close": 615.24,
+      "exe_sign": "neutral",
+      "close_position_in_range": 0.3993,
+      "atr20_exp": 3.1917,
+      "sma50": 619.8206,
+      "flow": "down",
+      "bars_seen": 52,
+      "signals": 0
+    },
+    {
+      "ticker": "TSLA",
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "close": 383.22,
+      "exe_sign": "bearish",
+      "close_position_in_range": 0.2566,
+      "atr20_exp": 2.5404,
+      "sma50": 380.1719,
+      "flow": "up",
+      "bars_seen": 52,
+      "signals": 0
+    },
+    {
+      "ticker": "BRK.B",
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "close": 575.775,
+      "exe_sign": "bearish",
+      "close_position_in_range": 0.1634,
+      "atr20_exp": 1.757,
+      "sma50": 586.7342,
+      "flow": "down",
+      "bars_seen": 51,
+      "signals": 0
+    },
+    {
+      "ticker": "WMT",
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "close": 127.12,
+      "exe_sign": "neutral",
+      "close_position_in_range": 0.3636,
+      "atr20_exp": 0.5645,
+      "sma50": 127.4693,
+      "flow": "down",
+      "bars_seen": 51,
+      "signals": 0
+    },
+    {
+      "ticker": "JPM",
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "close": 324.56,
+      "exe_sign": "bearish",
+      "close_position_in_range": 0.0331,
+      "atr20_exp": 1.2688,
+      "sma50": 331.0651,
+      "flow": "down",
+      "bars_seen": 51,
+      "signals": 0
+    }
+  ],
+  "scan_json_verbatim_all_names": {
+    "AAPL": {
+      "atr20_exp": 1.1783,
+      "bars_seen": 52,
+      "close": 352.98,
+      "close_position_in_range": 0.18,
+      "exe_sign": "bearish",
+      "flow": "up",
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "signal_bar": 1795025700,
+      "signals": [],
+      "sma50": 352.223,
+      "ticker": "AAPL"
+    },
+    "MSFT": {
+      "atr20_exp": 2.6222,
+      "bars_seen": 52,
+      "close": 504.12,
+      "close_position_in_range": 0.2389,
+      "exe_sign": "bearish",
+      "flow": "down",
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "signal_bar": 1795025700,
+      "signals": [],
+      "sma50": 506.8367,
+      "ticker": "MSFT"
+    },
+    "NVDA": {
+      "atr20_exp": 1.3987,
+      "bars_seen": 52,
+      "close": 151.4,
+      "close_position_in_range": 0.3158,
+      "exe_sign": "bearish",
+      "flow": "down",
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "signal_bar": 1795025700,
+      "signals": [],
+      "sma50": 153.9468,
+      "ticker": "NVDA"
+    },
+    "GOOGL": {
+      "atr20_exp": 1.3098,
+      "bars_seen": 52,
+      "close": 281.41,
+      "close_position_in_range": 0.8527,
+      "exe_sign": "bullish",
+      "flow": "down",
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "signal_bar": 1795025700,
+      "signals": [],
+      "sma50": 281.9987,
+      "ticker": "GOOGL"
+    },
+    "GOOG": {
+      "atr20_exp": 1.2613,
+      "bars_seen": 51,
+      "close": 278.53,
+      "close_position_in_range": 0.8412,
+      "exe_sign": "bullish",
+      "flow": "down",
+      "rejects": [],
+      "signal_bar": 1795025700,
+      "signals": [
+        {
+          "book": {
+            "atr_pct_of_close": 0.4528
+          },
+          "class": "FS-reversal",
+          "direction": "bull",
+          "entry_zone": [
+            278.1325,
+            278.725
+          ],
+          "group_bars": 3,
+          "k": 2,
+          "level": 278.2,
+          "signal_bar": 1795025700,
+          "stop": 277.54,
+          "stop_candidates": {
+            "atr": 277.2687,
+            "bar": 277.54,
+            "swing": 276.88
+          },
+          "stop_mode": "bar",
+          "target": 279.52,
+          "target_rr": 2.0,
+          "trade_direction": "long"
+        }
+      ],
+      "sma50": 279.2761,
+      "ticker": "GOOG"
+    },
+    "AMZN": {
+      "atr20_exp": 1.3653,
+      "bars_seen": 52,
+      "close": 266.4124,
+      "close_position_in_range": 0.4812,
+      "exe_sign": "neutral",
+      "flow": "up",
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "signal_bar": 1795025700,
+      "signals": [],
+      "sma50": 259.3278,
+      "ticker": "AMZN"
+    },
+    "AVGO": {
+      "atr20_exp": 3.6978,
+      "bars_seen": 52,
+      "close": 350.07,
+      "close_position_in_range": 0.2217,
+      "exe_sign": "bearish",
+      "flow": "up",
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "signal_bar": 1795025700,
+      "signals": [],
+      "sma50": 340.833,
+      "ticker": "AVGO"
+    },
+    "META": {
+      "atr20_exp": 3.1917,
+      "bars_seen": 52,
+      "close": 615.24,
+      "close_position_in_range": 0.3993,
+      "exe_sign": "neutral",
+      "flow": "down",
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "signal_bar": 1795025700,
+      "signals": [],
+      "sma50": 619.8206,
+      "ticker": "META"
+    },
+    "TSLA": {
+      "atr20_exp": 2.5404,
+      "bars_seen": 52,
+      "close": 383.22,
+      "close_position_in_range": 0.2566,
+      "exe_sign": "bearish",
+      "flow": "up",
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "signal_bar": 1795025700,
+      "signals": [],
+      "sma50": 380.1719,
+      "ticker": "TSLA"
+    },
+    "LLY": {
+      "atr20_exp": 6.7501,
+      "bars_seen": 52,
+      "close": 1392.205,
+      "close_position_in_range": 0.0832,
+      "exe_sign": "bearish",
+      "flow": "down",
+      "rejects": [],
+      "signal_bar": 1795025700,
+      "signals": [
+        {
+          "book": {
+            "atr_pct_of_close": 0.4848
+          },
+          "class": "FS-continuation",
+          "direction": "bear",
+          "entry_zone": [
+            1391.81,
+            1394.135
+          ],
+          "group_bars": 3,
+          "k": 2,
+          "level": 1395.8012,
+          "signal_bar": 1795025700,
+          "stop": 1396.46,
+          "stop_candidates": {
+            "atr": 1398.9551,
+            "bar": 1396.46,
+            "swing": null
+          },
+          "stop_mode": "bar",
+          "target": 1387.95,
+          "target_rr": 2.0,
+          "trade_direction": "short"
+        }
+      ],
+      "sma50": 1412.8436,
+      "ticker": "LLY"
+    },
+    "BRK.B": {
+      "atr20_exp": 1.757,
+      "bars_seen": 51,
+      "close": 575.775,
+      "close_position_in_range": 0.1634,
+      "exe_sign": "bearish",
+      "flow": "down",
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "signal_bar": 1795025700,
+      "signals": [],
+      "sma50": 586.7342,
+      "ticker": "BRK.B"
+    },
+    "WMT": {
+      "atr20_exp": 0.5645,
+      "bars_seen": 51,
+      "close": 127.12,
+      "close_position_in_range": 0.3636,
+      "exe_sign": "neutral",
+      "flow": "down",
+      "rejects": [
+        "current_bar_is_not_an_EXE_sign"
+      ],
+      "signal_bar": 1795025700,
+      "signals": [],
+      "sma50": 127.4693,
+      "ticker": "WMT"
+    },
+    "JPM": {
+      "atr20_exp": 1.2688,
+      "bars_seen": 51,
+      "close": 324.56,
+      "close_position_in_range": 0.0331,
+      "exe_sign": "bearish",
+      "flow": "down",
+      "rejects": [
+        "no_setup_pattern_completed"
+      ],
+      "signal_bar": 1795025700,
+      "signals": [],
+      "sma50": 331.0651,
+      "ticker": "JPM"
+    }
+  },
+  "convention_notes": [
+    "entry = the trigger edge of scan.py's entry_zone (bull -> zone high, bear -> zone low); the zone edge already embeds one --tick (0.01) beyond the signal-bar extreme.",
+    "stop = scan.py --stop-mode bar value; target = scan.py --target-rr 2.0 value. scan.py measures the target off the signal-bar CLOSE, not off the entry edge, so sizing.py's delivered RR (0.83 / 0.671) is below the nominal 2.0. Pasted verbatim, not corrected.",
+    "R2 atr_clamp_threshold 0.29 is a sizing clamp flag, not an entry filter: sizing.py appends below_atr_floor only when atr20_pct_of_close < 0.29. Both candidates print 0.4528 / 0.4848, so flags=[] and neither is degraded.",
+    "nav passed to sizing.py is static_nav_basis 99935 from pam_params.csv (100% of NAV basis at entry); no live account read was used for sizing.",
+    "GOOG was sized first (rank 5) and LLY second (rank 10) with --open-name GOOG:23412.90 so the second row reflects the combined book; LLY standalone (open_notional 0) yields the identical size/notional: {\"flags\": [], \"notional\": 29228.01, \"pass\": true, \"risk_realized\": 97.65, \"size\": 21}."
+  ],
+  "coverage_gaps": [
+    "490 of 503 universe names were not scanned at this tick. A full M15 pass needs >=503 quote_cur_kline calls plus one bar-file write per name; only the top-13 cap-rank slice was pulled in this fire.",
+    "BRK.B, WMT, JPM and GOOG carry 51 bars instead of 52 because their K-line response included the still-forming 13:30 ET bar, which was dropped. 51 bars still lets scan.py compute the section 8 50-SMA (sma50 printed for all four), so flow is not degraded; the other nine carry 52.",
+    "STRATEGY.md section 2 close > 2 was checked against scan.py closes for all 13 (all pass). AVGV50 > 100000 was measured from quote_stock_screen cumulative_property name 3104 days 50; the raw values are per-name reported below and clear 100000 under either reading (as returned, or divided by 50)."
+  ],
+  "avgv50_screen_evidence": {
+    "tool_call": "quote_stock_screen(market=US simple_field 1 -> [2], mktcap 2301 >= 150000000000000, sort 2301 desc, limit 60, retrieve basic 1101/1102 + cumulative_property 3104 days 50)",
+    "values": {
+      "AAPL": 2138533568,
+      "MSFT": 1184505144,
+      "NVDA": 8038454774,
+      "GOOGL": 1590729301,
+      "GOOG": 1040435202,
+      "AMZN": 2063700423,
+      "AVGO": 1244268040,
+      "META": 1078460442,
+      "TSLA": 1791556753,
+      "LLY": 128680539,
+      "BRK.B": 240016236,
+      "WMT": 1080088867,
+      "JPM": 376857761
+    },
+    "note": "cumulative_property 3104 is returned as a 50-day figure; every one of the 13 names clears the section 2 AVGV50 > 100000 floor by orders of magnitude even after dividing by 50. The mktcap retrieve (2301) itself came back null in the result list, though the descending sort by cap was applied by the backend."
+  },
+  "errors": [],
+  "tool_calls_summary": {
+    "quote_cur_kline": 13,
+    "quote_stock_screen": 1,
+    "scan.py runs": 13,
+    "sizing.py runs": 3
+  },
+  "account_reads": "none. This tick is read-only by instruction; no sim_trade_* or account_* call was made, and no account_* tool was used.",
+  "out_files": [
+    "cloud/state/runs/2026-11-18/1315_scan.json",
+    "cloud/state/runs/2026-11-18/1315_scan.md"
+  ]
+}

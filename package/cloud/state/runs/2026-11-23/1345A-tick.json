@@ -1,0 +1,74 @@
+{
+  "role": "pam-2-lead",
+  "tick_label": "1345A",
+  "half": "A",
+  "et_session_date": "2026-11-23",
+  "produced_at_utc": "2026-11-23T18:49:40Z",
+  "params_source": "cloud/state/inputs/pam_params.csv @ FETCHED a98512f54a6b421dd0e04eb1dae602c5e9f5e62e",
+  "clock": {
+    "entries_allowed": true,
+    "reason": "entry_window",
+    "now_et": "2026-11-23T13:45:12 ET",
+    "blackout_at_signal_bar": false,
+    "entry_window_et": "0930-1530",
+    "close_out_et": "1545",
+    "hold_overnight": true
+  },
+  "slice": {
+    "file": "cloud/state/runs/2026-11-23/scan_slice_2026-11-23.csv",
+    "slice_size": 60,
+    "names_scanned": 60,
+    "missing_bars": 0,
+    "block": "A (rank block 1 of pipeline_leads=2 via scan_slice.py --print-names --half A)"
+  },
+  "scan": {
+    "produced_by": "inline scan_slice.py (pam-scan not dispatched, per INLINE TICK)",
+    "signal_bar_time_key_ms": 1795459500000,
+    "signal_bar_et": "2026-11-23 13:45:00 ET",
+    "scanned": 60,
+    "not_screened": 418,
+    "signals": 2,
+    "rejected_names": 58,
+    "candidates": [
+      {"ticker": "NVDA", "setup": "FS-reversal", "side": "short", "entry": 164.865, "stop": 165.53, "target": 163.23, "qty": 144, "risk": 96.48, "pass": true},
+      {"ticker": "INTC", "setup": "FS-reversal", "side": "short", "entry": 58.1075, "stop": 58.31, "target": 57.72, "qty": 430, "risk": 90.30, "pass": true}
+    ],
+    "shard": "cloud/state/runs/2026-11-23/1345A-scan.json",
+    "candidates_shard": "cloud/state/runs/2026-11-23/1345A-candidates.json",
+    "throttle_note": "quote_cur_kline returned ret_code -11 rate limit exceeded on 30 of the first 60 calls and again on a batch of 10 (retry-after 39-44 s then 8-9 s); honoured the broker's printed retry-after with a short backoff and reduced to batches of 10. Final coverage scanned=60 missing=0; no --payload rerun and no pam-scan fallback needed."
+  },
+  "lp_verify": {
+    "shard": "cloud/state/runs/2026-11-23/1345A-candidates-lp.json",
+    "candidates_in": 2,
+    "codes_with_series": 2,
+    "strict": 0,
+    "loose": 0,
+    "deferred_not_gated": 2,
+    "verdicts": {"NVDA": "loose", "INTC": "loose"},
+    "reason": "no live unbreached high swing of daily/H1 intersects the signal bar or sits within 1 x ATR20 of it (both frames pulled clean: daily 250 bars ktype 2 num 250 end 2026-11-23 no start; H1 370 bars ktype 9 start 2026-08-25)",
+    "effect": "books_allowed=strict and strict_only=true, so 0 candidates reach the gate; NVDA/INTC stay in deferred_not_gated and are NOT gated (procedure: never gate the loose names)"
+  },
+  "gate": {
+    "dispatched": false,
+    "reason": "lp_verify printed 0 strict of 2 - nothing to gate under books_allowed=strict; tick treated as the empty-tick short path",
+    "hand_off": null,
+    "risk_cycle_note": "no entry decision was taken this tick, so no collect/publish/refetch/check entry-evidence cycle was required. Book-mode NAV/halt evidence for this session was published this hour at the 1330A tick (risk-6ee6425c9cdf45b3d9495818a1cc73cc0bbb838a9269a1a61ebf09178d4746d7.json, commit 350c0d34, re-verified in the clone after refetch)."
+  },
+  "executor": {"dispatched": false, "reason": "no dispatch_ready candidate"},
+  "book": {
+    "flat": false,
+    "open_positions": [
+      {"symbol": "US.CRWD", "qty": -9, "cost": 205.54, "cur": 204.411, "mv": -1839.699},
+      {"symbol": "US.TSLA", "qty": 7, "cost": 388.46, "cur": 387.83, "mv": 2714.81}
+    ],
+    "resting_orders": 0,
+    "evidence": "step-3 sim_trade_position_list + sim_trade_history_order_list (20 rows, all status 4 terminal, has_more=false) read at ~13:47 ET",
+    "stop_ownership": "existing per-trade pam-watch sessions own these stops; nothing was placed, amended or cancelled this tick"
+  },
+  "serial_chain": "RELAY PREWARMED <QCA_SESSION_ID> HTTP 200 age_m=26; replacement <QCA_SESSION_ID> setup message HTTP 200 - fired once, immediately after lp_verify returned, before heartbeat/gate/shard; not retried",
+  "reconcile": "not dispatched: no order was placed or amended this tick, no halt, no flatten flag, no unconfirmed readback, no persistence failure",
+  "report": "not dispatched, lp-0 tick; heartbeat row 1345A_heartbeat.csv folded by the next pam-4-report run via pam_ledger.py --fold",
+  "heartbeat_caveat": "tick_heartbeat.py reason text is boilerplate: it prints 'scan signals 0 of 60' and 'flat book'. This tick's real numbers are signals=2 with lp strict=0, and the book was NOT flat (US.CRWD -9, US.TSLA +7). The authoritative counts are in the rejects string of that row and in this shard.",
+  "tool_name_note": "broker/quote tools were called through this session's registered mcp__moomoo-mcp__* names; the bare forms named in the procedure return 'Tool ... does not exist in this session's tool set' (failed calls consume no quota). Recorded as a deviation, not a reinterpretation of any rule.",
+  "stage_order": "fetch -> clock -> wait_bar_close(1345A) -> 60 cur_kline + snapshot + book read -> scan_slice -> history pulls (4 calls, one turn) -> lp_verify -> RELAY -> heartbeat -> this shard -> push"
+}

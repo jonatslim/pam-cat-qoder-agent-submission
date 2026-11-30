@@ -1,0 +1,47 @@
+{
+"label": "2026-11-23-1145-executor-watch-NVDA-exit",
+"session_id": "pam-watch-2026-11-23-NVDA",
+"role": "pam-3-executor WATCH US.NVDA",
+"symbol": "US.NVDA",
+"direction": "short",
+"record": {"entry_fill": "168.67", "stop_trigger": "170.76", "target_price": "166.54", "qty": 36},
+"watch_cycles": "1056-1118 ET; price-only 60s cadence, full observation refreshes at c5 (watchnvda-c5) and c11 (watchnvda-c11); override_state directive mode=none checked post-c11",
+"breach": {
+  "detected_at_et": "2026-11-23T11:18:05-05:00",
+  "level": "target",
+  "quote_last": "165.6651",
+  "target_price": "166.54",
+  "rule": "short exit: price <= target_price",
+  "competing_close_guard": "fresh full history read before send: no NVDA close order pending (status 1/2/3) and none filled in prior 5 min; all NVDA rows terminal"
+},
+"exit": {
+  "order_id": "3309103",
+  "side": "BUY close",
+  "order_type": "market (3), order_trade_time_type 1",
+  "qty": 36,
+  "placed_at_et": "2026-11-23T11:18:35-05:00",
+  "avg_fill_price": "165.777",
+  "status": 4,
+  "exit_reason": "target",
+  "gross_pnl_broker": "104.148",
+  "slippage_vs_target": "fill 165.777 vs level 166.54 = -0.763/sh on the close leg (market close, recorded level not re-anchored)"
+},
+"protection": {
+  "open_qty": 0,
+  "stop_trigger": "170.76",
+  "stop_mechanism": "watch_session",
+  "target_order_id": null,
+  "sibling_cancelled": "none existed (record target_order_id null; watcher is the only exit)",
+  "handed_off_at_et": "2026-11-23T11:19:13-05:00",
+  "book_after": "sim_trade_position_list post-fill: NVDA qty 0 pstn_type 0; V -15 held by V watcher; GOOG/GOOGL qty 0",
+  "verified": true,
+  "record_closed": "protection.py close --symbol US.NVDA --reason target -> CLOSED cloud/state/protection/US_NVDA.json"
+},
+"post_exit_book": {"nav": "99539.883", "balance": "95843.223", "open_symbols": ["US.V"], "nvda_flat": true},
+"evidence": {
+  "snapshot": "cloud/state/runs/2026-11-23/watchnvda-postexit-snapshot.json",
+  "prior_observations": ["watchnvda-c5", "watchnvda-c11"],
+  "c11_post_publish_book": {"pass": true, "observation_persisted": true, "close_order_slots": 194, "flatten_required": false, "daily_halted": false, "portfolio_halted": false}
+},
+"watch_done": "target"
+}

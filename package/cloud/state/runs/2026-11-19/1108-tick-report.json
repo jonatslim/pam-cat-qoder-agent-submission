@@ -1,0 +1,188 @@
+{
+ "already_committed_by_this_fire": [
+  "cloud/state/risk/risk-fc2b673f6a58584928b66f82da154910042d552f3774c09de6d79226c98ec9ee.json",
+  "cloud/state/runs/2026-11-19/161330-r4-report-snapshot.json",
+  "(observation push e12912c, mandated by rule 15)"
+ ],
+ "broker_and_risk_state": {
+  "balance": "100041.536",
+  "close_order_slots": 196,
+  "daily_halt": false,
+  "daily_loss_fraction": "0",
+  "daily_loss_limit": "2% of opening NAV = 2000.83 (untripped: daily_loss_fraction 0)",
+  "daily_net_pnl_vs_frozen_opening": "0.000",
+  "executed_order_ids_unique_rolling24h": 4,
+  "flatten_required": false,
+  "frozen_daily_opening_nav": "100041.536",
+  "liquidity_alert": false,
+  "maintenance_headroom_estimate": "100041.536",
+  "nav_total_asset": "100041.536",
+  "observation_persisted": true,
+  "open_symbols": [],
+  "pending_orders": 0,
+  "portfolio_drawdown_fraction": "0",
+  "portfolio_drawdown_limit": "5% from peak (untripped)",
+  "portfolio_halt": false,
+  "portfolio_peak_nav_observed": "100041.536",
+  "positions": 0,
+  "trip_evidence": "none - no halt tripped; trip fractions and thresholds as reported by scripts/risk_state.py assess_risk via compliance --mode report on the published snapshot"
+ },
+ "contest_valuation_conventions": {
+  "final_contest_valuation": "final competition day's REGULAR close, not after-hours fills",
+  "last_session_mapping": "Nov 27 13:00 ET is the working last-session mapping - PROVISIONAL until the organiser confirms",
+  "options": "remain disabled; no expiry trading or reset features added",
+  "trading_hours_controls": "entries 09:30-15:30 ET, flatten 15:45; Nov 25 entries stop 13:00 flat 13:45; Nov 27 cutoffs 12:45 per skill - risk-reducing management never disabled by cutoffs",
+  "weekly_valuation": "Friday 22:00 ET is a separate valuation convention, NOT permission to trade then"
+ },
+ "dead_evidence_retained": {
+  "policy": "raw snapshots stay immutable; the lead's final shard push decides whether the two uncommitted dead gate snapshots are committed",
+  "stale_attempts_consumed": "two gate + two executor attempts burned on the 60s clock this session (gate 3/3 incl. final rc=2 one-second miss; executor/reconcile 105816 batch); nothing deleted or amended",
+  "tracked_in_rewritten_lineage": [
+   "105816-reconcile-snapshot.json",
+   "155147-gate-mu-entry-snapshot.json",
+   "160255-reconcile-snapshot.json",
+   "161330-r4-report-snapshot.json"
+  ],
+  "uncommitted_stage_files": [
+   "1038-gate-mu-entry-snapshot.json",
+   "154451-gate-mu-entry-snapshot.json"
+  ]
+ },
+ "decision_log_fold": {
+  "file": "/data/out/cloud/state/logs/DECISION_LOG.csv",
+  "risk_realized_convention": "gross stop risk size*|entry-stop| only; friction stays in shards; append-only, nothing reordered or rewritten",
+  "rows_appended": 30,
+  "rows_before": 27,
+  "rows_total": 57,
+  "tick_row_judgement": "no separate ticker=NONE row for this tick: the NONE sentinel exists to prove a fire when zero candidate rows would exist; here the 30 per-ticker reject rows sharing ts=2026-11-19T15:52:00Z and signal_bar=1795101300 prove the tick and its 0/30 outcome, and an extra NONE row would double-count in naive reject tallies. The full chain (clock/scan/gate/reconcile/transport) lives in this report shard. Deviation from the lead's open 'tick row convention' phrasing is stated here rather than chosen silently.",
+  "ts_convention": "ts = gate evaluation minute 15:52:00Z (final gate read 15:52:37-48Z); signal_bar lives in its own column"
+ },
+ "entries_executed_this_tick": 0,
+ "evidence_cycle": {
+  "account": "5830214 market 100 sim_trade_* only; no account_* tool called this fire",
+  "attempt_1": "batch stamped 16:12:29Z discarded at transcription (malformed history heredoc); it was NEVER fed to compliance.py and produced no published record or approval - /tmp scratch only",
+  "attempt_2_used": "captured_at 2026-11-19T16:13:30+00:00 taken immediately before the parallel cash+positions+history batch; ALL history pages through has_more=false (1 page, 20 orders); flat book, NAV 100041.536",
+  "post_publish_book": {
+   "observation_persisted": true,
+   "pass": true,
+   "ran_at_utc": "16:14:23Z age 53s",
+   "rc": 0,
+   "valid_until": "2026-11-19T16:14:30+00:00"
+  },
+  "post_publish_report": {
+   "observation_persisted": true,
+   "pass": true,
+   "ran_at_utc": "16:14:23Z",
+   "rc": 0,
+   "valid_until": "2026-11-19T16:14:30+00:00"
+  },
+  "publication": "PUSHED e12912c (both cloud/state/risk and the exact raw snapshot; transport stat shows the 2 files); snapshot+observation verified tracked in clone HEAD (git cat-file -e)",
+  "record_risk_note": "rc=2 was the not-yet-persisted-observation state, NOT a halt; risk_record_path returned",
+  "record_risk_rc": 2,
+  "risk_record": "/data/out/cloud/state/risk/risk-fc2b673f6a58584928b66f82da154910042d552f3774c09de6d79226c98ec9ee.json",
+  "snapshot": {
+   "bytes": 8235,
+   "compliance_content_sha256": "c38cc8acf37073ea4ff8f3d547c0cc18f8b267670a221a3d1d2a6de64b358ebb",
+   "file_sha256": "44415839ae1cb8737588fccaa7c6a26b5dcdbcf5a37cc7ca1b2e7aebce9b6e1f",
+   "path": "/data/out/cloud/state/runs/2026-11-19/161330-r4-report-snapshot.json"
+  },
+  "stale_approval": "none; every check ran inside valid_until 2026-11-19T16:14:30+00:00; no --now supplied"
+ },
+ "fire_window_et": "~11:08-11:14 ET",
+ "gate_reject_mix_tick_1015": {
+  "approved": 0,
+  "attempts": "3/3 gate attempts consumed on the 60s freshness clock; final --mode entry rc=2 stale by one second (valid_until 15:52:47Z, ran 15:52:48Z); no stale approval used",
+  "binding_rule": "strict-book requirement (compliance --mode entry hard-requires candidate.book=strict) + no verified HTF LP confluence (no LP-verification producer in pipeline)",
+  "friction_discrepancy_note": "the two MU friction blocks in 1015-gate.json differ because the verdict row used consolidated spread 0.28 while the gate top-level friction_scenario used spread 0.49 at capture; both pass <=100 with positive net_target_reward - cited, not silently reconciled",
+  "friction_labeling": "all friction figures are conservative pre-trade estimates; one full spread is an assumed scenario, NOT an empirical slippage guarantee; gap losses can exceed $100; kept in shards, out of the fixed 23-column log",
+  "mu_friction_example_gate_top_block": {
+   "estimated_fees": 2.971494,
+   "estimated_total_loss": 95.311494,
+   "gross_stop_risk": 87.93,
+   "net_reward_risk": 2.6656,
+   "net_target_reward": 254.061306,
+   "size": 9,
+   "slippage_allowance": 4.41,
+   "spread": 0.49
+  },
+  "mu_friction_example_verdict_block": {
+   "estimated_fees": 2.971494,
+   "estimated_total_loss": 93.421494,
+   "gross_stop_risk": 87.93,
+   "net_reward_risk": 2.7397,
+   "net_target_reward": 255.951306,
+   "size": 9,
+   "slippage_allowance": 2.52,
+   "spread": 0.28
+  },
+  "outside_shortlist_rank_rejects": 25,
+  "phase2_lp_tested_rejects": 5,
+  "proves_book_rule_binds": "MU: estimated_total_loss 95.311494 <= 100, net_target_reward 254.061306 positive, size 9 == sizing.size, capacity and quota pass (close_order_slots 196) - still 0 approvals: it is the book rule, not sizing, binding",
+  "rejected": 30,
+  "shortlist_net_reward_risk": {
+   "AMD": 2.563,
+   "MU": 2.74,
+   "PLTR": 2.595,
+   "QCOM": 2.531,
+   "SNDK": 2.501
+  },
+  "total": 30
+ },
+ "generated_at_utc": "2026-11-19T16:16:30Z",
+ "nav_bases_kept_distinct": {
+  "broker_account_return_since_start_pct": "0.04153600",
+  "broker_nav": 100041.536,
+  "contest_initial_capital": 100000,
+  "gross_fill_pnl": "unknown from broker evidence - realized_profit field returned null; do not equate to log R",
+  "residual": "NAV change +41.536 vs log R $65.36 leaves -23.82 unexplained; NOT verified fees - actual broker fees, interest and corporate actions are individually unknown (verified_fees=null, verified_interest=null, corporate_action_adjustments=null); not all NAV change is attributable to this strategy; history cited not altered",
+  "static_nav_basis": 99935,
+  "static_nav_basis_note": "R3 reference constant measured at 2026-11-18 entry-time NAV; NOT initial capital, NOT this session's NAV",
+  "strategy_log_pnl_note": "realized R from committed log = META +0.16512R*80.08 (pf_contrib stored 13.22) + WMT +0.524R*99.54 (pf_contrib stored 52.14) = 65.36 gross of friction",
+  "strategy_log_pnl_r_dollars_gross": 65.36
+ },
+ "role": "pam-4-report",
+ "schema": 1,
+ "session_stats_from_log": {
+  "R_realized_sum": "0.68912 R",
+  "executed_round_trips": 2,
+  "log_rows_total": 57,
+  "losers": 0,
+  "pf_contrib_sum_stored": 65.36,
+  "profit_factor": "undefined (gross loss 0.00; not infinity)",
+  "reject_mix_2026-11-19_prior_tick_ts1545Z": {
+   "rows": 8,
+   "rule_refs": "stale_or_breached_signal / lp_breached / strict_equity_allowlist_required"
+  },
+  "reject_mix_this_tick_ts1552Z": {
+   "lp_fail": 5,
+   "rank_cut": 25,
+   "rows": 30,
+   "strict_book_cited_on_all": 30
+  },
+  "winners": 2
+ },
+ "signal_bar_epoch_s": 1795101300,
+ "staged_for_lead_push": [
+  "cloud/state/logs/DECISION_LOG.csv",
+  "cloud/state/runs/2026-11-19/1108-tick-report.json",
+  "cloud/state/runs/2026-11-19/1108_report.md",
+  "cloud/state/runs/2026-11-19/1015-gate.json (prior fire, still uncommitted)",
+  "cloud/state/runs/2026-11-19/1055-reconcile.json (prior fire, still uncommitted)",
+  "cloud/state/runs/2026-11-19/1038-gate-mu-entry-snapshot.json (dead attempt, stage-only)",
+  "cloud/state/runs/2026-11-19/154451-gate-mu-entry-snapshot.json (dead attempt, stage-only)"
+ ],
+ "standing_blocker": {
+  "consequence": "until resolved, the strategy can only demonstrate the gate refusing, sizing friction and clean risk-state maintenance - which the MU friction example above proves is the book rule binding rather than economics.",
+  "statement": "compliance requires book=strict for entry approval; no LP-verification producer exists in the pipeline (the long-lookback level finder does not exist), so every tick rejects 100% of candidates until the user/build changes the strict-book policy or ships LP verification. This is reported plainly, not worked around: claiming strict without an independently verified LP would violate rule 14."
+ },
+ "tick": "2026-11-19 M15 signal bar 10:15 ET",
+ "transport": {
+  "force_rewrite_events_session_total": "user force-rewrote remote root x2 before this fire (08f59d3 then 2cfd09e per gate shard publish_refetch_check.transport_divergence; local observations 2176f96 vs c309359 on this fire)",
+  "initial_fetch": "sh pam_state.sh --fetch-only FAILED rc=128 'fatal: refusing to merge unrelated histories' (+ 2176f96...c309359 main -> origin/main forced update) - known force-rewritten-root failure mode",
+  "loss_proof": "comm -23 <(git ls-tree -r --name-only HEAD -- cloud/state/risk) <(git ls-tree -r --name-only origin/main -- cloud/state/risk) = EMPTY - every committed risk observation exists on the rewritten remote; nothing lost",
+  "post_publish_fetch_only": "printed 'FAIL clone has local changes or unpublished risk records; no entry permitted' - known benign condition: the shared stage carries another fire's modified scan_slice_2026-11-19.csv (committed version differs; stage copy preserved). The push itself self-verified local==remote.",
+  "realign": "done via transport's designed path only (pam_state.sh push-mode line 89 git reset --hard origin/main): NO_LOCAL_CHANGES HEAD=c309359a757631cbfec547a4a11bfc7b92ae7fa6 remote_verified=same; no hand-reset, no re-clone, no evidence deleted",
+  "remote_divergence_during_fire": "origin advanced c309359 -> 2427a90 (concurrent fire) between realign and observation push; transport rebased and my observation landed as e12912c60681712dc82a38a5b4df245596dbb7d3 = remote HEAD"
+ },
+ "verdict_chain": "clock PASS -> scan 30 candidates -> GATE 0 approvals / 30 rejects -> RECONCILE CLEAN (flat book) -> REPORT post-publish book+report pass=true"
+}
